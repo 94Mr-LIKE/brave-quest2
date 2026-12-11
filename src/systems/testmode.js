@@ -51,7 +51,10 @@
   function badge(doc) {
     if (!doc || !doc.body) return null;
     var el = doc.getElementById('testmode-badge');
-    if (!on()) { if (el && el.parentNode) el.parentNode.removeChild(el); return null; }
+    // 待辦 #56：body 另掛 class，CSS 不用 :has(#testmode-badge)（Safari 15.4 以前不支援 :has）
+    var cl = doc.body.classList;
+    if (!on()) { if (el && el.parentNode) el.parentNode.removeChild(el); if (cl) cl.remove('has-testmode-badge'); return null; }
+    if (cl) cl.add('has-testmode-badge');
     if (!el) {
       el = doc.createElement('div');
       el.id = 'testmode-badge';

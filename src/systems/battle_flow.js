@@ -335,9 +335,33 @@
     return changed;
   }
 
+  /** 5-3 D-05：打完一場（贏、逃、輸）後的遇敵冷卻毫秒（老闆規格 2 秒，不自己加長） */
+  var ENCOUNTER_COOLDOWN_MS = 2000;
+  /**
+   * 5-3 D-05：戰後冷卻的起算點＝回到地圖第一個可以操作（沒有視窗擋住移動）的畫格。
+   * pending＝還沒開始算的冷卻毫秒；blocked＝這一格被視窗擋住；time＝遊戲時間；cooldown＝目前的冷卻終點。回傳 { cooldown, pending }
+   */
+  function wakeCooldown(pending, blocked, time, cooldown) {
+    if (!pending || blocked) return { cooldown: cooldown, pending: pending || 0 };
+    return { cooldown: time + pending, pending: 0 };
+  }
+
   /** 兩個外框（{left, top, right, bottom}）有沒有重疊（量測版面用） */
   function rectsOverlap(a, b) {
     return !!(a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom);
+  }
+
+  /**
+   * 5-3 D-06：主角（和阿咕）在畫面上的外框蓋到哪些介面面板 → 那些面板要變半透明（主角離開就恢復）。
+   * heroes＝外框陣列（{left, top, right, bottom}，螢幕座標）；panels＝{ 名稱: 外框或 null }。回傳重疊的面板名稱（照 panels 的順序）
+   */
+  function panelsOverHero(heroes, panels) {
+    var out = [];
+    Object.keys(panels || {}).forEach(function (k) {
+      var p = panels[k];
+      if (p && p.right > p.left && p.bottom > p.top && (heroes || []).some(function (hr) { return rectsOverlap(hr, p); })) out.push(k);
+    });
+    return out;
   }
 
   var BattleFlow = {
@@ -345,7 +369,8 @@
     spawnTable: spawnTable, buildGroup: buildGroup, newRound: newRound, nextStep: nextStep,
     heroStrike: heroStrike, consumeBuffs: consumeBuffs, defenseText: defenseText, showSec: showSec,
     noteAnswer: noteAnswer, endHint: endHint, bossDialogs: bossDialogs, bossStatus: bossStatus, settleVictory: settleVictory,
-    sheetFrames: sheetFrames, layoutFoes: layoutFoes, foeRow: foeRow, foeSlots: foeSlots, viewSize: viewSize, rectsOverlap: rectsOverlap, reduceMotion: reduceMotion, systemReducedMotion: systemReducedMotion, scalePlan: scalePlan, applyView: applyView
+    sheetFrames: sheetFrames, layoutFoes: layoutFoes, foeRow: foeRow, foeSlots: foeSlots, viewSize: viewSize, rectsOverlap: rectsOverlap, reduceMotion: reduceMotion, systemReducedMotion: systemReducedMotion, scalePlan: scalePlan, applyView: applyView,
+    ENCOUNTER_COOLDOWN_MS: ENCOUNTER_COOLDOWN_MS, wakeCooldown: wakeCooldown, panelsOverHero: panelsOverHero
   };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.BattleFlow = BattleFlow; }
   if (typeof module !== 'undefined') module.exports = BattleFlow;

@@ -40,6 +40,8 @@
       if (o.tiersEl) screen.appendChild(o.tiersEl);
       // 第 3 輪 H-07：兩行再包進同一個容器（橫式由 CSS 放左上角、上下跟著排；直式照舊在副標下面置中）。上面兩行保留（既有測試釘住），h() 會把它們搬進容器
       if (o.counterEl || o.tiersEl) screen.appendChild(h('div.title-stats', {}, [o.counterEl, o.tiersEl].filter(Boolean)));
+      // 待辦 #56：人數顯示中 → .title-screen 掛 has-count（CSS 不用 :has(.title-count:not([hidden]))）；之後才讀到數字時由 game.js 補掛
+      if (o.counterEl && !o.counterEl.hidden) screen.classList.add('has-count');
       // 「職業樹 ›」：DOM 順序和一代一樣排在人數後面（讀屏、Tab 先讀到標題）；CSS 絕對定位在右上角，畫面位置不變（審查 S-3）
       if (J.JobTree) J.JobTree.mountButton(screen);
       screen.appendChild(heroes);
@@ -84,10 +86,22 @@
         try { saveTipText = J.SaveTip ? J.SaveTip.take(window.localStorage, Date.now(), window) : null; } catch (e) { saveTipText = null; }
       }
       if (!saveTipText || saveTipClosed) return null;
+      // 待辦 #55：很矮的橫式（667×375）框內只露出 3 行，文字還沒看完時在「知道了」下面顯示「▼ 往下滑」（CSS 只在高 ≤ 400 的橫式顯示）
+      var tipText = h('span.save-tip-text', { text: saveTipText });
+      var more = h('span.save-tip-more', { 'aria-hidden': 'true', hidden: true, text: '▼ 往下滑' });
       var tip = h('div.win.save-tip', { role: 'note', 'aria-label': '存檔提醒' }, [
         h('span.save-tip-icon', { 'aria-hidden': 'true', text: '💾' }),
-        h('span.save-tip-text', { text: saveTipText }),
-        h('button.ghost.save-tip-close', { onclick: function () { saveTipClosed = true; if (tip.parentNode) tip.parentNode.removeChild(tip); } }, ['知道了'])]);
+        tipText,
+        h('div.save-tip-side', {}, [
+          h('button.ghost.save-tip-close', { onclick: function () { saveTipClosed = true; if (tip.parentNode) tip.parentNode.removeChild(tip); } }, ['知道了']),
+          more])]);
+      var updMore = function () {
+        if (!tip.isConnected) { window.removeEventListener('resize', updMore); return; }
+        more.hidden = !(tipText.scrollHeight - tipText.scrollTop - tipText.clientHeight > 2);
+      };
+      tipText.addEventListener('scroll', updMore);
+      window.addEventListener('resize', updMore);
+      requestAnimationFrame(updMore);
       return tip;
     }
 

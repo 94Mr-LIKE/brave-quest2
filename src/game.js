@@ -84,6 +84,8 @@
         if (st.count === null) return;
         counterEl.textContent = J.Counter.label(st.count);
         counterEl.hidden = false;
+        var tsc = counterEl.closest ? counterEl.closest('.title-screen') : null;   // 待辦 #56：給 CSS 用的 has-count（取代 :has()）
+        if (tsc) tsc.classList.add('has-count');
         var parts = J.Counter.tierParts && J.Counter.tierParts(st.tiers);
         if (!parts) return;
         parts.forEach(function (part, i) {
@@ -243,12 +245,17 @@
   /**
    * 放大方式：能用整數倍又不浪費太多畫面時用整數倍（像素一樣大）；
    * 否則用等比例填滿（FIT），避免在 1.8 倍這類視窗留下一大圈黑邊。
+   * 5-3 D-01：門檻比較留容許誤差（1152/960 算出 f - n = 0.19999999999999996，剛好 1.2 倍不可翻成整數 1 倍）。
+   * 另外回傳畫布在視窗裡的位置 left／top／width／height（置中只靠 #game 的 flex；Phaser 的 margin 由 style.css 歸 0）。
    */
   G.zoomPlan = function () {
-    var f = Math.min(window.innerWidth / C.VIEW_W, window.innerHeight / C.VIEW_H);
-    var n = Math.floor(f);
-    if (G.isPortrait()) return { integer: false, zoom: 1 };   // 直向一律等比例放大到滿寬
-    return { integer: n >= 1 && f - n < 0.2, zoom: Math.max(1, n) };
+    var W = window.innerWidth, H = window.innerHeight;
+    var f = Math.min(W / C.VIEW_W, H / C.VIEW_H);
+    var n = Math.floor(f + 1e-9);
+    if (G.isPortrait()) { var pw = W; return { integer: false, zoom: 1, left: 0, top: null, width: pw, height: pw * C.VIEW_H / C.VIEW_W }; }   // 直向一律等比例放大到滿寬、貼在 HUD 下面
+    var integer = n >= 1 && f - n < 0.2 - 1e-6, s = integer ? n : f;
+    var cw = C.VIEW_W * s, ch = C.VIEW_H * s;
+    return { integer: integer, zoom: Math.max(1, n), left: (W - cw) / 2, top: (H - ch) / 2, width: cw, height: ch };
   };
   G.isPortrait = function () { return window.innerHeight > window.innerWidth * 1.05; };
   /** 直向（平板直拿）：body.portrait，畫面貼在 HUD 下面；記下 HUD 高度給 CSS 用 */
@@ -1663,7 +1670,7 @@
     G.bstep();
   };
   G.bstep = function () {
-    var ctx = G.battleCtx; if (!ctx || ctx.over || ctx.won || !ctx.b || ctx.b.over) return;
+    var ctx = G.battleCtx; if (!ctx || ctx.over || ctx.won || ctx.leaving || !ctx.b || ctx.b.over) return;   // 5-3 D-05：逃跑成功後（leaving）不再進下一步
     var step = J.BattleFlow.nextStep(ctx.round);
     if (step === 'end') { G.bround(); return; }
     if (step === 'enemy') { setTimeout(G.benemyTurn, ctx.round.i === 1 ? 700 : 300); return; }
@@ -1912,7 +1919,7 @@
 
   // ---------- 敵方回合（R9–R12）：還活著的敵人一起出手，合併成一題防禦題
   G.benemyTurn = function () {
-    var ctx = G.battleCtx; if (!ctx || ctx.over || ctx.won || ctx.b.over) return;
+    var ctx = G.battleCtx; if (!ctx || ctx.over || ctx.won || ctx.leaving || ctx.b.over) return;
     var b = ctx.b, BV = J.BattleV06;
     G.bcommands(false);
     G.bwaiting();   // 整合4（UI 工程師回報）：敵方回合指令框不要空白
@@ -1928,6 +1935,7 @@
     }
     ctx.qn++;
     setTimeout(function () {
+      if (G.battleCtx !== ctx || ctx.over || ctx.leaving) return;   // 5-3 D-05：等出題的 0.9 秒裡已經逃開／結束 → 不可在地圖上跳出防禦題
       J.Quiz.ask({
         session: ctx.sess, mode: 'battle', state: G.state, timerMs: plan.question.limitMs,
         title: '🛡️ 防禦！', subtitle: names.join('、'), defense: true,
@@ -2008,6 +2016,7 @@
         G.smokeLog = (G.smokeLog || []).concat([row.id]);   // 測試用
         G.bmsg('噗！白煙冒出來，趁機逃開了！');
         G.refreshHud();
+        ctx.leaving = true;
         setTimeout(function () { G.bend('fled'); }, 700);
       } }, [it.name + ' ×' + st.inventory[row.id] + (row.ok ? '' : '（頭目戰不能用）')]));
     });
@@ -2045,6 +2054,7 @@
     if (J.Battle.tryFlee(ctx.b.boss, null, !!tr.fleeSure)) {   // 船員：逃跑一定成功
       G.state.stats.battles.fled = (G.state.stats.battles.fled || 0) + 1;
       G.bmsg('順利逃開了！');
+      ctx.leaving = true;   // 5-3 D-05：等 0.7 秒結束的期間，已排好的敵方回合不可再出題
       setTimeout(function () { G.bend('fled'); }, 700);
     } else {
       G.bmsg('逃不掉！');
@@ -2176,7 +2186,7 @@
       G.save();
       G.phaser.scene.wake('Map', { result: 'ko', mob: mob });
       G.refreshHud();
-      if (to) G.mapScene.scene.restart({ mapId: to.map, x: to.x, y: to.y, facing: 'down' });
+      if (to) G.mapScene.scene.restart({ mapId: to.map, x: to.x, y: to.y, facing: 'down', afterBattle: true });   // 5-3 D-05：冷卻從回到地圖可以操作才起算
       return;
     }
     G.save();

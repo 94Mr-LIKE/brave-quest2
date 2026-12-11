@@ -2,7 +2,8 @@
 window.ART = {
  "maps": {
   "T01": {
-   "bg": "bg_T01.webp"
+   "bg": "bg_T01.webp",
+   "fg": "fg_T01.webp"
   },
   "T02": {
    "bg": "bg_T02.webp"
@@ -19,7 +20,8 @@ window.ART = {
    "fg": "fg_T05.webp"
   },
   "T06": {
-   "bg": "bg_T06.webp"
+   "bg": "bg_T06.webp",
+   "fg": "fg_T06.webp"
   },
   "T07": {
    "bg": "bg_T07.webp",

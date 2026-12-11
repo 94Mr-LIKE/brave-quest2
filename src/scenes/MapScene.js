@@ -45,6 +45,8 @@
       this.mapId = data.mapId;
       this.startX = data.x; this.startY = data.y;
       this.startFacing = data.facing || 'down';
+      // 5-3 D-05：打輸回起點重開（afterBattle）→ 戰後冷卻 2 秒從回到地圖可以操作那一刻才起算（和贏、逃一致）
+      this.cooldownPending = data.afterBattle ? J.BattleFlow.ENCOUNTER_COOLDOWN_MS : 0;
       this.map = G().data.maps[this.mapId];
       // 場景重新開始時物件會留著上一張地圖的值：車站要先清掉（不然沒有車站的地圖會顯示上一張的「在○○站搭車」）
       this.station = null; this.stationSign = null; this.stationLabel = null; this.stationLabelInfo = null; this.stationShelter = null;
@@ -230,6 +232,10 @@
       // 所以場景停止時要自己移除，否則每換一次地圖 onWake 就多跑一次（資安審查 F-03）
       var onWake = function (sys, data) { self.fitView(true); self.onWake(data || {}); };
       this.events.on('wake', onWake);
+      // 5-3 D-06：戰鬥（場景睡著）、換圖時面板回到不透明
+      var clearSee = function () { self.hudSeeThrough(true); };
+      this.events.on('sleep', clearSee);
+      this.events.once('shutdown', function () { self.events.off('sleep', clearSee); clearSee(); });
       this.events.once('shutdown', function () { self.events.off('wake', onWake); J.HUD.prompt(null); });
       g.onMapReady(this);
     }
@@ -1914,12 +1920,15 @@
       if (this.followers && this.followers.length) this.updateFollowers();
       if (this.petMark && this.petMarkOn) this.petMark.setPosition(this.pet.x + T * 0.45 + (this.petShift || 0), this.pet.y - this.pet.displayHeight + 6);   // 阿咕比主角矮：記號放在阿咕右上，不要疊在主角身上
       this.updateGhost();
+      if (time >= (this.seeAt || 0)) { this.seeAt = time + 120; this.hudSeeThrough(false); }
 
       this.shrineCamera();
       if (time >= this.cullAt) { this.cullAt = time + 150; this.cull(); }
       this.wanderMonsters(time);
       if (!g.busy) this.wanderAnimals(time);
       this.syncDepths();
+      // 5-3 D-05：戰後冷卻在第一個沒有被視窗擋住的畫格才開始算（time 是遊戲時間，不受場景睡著影響）
+      if (this.cooldownPending) { var cdw = J.BattleFlow.wakeCooldown(this.cooldownPending, blocked, time, this.encounterCooldown); this.encounterCooldown = cdw.cooldown; this.cooldownPending = cdw.pending; }
       if (!blocked && time > this.encounterCooldown) this.checkEncounter();
       if (!blocked && !p.moving && !J.UI.isOpen()) {
         var near = this.nearbyInteractable();
@@ -2007,6 +2016,33 @@
           });
         }
       }
+    }
+
+    /**
+     * 5-3 D-06：主角（和緊跟的阿咕）在畫面上和 HUD 面板（狀態卡、上排按鈕、小地圖）重疊時，那個面板變半透明（CSS .hud-see），
+     * 離開就恢復。只改透明度：按鈕照樣可以點；淡入淡出 0.15 秒，「減少動態」時直接切換（style.css）。off＝全部恢復（戰鬥、換圖）
+     */
+    hudSeeThrough(off) {
+      var hud = typeof document !== 'undefined' && document.getElementById('hud');   // node 單元測試（沒有 DOM）直接跳過
+      if (!hud) return;
+      var els = { card: hud.querySelector('.hud-card'), buttons: hud.querySelector('.hud-buttons'), minimap: hud.querySelector('.minimap') };
+      var on = [];
+      if (!off && !hud.hidden && this.player && this.sys && this.sys.isActive()) {
+        var cam = this.cameras.main, cv = this.game.canvas.getBoundingClientRect(), k = cv.width / (this.scale.width || 1), wv = cam.worldView, z = cam.zoom * k;
+        var box = function (s) {
+          if (!s || !s.visible) return null;
+          var x = cv.left + (s.x - wv.x) * z, y = cv.top + (s.y - wv.y) * z, w = s.displayWidth * z, hh = s.displayHeight * z;
+          return { left: x - w * s.originX, top: y - hh * s.originY, right: x + w * (1 - s.originX), bottom: y + hh * (1 - s.originY) };
+        };
+        var heroes = [box(this.player), box(this.pet)].filter(Boolean);
+        var panels = {};
+        Object.keys(els).forEach(function (n) { var e = els[n]; panels[n] = e && e.offsetParent !== null ? e.getBoundingClientRect() : null; });
+        on = J.BattleFlow.panelsOverHero(heroes, panels);
+      }
+      var BF = J.BattleFlow, st = G().state;   // 遊戲裡的「減少動態」設定（和系統設定）→ 直接切換，不淡入淡出
+      hud.classList.toggle('reduce-motion', !!(st && BF.reduceMotion && BF.reduceMotion(st.settings, BF.systemReducedMotion())));
+      Object.keys(els).forEach(function (n) { if (els[n]) els[n].classList.toggle('hud-see', on.indexOf(n) >= 0); });
+      this.seeThrough = on;   // 測試用
     }
 
     /** 效能數據（測試用）：畫面上的物件數、看得見的怪物數 */
@@ -2110,7 +2146,9 @@
 
     onWake(data) {
       this.cameras.main.fadeIn(250, 0, 0, 0);
-      this.encounterCooldown = this.time.now + 2000;
+      // 5-3 D-05：場景睡著時 this.time.now 停在戰鬥開始那一刻，不能拿來起算；改記「還沒開始算的 2 秒」，update 在可以操作時才起算
+      this.encounterCooldown = Infinity;
+      this.cooldownPending = J.BattleFlow.ENCOUNTER_COOLDOWN_MS;
       if (data.mob) this.monsterRunAway(data.mob, data.result === 'win');
       this.refreshMarkers();
       this.updateLamps();

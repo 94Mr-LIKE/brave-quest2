@@ -98,10 +98,20 @@
     return { scroll: false, pitch: round6(pitch), card: round6(card), small: card < ROW.smallBelow };
   }
 
-  /** 同一職階照資料順序排列。 */
+  /**
+   * 同一職階照職業樹欄位由上往下的順序（一轉＝BASIC_ORDER，二轉、三轉＝build 排出來的欄位順序；第 2 輪 S-1／待辦 #53），
+   * 讓底部說明「往前追：…」和手機配方列與畫面欄位一致。欄位裡沒有的接在後面照資料順序。
+   */
+  var rankCache = { jobs: null, rank: null };
   function sorter(jobs) {
-    var keys = Object.keys(jobs);
-    return function (a, b) { return TIERS.indexOf(jobs[a].tier) - TIERS.indexOf(jobs[b].tier) || keys.indexOf(a) - keys.indexOf(b); };
+    if (rankCache.jobs !== jobs) {
+      var rank = {}, cols = build(jobs, null).columns;
+      TIERS.forEach(function (tier) { (cols[tier] || []).forEach(function (id, i) { rank[id] = i; }); });
+      rankCache = { jobs: jobs, rank: rank };
+    }
+    var keys = Object.keys(jobs), r = rankCache.rank, BIG = 1e6;
+    function pos(k) { return r[k] !== undefined ? r[k] : BIG + keys.indexOf(k); }
+    return function (a, b) { return TIERS.indexOf(jobs[a].tier) - TIERS.indexOf(jobs[b].tier) || pos(a) - pos(b); };
   }
 
   /** 往前追：recipe（直接配方）、all（一路往前追到一轉的所有職業，不含見習）、basic（其中的一轉，照一轉順序） */
@@ -132,7 +142,7 @@
     var job = jobs[id], name = nameOf(jobs, id), lv = masterLevel(rules, 'novice');
     var tr = trace(jobs, id);
     if (tr.recipe.length) {
-      var s = name + '　配方：' + tr.recipe.map(function (src) {
+      var s = name + '　配方：' + tr.recipe.slice().sort(sorter(jobs)).map(function (src) {
         var level = masterLevel(rules, jobs[src].tier);
         return nameOf(jobs, src) + (level ? ' Lv' + level : '');
       }).join('＋');
@@ -158,7 +168,7 @@
    */
   function recipeStrip(jobs, rules, id) {
     if (!id || !jobs || !jobs[id]) return null;
-    var job = jobs[id], src = recipeOf(job).filter(function (r) { return jobs[r]; }).map(function (r) { return { id: r, lv: masterLevel(rules, jobs[r].tier) }; });
+    var job = jobs[id], src = recipeOf(job).filter(function (r) { return jobs[r]; }).sort(sorter(jobs)).map(function (r) { return { id: r, lv: masterLevel(rules, jobs[r].tier) }; });
     var novice = idsOfTier(jobs, 'novice')[0];
     if (!src.length && job.tier === 'basic' && novice) src = [{ id: novice, lv: masterLevel(rules, 'novice') }];
     return { src: src, dst: id, next: nextOf(jobs, id), anyBasic: job.tier === 'novice' };
@@ -198,6 +208,7 @@
     if (!root || !window.JOBS) return null;
     var btn = h('button.jt-open', { type: 'button', 'aria-haspopup': 'dialog', 'aria-label': '打開職業樹', onclick: function () { open(btn); } }, ['職業樹 ›']);
     root.appendChild(btn);
+    if (root.classList) root.classList.add('has-jt-open');   // 待辦 #56：CSS 不用 :has(.jt-open)
     return btn;
   }
 
@@ -362,12 +373,16 @@
       tree.edges.forEach(function (e) { if (box[e.from] && box[e.to]) add(curve(box[e.from], box[e.to]), e, true); });
       select(selected);
       updateMore();
+      // 待辦 #57：給 smoke 等條件用（取代固定毫秒等待）：drawn＝畫過幾次、pending＝還有沒有排定的重算
+      panel.dataset.drawn = String((Number(panel.dataset.drawn) || 0) + 1);
+      panel.dataset.pending = '0';
     }
 
     // 重算節流：最多每 100 毫秒一次（最後一次一定會算）
     var timer = null, last = 0, ro = null, raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
     function schedule() {
       if (timer) return;
+      panel.dataset.pending = '1';
       timer = setTimeout(function () { timer = null; last = Date.now(); raf(draw); }, Math.max(0, 100 - (Date.now() - last)));
     }
     function updateMore() { more.hidden = body.scrollHeight - body.clientHeight - body.scrollTop <= 8; }
