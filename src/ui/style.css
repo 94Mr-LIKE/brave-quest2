@@ -95,9 +95,30 @@ button[aria-pressed="true"], button.selected { background: #f2c14e; color: #2a1e
 .title-screen.has-art::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 42vh; z-index: -1; pointer-events: none;
   background: linear-gradient(rgba(8, 12, 40, .55), rgba(8, 12, 40, 0)); }
 .title-screen.has-art .sub { font-size: 18px; margin: 8px 0 10px; }
-/* v1.0.1 已遊玩人數：副標題下面的小字（天空那一帶，不擋角色、開始按鈕、聯絡作者） */
-.title-screen .title-count { margin: -10px 0 10px; padding: 3px 12px; border-radius: 999px; font-size: 16px; color: #fffbe8; background: rgba(11, 18, 54, .55); text-shadow: 0 1px 2px #0b1236; flex: none; }
+/* 直式放在副標下。橫式封面中央是女主角，把兩行移到左上角的天空。 */
+.title-screen .title-count { margin: -10px 0 10px; padding: 3px 12px; border-radius: 999px; font-size: 16px; color: #fffbe8; background: rgba(11, 18, 54, .85); text-shadow: 0 1px 2px #0b1236; flex: none; }
 .title-screen .title-count[hidden] { display: none; }
+.title-screen .title-tiers { margin: -6px 0 10px; padding: 2px 12px; border-radius: 999px; font-size: 14px; color: #ffe08a; background: rgba(11, 18, 54, .75); text-shadow: 0 1px 2px #0b1236; flex: none; }
+.title-screen .title-tiers[hidden] { display: none; }
+@media (orientation: landscape) {
+  .title-screen { --stats-top: max(12px, env(safe-area-inset-top)); }
+  /* main.js 啟動後掛的 GM 標籤高 11px × 1.4，上緣在 HUD 高度 + 4px。 */
+  body:has(#testmode-badge) .title-screen { --stats-top: max(calc(var(--hud-h, 0px) + 24px), env(safe-area-inset-top)); }
+  /* 第 3 輪 H-07：兩個膠囊包在同一個絕對定位的直向容器（title.js 的 .title-stats）裡跟著排，第一個換行時第二個自動往下，不寫死 +28px */
+  .title-screen .title-stats { position: absolute; top: var(--stats-top); left: max(12px, env(safe-area-inset-left)); z-index: 1;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: min(200px, 20vw); }
+  .title-screen .title-count, .title-screen .title-tiers { position: static; margin: 0; max-width: 100%;
+    padding: 3px 6px; font-size: 14px; line-height: 18px; text-align: left; border-radius: 12px; }
+}
+/* 窄的橫式（手機橫放 667 寬）：主標題左緣約在 x=160，膠囊寬 ≤ 20vw、字級小一階 */
+@media (orientation: landscape) and (max-width: 760px) {
+  .title-screen .title-count, .title-screen .title-tiers { font-size: 13px; line-height: 16px; padding: 2px 5px; }
+}
+/* 直式：容器只是把兩行包起來，排法和原本一樣（副標下面置中） */
+@media (orientation: portrait) { .title-screen .title-stats { display: flex; flex-direction: column; align-items: center; flex: none; } }
+@media (orientation: portrait) and (max-width: 412px) {
+  .title-screen:has(.jt-open) { justify-content: flex-start; padding-top: max(6vh, calc(max(12px, env(safe-area-inset-top)) + 52px)); }
+}
 .title-screen .tap { font-size: 28px; padding: 16px 36px; animation: pulse 1.4s infinite; }
 .title-screen .menu { display: flex; flex-direction: column; gap: 12px; width: min(420px, 90vw); }
 .title-screen .note { font-size: 20px; color: #e6eeff; margin-top: 14px; max-width: 640px; }
@@ -367,6 +388,11 @@ body.modal-open #toasts .toast.bg { display: none; }
 .title-screen .save-tip .save-tip-icon { font-size: 24px; flex: none; }
 .title-screen .save-tip .save-tip-close { min-height: 44px; min-width: 44px; padding: 4px 12px; font-size: 18px; flex: none; }
 @media (orientation: landscape) and (max-height: 500px) { .title-screen .save-tip { font-size: 15px; margin-top: 8px; } }
+/* 第 3 輪 H-08：很矮的橫式（高 ≤ 400，例如 667×375）長提醒框字級 14px、框內最多 3 行可捲讀，不壓到「聯絡作者」 */
+@media (orientation: landscape) and (max-height: 400px) {
+  .title-screen .save-tip { font-size: 14px; line-height: 1.35; padding: 4px 8px 4px 10px; margin-top: 6px; }
+  .title-screen .save-tip .save-tip-text { max-height: calc(3 * 1.35em); overflow-y: auto; }
+}
 .title-screen .zoom-hint .zoom-close { min-height: 36px; min-width: 36px; padding: 2px 8px; font-size: 18px; flex: none; }
 
 /* ---------------- v0.9 試玩稽核：版面修正 ---------------- */
@@ -518,6 +544,21 @@ body.portrait:has(#hud[hidden]) #game { padding-top: 0; }
 .title-screen.has-art { padding-bottom: 58px; }
 .title-screen.has-art .title-author { z-index: 2; padding: 2px 0; line-height: 1.5; background: rgba(11, 18, 54, .6); }
 
+/* 第 2b 輪（技術長）：矮橫式（高 ≤ 600，例如 960×540、手機橫放 844×390）選單按鈕一律排成一排，把下方留給存檔提醒與「聯絡作者」。
+   和有沒有人數無關（橫式的人數膠囊是絕對定位、不佔版面），版面不會隨計數器讀不讀得到而跳動；也一起修掉 844×390「聯絡作者」壓到提醒框的既有問題。
+   太窄排不下時自動換行（flex-wrap），按鈕字不截斷。 */
+@media (orientation: landscape) and (max-height: 600px) {
+  .title-screen .menu { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; gap: 6px; }
+  .title-screen .menu button { font-size: 17px; padding: 4px 10px; }
+}
+/* 窄直式把有限高度留給說明。長版提醒可在框內捲讀，「知道了」仍看得到。 */
+@media (orientation: portrait) and (max-width: 599px) {
+  .title-screen:has(.title-count:not([hidden])) .menu { gap: 4px; }
+  .title-screen:has(.title-count:not([hidden])) .menu button { min-height: 44px; padding: 3px 8px; font-size: 18px; }
+  .title-screen:has(.title-count:not([hidden])) .save-tip { flex: 0 1 auto; min-height: 60px; width: 100%; margin: 6px 0 0; padding: 4px 6px; gap: 4px; font-size: 15px; }
+  .title-screen:has(.title-count:not([hidden])) .save-tip-text { align-self: stretch; overflow-y: auto; }
+}
+
 /* BQ2 v0.6 UI 修正 第 2 輪（QA D-23、D-24、D-25、D-26） */
 /* D-25：直放 HUD 五顆等寬，字不折行（字級 14px、字距略縮） */
 @media (orientation: portrait) and (max-width: 700px) {
@@ -576,3 +617,136 @@ body.portrait:has(#hud[hidden]) #game { padding-top: 0; }
 @media (orientation: landscape) and (max-height: 460px) { .battle-ui .cmds .cmd-wait { min-height: calc(44px * 2 + 8px); font-size: 17px; } }
 /* 整合9（QA D-36）：形近字題（四個選項都只有 1–2 個字）在小字級難分辨 → 選項字至少 28px（比 .quiz .options button 的各尺寸規則都優先） */
 .options.opt-short button, .quiz .options.opt-short button { font-size: 30px; line-height: 1.2; }
+
+/* ==================== v4.2.5 AC 職業樹（ui/jobtree.js；附圖 A、E、F）開始 ==================== */
+/* 首頁右上角，與左上角的測試模式標籤分開。 */
+.title-screen .jt-open { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+  min-height: 44px; min-width: 44px; padding: 3px 14px; border: 0; border-radius: 999px; font-size: 16px; color: #fffbe8;
+  background: rgba(11, 18, 54, .85); text-shadow: 0 1px 2px #0b1236; box-shadow: none; }
+.title-screen .jt-open:hover, .title-screen .jt-open:focus-visible { background: #293b73; box-shadow: inset 0 0 0 3px #ffe08a; }
+/* 面板：沿用 .win.panel（深藍底），框換成存檔提醒的金色；橫式（預設）整棵樹塞進一個畫面 */
+.jobtree { --cw: 15%; --s: .4; width: min(1180px, 97vw); height: min(97vh, 900px); height: min(97dvh, 900px); max-height: none; overflow: hidden;
+  display: flex; flex-direction: column; padding: 6px 14px 10px; border-color: var(--accent); }
+.jobtree .jt-head { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 50px; flex: none; }
+.jobtree .jt-title { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 26px; color: var(--accent); pointer-events: none; white-space: nowrap; }
+.jobtree .jt-gender { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: #0b1236; }
+.jobtree .jt-gender button { min-height: 44px; min-width: 52px; padding: 2px 14px; font-size: 20px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; }
+.jobtree .jt-gender button[aria-pressed="true"] { background: #f2c14e; color: #2a1e22; font-weight: bold; }
+.jobtree .jt-close { min-width: 48px; min-height: 48px; padding: 0; font-size: 26px; line-height: 1; background: transparent; border-color: var(--accent); box-shadow: none; }
+.jobtree .jt-bodywrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.jobtree .jt-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.jobtree .jt-cols { position: relative; flex: none; height: 26px; }
+.jobtree .jt-col, .jobtree .jt-card, .jobtree .jt-note { position: absolute; width: var(--cw); left: calc(var(--col) * (100% - var(--cw)) / 3); }
+.jobtree .jt-col { top: 0; text-align: center; font-size: 19px; font-weight: bold; color: #fffbe8; }
+.jobtree .jt-stage { position: relative; flex: 1; min-height: 0; }
+.jobtree .jt-lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.jobtree .jt-lines path { fill: none; stroke: #7383c2; stroke-width: 1.5; }
+.jobtree .jt-lines path.is-on { stroke: var(--accent); stroke-width: 4; }
+.jobtree .jt-card { z-index: 1; top: calc((var(--y) + .5) * 100% / var(--rows)); translate: 0 -50%; height: var(--ch, clamp(24px, calc(100% / var(--rows) - 4px), 44px)); min-height: 24px; min-width: 44px;
+  display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 2px solid #6676b8; border-radius: 8px; background: #2c3c84; box-shadow: none;
+  color: var(--text); font-size: 16px; font-weight: bold; line-height: 1.1; text-align: left; white-space: nowrap; overflow: hidden; }
+.jobtree .jt-card:hover { background: #3a4c9c; }
+.jobtree .jt-card.is-next { border: 3px solid var(--accent); }
+.jobtree .jt-card.is-on, .jobtree .jt-card.is-on:hover { background: #f2c14e; color: #2a1e22; border-color: #fff3d6; }
+.jobtree .jt-card.is-sel, .jobtree .jt-card.is-sel:hover { border: 4px solid #fff; box-shadow: 0 0 0 2px #2a1e22; }
+.jobtree .jt-ico { flex: none; display: flex; align-items: center; justify-content: center; width: calc(64px * var(--s)); height: calc(80px * var(--s)); }
+.jobtree .jt-spr { display: block; flex: none; width: calc(var(--fw) * var(--s) * 1px); height: calc(var(--fh) * var(--s) * 1px); background-repeat: no-repeat;
+  background-size: calc(var(--cols) * var(--fw) * var(--s) * 1px) calc(var(--srows) * var(--fh) * var(--s) * 1px);
+  background-position: calc(var(--c) * var(--fw) * var(--s) * -1px) calc(var(--r) * var(--fh) * var(--s) * -1px); image-rendering: pixelated; }
+.jobtree .jt-name, .jobtree .jt-full { overflow: hidden; text-overflow: ellipsis; }
+.jobtree .jt-short { display: none; }
+.jobtree .jt-note { top: calc((var(--y) + 1) * 100% / var(--rows)); text-align: center; font-size: 16px; color: var(--muted); }
+.jobtree .jt-more { display: none; }
+.jobtree p.jt-info { flex: none; margin: 6px auto 0; width: min(900px, 100%); min-height: 44px; padding: 9px 14px; display: block;
+  border: 2px solid var(--accent); border-radius: 10px; background: #111a44; color: #fff3c8; font-size: 17px; line-height: 1.4; text-align: center; }
+/* 高一點的橫式（iPad、桌機）：圖示、字放大 */
+@media (orientation: landscape) and (min-height: 740px) {
+  .jobtree { --s: .48; --cw: 16%; height: min(calc(100dvh - 8px), 900px); padding-block: 3px; }
+  .jobtree .jt-card { font-size: 18px; }
+  .jobtree .jt-col { font-size: 21px; }
+  .jobtree p.jt-info { min-height: 36px; padding-block: 4px; margin-top: 3px; }
+}
+@media (orientation: landscape) and (min-height: 900px) { .jobtree { --s: .55; } .jobtree .jt-card { font-size: 20px; } }
+/* 第 2 輪 V-1：橫式一律「每一轉一直行」（和一代一樣；拿掉第 1 輪的左右交錯）。列距、卡片高由 jobtree.js 的 rowLayout 算好放在 --ch；
+   卡片 < 30px（.jt-small）字級 14px、圖示縮小；連 24px 卡片都排不下（列距 < 28px，例如手機橫放）才加 .jt-scroll 改成可捲動的 48px 列 */
+@media (orientation: landscape) {
+  .jobtree .jt-card { justify-content: center; gap: 4px; padding: 0 3px; }
+  .jobtree.jt-small { --s: .24; }
+  .jobtree.jt-small .jt-card { font-size: 14px; }
+  .jobtree.jt-scroll { --cw: 19%; }
+  .jt-scroll .jt-cols { position: sticky; top: 0; z-index: 3; background: #22336f; }
+  .jt-scroll .jt-body { overflow-y: auto; overscroll-behavior: contain; }
+  .jt-scroll .jt-stage { flex: none; height: calc(var(--rows) * 48px); }
+  /* V-4：捲動模式把見習放在最上面一列（照直式做法），打開就看得到 */
+  .jt-scroll .jt-card.jt-novice, .jt-scroll .jt-note { --y: 0 !important; }
+  .jt-scroll .jt-more { display: block; }
+  /* 第 3 輪 H-05：說明列固定兩行高（內容垂直置中、太長在框內捲動），選哪個職業舞台高度都不變 → 版面模式與卡片高不會跳 */
+  .jobtree p.jt-info { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: calc(2 * 1.4em + 12px); min-height: 0;
+    padding: 4px 14px; margin-top: 4px; line-height: 1.4; overflow-y: auto; }
+}
+/* 高 ≤ 600 的橫式：說明字級 14px，兩行預留高度和原本一行時差不多（960×540 仍排得下 24px 卡片） */
+@media (orientation: landscape) and (max-height: 600px) { .jobtree p.jt-info { font-size: 14px; } }
+/* 第 3 輪 H-06：寬度不夠的捲動模式（例如 667×375）見習卡片改顯示短名「見習」（同直式） */
+@media (orientation: landscape) and (max-width: 760px) {
+  .jt-scroll .jt-card.jt-novice .jt-full { display: none; }
+  .jt-scroll .jt-card.jt-novice .jt-short { display: inline; }
+}
+/* 直式：卡片圖上字下、四欄並排、面板上下捲動；說明列固定在面板底部；「往下滑看更多」 */
+@media (orientation: portrait) {
+  .jobtree { --cw: 23%; --s: .65; --pitch: 100px; width: 97vw; height: 97vh; height: 97dvh; padding: 6px 8px 8px; }
+  .jobtree .jt-body { overflow-y: auto; overscroll-behavior: contain; }
+  .jobtree .jt-cols { position: sticky; top: 0; z-index: 3; height: 32px; background: #22336f; }
+  .jobtree .jt-col { top: 4px; }
+  .jobtree .jt-stage { flex: none; height: calc(var(--rows) * var(--pitch)); }
+  .jobtree .jt-card { top: calc(var(--y) * var(--pitch) + 4px); translate: none; height: calc(var(--pitch) - 8px); flex-direction: column; justify-content: center; gap: 4px;
+    padding: 4px 2px; font-size: 15px; text-align: center; }
+  .jobtree .jt-card .jt-name, .jobtree .jt-card .jt-short { max-width: 100%; }
+  .jobtree .jt-card .jt-full { display: none; }
+  .jobtree .jt-card .jt-short { display: inline; }
+  .jobtree .jt-note { top: calc((var(--y) + 1) * var(--pitch)); font-size: 15px; }
+  /* 直式照附圖 F：見習放在上面（不用捲到中間才看到）；連線照實際位置畫 */
+  .jobtree .jt-card.jt-novice, .jobtree .jt-note { --y: 1 !important; }
+  .jobtree .jt-more { display: block; }
+  .jobtree p.jt-info { font-size: 16px; }
+  /* 第二輪審查 L6：直式欄距只有約 7px，亮起來的配方連線加粗到填滿欄距，才看得見（版面不變） */
+  .jobtree .jt-lines path.is-on { stroke-width: 7; }
+}
+@media (orientation: portrait) and (max-width: 420px) { .jobtree { --cw: 23.5%; } .jobtree .jt-card { font-size: 14px; padding: 4px 0; } }
+@media (orientation: portrait) and (min-width: 600px) { .jobtree { --cw: 20%; --s: .8; --pitch: 124px; } .jobtree .jt-card { font-size: 19px; } }
+/* v4.2.8（老闆 B7「要」）：手機直式欄距只剩約 7px、看不出連線 → 選了職業後：相關卡片亮（黃＝要先練、青＝可以再轉成）、其餘變暗；
+   底部配方列用圖示＋名稱寫「A＋B → C」「可以再轉成 → …」。只在手機直式（寬 < 600px）生效，橫式、平板不變
+   第 2 輪 V-1：「不相關的變暗、下一階青色」也套到橫式（配方列仍只在手機直式）；亮線由 jobtree.js 移到 SVG 最後＝畫在最上層 */
+.jobtree .jt-recipe { display: none; }
+@media (orientation: landscape), (orientation: portrait) and (max-width: 599px) {
+  .jobtree.has-sel .jt-card:not(.is-on):not(.is-next) { opacity: .28; filter: grayscale(.9); }
+  .jobtree.has-sel .jt-note { opacity: .28; }
+  .jobtree.has-sel .jt-lines path:not(.is-on):not(.is-nx) { opacity: .12; }
+  .jobtree .jt-card.is-next, .jobtree .jt-card.is-next:hover { background: #b6ecff; color: #0e2a3c; border: 3px solid #e9fbff; }
+  .jobtree .jt-card.is-nx1, .jobtree .jt-card.is-nx1:hover { background: #63d4f7; }
+  .jobtree .jt-lines path.is-nx { stroke: #63d4f7; stroke-width: 4; }
+}
+@media (orientation: portrait) and (max-width: 599px) {
+  .jobtree .jt-lines path.is-nx { stroke-width: 7; }
+  .jobtree .jt-recipe:not([hidden]) { display: flex; flex: none; flex-direction: column; gap: 4px; margin-top: 6px; padding: 6px 6px; border: 2px solid var(--accent);
+    border-radius: 10px; background: #111a44; color: #fff3c8; font-size: 14px; font-weight: bold; }
+  .jobtree .jt-rrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 4px; }
+  .jobtree .jt-chip { --s: .6; display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; border-radius: 8px; white-space: nowrap; }
+  .jobtree .jt-chip-src { background: #f2c14e; color: #2a1e22; }
+  .jobtree .jt-chip-sel { background: #f2c14e; color: #2a1e22; box-shadow: 0 0 0 3px #fff; }
+  .jobtree .jt-chip-next { background: #63d4f7; color: #0e2a3c; }
+  .jobtree .jt-clv { font-size: 12px; margin-left: 2px; }
+  .jobtree .jt-op { font-size: 18px; color: #fff; }
+  .jobtree .jt-rtxt { color: #fff3c8; }
+  /* 選了職業時說明列改由配方列呈現（讀屏照舊讀說明列的文字） */
+  .jobtree.has-sel p.jt-info { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); }
+}
+.jobtree .jt-more { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 22px 0 6px; text-align: center; font-size: 18px; color: #e6eeff;
+  background: linear-gradient(rgba(29, 43, 94, 0), #1d2b5e 60%); pointer-events: none; }
+.jobtree .jt-more[hidden] { display: none; }
+/* 顏色變化淡入；「減少動態效果」（家長設定 .rm 或系統設定）時完全不動 */
+.jobtree .jt-card { transition: background-color .15s, border-color .15s; }
+.jobtree .jt-lines path { transition: stroke .15s; }
+.jobtree.rm .jt-card, .jobtree.rm .jt-lines path { transition: none; }
+.jobtree.rm button:active { transform: none; }
+@media (prefers-reduced-motion: reduce) { .jobtree .jt-card, .jobtree .jt-lines path { transition: none; } .jobtree button:active { transform: none; } }
+/* ==================== v4.2.5 AC 職業樹 結束 ==================== */

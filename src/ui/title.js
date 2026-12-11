@@ -35,7 +35,13 @@
       // 老闆 2026-10-19「標題也不完全」：主標＋副標「怪盜與消失的文物」都要出現；年級說明縮小放在下面
       screen.appendChild(h('h1', { 'aria-label': J.CONFIG.GAME_TITLE + '：' + J.CONFIG.GAME_SUBTITLE }, [J.CONFIG.GAME_TITLE, h('span.title-subtitle', { text: J.CONFIG.GAME_SUBTITLE })]));
       screen.appendChild(h('div.sub', { text: '國小四年級・學習冒險' }));
-      if (o.counterEl) screen.appendChild(o.counterEl);   // v1.0.1「已有 N 位冒險者加入」（game.js 讀到數字才顯示；在副標題下面的天空，不擋角色和按鈕）
+      // v1.0.1「已有 N 位冒險者加入」＋轉職人數（game.js 讀到數字才顯示）：直式在副標題下面的天空；橫式由 CSS 移到左上角（封面中央是女主角）
+      if (o.counterEl) screen.appendChild(o.counterEl);
+      if (o.tiersEl) screen.appendChild(o.tiersEl);
+      // 第 3 輪 H-07：兩行再包進同一個容器（橫式由 CSS 放左上角、上下跟著排；直式照舊在副標下面置中）。上面兩行保留（既有測試釘住），h() 會把它們搬進容器
+      if (o.counterEl || o.tiersEl) screen.appendChild(h('div.title-stats', {}, [o.counterEl, o.tiersEl].filter(Boolean)));
+      // 「職業樹 ›」：DOM 順序和一代一樣排在人數後面（讀屏、Tab 先讀到標題）；CSS 絕對定位在右上角，畫面位置不變（審查 S-3）
+      if (J.JobTree) J.JobTree.mountButton(screen);
       screen.appendChild(heroes);
       // v0.8 電腦版瀏覽器被縮放（同網域的其他網站縮小過）：提示一次 Ctrl＋0；關掉後這次開啟不再出現；平板不提示
       var z = J.Zoom ? J.Zoom.current() : { show: false };

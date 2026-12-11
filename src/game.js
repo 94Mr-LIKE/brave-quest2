@@ -20,6 +20,8 @@
   };
 
   // ---------------------------------------------------------------- 啟動
+  function counterJobs() { return Object.assign({}, window.JOBS, window.JOBS_LATER); }
+
   G.boot = function () {
     G.data = J.World.fromWindow(window);
     var norm = J.Answer.normalizeQuestions(window.QUESTIONS || []);
@@ -40,6 +42,10 @@
     G.provider = new J.SaveProvider.LocalSaveProvider(storage);
     // v1.0.2（老闆「舊玩家也要算進去」）：這台裝置已經有存檔、還沒送過 +1 → 啟動時送一次（非同步，不擋標題畫面；失敗不重送）
     if (J.Counter) setTimeout(function () { try { J.Counter.reportExisting(storage).then(function (r) { G.counterBoot = r; }); } catch (e) { G.counterBoot = 'skipped'; } }, 0);
+    if (J.Counter && J.Counter.reportSavedTiers) setTimeout(function () {
+      try { J.Counter.reportSavedTiers(storage, counterJobs()).then(function (r) { G.tierBoot = r; }); }
+      catch (e) { G.tierBoot = 'skipped'; }
+    }, 0);
     // 請瀏覽器把本站資料標成「持久保存」，降低存檔被自動清除的機會（不支援或被拒絕都不影響遊戲）
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) { /* 忽略 */ }
     J.UI.init();
@@ -70,11 +76,30 @@
     J.HUD.show(false);
     // v1.0.1 首頁「已有 N 位冒險者加入」：讀到數字才顯示（3 秒逾時、500、離線都不顯示）
     var counterEl = J.UI.h('p.title-count', { hidden: true, 'aria-live': 'polite' });
-    if (J.Counter) J.Counter.fetchCount().then(function (n) { G.counterShown = n; if (n !== null) { counterEl.textContent = J.Counter.label(n); counterEl.hidden = false; } });
+    var tiersEl = J.UI.h('p.title-tiers', { hidden: true, 'aria-live': 'polite' });
+    if (J.Counter) {
+      var stats = J.Counter.fetchStats ? J.Counter.fetchStats() : J.Counter.fetchCount().then(function (count) { return { count: count, tiers: null }; });
+      stats.then(function (st) {
+        G.counterShown = st.count;
+        if (st.count === null) return;
+        counterEl.textContent = J.Counter.label(st.count);
+        counterEl.hidden = false;
+        var parts = J.Counter.tierParts && J.Counter.tierParts(st.tiers);
+        if (!parts) return;
+        parts.forEach(function (part, i) {
+          if (i) {
+            tiersEl.appendChild(J.UI.h('span', { 'aria-hidden': 'true', text: ' · ' }));
+            tiersEl.appendChild(J.UI.h('span.sr-only', { text: '，' }));
+          }
+          tiersEl.appendChild(J.UI.h('span', { text: part }));
+        });
+        tiersEl.hidden = false;
+      });
+    }
     Promise.all([G.provider.load(SLOT), G.provider.loadError(SLOT)]).then(function (r) {
       var s = r[0], err = r[1];
       var titleHandle = J.Title.show({
-        counterEl: counterEl,
+        counterEl: counterEl, tiersEl: tiersEl,
         summary: s ? { name: s.player.name, level: s.player.level, job: s.player.job } : null,
         loadError: s ? '' : err, migrated: !!(s && s.migratedFrom),
         onContinue: function () { G.state = s; G.startWorld(false); },
@@ -668,6 +693,10 @@
     var st = G.state, D = G.data, R = D.jobRules || {};
     var r = J.Character.changeJob(st, jobId, D);
     if (!r.ok) return Promise.resolve(r);
+    if (J.Counter && J.Counter.reportJobChange) {
+      try { J.Counter.reportJobChange(window.localStorage, jobId, counterJobs()).then(function (x) { G.tierReport = x; }); }
+      catch (e) { G.tierReport = 'skipped'; }
+    }
     J.Audio.play('levelup');
     J.UI.toast('轉職成「' + D.jobs[jobId].name + '」了！' + (r.back ? '（等級 ' + st.player.level + '）' : '等級從 1 開始。'), 4000);
     if (r.gear && r.gear.on.length) setTimeout(function () { J.UI.toast('換上了' + r.gear.on.map(function (id) { return (D.items[id] || {}).name || id; }).join('、') + '！', 3500); }, 600);
