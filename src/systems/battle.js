@@ -99,12 +99,12 @@
       timeUp: 0, timeM: 1, power: 0, powerM: 1, goldM: 1, steal: 0, dodged: 0 };
   }
   function fxOf(b) { if (!b.fx) b.fx = newFx(); return b.fx; }
-  var ATTACK_EFFECTS = ['hit', 'multi', 'crit', 'hit_weak', 'hit_stun', 'hit_gold', 'steal', 'pet', 'random'];
+  var ATTACK_EFFECTS = ['hit', 'multi', 'crit', 'hit_weak', 'hit_stun', 'hit_gold', 'steal', 'pet', 'random', 'hit_drain'];
   var STUN_EFFECTS = ['stun'];
   /** 技能的「攻擊威力」（給模擬、選單排序用）：不造成傷害的技能是 0 */
   function skillPower(s) {
     var t = s.tierMult || s.tier_mult || (typeof s.tier === 'number' ? s.tier : 1), a = s.arg || {};
-    if (['hit', 'hit_weak', 'hit_stun', 'hit_gold', 'pet', 'steal'].indexOf(s.eff) >= 0) return (a.p || 1) * t;
+    if (['hit', 'hit_weak', 'hit_stun', 'hit_gold', 'hit_drain', 'pet', 'steal'].indexOf(s.eff) >= 0) return (a.p || 1) * t;
     if (s.eff === 'multi') return (a.n || 1) * (a.p || 1) * t;
     if (s.eff === 'crit') return (a.p || 1) * CRIT_MULT * t;
     if (s.eff === 'random') {
@@ -162,6 +162,7 @@
       case 'stun': out.stunned = stunMonster(b, fx); out.noEffect = !out.stunned; break;
       case 'atk_up': fx.up = a.t || 1; fx.upM = a.m || 1; break;
       case 'charge': fx.charge = a.m || 1; break;
+      case 'enchant': fx.enchant = { elem: a.elem, left: a.t }; break;
       case 'time_up':
         // CTO 2026-10-12（Q1）：答題時間「關閉」時，加時間的技能（鼓舞之歌、影子步）改成接下來 t 次答對傷害 ×1.3（沿用 v0.9.6）
         if (ctx.timerOff) { fx.power = a.t || 1; fx.powerM = OFF_SONG_POWER; out.offPower = OFF_SONG_POWER; }
@@ -172,6 +173,7 @@
         break;
       default:
         out.attack = true;
+        if (e === 'hit_drain') out.drain = a.r;
         if (e === 'hit_weak') { fx.weak = a.t || 1; fx.weakM = a.m === undefined ? 0.8 : a.m; }
         if (e === 'hit_stun') out.stunned = stunMonster(b, fx);
         if (e === 'hit_gold') fx.goldM = Math.max(fx.goldM, a.g || 1);

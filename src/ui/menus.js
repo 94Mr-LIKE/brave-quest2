@@ -90,7 +90,7 @@
             else if (ids.length >= 4) { J.UI.toast('技能欄滿了（4 個），先拿掉一個。'); return; }
             else ids.push(k.id);
             J.Character.setSkillSlots(st, D, ids); G.save(); render();
-          } }, [(J.SkillFx ? J.SkillFx.icon(k) + ' ' : '') + k.name + '（' + (D.jobs[k.job] || {}).name + '・魔力 ' + k.mp + '）']));
+          } }, [(J.SkillFx ? J.SkillFx.icon(k) + ' ' : '') + G.skillLabel(k) + '（' + (D.jobs[k.job] || {}).name + '・魔力 ' + k.mp + '）']));
       });
       box.appendChild(row);
       if (Array.isArray(st.player.skillSlots)) box.appendChild(h('button.ghost', { onclick: function () { st.player.skillSlots = null; G.save(); render(); } }, ['回到預設（最新的 4 個）']));
@@ -243,11 +243,66 @@
     var body = h('div');
     var tabs = h('div.tabs', { role: 'tablist' });
     var handle;
-    [['quests', '委託'], ['book', '怪物名冊'], ['lights', '集章冊'], ['study', '學習紀錄'], ['daily', '每日小任務']].forEach(function (t) {
-      tabs.appendChild(h('button', { role: 'tab', 'data-tab': t[0], onclick: function () { tab = t[0]; render(); } }, [t[1]]));
+    var reading = null;   // 故事冊：正在讀的頁 id（null＝看 17 格）
+    [['quests', '委託'], ['book', '怪物名冊'], ['story', '故事冊'], ['lights', '集章冊'], ['study', '學習紀錄'], ['daily', '每日小任務']].forEach(function (t) {
+      tabs.appendChild(h('button', { role: 'tab', 'data-tab': t[0], onclick: function () { tab = t[0]; reading = null; render(); } }, [t[1]]));
     });
     var panel = h('div.win.panel', {}, [h('button.close.ghost', { onclick: function () { handle.close(); }, 'aria-label': '關閉' }, ['✕ 關閉']), h('h2', { text: '📔 冒險手帳' }), tabs, body]);
     handle = J.UI.open(panel, { label: '冒險手帳' });
+    // 故事冊閱讀頁：左右方向鍵翻頁
+    panel.addEventListener('keydown', function (e) {
+      if (tab !== 'story' || !reading) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); flip(e.key === 'ArrowLeft' ? -1 : 1); }
+    });
+    // ---------- 故事冊（v0.7，故事大綱 v5）：17 族各一格；聽過的可以重讀（一次一頁、可翻頁）；沒聽過顯示「？」和不劇透的提示
+    // 焦點放到第一個能按的（翻到第一頁／最後一頁時那顆會停用 → 改放另一顆，方向鍵才繼續有用）
+    function storyFocus(sel) { setTimeout(function () { var b = Array.prototype.filter.call(body.querySelectorAll(sel), function (x) { return !x.disabled; })[0]; if (b) b.focus(); }, 0); }
+    function flip(d) {
+      var ids = J.Storybook.unlockedIds(st), i = ids.indexOf(reading);
+      if (i < 0 || !ids[i + d]) return;
+      reading = ids[i + d]; render(); storyFocus(d < 0 ? '.story-prev, .story-next, .story-back' : '.story-next, .story-prev, .story-back');
+    }
+    function renderStory() {
+      var SB = J.Storybook;
+      if (SB.grantTitle(st)) { J.UI.banner('得到稱號「' + SB.TITLE + '」！'); if (G.save) G.save(); }   // 舊存檔補發
+      var nm = (st.player && st.player.name) || '勇者';
+      if (reading && SB.isUnlocked(st, reading)) {
+        var p = SB.page(reading), ids = SB.unlockedIds(st), i = ids.indexOf(reading);
+        var tribePages = (SB.tribes(st).filter(function (t) { return t.code === p.tribe; })[0] || { pages: [] }).pages;
+        var read = h('div.story-read', { 'aria-live': 'polite' }, [
+          h('h3', { text: '〈' + p.title + '〉' }),
+          h('p.small', { text: p.tribeName + '　第 ' + (tribePages.indexOf(p.id) + 1) + '／' + tribePages.length + ' 則・講故事的人：' + p.teller }),
+          h('div.story-text', {}, p.lines.map(function (l) { return h('p', { text: l.replace(/\{name\}/g, nm) }); })),
+          p.alt ? h('div.hintbox.story-alt', {}, [h('p', { text: '另一種說法（' + p.alt.by + '）：' })].concat((p.alt.lines || [p.alt.text]).map(function (l) { return h('p', { text: '「' + l + '」' }); }))) : null
+        ]);
+        body.appendChild(read);
+        body.appendChild(h('div.row.story-nav', {}, [
+          h('button.story-prev', { disabled: i <= 0, 'aria-label': '上一頁', onclick: function () { flip(-1); } }, ['◀ 上一頁']),
+          h('span.story-pageno', { text: (i + 1) + '／' + ids.length }),
+          h('button.story-next', { disabled: i >= ids.length - 1, 'aria-label': '下一頁', onclick: function () { flip(1); } }, ['下一頁 ▶']),
+          h('button.story-back', { onclick: function () { var from = p.tribe; reading = null; render(); storyFocus('.story-cell[data-tribe="' + from + '"]'); } }, ['回故事冊'])
+        ]));
+        return;
+      }
+      reading = null;
+      var c = SB.counts(st);
+      body.appendChild(h('p', { text: '聽過的故事：' + c.tribesOpen + '／' + c.tribes + ' 族（' + c.pagesOpen + '／' + c.pages + ' 則）' }));
+      if (!c.pagesOpen) body.appendChild(h('div.hintbox', {}, [
+        h('p', { text: '在深山裡遇到各族的族人，聽他們講故事，就會記在這裡。' }),
+        h('p', { text: '台北還沒有故事，往後的旅程就會遇到！' })]));
+      var grid = h('ul.story-grid', { 'aria-label': '故事冊 17 族' });
+      SB.tribes(st).forEach(function (t) {
+        var cell = t.open ?
+          h('button.story-cell', { 'data-tribe': t.code, 'aria-label': t.name + '，聽過 ' + t.unlocked.length + '／' + t.pages.length + ' 則，按一下閱讀', onclick: function () { reading = t.unlocked[0]; render(); storyFocus('.story-next:not([disabled]), .story-back'); } },
+            [h('b', { text: t.name }), h('span.small', { text: '聽過 ' + t.unlocked.length + '／' + t.pages.length + ' 則' })]) :
+          h('button.story-cell.locked', { 'data-tribe': t.code, 'aria-label': t.name + '，還沒聽過的故事，' + t.hint, onclick: function () { J.UI.toast('還沒聽過' + t.name + '的故事。' + t.hint + '！'); } },
+            [h('b', { text: t.name }), h('span.small', { text: t.hint })]);   // v0.6.5 技術長定案：沒解鎖也顯示族名，下面照舊寫「在＿＿的山裡會遇到」
+        grid.appendChild(h('li', {}, [cell]));
+      });
+      body.appendChild(grid);
+      body.appendChild(h('p.story-more', { 'aria-hidden': 'true', text: '往下滑還有 ▼' }));   // 只在窄螢幕顯示（style.css）
+      body.appendChild(h('p.small', { text: (st.titles || []).indexOf(SB.TITLE) >= 0 ? '17 族的故事都聽過了！得到稱號「' + SB.TITLE + '」。' : '17 族的故事都聽過，就能得到稱號「' + SB.TITLE + '」。' }));
+    }
     // ---------- 怪物名冊：遇見過的顯示圖、名稱、出沒地區、叫聲、打倒次數；沒遇見顯示剪影「？？？」
     function renderBook() {
       var c = J.Bestiary.counts(st, D.monsters, D.maps);   // v0.9.3 只算至少出現在一張地圖的怪物
@@ -344,6 +399,8 @@
         body.appendChild(h('p', { text: bosses.length ? bosses.map(function (b) { return (D.monsters[b] || {}).name || b; }).join('、') : '還沒有。' }));
       } else if (tab === 'book') {
         renderBook();
+      } else if (tab === 'story') {
+        renderStory();
       } else if (tab === 'study') {
         var t = h('table.report');
         t.appendChild(h('tr', {}, [h('th', { text: '科目' }), h('th', { text: '答對題數' }), h('th', { text: '一次就答對' })]));
@@ -368,7 +425,7 @@
   // ---------------------------------------------------------------- 旅店
   /**
    * v0.9.4（老闆 2026-10-10 D23、40 號）住旅店要收費。金幣不夠時：金包里溫泉旅館（inn.freeIfBroke）免費住、每次都可以；
-   * 其他旅店老闆說「金幣不夠喔！可以回金包里的溫泉旅館休息，或去打幾隻怪物存錢。」（inn.dialog_nocoin 台詞），不能住。金包里溫泉旅館免費住時也先播 inn.dialog_nocoin（D_INN_FREE）。
+   * 其他旅店不能住，會提示差額、賺錢方式和累倒後的休息地點。免費住時先播 inn.dialog_nocoin（D_INN_FREE）。
    * 回傳 Promise：true＝住了（G.innRest 播短曲）；G.lastInnStay 記下結果（'pay'／'free'／'refuse'，測試用）
    */
   function inn(G, mapId, innInfo, npcId) {
@@ -376,7 +433,15 @@
     var stay = J.Shop.innStay(st, innInfo || {});
     G.lastInnStay = stay;
     if (stay.action === 'refuse') {
-      return G.say(innInfo && innInfo.dialog_nocoin, [{ who: npcId || '__inn', text: '金幣不夠喔！可以去打幾隻怪物存錢再來。' }]).then(function () { return false; });
+      var who = npcId || '__inn';
+      var hints = [
+        { who: who, text: '差 ' + stay.short + ' 金幣，打怪或解委託賺吧！' },
+        { who: who, text: '累倒會送回旅店或起點休息。' }
+      ];
+      // v0.6.5 整合：旅店有自訂的 dialog_nocoin 台詞時先播它，再播兩句提示（不讓自訂台詞被蓋掉）
+      var custom = innInfo && innInfo.dialog_nocoin && G.data.dialogs && G.data.dialogs[innInfo.dialog_nocoin];
+      var first = custom ? G.say(innInfo.dialog_nocoin, []) : Promise.resolve();
+      return first.then(function () { return G.say(null, hints); }).then(function () { return false; });
     }
     var q = stay.action === 'free'
       ? '要在' + name + '住一晚嗎？住一晚要 ' + stay.price + ' 金幣，你現在有 ' + st.player.coins + ' 金幣。'
@@ -443,7 +508,7 @@
           h('button', { 'data-job': id, 'data-kind': s.kind, disabled: ['back', 'change', 'trial'].indexOf(s.kind) < 0, onclick: function () { handle.close(); if (opts.onPick) opts.onPick(id, s.kind); } },
             [JOB_BTN[s.kind] || '不能轉']);
         var lv = J.Character.jobLevel(st, id);
-        var learned = (j.skills || []).map(function (sk) { return (lv >= sk.lv ? '✔' : 'Lv' + sk.lv) + ' ' + (J.SkillFx ? J.SkillFx.icon(sk) : '') + sk.name + '（魔力 ' + sk.mp + '）：' + sk.desc; });
+        var learned = (j.skills || []).map(function (sk) { return (lv >= sk.lv ? '✔' : 'Lv' + sk.lv) + ' ' + (J.SkillFx ? J.SkillFx.icon(sk) : '') + G.skillLabel(sk) + '（魔力 ' + sk.mp + '）：' + sk.desc; });
         var gear = [];
         // 只列現在實際裝得上的類別（從 items.js 推算，不寫死）
         var wfs = J.Character.equipFams(id, D, 'weapon'), afs = J.Character.equipFams(id, D, 'armor');

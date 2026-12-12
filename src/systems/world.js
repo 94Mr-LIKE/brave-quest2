@@ -21,10 +21,10 @@
   var CORE_JOBS = {
     novice: { name: '見習冒險者', tier: 'novice', mods: { hp: 1, mp: 1, atk: 1, def: 1 }, fav: null, bonus: 1, trait: {}, wf: [], af: [], skills: [] }
   };
-  // 48 號 2.6：17 種效果代碼（26 號 5.3 的子集）
-  var EFFECTS = ['hit', 'multi', 'crit', 'hit_weak', 'hit_stun', 'hit_gold', 'steal', 'pet', 'random', 'heal', 'guard', 'revive', 'stun', 'weaken', 'atk_up', 'charge', 'time_up'];
-  var DAMAGE_EFFECTS = ['hit', 'multi', 'crit', 'hit_weak', 'hit_stun', 'hit_gold', 'steal', 'pet'];
-  var TIER_MULT = { novice: 0.9, basic: 1.0 };
+  // 48 號 2.6：17 種效果代碼（26 號 5.3 的子集）；技能重編 v1.1（新效果代碼清單 N1、N2）加 hit_drain、enchant＝19 種
+  var EFFECTS = ['hit', 'multi', 'crit', 'hit_weak', 'hit_stun', 'hit_gold', 'steal', 'pet', 'random', 'heal', 'guard', 'revive', 'stun', 'weaken', 'atk_up', 'charge', 'time_up', 'hit_drain', 'enchant'];
+  var DAMAGE_EFFECTS = ['hit', 'multi', 'crit', 'hit_weak', 'hit_stun', 'hit_gold', 'steal', 'pet', 'hit_drain'];
+  var TIER_MULT = { novice: 0.9, basic: 1.0, inter: 1.25, adv: 1.5 };
 
   // 戰鬥背景別名：maps.js 的 battle_bg → 實際的背景圖
   var BG_ALIASES = { grass: 'grass', field: 'grass', forest: 'forest', swamp: 'swamp', cave: 'cave', town: 'town', castle: 'castle', rock: 'rock', harbor: 'harbor', castle_top: 'castle_top', volcano: 'volcano', badlands: 'badlands', rock_hill: 'rock' };
@@ -79,6 +79,8 @@
     var tier = job.tier || 'basic';
     return {
       id: sk.id, job: jobId, lv: Number(sk.lv || 1), name: sk.name || sk.id, eff: sk.eff, arg: Object.assign({}, sk.arg || {}),
+      // 技能重編 W1（R4、R5）：kind＝phys／magic／support／heal、elem＝屬性（null＝無）、target＝one／all／self
+      kind: sk.kind || (DAMAGE_EFFECTS.indexOf(sk.eff) >= 0 ? 'phys' : 'support'), elem: sk.elem || null, target: sk.target || 'one',
       mp: Number(sk.mp || 0), desc: sk.desc || '', fx: Object.assign({ type: 'strike', color: '#FFFFFF', ms: 600 }, sk.fx || {}),
       tier: tier, tierMult: TIER_MULT[tier] || 1, subject: job.fav || null, fav: !!job.fav,
       damage: DAMAGE_EFFECTS.indexOf(sk.eff) >= 0 || sk.eff === 'random'
@@ -93,6 +95,7 @@
       var mods = Object.assign({ hp: 1, mp: 1, atk: 1, def: 1 }, j.mods || {});
       var job = {
         id: id, name: j.name || id, tier: j.tier || (id === 'novice' ? 'novice' : 'basic'), mods: mods,
+        mods6: Object.assign({}, j.mods6),
         fav: j.fav || null, favored: j.fav || null, bonus: Number(j.bonus || (j.fav ? 1.5 : 1)),
         trait: Object.assign({}, j.trait || {}), wf: (j.wf || []).slice(), af: (j.af || []).slice(),
         time_mult: Number((j.trait && j.trait.time) || 1),

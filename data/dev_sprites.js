@@ -19,85 +19,113 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  "heroM_archer": {
   "file": "assets/chars/heroM_archer.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_bard": {
   "file": "assets/chars/heroM_bard.png",
   "type": "walk",
-  "frameW": 34,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_dancer": {
   "file": "assets/chars/heroM_dancer.png",
   "type": "walk",
-  "frameW": 31,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_fighter": {
   "file": "assets/chars/heroM_fighter.png",
   "type": "walk",
-  "frameW": 31,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_jester": {
   "file": "assets/chars/heroM_jester.png",
   "type": "walk",
-  "frameW": 36,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_mage": {
   "file": "assets/chars/heroM_mage.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_merchant": {
   "file": "assets/chars/heroM_merchant.png",
   "type": "walk",
-  "frameW": 30,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_novice": {
@@ -119,56 +147,88 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  "heroM_priest": {
   "file": "assets/chars/heroM_priest.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_sailor": {
   "file": "assets/chars/heroM_sailor.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_shepherd": {
   "file": "assets/chars/heroM_shepherd.png",
   "type": "walk",
-  "frameW": 34,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_swordsman": {
   "file": "assets/chars/heroM_swordsman.png",
   "type": "walk",
-  "frameW": 30,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_tamer": {
   "file": "assets/chars/heroM_tamer.png",
   "type": "walk",
-  "frameW": 27,
-  "frameH": 25,
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_thief": {
+  "file": "assets/chars/heroM_thief.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
    "downleft",
@@ -183,85 +243,113 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  "hero_archer": {
   "file": "assets/chars/hero_archer.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_bard": {
   "file": "assets/chars/hero_bard.png",
   "type": "walk",
-  "frameW": 32,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_dancer": {
   "file": "assets/chars/hero_dancer.png",
   "type": "walk",
-  "frameW": 38,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_fighter": {
   "file": "assets/chars/hero_fighter.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_jester": {
   "file": "assets/chars/hero_jester.png",
   "type": "walk",
-  "frameW": 37,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_mage": {
   "file": "assets/chars/hero_mage.png",
   "type": "walk",
-  "frameW": 37,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_merchant": {
   "file": "assets/chars/hero_merchant.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_novice": {
@@ -279,61 +367,97 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  "hero_priest": {
   "file": "assets/chars/hero_priest.png",
   "type": "walk",
-  "frameW": 35,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_sailor": {
   "file": "assets/chars/hero_sailor.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_shepherd": {
   "file": "assets/chars/hero_shepherd.png",
   "type": "walk",
-  "frameW": 35,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_swordsman": {
   "file": "assets/chars/hero_swordsman.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_tamer": {
   "file": "assets/chars/hero_tamer.png",
   "type": "walk",
-  "frameW": 31,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
+  ]
+ },
+ "hero_thief": {
+  "file": "assets/chars/hero_thief.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
   ]
  },
  "npc_agu": {

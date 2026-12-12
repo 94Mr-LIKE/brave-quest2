@@ -1995,7 +1995,7 @@ window.DIALOGS = {
   {
    "who": "c01_ddc_inn",
    "emotion": "開心",
-   "text": "走累了就來休息，不收錢。"
+   "text": "走累了就來休息，住一晚 {price} 金幣。"
   }
  ],
  "D_C01_DDCINN_IDLE_END": [

@@ -34,6 +34,8 @@
   };
   var SPEC = {
     DEF_MIN_SEC: 12,               // D1-B：防禦題最短 12 秒（先套最短、再乘家長模式）
+    BOSS_CHEER_LOSSES: 2,
+    BOSS_CHEER_TIME_MULT: 1.3,
     TIMEOUT_STREAK_PROMPT: 3,      // D1-C：連續超時 3 次 → 這場戰鬥結束後提示家長
     PROMPT_COOLDOWN_BATTLES: 10,   // 提示後至少隔 10 場才會再提示
     MODE_MULT: { relaxed: 1.5, standard: 1.0, off: 0 },
@@ -258,17 +260,32 @@
     if (m === 0) return 0;
     return Math.round(Math.max(SPEC.DEF_MIN_SEC, baseSec * mult) * m * 10) / 10;
   }
+  /** 阿咕打氣：頭目連敗達門檻後，延長已套用最短時間和家長設定的防禦題。 */
+  function bossCheerMultiplier(b, mode, losses) {
+    return mode !== 'off' && b.bossId && losses && losses[b.bossId] >= SPEC.BOSS_CHEER_LOSSES
+      ? SPEC.BOSS_CHEER_TIME_MULT : 1;
+  }
+  /** 累倒時加一次，打贏就清掉同一個頭目的紀錄。 */
+  function recordBossResult(losses, b, result) {
+    var id = b.bossId;
+    if (!id || (result !== 'ko' && result !== 'win')) return losses;
+    var next = Object.assign({}, losses);
+    if (result === 'win') delete next[id];
+    else next[id] = (next[id] || 0) + 1;
+    return next;
+  }
   /**
    * attackers＝[{ star（普攻星數）, skill（這回合放技能？） }]（只放這回合真的要出手的）。
    * 回傳 { star, sec（0＝不計時；畫面顯示用 Math.ceil）, limitMs, anySkill }；沒人出手回傳 null
    */
-  function defenseQuestion(attackers, mode) {
+  function defenseQuestion(attackers, mode, cheerMult) {
     if (!attackers || !attackers.length) return null;
     var anySkill = attackers.some(function (a) { return !!a.skill; });
     var star = Math.max.apply(null, attackers.map(function (a) { return num(a.star, 1); })) + (anySkill ? 1 : 0);
     star = Math.min(P.MAX_STAR, star);
     var sec = defenseSeconds(timeStd(star), anySkill ? P.DEF_TIME_SKILL : P.DEF_TIME_NORMAL, mode || 'standard');
-    return { star: star, sec: sec, limitMs: Math.round(sec * 1000), anySkill: anySkill };
+    var limitMs = Math.round(sec * (cheerMult || 1) * 1000);
+    return { star: star, sec: limitMs / 1000, limitMs: limitMs, anySkill: anySkill };
   }
   /** 每隻各自擲骰決定放不放技能（野怪 20%、精英 30%、頭目 35%；怪物有 skill.rate 時用它） */
   function rollSkill(mon, rng) {
@@ -380,6 +397,7 @@
     var b = { kind: kind, stage: 0, stages: [mons].concat((opts.stages || []).map(function (m) { return [m]; })),
       chain: null, target: null, over: false, result: null, turn: 0, questions: 0, nameOf: opts.nameOf || null };
     setFoes(b, mons);
+    b.bossId = b.boss ? b.foes[0].id : null;   // 多階段頭目整場都用第一階段的 ID
     return b;
   }
   function setFoes(b, mons) {
@@ -407,13 +425,14 @@
   }
   /**
    * 主角答對後的攻擊（已算好每一段傷害的函式）。dmgFn(foe, partIndex) → 傷害數字（用新目標的防禦重算，R1 多段）。
-   * hits＝段數。回傳 { parts: [{slot, damage, dealt, killed}], killed: [slot], stage: 'held'|'cleared'|'hit'|null, need（還要答對幾題）,
+   * hits＝段數；all＝全體，改為動作開始時的每隻活敵各一擊。回傳 { parts: [{slot, damage, dealt, killed}], killed: [slot], stage: 'held'|'cleared'|'hit'|null, need（還要答對幾題）,
    *   lines: [階段台詞編號], cleared（全部停機）, nextStage（頭目還有下一段） }
    */
-  function heroAttack(b, hits, dmgFn) {
+  function heroAttack(b, hits, dmgFn, all) {
     var out = { parts: [], killed: [], stage: null, need: 0, lines: [], cleared: false, nextStage: false };
     if (b.over) return out;
-    var n = Math.max(1, hits || 1), slot = pickTarget(b.foes, b.target);
+    var targets = all ? aliveFoes(b) : null;
+    var n = all ? targets.length : Math.max(1, hits || 1), slot = pickTarget(b.foes, b.target);
     if (b.boss) {
       var f0 = b.foes[0], total = 0;
       for (var i = 0; i < n; i++) total += Math.max(0, num(dmgFn(f0, i), 0));
@@ -432,11 +451,15 @@
       return out;
     }
     for (var j = 0; j < n && slot !== null; j++) {
-      var f = foeAt(b, slot), d = Math.max(0, num(dmgFn(f, j), 0)), dealt = Math.min(f.hp, d);
+      var f = all ? targets[j] : foeAt(b, slot), d = Math.max(0, num(dmgFn(f, j), 0)), dealt = Math.min(f.hp, d);
+      slot = f.slot;
       f.hp -= dealt;
       var killed = f.hp <= 0;
       out.parts.push({ slot: slot, damage: d, dealt: dealt, killed: killed });
-      if (killed) { out.killed.push(slot); slot = nextTargetAfterKill(b.foes, slot); }
+      if (killed) {
+        out.killed.push(slot);
+        if (!all) slot = nextTargetAfterKill(b.foes, slot);
+      }
     }
     b.target = pickTarget(b.foes, b.target);
     if (!aliveFoes(b).length) { out.cleared = true; b.over = true; b.result = 'win'; }
@@ -453,7 +476,7 @@
    * 敵方回合第一步：決定誰出手、誰放技能、合併出哪一題（R9）。被停止的這回合不出手（停止次數 −1）。
    * 回傳 { attackers: [{slot, skill, star}], question（null＝全部停止，不出題） }
    */
-  function enemyPlan(b, mode, rng) {
+  function enemyPlan(b, mode, rng, bossLosses) {
     rng = rngOf(rng);
     var attackers = [];
     aliveFoes(b).forEach(function (f) {
@@ -463,7 +486,7 @@
     // 03b 第 2 版 R9：合併題星數範圍＝[出手敵人最低星數的最大值, 最高星數的最大值]，每回合均勻抽一次，之後才套技能 +1
     var star = attackers.length ? rollStar({ stars: groupStars(attackers.map(function (a) { return a.mon; })) }, rng) : 0;
     attackers.forEach(function (a) { a.star = star; delete a.mon; });
-    return { attackers: attackers, question: defenseQuestion(attackers, mode) };
+    return { attackers: attackers, question: defenseQuestion(attackers, mode, bossCheerMultiplier(b, mode, bossLosses)) };
   }
   /**
    * 敵方回合第二步：防禦題答完。ans＝{ correct, elapsed（秒）, limit（秒；0＝不計時） }；
@@ -501,6 +524,7 @@
     elemMult: elemMult, chainMult: chainMult, chainNext: chainNext,
     answerCoef: answerCoef, lvDiffMult: lvDiffMult, isCrit: isCrit, timeLimitSec: timeLimitSec, heroDamage: heroDamage,
     defenseSeconds: defenseSeconds, defenseQuestion: defenseQuestion, rollSkill: rollSkill, rollStar: rollStar, groupStars: groupStars,
+    bossCheerMultiplier: bossCheerMultiplier, recordBossResult: recordBossResult,
     defenseTier: defenseTier, evadeRate: evadeRate, enemyDamage: enemyDamage,
     createWatch: createWatch, watchAnswer: watchAnswer, watchBattleEnd: watchBattleEnd,
     minCorrect: minCorrect, bossHit: bossHit, phaseLines: phaseLines, victoryReward: victoryReward,

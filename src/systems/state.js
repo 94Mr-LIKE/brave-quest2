@@ -6,7 +6,7 @@
   var Daily = isNode ? require('./daily.js') : window.JQ.Daily;
   var Playtime = isNode ? require('./playtime.js') : window.JQ.Playtime;
 
-  var SCHEMA_VERSION = 2;   // 勇者大冒險II：四年級版存檔 schema 從 v1 起算（GDD 7.2 B7；欄位沿用三年級版 v3 的結構）；v2＝BQ2 v0.6 台北章（整合3，審查 M-1：v0.5 切片存檔搬移見 save.js migrateV05）
+  var SCHEMA_VERSION = 3;   // 勇者大冒險II：四年級版存檔 schema 從 v1 起算（GDD 7.2 B7；欄位沿用三年級版 v3 的結構）；v2＝BQ2 v0.6 台北章（整合3，審查 M-1：v0.5 切片存檔搬移見 save.js migrateV05）；v3＝第 2 章地基：chapter（目前在第幾章）、vars（數值變數），v2 存檔讀進來補 chapter 1、vars {}（save.js migrateV2）
   var SUBJECTS = ['國語', '英語', '數學', '自然', '社會'];
   var NAME_MAX = 8;
   var ANSWER_TIME_MODES = ['relaxed', 'standard', 'off'];
@@ -79,7 +79,7 @@
         pendingExp: 0,                                                              // v0.7 戰鬥中答對、還沒結算的經驗值（v0.9.3 起只剩舊存檔會有；讀檔時結算）
         pendingDaily: 0,                                                            // v0.9.3 戰鬥中完成每日小任務、還沒給的金幣（戰鬥結束或下次讀檔時結算）
         // v1.0 第一批（48 號 2.4、F9）：每個職業分開記等級；保底；技能欄（null＝最新學會的 4 個）
-        jobs: { novice: { lv: 1, exp: 0 } }, floor: {}, skillSlots: null
+        jobs: { novice: { lv: 1, exp: 0 } }, floor: {}, floor6: {}, skillSlots: null
       },
       trialLog: [],               // v1.0 立志小考紀錄（家長報表；最多 30 筆）
       trial: {},                  // v1.0 立志小考 { 職業id: { lastFailDate, tries, lastQ:[題目id], inProgress, passedAt } }
@@ -95,6 +95,7 @@
       quests: {},                 // v0.2 委託：{ id: {status:'active'|'done', progress:n} }
       chests: {},                 // 已打開的寶箱 {id:true}
       bosses: {},                 // 已淨化的頭目 {monsterId:true}
+      bossLosses: {},             // 頭目連敗 {monsterId:次數}
       location: null,             // {map, x, y}
       lastInn: null,              // 最近去過的旅店 {map, x, y}
       mapDims: {},                // v0.5：存檔時每張地圖的尺寸 {地圖id:[欄,列]}；地圖放大後讀檔用來換算 location、lastInn
@@ -117,6 +118,9 @@
       // 第三批：印章（GDD 3.4；集章冊系統下一批做，先記資料）、劇情旗標（第一次搭捷運、第一次遇到某隻怪、看過教學卡按鈕說明、見過方爺爺…）
       stamps: {},                 // { 印章id: 拿到的時間 }
       flags: {},                  // { 旗標: true／時間 }
+      // 存檔 v3（第 2 章地基）：目前在第幾章（舊存檔＝1）、數值變數（謎題進度、好感度…；條件 {var, gte/lte/eq} 用，見 systems/cond.js）
+      chapter: 1,
+      vars: {},                   // { 變數名: 數字 }
       adaptive: Adaptive.createState(),
       daily: Daily.create(),
       playtime: Playtime.create(),
@@ -134,7 +138,7 @@
    * 根因（審查 F-06）：inventory 的預設是 {herb:2, eraser:1, guide:1, snack:1}，而 removeItem 用完時會刪掉該鍵，
    * 以前逐鍵補預設值會讓用完的道具在讀檔後「長回來」。
    */
-  var DICT_KEYS = ['inventory', 'quests', 'chests', 'bosses', 'visited', 'answered', 'qhist', 'bestiary', 'bestiaryClaims', 'mapDims', 'startItems', 'player.jobs', 'player.floor', 'trial', 'nodeIntro', 'recentNodes', 'sage.learned', 'stamps', 'flags'];
+  var DICT_KEYS = ['inventory', 'quests', 'chests', 'bosses', 'bossLosses', 'visited', 'answered', 'qhist', 'bestiary', 'bestiaryClaims', 'mapDims', 'startItems', 'player.jobs', 'player.floor', 'player.floor6', 'trial', 'nodeIntro', 'recentNodes', 'sage.learned', 'stamps', 'flags', 'vars'];
 
   /** 以預設值補齊缺漏欄位（舊存檔、匯入存檔用），不覆蓋已有的值；字典型欄位只在整個不存在時才補 */
   function fillDefaults(target, defaults, path) {

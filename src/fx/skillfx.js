@@ -287,7 +287,18 @@
       objs = [];
     };
     SkillFx.playing = { id: skill && skill.id, type: type, ms: ms, skip: finish };
-    try { DRAW[type](ctx); } catch (e) { finish(); return; }
+    try {
+      if (use && use.slots && scene.view) {
+        use.slots.forEach(function (slot) {
+          var view = scene.view(slot);
+          if (!view) return;
+          var img = view.img;
+          DRAW[type](Object.assign({}, ctx, { mx: img.x, my: img.y - img.displayHeight / 2, mw: img.displayWidth, mh: img.displayHeight }));
+        });
+      } else if (use && use.eff === 'enchant') {
+        DRAW[type](Object.assign({}, ctx, { mx: ctx.hx, my: (scene.safe ? scene.safe.bottom : ctx.hy) - 30 }));
+      } else DRAW[type](ctx);
+    } catch (e) { finish(); return; }
     timer = scene.time.delayedCall(ms, finish);
     // 下一個事件迴圈才開始聽「跳過」，免得選技能的那一下就把特效跳掉
     setTimeout(function () { if (called) return; document.addEventListener('keydown', onKey, true); document.addEventListener('pointerdown', onPtr, true); }, 0);

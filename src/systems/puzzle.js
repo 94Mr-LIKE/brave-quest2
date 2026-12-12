@@ -13,34 +13,12 @@
 
   function flags(state) { if (!state.flags || typeof state.flags !== 'object') state.flags = {}; return state.flags; }
 
-  /** 委託狀態（和 QuestLog.status 同規則；這裡另寫一份，避免互相 require） */
-  function qstatus(state, quests, id) {
-    var r = state.quests && state.quests[id];
-    if (r) return r.status;
-    var q = quests && quests[id];
-    if (!q) return 'locked';
-    var ok = (q.requires || []).every(function (req) { var rr = state.quests && state.quests[req]; return rr && rr.status === 'done'; });
-    if (ok && q.requires_cond) ok = cond(state, quests, q.requires_cond);   // 整合：requires_cond
-    return ok ? 'available' : 'locked';
-  }
-
-  /** 條件：字串＝委託完成；{quest}、{active}、{flag}、{boss}（頭目打倒紀錄）、{all}、{any}、{not}；沒寫＝成立 */
-  function cond(state, quests, c) {
-    if (c === undefined || c === null || c === true) return true;
-    if (c === false) return false;
-    if (typeof c === 'string') return qstatus(state, quests, c) === 'done';
-    if (Array.isArray(c)) return c.every(function (x) { return cond(state, quests, x); });
-    if (typeof c !== 'object') return false;
-    if (c.all) return c.all.every(function (x) { return cond(state, quests, x); });
-    if (c.any) return c.any.some(function (x) { return cond(state, quests, x); });
-    if (c.not !== undefined) return !cond(state, quests, c.not);
-    var ok = true;
-    if (c.quest) ok = ok && qstatus(state, quests, c.quest) === 'done';
-    if (c.active) ok = ok && qstatus(state, quests, c.active) === 'active';
-    if (c.flag) ok = ok && !!flags(state)[c.flag];
-    if (c.boss) ok = ok && !!(state.bosses && state.bosses[c.boss]);   // 整合3（審查 M-3）：看已存進檔的頭目打倒紀錄
-    return ok;
-  }
+  // 第 2 章地基：委託狀態與條件統一在 systems/cond.js（Cond.qstatus、Cond.test）；這裡保留原本的名字轉呼叫，寫法與意義不變
+  var Cond = typeof module !== 'undefined' && typeof require === 'function' ? require('./cond.js') : window.JQ.Cond;
+  /** 委託狀態（和 QuestLog.status 同規則） */
+  function qstatus(state, quests, id) { return Cond.qstatus(state, quests, id); }
+  /** 條件：字串＝委託完成；{quest}、{active}、{flag}、{boss}（頭目打倒紀錄）、{var, gte/lte/eq}、{all}、{any}、{not}；沒寫＝成立（見 cond.js 檔頭） */
+  function cond(state, quests, c) { return Cond.test(state, c, quests); }
 
   // ---------------------------------------------------------------- 地圖種類
   function mapKind(map) {
@@ -121,6 +99,7 @@
   function reward(state, pz) {
     var r = pz.reward || {};
     if (r.flag) flags(state)[r.flag] = true;
+    if (r.vars) Cond.applyVarOps(state, r.vars);   // 第 2 章地基：機關解開時改數值變數（{set|add|max:{變數:n}}）
     return { chest: r.chest || null, flag: r.flag || null, event: r.event || null };
   }
 

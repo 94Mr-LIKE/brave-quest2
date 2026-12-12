@@ -102,8 +102,11 @@
     function eq(field) { return (w ? w[field] || 0 : 0) + (a ? a[field] || 0 : 0); }
     var dmgMult = (1 + ((w && w.fx && w.fx.dmg) || 0)) * (1 + ((a && a.fx && a.fx.dmg) || 0));
     var learned = learnedSkills(state, data), slots = slotSkills(state, data, learned);
+    // 已轉職角色（含轉回見習）在背包顯示戰鬥的力量、物攻與物防；第一章初始見習保留原顯示。
+    var combat = job.mods6 && (p.job !== 'novice' || Object.keys(p.floor6 || {}).length) ? stats6(state, data) : null;
     return {
-      maxHp: bs.hp, maxMp: bs.mp + eq('mpBonus'), power: bs.atk, atk: bs.atk + eq('atk'), def: bs.def + eq('def'),
+      maxHp: bs.hp, maxMp: bs.mp + eq('mpBonus'), power: combat ? combat.six.STR : bs.atk,
+      atk: combat ? combat.ATK : bs.atk + eq('atk'), def: combat ? combat.PDEF : bs.def + eq('def'),
       base: bs, n: bs.n, dmgMult: dmgMult,
       job: p.job, jobName: job.name || p.job, tier: job.tier, favored: job.fav || null, favoredMult: job.bonus || 1.5,
       trait: job.trait || {}, timeMult: (job.trait && job.trait.time) || 1,
@@ -123,20 +126,24 @@
     });
     return out;
   }
+  // 技能重編 v1.1：拿掉的舊技能 id → 同職業、同等級學會的新技能（舊存檔的技能欄照樣有東西；存檔格式不變）
+  var SKILL_RENAMED = { th_quick: 'th_pick', ar_pocket: 'ar_fire' };
   /** 技能欄（4 格）：玩家設定過就照設定（只留學會的）；沒設定＝最新學會的 4 個 */
   function slotSkills(state, data, learned) {
     var max = Number(rules(data).skill_slots || 4), p = state.player;
     learned = learned || learnedSkills(state, data);
-    var byId = {};
+    var byId = Object.create(null);
     learned.forEach(function (s) { byId[s.id] = s; });
     if (Array.isArray(p.skillSlots) && p.skillSlots.length) {
-      return p.skillSlots.map(function (id) { return byId[id]; }).filter(Boolean).slice(0, max);
+      var picked = p.skillSlots.map(function (id) { return byId[id] || (Object.prototype.hasOwnProperty.call(SKILL_RENAMED, id) ? byId[SKILL_RENAMED[id]] : null); })
+        .filter(function (s, i, arr) { return s && arr.indexOf(s) === i; }).slice(0, max);
+      if (picked.length) return picked;   // 設定的技能全都找不到（改版拿掉或學會等級改高）→ 用預設，技能欄不會變空
     }
     var cur = learned.filter(function (s) { return s.job === p.job; }), other = learned.filter(function (s) { return s.job !== p.job; });
     return other.concat(cur).slice(-max);   // 目前職業的技能優先放進去，不夠再放以前學的
   }
   function setSkillSlots(state, data, ids) {
-    var learned = learnedSkills(state, data), ok = {};
+    var learned = learnedSkills(state, data), ok = Object.create(null);
     learned.forEach(function (s) { ok[s.id] = 1; });
     var max = Number(rules(data).skill_slots || 4);
     state.player.skillSlots = (ids || []).filter(function (id, i, arr) { return ok[id] && arr.indexOf(id) === i; }).slice(0, max);
@@ -281,6 +288,8 @@
     var p = ensureJobs(state);
     var ratio = Number(rules(data).floor_ratio === undefined ? 0.5 : rules(data).floor_ratio);
     var bs = baseStats(state, data);
+    // 03b R3-3：換職業、等級與裝備之前，先記下原職業的六項基礎能力。
+    p.floor6 = battleV06().floorAfterTransfer(p.floor6, stats6(state, data).six);
     KEYS.forEach(function (k) { p.floor[k] = Math.max(Number(p.floor[k]) || 0, Math.floor(bs[k] * ratio)); });
     p.jobs[p.job] = { lv: p.level, exp: p.exp };
     var from = p.job;

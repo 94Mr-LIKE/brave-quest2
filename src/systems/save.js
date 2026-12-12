@@ -101,6 +101,7 @@
     dropBadEntries(s.inventory, function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; });
     dropBadEntries(s.startItems, function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; });
     dropBadEntries(s.quests, function (v) { return isObj(v) && typeof v.status === 'string'; });
+    dropBadEntries(s.bossLosses, function (v) { return Number.isInteger(v) && v > 0; });
     dropBadEntries(s.stats.subjects, isObj);
     dropBadEntries(s.adaptive.units, isObj);
     dropBadEntries(s.stats.units, isObj);
@@ -109,11 +110,16 @@
     if (!s.daily.tasks.every(function (t) { return isObj(t) && Array.isArray(t.seen); })) { s.daily.tasks = []; s.daily.date = ''; }
     ['location', 'lastInn'].forEach(function (k) { if (s[k] !== null && !(isObj(s[k]) && typeof s[k].map === 'string')) s[k] = null; });
     if (s.pendingVariant !== null && !isObj(s.pendingVariant)) s.pendingVariant = null;
+    // 存檔 v3（第 2 章地基）：章節是 ≥1 的整數；數值變數只留有限的數字
+    // v0.6.5 第五段（審查 S-1）：章節只收 1～22 的整數，其他（小數、1e308、字串…）一律改回 1；進地圖時再照所在地圖決定要等哪一章
+    s.chapter = typeof s.chapter === 'number' && Math.floor(s.chapter) === s.chapter && s.chapter >= 1 && s.chapter <= MAX_CHAPTER ? s.chapter : 1;
+    dropBadEntries(s.vars, function (v) { return typeof v === 'number' && isFinite(v); });
     repairJobs(s);
     return s;
   }
 
   function num(v) { return typeof v === 'number' && isFinite(v); }
+  var MAX_CHAPTER = 22;   // BQ2 全篇章數上限（企劃：22 章）
   function int(v, min, dflt) { return num(v) ? Math.max(min, Math.floor(v)) : dflt; }
   /**
    * v1.0（夜班審查第 7 點）：職業、保底、技能欄、立志小考的每一筆都檢查型別，壞掉的改成安全值（不會算出 NaN）。
@@ -182,6 +188,15 @@
     return dropped;
   }
 
+  /**
+   * 存檔 v2（v0.6 台北章～v0.6.x）→ v3（第 2 章地基）：加 chapter（目前在第幾章；v2 以前的存檔都在第 1 章）、
+   * vars（數值變數字典，空的）。其他欄位一個字都不動。fillDefaults 已經補了預設值，這裡明寫一次，之後的升級接在後面。
+   */
+  function migrateV2(s) {
+    if (typeof s.chapter !== 'number') s.chapter = 1;
+    if (!isObj(s.vars)) s.vars = {};
+  }
+
   /** 補預設值與型別修復（四年級版 schema 從 v1 起算，沒有三年級版的舊存檔升級） */
   /** 整合4 S-5：puzzle.js 在瀏覽器裡比 save.js 晚載入，所以用到時才取 */
   function pruneDlg(s) {
@@ -199,6 +214,7 @@
     s.player.name = State.cleanName(s.player.name);
     s.player.gender = State.cleanGender(s.player.gender);
     if (fromV < 2) migrateV05(s);
+    if (fromV < 3) migrateV2(s);
     pruneDlg(s);   // 整合4 S-5：讀檔時清掉沒被引用的對話紀錄旗標
     s.version = State.SCHEMA_VERSION;
     return s;
@@ -273,7 +289,7 @@
   }
 
   var Save = { repairJobs: repairJobs, MIGRATE_FAIL: MIGRATE_FAIL, checkRaw: checkRaw, KEY_PREFIX: KEY_PREFIX, MAX_CODE_LEN: MAX_CODE_LEN, repairState: repairState, loadError: loadError, SAVE_KEY: SAVE_KEY,
-    G3_PREFIXES: G3_PREFIXES, G3_CODE_MSG: G3_CODE_MSG, isGrade3Code: isGrade3Code, isOwnKey: isOwnKey, CODE_PREFIX: CODE_PREFIX, fnv1a: fnv1a, utf8ToBase64: utf8ToBase64, base64ToUtf8: base64ToUtf8, validateState: validateState, migrate: migrate, migrateV05: migrateV05, hasV06Progress: hasV06Progress, save: save, load: load, hasSave: hasSave, clear: clear, exportCode: exportCode, importCode: importCode };
+    G3_PREFIXES: G3_PREFIXES, G3_CODE_MSG: G3_CODE_MSG, isGrade3Code: isGrade3Code, isOwnKey: isOwnKey, CODE_PREFIX: CODE_PREFIX, fnv1a: fnv1a, utf8ToBase64: utf8ToBase64, base64ToUtf8: base64ToUtf8, validateState: validateState, migrate: migrate, migrateV05: migrateV05, migrateV2: migrateV2, hasV06Progress: hasV06Progress, save: save, load: load, hasSave: hasSave, clear: clear, exportCode: exportCode, importCode: importCode };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.Save = Save; }
   if (typeof module !== 'undefined') module.exports = Save;
 })();

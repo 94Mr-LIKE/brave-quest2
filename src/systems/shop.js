@@ -43,7 +43,7 @@
    * v0.9.4 住旅店（老闆 2026-10-10 D23、40 號）：回傳 { action, price, short }
    *   'pay'    金幣夠：付 price 住一晚（price 0 也算）
    *   'free'   金幣不夠，但這家旅店 freeIfBroke（只有金包里溫泉旅館，每次都可以）：免費住
-   *   'refuse' 金幣不夠：不讓住（旅店老闆提醒可以回金包里溫泉旅館或去打怪）
+   *   'refuse' 金幣不夠：不讓住，由旅店老闆提示
    * 只判斷，不改 state；扣錢用 payInn
    */
   function innStay(state, inn) {

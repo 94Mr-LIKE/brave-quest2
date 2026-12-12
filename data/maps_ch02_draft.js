@@ -1,0 +1,5013 @@
+/*
+ * 勇者大冒險II — 第 2 章（新北市）色塊可玩版地圖：14 張（N01、N02、N03、N04、N05、N06、NI1、NI2、NI3、NI4、ND1、ND2、WL1、WL2）
+ * 由工具產生（tools/build_ch02_draft.py），請勿手動修改：改來源 json 再重跑 python tools/build_ch02_draft.py
+ * 來源：企劃/03_第2期/D_第2到9章細規格/ch02_新北市/圖/ch02_maps_draft.json（SHA1 ec4cd3295837dd27fbf9ab8da2e2e7d90f56b4ac）、WL1.json（定案原檔 SHA1 a633ef5950b8dc33768b170fec4e4729ef152e18）、WL2.json（定案原檔 SHA1 c18969521924834a1968a6d17beea0f82eeaa9bd）
+ * 除錯專用：不在 index.html 的 script 清單裡；只有本機 ?debug=1 的 JQ.Game.debug.loadCh02Draft() 會載入。白模地圖不寫正式存檔。
+ */
+window.CH02_DRAFT_START = {"map": "NI1", "x": 11, "y": 18};
+window.MAPS_CH02_DRAFT = {
+ "N01": {
+  "name": "板橋（車站・林本源園邸）",
+  "type": "town",
+  "kind": "town",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "正面街屋立面",
+  "real_ref": "林本源園邸（國定古蹟，1985 年評定；新北市板橋區西門街 9 號）https://www.linfamily.ntpc.gov.tw/ ；板橋車站（臺鐵、高鐵、捷運板南線共構）；板橋 435 藝文特區（新北市文化局）（查詢 2026-11-20；見 地標查證表）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTT**********TTTTTTTTTTTTTTT**********TTTTTTTTTTTTTT",
+   "TTRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRTT",
+   "TTRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRRRRRRRR*RRRRRRRRRRRRRRRRRTT",
+   "TTHHHHHHHHHHHHHHHHH*RRRRRRRRRRRRRRRRRRRRRRRR*HHHHHHHHHHHHHHHHHTT",
+   "TTHHHHHHHHHHHHHHHHH*HHHHHHHHHHHHHHHHHHHHHHHH*HHHHHHHHHHHHHHHHHTT",
+   "TTHHHHHHHHHHHHHHHHH*HHHHHHHHHHHHHHHHHHHHHHHH*HHHHHHHHHHHHHHHHHTT",
+   "TTHHHHHHHHHHHHHHHHH*HHHHHHHHHHHHHHHHHHHHHHHH*HHHHHHHHHHHHHHHHHTT",
+   "TTRRRRRRRRRRRRRR....HHHHHHHHHHDHHDHHHHHHHHHH....RRRRRRRRRRRRRRTT",
+   "TTRRRRRRRRRRRRRR================================RRRRRRRRRRRRRRTT",
+   "TTRRRRRRRRRRRRRR==K=====K==============K=====K==RRRRRRRRRRRRRRTT",
+   "TTRRRRRRRRRRRRRR================================RRRRRRRRRRRRRRTT",
+   "TTRRRRRRRRRRRRRR================================RRRRRRRRRRRRRRTT",
+   "TT============================================================TT",
+   "TT============================================================TT",
+   "TTT......................RRRRR==.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TTTFFFFFFFFFFFFFFFFFFFFFFRRRRR==.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.U,,,,,,,,,,RRRRRRRR,,FRRRRR==.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TTTF,,,,,,,,,,RRRRRRRR,,FRRRRR==.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TTTF,,~~~~~,,,HHHHHHHH,,========.HHHcHHHHHHHcHHHHHHcHHHHHHcHHHTT",
+   "TTTF,,~~~~~,,,HHHDDHHH,,======================================TT",
+   "TTTF,,,,,,,,,,,,,,,,,,,,FRRRRR================================TT",
+   "TTTF,,,,K,,,,,,,,,,,,,,,FRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TTTF,,,,,,,,,,,,,,,,,,,,FRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TTTFFFFFFFFFFFFFFFFFFFFFFRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TTT......................RRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT============================================================TT",
+   "TT============================================================TT",
+   "TTRRRRRRRRRRRRRRRRRRRRRRRRRRR.==..RRRRRRRRRRRRRRRR..RRRRRRRRR..T",
+   "TTRRRRRRRRRRRRRRRRRRRRRRRRRRR.==..RRRRRRRRRRRRRRRR..RRRRRRRRR..T",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHH.==..RRRRRRRRRRRRRRRR..HHHHHHHHH..T",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHH.==..HHHHHHHHHHHHHHHH..HHHHHHHHH..T",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHH.==..HHHHHHHHHHHHHHHH..HHHHHHHHH..T",
+   "TTHHHDHHHHHDHHH.HHHDHHHHHDHHH.==..HHHHHHHcDHHHHHHH..HHHHDHHHH..T",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,.==.,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+   "TT,,T,,,,T,,,,T,,,,T,,,,T,,,,.==.,,,,,,,,,,,,,,,,,,,,,,,,,T,,.TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,.==.,,,T,,,,,,,T,,,,,,,,,,,,,,,,.TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,.==.,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "start": {
+   "x": 31,
+   "y": 11
+  },
+  "places": [
+   {
+    "name": "板橋車站",
+    "x": 20,
+    "y": 2,
+    "w": 24,
+    "h": 7
+   },
+   {
+    "name": "林本源園邸",
+    "x": 3,
+    "y": 16,
+    "w": 22,
+    "h": 9
+   },
+   {
+    "name": "商店街",
+    "x": 33,
+    "y": 15,
+    "w": 29,
+    "h": 5
+   },
+   {
+    "name": "435 藝文特區",
+    "x": 33,
+    "y": 28,
+    "w": 28,
+    "h": 10
+   },
+   {
+    "name": "府中街屋",
+    "x": 2,
+    "y": 28,
+    "w": 27,
+    "h": 6
+   },
+   {
+    "name": "蒸汽機車展示館",
+    "x": 52,
+    "y": 28,
+    "w": 9,
+    "h": 6
+   }
+  ],
+  "exits": [
+   {
+    "x": 30,
+    "y": 9,
+    "label": "板橋車站（站務員選站：菁桐、鶯歌、淡水、九份；接下烏來委託後加烏來）",
+    "to": "NI1",
+    "tx": 11,
+    "ty": 18,
+    "mrt": true,
+    "station": "板橋站",
+    "mrt_stations": [
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   },
+   {
+    "x": 33,
+    "y": 9,
+    "label": "板橋車站（同上）",
+    "to": "NI1",
+    "tx": 11,
+    "ty": 18,
+    "mrt": true,
+    "station": "板橋站",
+    "mrt_stations": [
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_bq_station",
+    "x": 27,
+    "y": 10,
+    "sprite": "npc_c02_bq_station",
+    "name": "板橋車站站務員（選站）",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_station",
+    "quest": null,
+    "quests": [],
+    "station": "板橋站",
+    "mrt_stations": [
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ]
+   },
+   {
+    "id": "c02_bq_teacher",
+    "x": 21,
+    "y": 12,
+    "sprite": "npc_c02_bq_teacher",
+    "name": "王老師（S1）",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_teacher",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_bq_shop",
+    "x": 36,
+    "y": 19,
+    "sprite": "npc_c02_bq_shop",
+    "name": "道具店老闆",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_shop",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_bq_smith",
+    "x": 44,
+    "y": 19,
+    "sprite": "npc_c02_bq_smith",
+    "name": "武器防具店老闆",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_smith",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_bq_snack",
+    "x": 51,
+    "y": 19,
+    "sprite": "npc_c02_bq_snack",
+    "name": "名產攤阿姨",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_snack",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_guild",
+    "x": 58,
+    "y": 19,
+    "sprite": "npc_c02_guild",
+    "name": "公會導師（冒險者公會攤位＝轉職所，不設在廟內）",
+    "dialog": "D_C02_DRAFT_NPC_c02_guild",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_loco_guide",
+    "x": 54,
+    "y": 34,
+    "sprite": "npc_c02_loco_guide",
+    "name": "列車長伯伯（蒸汽機車展示館；M1 ②、M5 ③）",
+    "dialog": "D_C02_DRAFT_NPC_c02_loco_guide",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_atayal",
+    "x": 41,
+    "y": 33,
+    "sprite": "npc_c02_atayal",
+    "name": "雅婷姊姊（選用，待決）",
+    "dialog": "D_C02_DRAFT_NPC_c02_atayal",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_bq_inn",
+    "x": 17,
+    "y": 11,
+    "sprite": "npc_c02_bq_inn",
+    "name": "站前旅館櫃台（旅店；第 2 輪新增，名字待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_inn",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_bq_mob1",
+    "x": 10,
+    "y": 25,
+    "sprite": "npc_c02_bq_mob1",
+    "name": "騎腳踏車的大哥",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_mob1",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_bq_mob2",
+    "x": 20,
+    "y": 34,
+    "sprite": "npc_c02_bq_mob2",
+    "name": "買菜的阿嬤",
+    "dialog": "D_C02_DRAFT_NPC_c02_bq_mob2",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_N01_1",
+    "x": 3,
+    "y": 34,
+    "kind": "normal",
+    "subject": "國語",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "國語-1021"
+   },
+   {
+    "id": "C_N01_2",
+    "x": 61,
+    "y": 37,
+    "kind": "normal",
+    "subject": "英語",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_N01_H",
+    "x": 2,
+    "y": 17,
+    "kind": "hidden",
+    "subject": "社會",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "社會-1021"
+   }
+  ],
+  "notes": [
+   {
+    "x": 35,
+    "y": 9,
+    "label": "板橋車站",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N01_35_9"
+   },
+   {
+    "x": 24,
+    "y": 18,
+    "label": "林本源園邸（只看外觀）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N01_24_18"
+   },
+   {
+    "x": 46,
+    "y": 33,
+    "label": "板橋 435 藝文特區",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N01_46_33"
+   },
+   {
+    "x": 57,
+    "y": 33,
+    "label": "蒸汽機車展示館（新北市藝文中心；D51 原本的位置，空軌道）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N01_57_33"
+   },
+   {
+    "x": 15,
+    "y": 33,
+    "label": "府中商圈的老街屋",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_N01_15_33"
+   }
+  ],
+  "safe": [
+   {
+    "x": 31,
+    "y": 11
+   }
+  ],
+  "spawns": []
+ },
+ "N02": {
+  "name": "淡水・八里（紅毛城・十三行）",
+  "type": "town",
+  "kind": "town",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "正面街屋立面",
+  "real_ref": "紅毛城（1628 年西班牙人建聖多明哥城，1644 年荷蘭人重建；新北市立淡水古蹟博物館管理）https://newtaipei.travel/zh-tw/attractions/detail/109672 ；新北市立十三行博物館（八里區博物館路 200 號）https://www.sshm.ntpc.gov.tw/ ；淡水—八里渡輪（來源待覆核）（查詢 2026-11-20）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTT...............TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...............TTTT",
+   "TT**....................RRRRRRRRRRRRRRRRRRRRRRRRRRRRR.................TT",
+   "TTTFFFFFFFFFFFFFFFF.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..TT",
+   "TTTF,,,RRRRRRRR,,,F.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..TT",
+   "TTTF,,,RRRRRRRR,,,F.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRHHHHHHHHHHHHHHH..TT",
+   "TTTF,,,RRRRRRRR,,,F.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRHHHHHHHHHHHHHHH..TT",
+   "TTTF,,,HHHHHHHH,,,=====.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRHHHHHHHHHHHHHHH..TT",
+   "TTTF,,,HHHHHHHH,,,=====.RRRRRRRRRRRRRRRRRRRRRRRRRRR...HHHHHHDHHHHHHH..TT",
+   "TTTF,,,HHHDDHHH,,,F..==.RRRRRRRRRRRRRRRRRRRRRRRRRRR...==============..TT",
+   "TTTF,,,,,,,,,,,,,,F..==.HHHHHHHHHHHHHHHHHHHHHHHHHHH...==============..TT",
+   "TT.F,,,,,,,,,,,,,,F..==.HHHHHHHHHHHHHHHHHHHHHHHHHHH...==============..TT",
+   "TT.UFFFFFFFFFFFFFFF..==.HHHHHHHHHHHHHHHHHHHHHHHHHHH...==============..TT",
+   "TTT..................==.HHHHHHHHHHHHHHHHHHHHHHHHHHH...==============..TT",
+   "TTT..................==.HHHDHHHHHDHHHHHHcHHHHHHDHHH...==============..TT",
+   "TT====================================================================TT",
+   "TT====================================================================TT",
+   "TTRRRRRRRR==RRRRRRR....RRRRRRRR==RRRRRRR..RRRRRRRR==RRRRRRR..RRRRRRRRRTT",
+   "TTRRRRRRRR==RRRRRRR....RRRRRRRR==RRRRRRR..RRRRRRRR==RRRRRRR..RRRRRRRRRTT",
+   "TTHHHHHHHH==HHHHHHH....HHHHHHHH==HHHHHHH..HHHHHHHH==HHHHHHH..HHHHHHHHHTT",
+   "TTHHHHHHHH==HHHHHHH....HHHHHHHH==HHHHHHH..HHHHHHHH==HHHHHHH..HHHHHHHHHTT",
+   "TTHHHDHHHH==HHHDHHH....HHHDHHHH==HHHDHHH..HHHDHHHH==HHHDHHH..HHHHDHHHHTT",
+   "TT====================================================================TT",
+   "TT====================================================================TT",
+   "TT,,,,,,,,,,,,,,,,BBBB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,BBBB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+   "TT~~~~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT~~~~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT~~~~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT~~~~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
+   "TT====================================================================TT",
+   "TT====================================================================TT",
+   "TT......................................RRRRRRRRRRRRRRRR..............TT",
+   "TT......................................RRRRRRRRRRRRRRRR..........T...TT",
+   "TT......................................RRRRRRRRRRRRRRRR....T.........TT",
+   "TT......................................HHHHHHHHHHHHHHHH..............TT",
+   "TT......................................HHHHHHHHHHHHHHHH..............TT",
+   "TT......................................HHHHHHH==HHHHHHH........T.....TT",
+   "TT....................................====================............TT",
+   "TT....................................====================............TT",
+   "TT.....................................................................T",
+   "TT.....................................................................T",
+   "TT.......................................TTTTTTTTTTTTTTTTTTTTTTTTTTT*TTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "start": {
+   "x": 60,
+   "y": 11
+  },
+  "places": [
+   {
+    "name": "紅毛城",
+    "x": 3,
+    "y": 3,
+    "w": 16,
+    "h": 10
+   },
+   {
+    "name": "老街",
+    "x": 2,
+    "y": 15,
+    "w": 68,
+    "h": 2
+   },
+   {
+    "name": "捷運淡水站",
+    "x": 54,
+    "y": 3,
+    "w": 14,
+    "h": 12
+   },
+   {
+    "name": "淡水河",
+    "x": 2,
+    "y": 26,
+    "w": 68,
+    "h": 8
+   },
+   {
+    "name": "十三行博物館",
+    "x": 40,
+    "y": 37,
+    "w": 16,
+    "h": 6
+   }
+  ],
+  "exits": [
+   {
+    "x": 59,
+    "y": 9,
+    "label": "捷運淡水站（站務員選站）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "淡水站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   },
+   {
+    "x": 61,
+    "y": 9,
+    "label": "捷運淡水站（同上）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "淡水站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   },
+   {
+    "x": 20,
+    "y": 27,
+    "label": "渡輪（淡水→八里，和船伕說話）",
+    "to": "N02",
+    "tx": 20,
+    "ty": 34,
+    "teleport": true
+   },
+   {
+    "x": 20,
+    "y": 32,
+    "label": "渡輪（八里→淡水）",
+    "to": "N02",
+    "tx": 20,
+    "ty": 25,
+    "teleport": true
+   },
+   {
+    "x": 47,
+    "y": 41,
+    "label": "十三行博物館",
+    "to": "NI4",
+    "tx": 15,
+    "ty": 18,
+    "teleport": true
+   },
+   {
+    "x": 48,
+    "y": 41,
+    "label": "十三行博物館",
+    "to": "NI4",
+    "tx": 16,
+    "ty": 18,
+    "teleport": true
+   },
+   {
+    "x": 68,
+    "y": 12,
+    "label": "716 公車站（往野柳）",
+    "to": "N06",
+    "tx": 4,
+    "ty": 36,
+    "teleport": true,
+    "draft_requires": "Q4_C02_M1 接下"
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_ts_station",
+    "x": 56,
+    "y": 11,
+    "sprite": "npc_c02_ts_station",
+    "name": "捷運淡水站站務員",
+    "dialog": "D_C02_DRAFT_NPC_c02_ts_station",
+    "quest": null,
+    "quests": [],
+    "station": "淡水站",
+    "mrt_stations": [
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ]
+   },
+   {
+    "id": "c02_fort_guide",
+    "x": 18,
+    "y": 8,
+    "sprite": "npc_c02_fort_guide",
+    "name": "導覽志工哥哥（證人 2）",
+    "dialog": "D_C02_DRAFT_NPC_c02_fort_guide",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_ts_tourist",
+    "x": 40,
+    "y": 14,
+    "sprite": "npc_c02_ts_tourist",
+    "name": "外國旅客（S6）",
+    "dialog": "D_C02_DRAFT_NPC_c02_ts_tourist",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_ferryman",
+    "x": 17,
+    "y": 24,
+    "sprite": "npc_c02_ferryman",
+    "name": "渡船船夫（淡水岸）",
+    "dialog": "D_C02_DRAFT_NPC_c02_ferryman",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_ferryman_b",
+    "x": 17,
+    "y": 34,
+    "sprite": "npc_c02_ferryman_b",
+    "name": "渡船船夫（八里岸；同一位船夫的另一個站位，沿用同一張圖）",
+    "dialog": "D_C02_DRAFT_NPC_c02_ferryman_b",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_ts_bus",
+    "x": 66,
+    "y": 12,
+    "sprite": "npc_c02_ts_bus",
+    "name": "716 公車站牌旁的司機",
+    "dialog": "D_C02_DRAFT_NPC_c02_ts_bus",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_ts_mob",
+    "x": 28,
+    "y": 15,
+    "sprite": "npc_c02_ts_mob",
+    "name": "大學生（劇情第 2 版）",
+    "dialog": "D_C02_DRAFT_NPC_c02_ts_mob",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n02b",
+    "x": 44,
+    "y": 24,
+    "sprite": "npc_c02_mob_n02b",
+    "name": "路人：河邊看夕陽的爺爺（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n02b",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n02c",
+    "x": 55,
+    "y": 43,
+    "sprite": "npc_c02_mob_n02c",
+    "name": "路人：騎腳踏車的阿姨（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n02c",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n02d",
+    "x": 57,
+    "y": 41,
+    "sprite": "npc_c02_mob_n02d",
+    "name": "路人：校外教學的老師（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n02d",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_N02_1",
+    "x": 69,
+    "y": 23,
+    "kind": "normal",
+    "subject": "數學",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "數學-1020"
+   },
+   {
+    "id": "C_N02_2",
+    "x": 2,
+    "y": 24,
+    "kind": "normal",
+    "subject": "自然",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_N02_3",
+    "x": 68,
+    "y": 44,
+    "kind": "normal",
+    "subject": "社會",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_N02_H",
+    "x": 2,
+    "y": 11,
+    "kind": "hidden",
+    "subject": "英語",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   }
+  ],
+  "notes": [
+   {
+    "x": 5,
+    "y": 12,
+    "label": "淡水紅毛城",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N02_5_12"
+   },
+   {
+    "x": 23,
+    "y": 24,
+    "label": "淡水渡船頭",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N02_23_24"
+   },
+   {
+    "x": 36,
+    "y": 24,
+    "label": "淡水河與觀音山（遠景）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N02_36_24"
+   },
+   {
+    "x": 39,
+    "y": 41,
+    "label": "新北市立十三行博物館",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N02_39_41"
+   }
+  ],
+  "safe": [
+   {
+    "x": 60,
+    "y": 11
+   }
+  ],
+  "spawns": []
+ },
+ "N03": {
+  "name": "鶯歌（陶瓷老街）",
+  "type": "town",
+  "kind": "town",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "正面街屋立面",
+  "real_ref": "新北市立鶯歌陶瓷博物館（2000 年 11 月 26 日開館；鶯歌區文化路 200 號）https://www.ceramics.ntpc.gov.tw/ ；尖山埔路陶瓷老街；鶯歌石（來源待覆核）（查詢 2026-11-20）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTT...........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TT......................................##########******######TT",
+   "T..RRRRRRRRRRRR.........................##########******######TT",
+   "T..RRRRRRRRRRRR.........................######################TT",
+   "T..HHHHHHHHHHHH.........................######################TT",
+   "T..HHHHHHHHHHHH.........................RRRRRRRRRRRRRRRRRRRRRRTT",
+   "T..HHHHHDHHHHHH...RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.==============.RRRRRRRR....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.==============.RRRRRRRR....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.==============.RRRRRRRR....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.............==.RRRRRRRRRRURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.............==.RRRRRRRRRRURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.............==.RRRRRRRRRRURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.............==.RRRRRRRRRRURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.............==.HHHHHHHHHHUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT.............==.HHHHHHHHHHUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT.............==.HHHHHHHHHHUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT.............==.HHHHHHHHHHUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT.............==.HHHDHHHHHHUHHHHHHDHHHHHHHDHHHHHHDHHHHHHHDHHHTT",
+   "TT============================================================TT",
+   "TT============================================================TT",
+   "TT============================================================TT",
+   "TTRRRRRRRRRRRRRRRRR==RRRRRRRRR==RRRRRRRR..RRRRRRRR==RRRRRRRRRRTT",
+   "TTRRRRRRRRRRRRRRRRR==RRRRRRRRR==RRRRRRRR..RRRRRRRR==RRRRRRRRRRTT",
+   "TTHHHHHHHHHHHHHHHHH==HHHHHHHHH==HHHHHHHH..HHHHHHHH==HHHHHHHHHHTT",
+   "TTHHHHHHHHHHHHHHHHH==HHHHHHHHH==HHHHHHHH..HHHHHHHH==HHHHHHHHHHTT",
+   "TTHHHDHHHHHHHH==HHH==HHHDHHHHH==HHHDHHHH..HHHDHHHH==HHHHDHHHHHTT",
+   "TT============================================================TT",
+   "TT============================================================TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,..RRRRRRRRRRRRRRRRRRRR.,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,..RRRRRRRRRRRRRRRRRRRR.,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,,,*,,,,,,,..HHHHHHHHHHHHHHHHHHHH.,,,,,,,,,,,TT",
+   "TT,,,,*,,,,,,,,,,,,,,,,,,,,,..HHHHHHHHHHHHHHHHHHHH.,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,..HHHHHHHHHHHHHHHHHHHH.,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,*,,,,,,,,,,,,*,,..HHHHHHHHHDDHHHHHHHHH.,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,..====================.,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,..====================.,,,,,,,,,,,TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "start": {
+   "x": 8,
+   "y": 9
+  },
+  "places": [
+   {
+    "name": "鶯歌車站",
+    "x": 3,
+    "y": 3,
+    "w": 14,
+    "h": 8
+   },
+   {
+    "name": "陶瓷老街",
+    "x": 2,
+    "y": 20,
+    "w": 60,
+    "h": 3
+   },
+   {
+    "name": "窯場",
+    "x": 11,
+    "y": 23,
+    "w": 8,
+    "h": 5
+   },
+   {
+    "name": "陶瓷博物館",
+    "x": 30,
+    "y": 30,
+    "w": 20,
+    "h": 8
+   },
+   {
+    "name": "陶藝公園",
+    "x": 2,
+    "y": 30,
+    "w": 26,
+    "h": 8
+   }
+  ],
+  "exits": [
+   {
+    "x": 7,
+    "y": 8,
+    "label": "鶯歌車站（站務員選站）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "鶯歌站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   },
+   {
+    "x": 9,
+    "y": 8,
+    "label": "鶯歌車站（同上）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "鶯歌站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   },
+   {
+    "x": 14,
+    "y": 27,
+    "label": "窯場（學徒工作室）",
+    "to": "NI2",
+    "tx": 11,
+    "ty": 18,
+    "teleport": true
+   },
+   {
+    "x": 15,
+    "y": 27,
+    "label": "窯場",
+    "to": "NI2",
+    "tx": 12,
+    "ty": 18,
+    "teleport": true
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_yg_station",
+    "x": 11,
+    "y": 9,
+    "sprite": "npc_c02_yg_station",
+    "name": "鶯歌車站站務員",
+    "dialog": "D_C02_DRAFT_NPC_c02_yg_station",
+    "quest": null,
+    "quests": [],
+    "station": "鶯歌站",
+    "mrt_stations": [
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ]
+   },
+   {
+    "id": "c02_yg_owner",
+    "x": 36,
+    "y": 20,
+    "sprite": "npc_c02_yg_owner",
+    "name": "陶瓷店老闆娘",
+    "dialog": "D_C02_DRAFT_NPC_c02_yg_owner",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n03a",
+    "x": 22,
+    "y": 20,
+    "sprite": "npc_c02_mob_n03a",
+    "name": "路人：挑茶杯的阿伯（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n03a",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_yg_mob",
+    "x": 46,
+    "y": 20,
+    "sprite": "npc_c02_yg_mob",
+    "name": "寫生的國中生（劇情第 2 版）",
+    "dialog": "D_C02_DRAFT_NPC_c02_yg_mob",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n03c",
+    "x": 57,
+    "y": 20,
+    "sprite": "npc_c02_mob_n03c",
+    "name": "路人：搬陶盆的工人（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n03c",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n03d",
+    "x": 4,
+    "y": 28,
+    "sprite": "npc_c02_mob_n03d",
+    "name": "路人：找廁所的觀光客（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n03d",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n03e",
+    "x": 40,
+    "y": 37,
+    "sprite": "npc_c02_mob_n03e",
+    "name": "路人：陶博館志工（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n03e",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n03f",
+    "x": 26,
+    "y": 28,
+    "sprite": "npc_c02_mob_n03f",
+    "name": "路人：捏陶的小朋友（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n03f",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_N03_1",
+    "x": 2,
+    "y": 37,
+    "kind": "normal",
+    "subject": "數學",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "數學-1020"
+   },
+   {
+    "id": "C_N03_2",
+    "x": 3,
+    "y": 31,
+    "kind": "normal",
+    "subject": "國語",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "國語-1021"
+   },
+   {
+    "id": "C_N03_3",
+    "x": 27,
+    "y": 37,
+    "kind": "normal",
+    "subject": "自然",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_N03_H",
+    "x": 27,
+    "y": 8,
+    "kind": "hidden",
+    "subject": "社會",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   }
+  ],
+  "notes": [
+   {
+    "x": 29,
+    "y": 37,
+    "label": "新北市立鶯歌陶瓷博物館",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N03_29_37"
+   },
+   {
+    "x": 2,
+    "y": 22,
+    "label": "尖山埔路陶瓷老街",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N03_2_22"
+   },
+   {
+    "x": 61,
+    "y": 20,
+    "label": "鶯歌石（遠景：從老街東端往北看）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N03_61_20"
+   },
+   {
+    "x": 12,
+    "y": 9,
+    "label": "鶯歌車站",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_N03_12_9"
+   }
+  ],
+  "safe": [
+   {
+    "x": 8,
+    "y": 9
+   }
+  ],
+  "spawns": []
+ },
+ "N04": {
+  "name": "平溪・菁桐（菁桐車站・礦坑口）",
+  "type": "field",
+  "kind": "field",
+  "level": 3,
+  "bgm": "village",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v3",
+  "view": "俯視",
+  "real_ref": "菁桐車站（平溪線終點站；直轄市定古蹟；木造站房）（來源待覆核，見地標查證表）；新平溪煤礦博物園區（平溪區新寮里，十分站附近；獨眼小僧礦車）（來源待覆核）；平溪天燈（來源待覆核）（查詢 2026-11-20）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTT.............TTTTTT.............................TTT",
+   "TT#################**................................................**T",
+   "TT##################RRRRRRRRRRRRRR......RRRRRRRHRRRRRRHRRRRRRRHRRRRRRRTT",
+   "TT##################RRRRRRRRRRRRRR......RRRRRRRHRRRRRRHRRRRRRRHRRRRRRRTT",
+   "TT##################RRRRRRRRRRRRRRU.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT##################RRRRRRRRRRRRRRU.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT##################HHHHHHHHHHHHHHU.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT##################HHHHHHDHHHHHHHU.....HHHDHHHHHHDHHHHHHHDHHHHHHHDHHHTT",
+   "TT######====#######...............====================================TT",
+   "TT######====#######...............====================================TT",
+   "TT......====....==#.................==..RRRRRRRR..............=RRRRRRRTT",
+   "TT......====....==..................==..RRRRRRRR==............=RRRRRRRTT",
+   "TT......====....==..................==..HHHHHHHH==KKKKKKKKKKK.=HHHHHHHTT",
+   "TT......====....==..................==..HHHHHHHH==KKKKKKKKKKK.=HHHHHHHTT",
+   "TT......====....==..................==..HHHHcHHH==RRRRRRRRRRRR=HHHDHHHTT",
+   "TT......====....==..................==..........==RRRRRRRRRRRR=.......TT",
+   "TT......====....==..................==..........==HHHHHHHHHHHH=.......TT",
+   "TT......====....==..................==..........==HHHHHHHHHHHH=.......TT",
+   "TT......====....==..................==..........==HHHHH==HHHHH=.......TT",
+   "TT......====....==..................==..........================......TT",
+   "TT......====....==..................==..........================......TT",
+   "TT==================================================================..TT",
+   "TT==================================================================..TT",
+   "TT............==........................==............................TT",
+   "TT............==........................==......................KK....TT",
+   "TTFFFFFFFFFFFF==FFFFFFFFFFFFFFFFFFFFFFFF==FFFFFFFFFFFFFFFFFFFFFFKK....TT",
+   "TT............==........................==......................KK....TT",
+   "TT............==........................==............................TT",
+   "TT............==........................==............................TT",
+   "TT====================================================================TT",
+   "TT====================================================================TT",
+   "TT.......TT...T.............T.....T......T..............T.T........T...T",
+   "TT..........T.T..T....TT..T....TT.............T.........T...........T..T",
+   "TT....T.........T......*T........T...................T.....T.T......T..T",
+   "TT....T...........T....T.......T...........T...TT..T....T.TT.......T*TTT",
+   "TT.T...........T..................T......T........T*T................*TT",
+   "TT..........T...........TT.......T..T.......T...............TTT*T....TTT",
+   "TT.....TT........T.................T.............T...T....T....TT..T.*TT",
+   "TTT....................T.................T......TT..........T...*T...TTT",
+   "TT.........TTT......T...T......T......T.........T...............T*...*TT",
+   "TT...T...T..T.......T..........T...............T.....T..........TT...TTT",
+   "TT........................T............T..T...T..T.......T............TT",
+   "TT......TT..........T.......T.....T................T.......T..........TT",
+   "T...................T....................T....TTT....T......T...T.....TT",
+   "T.............T...............T.....T................*TT.............TTT",
+   "TTT...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...TTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "start": {
+   "x": 55,
+   "y": 20
+  },
+  "places": [
+   {
+    "name": "礦坑口",
+    "x": 2,
+    "y": 2,
+    "w": 18,
+    "h": 11
+   },
+   {
+    "name": "選洗煤場",
+    "x": 20,
+    "y": 3,
+    "w": 14,
+    "h": 6
+   },
+   {
+    "name": "平溪線鐵道",
+    "x": 2,
+    "y": 26,
+    "w": 64,
+    "h": 1
+   },
+   {
+    "name": "菁桐車站",
+    "x": 48,
+    "y": 15,
+    "w": 16,
+    "h": 7
+   },
+   {
+    "name": "菁桐老街",
+    "x": 40,
+    "y": 3,
+    "w": 30,
+    "h": 11
+   }
+  ],
+  "exits": [
+   {
+    "x": 55,
+    "y": 19,
+    "label": "菁桐車站站房",
+    "to": "NI1",
+    "tx": 11,
+    "ty": 18,
+    "teleport": true
+   },
+   {
+    "x": 56,
+    "y": 19,
+    "label": "菁桐車站站房",
+    "to": "NI1",
+    "tx": 12,
+    "ty": 18,
+    "teleport": true
+   },
+   {
+    "x": 9,
+    "y": 9,
+    "label": "礦坑口（新平溪煤礦坑）",
+    "to": "ND1",
+    "tx": 27,
+    "ty": 39,
+    "teleport": true
+   },
+   {
+    "x": 10,
+    "y": 9,
+    "label": "礦坑口",
+    "to": "ND1",
+    "tx": 28,
+    "ty": 39,
+    "teleport": true
+   },
+   {
+    "x": 16,
+    "y": 11,
+    "label": "出口鐵門（捷徑，從迷宮裡拉開後雙向）",
+    "to": "ND2",
+    "tx": 1,
+    "ty": 18,
+    "teleport": true,
+    "draft_requires": "ND2_exit_lever"
+   },
+   {
+    "x": 17,
+    "y": 11,
+    "label": "出口鐵門（捷徑）",
+    "to": "ND2",
+    "tx": 1,
+    "ty": 19,
+    "teleport": true,
+    "draft_requires": "ND2_exit_lever"
+   },
+   {
+    "x": 59,
+    "y": 20,
+    "label": "菁桐車站月台（選站：板橋、鶯歌、淡水、九份、烏來）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "菁桐站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ]
+   },
+   {
+    "x": 60,
+    "y": 20,
+    "label": "菁桐車站月台（選站：板橋、鶯歌、淡水、九份、烏來）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "菁桐站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ]
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_miner",
+    "x": 13,
+    "y": 16,
+    "sprite": "npc_c02_miner",
+    "name": "老礦工阿公（M4）",
+    "dialog": "D_C02_DRAFT_NPC_c02_miner",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_rail_kid",
+    "x": 45,
+    "y": 21,
+    "sprite": "npc_c02_rail_kid",
+    "name": "小鐵（S5）",
+    "dialog": "D_C02_DRAFT_NPC_c02_rail_kid",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_moon_kid",
+    "x": 30,
+    "y": 21,
+    "sprite": "npc_c02_moon_kid",
+    "name": "小月（S4；月相）",
+    "dialog": "D_C02_DRAFT_NPC_c02_moon_kid",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_jt_inn",
+    "x": 44,
+    "y": 15,
+    "sprite": "npc_c02_jt_inn",
+    "name": "民宿阿姨（旅店，門在 (44,13)）",
+    "dialog": "D_C02_DRAFT_NPC_c02_jt_inn",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n04a",
+    "x": 59,
+    "y": 11,
+    "sprite": "npc_c02_mob_n04a",
+    "name": "路人：掛竹筒的大姊姊（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n04a",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_jt_mob",
+    "x": 52,
+    "y": 9,
+    "sprite": "npc_c02_jt_mob",
+    "name": "賣雞捲的阿姨（劇情第 2 版）",
+    "dialog": "D_C02_DRAFT_NPC_c02_jt_mob",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n04c",
+    "x": 24,
+    "y": 29,
+    "sprite": "npc_c02_mob_n04c",
+    "name": "路人：鐵道攝影的叔叔（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n04c",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n04d",
+    "x": 21,
+    "y": 10,
+    "sprite": "npc_c02_mob_n04d",
+    "name": "路人：礦場導覽員（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n04d",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_N04_1",
+    "x": 68,
+    "y": 32,
+    "kind": "normal",
+    "subject": "自然",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "自然-1013"
+   },
+   {
+    "id": "C_N04_2",
+    "x": 3,
+    "y": 44,
+    "kind": "normal",
+    "subject": "數學",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "數學-1020"
+   },
+   {
+    "id": "C_N04_P",
+    "x": 69,
+    "y": 9,
+    "kind": "prank",
+    "subject": "—",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_N04_H",
+    "x": 37,
+    "y": 3,
+    "kind": "hidden",
+    "subject": "國語",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "國語-1021"
+   }
+  ],
+  "draft_bosses": [
+   {
+    "monster": "b02_lanternmaster",
+    "count": 1,
+    "area": [
+     62,
+     24,
+     1,
+     1
+    ],
+    "boss": true,
+    "quest": "Q4_C02_M5",
+    "note": "鐵道盡頭（菁桐站旁軌道末端車擋前）；接下 M5 後才出現；第一段→第二段 b02_piaopiao；M5 完成後不再出現",
+    "arena": [
+     56,
+     24,
+     14,
+     6
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "x": 57,
+    "y": 22,
+    "label": "菁桐車站（平溪線終點）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N04_57_22"
+   },
+   {
+    "x": 30,
+    "y": 27,
+    "label": "平溪線鐵道",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N04_30_27"
+   },
+   {
+    "x": 50,
+    "y": 13,
+    "label": "許願竹筒與天燈",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N04_50_13"
+   },
+   {
+    "x": 12,
+    "y": 12,
+    "label": "新平溪煤礦（礦坑口）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N04_12_12"
+   },
+   {
+    "x": 66,
+    "y": 24,
+    "label": "鐵道終點車擋",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_N04_66_24"
+   }
+  ],
+  "safe": [
+   {
+    "x": 55,
+    "y": 20
+   }
+  ],
+  "spawns": []
+ },
+ "N05": {
+  "name": "九份（昇平戲院）",
+  "type": "town",
+  "kind": "town",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "正面街屋立面",
+  "real_ref": "昇平戲院（1934 年現址重建、2011 年新北市接管修復；黃金博物館）https://www.culture.ntpc.gov.tw/files/file_pool/1/0H310609687112545740/103%E5%B9%B4%E6%98%87%E5%B9%B3%E6%88%B2%E9%99%A2%E7%AF%80%E7%9B%AE%E8%A1%A8.pdf （大綱 v3 來源）；輕便路；基隆山（查詢 2026-11-20）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR##############TT",
+   "TTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR##############TT",
+   "TTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..#############TT",
+   "TTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..#############TT",
+   "TTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..#############TT",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..#############TT",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............TT",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............TT",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............TT",
+   "TTHHHDHHHHHHDHHHHHHDHHHHHHHDHHHHHHDHHHHHHHDHHHH...............TT",
+   "TT============================================================TT",
+   "TT============================================================TT",
+   "TT............................................................TT",
+   "TTRRRRRRRRRRRRU.RRRRRRRRRRRRRR==RRRRRRRR==RRRRRRRR..RRRRRRRRRRTT",
+   "TTRRRRRRRRRRRRUURRRRRRRRRRRRRR==RRRRRRRR==RRRRRRRR..RRRRRRRRRRTT",
+   "TTHHHHHHHHHHHHUURRRRRRRRRRRRRR==HHHHHHHH==HHHHHHHH..HHHHHHHHHHTT",
+   "TTHHHHHHHHHHHHUUHHHHHHHHHHHHHH==HHHHHHHH==HHHHHHHH..HHHHHHHHHHTT",
+   "TTHHHHHHHHHHHHUUHHHHHHHHHHHHHH==HHHHHHHH==HHHHHHHH..HHHHHHHHHHTT",
+   "TTHHDHHHHHHDHHUUHHHHHH==HHHHHH==HHHDHHHH==HHHDHHHH..HHHHDHHHHHTT",
+   "TT============================================================.T",
+   "TT============================================================.T",
+   "TT.............................................................T",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..FFFFFFFFFFFFFFFFFFTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..F,,,,,,,,,,,,,,,,FTT",
+   "TT,,,,,,,,,,,,,,,,,,,,T,,,,,,,,,,,,,,,,,,,..F,,,,,,,,,,,,,,,,FTT",
+   "TT,,,,,,T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..=,,,,,,,,,,,,,,,,FTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,..=,,,,,,,,,,,,,,,,FTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..F,,,,,,,,,,,,,,,,FTT",
+   "TT,,,,,,,,,,,,,T,,,,,,,,,,,,,,,,,,,,,,,,,,..F,,,,,,,,,,,,,,,,FTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..FFFFFFFFFFFFFFFFFFTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,T,,,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
+   "TT,,,,,,,,,,T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "start": {
+   "x": 3,
+   "y": 13
+  },
+  "places": [
+   {
+    "name": "輕便路",
+    "x": 2,
+    "y": 12,
+    "w": 60,
+    "h": 2
+   },
+   {
+    "name": "昇平戲院",
+    "x": 16,
+    "y": 15,
+    "w": 14,
+    "h": 6
+   },
+   {
+    "name": "海景觀景台",
+    "x": 44,
+    "y": 24,
+    "w": 18,
+    "h": 8
+   },
+   {
+    "name": "山坡草地",
+    "x": 2,
+    "y": 24,
+    "w": 40,
+    "h": 14
+   },
+   {
+    "name": "基隆山（遠景）",
+    "x": 48,
+    "y": 2,
+    "w": 14,
+    "h": 6
+   }
+  ],
+  "exits": [
+   {
+    "x": 2,
+    "y": 12,
+    "label": "九份公車站（往瑞芳車站；選站）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "九份站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   },
+   {
+    "x": 2,
+    "y": 13,
+    "label": "九份公車站（同上）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "九份站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ],
+    "draft_requires": "Q4_C02_M1 接下"
+   },
+   {
+    "x": 22,
+    "y": 20,
+    "label": "昇平戲院",
+    "to": "NI3",
+    "tx": 15,
+    "ty": 18,
+    "teleport": true
+   },
+   {
+    "x": 23,
+    "y": 20,
+    "label": "昇平戲院",
+    "to": "NI3",
+    "tx": 16,
+    "ty": 18,
+    "teleport": true
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_jf_bus",
+    "x": 6,
+    "y": 14,
+    "sprite": "npc_c02_jf_bus",
+    "name": "公車站牌旁的站務員（選站）",
+    "dialog": "D_C02_DRAFT_NPC_c02_jf_bus",
+    "quest": null,
+    "quests": [],
+    "station": "九份站",
+    "mrt_stations": [
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ]
+   },
+   {
+    "id": "c02_theater_aunt",
+    "x": 26,
+    "y": 22,
+    "sprite": "npc_c02_theater_aunt",
+    "name": "戲院前的阿姨（證人 3，S3）",
+    "dialog": "D_C02_DRAFT_NPC_c02_theater_aunt",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_jf_snack",
+    "x": 44,
+    "y": 12,
+    "sprite": "npc_c02_jf_snack",
+    "name": "九份名產攤（和 N01 名產攤同品項同價，數值 9.4）",
+    "dialog": "D_C02_DRAFT_NPC_c02_jf_snack",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_jf_mob",
+    "x": 36,
+    "y": 12,
+    "sprite": "npc_c02_jf_mob",
+    "name": "賣草仔粿的大姊",
+    "dialog": "D_C02_DRAFT_NPC_c02_jf_mob",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n05a",
+    "x": 14,
+    "y": 12,
+    "sprite": "npc_c02_mob_n05a",
+    "name": "路人：拍照的情侶（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n05a",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n05b",
+    "x": 46,
+    "y": 12,
+    "sprite": "npc_c02_mob_n05b",
+    "name": "路人：挑竹籃的阿伯（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n05b",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n05c",
+    "x": 52,
+    "y": 21,
+    "sprite": "npc_c02_mob_n05c",
+    "name": "路人：寫生的大學生（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n05c",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n05d",
+    "x": 34,
+    "y": 23,
+    "sprite": "npc_c02_mob_n05d",
+    "name": "路人：撐傘的阿嬤（待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n05d",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_mob_n05e",
+    "x": 48,
+    "y": 26,
+    "sprite": "npc_c02_mob_n05e",
+    "name": "路人：看海的叔叔（觀景台，待劇情）",
+    "dialog": "D_C02_DRAFT_NPC_c02_mob_n05e",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_N05_1",
+    "x": 2,
+    "y": 37,
+    "kind": "normal",
+    "subject": "社會",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "社會-1021"
+   },
+   {
+    "id": "C_N05_2",
+    "x": 60,
+    "y": 22,
+    "kind": "normal",
+    "subject": "英語",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_N05_H",
+    "x": 14,
+    "y": 20,
+    "kind": "hidden",
+    "subject": "自然",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "自然-1013"
+   }
+  ],
+  "notes": [
+   {
+    "x": 21,
+    "y": 20,
+    "label": "昇平戲院",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N05_21_20"
+   },
+   {
+    "x": 28,
+    "y": 11,
+    "label": "輕便路",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N05_28_11"
+   },
+   {
+    "x": 47,
+    "y": 8,
+    "label": "基隆山（遠景）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N05_47_8"
+   },
+   {
+    "x": 55,
+    "y": 25,
+    "label": "海景觀景台",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_N05_55_25"
+   }
+  ],
+  "safe": [
+   {
+    "x": 3,
+    "y": 13
+   }
+  ],
+  "spawns": []
+ },
+ "N06": {
+  "name": "野柳地質公園",
+  "type": "field",
+  "kind": "field",
+  "level": 3,
+  "bgm": "village",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "俯視",
+  "real_ref": "野柳地質公園（新北市萬里區）：女王頭屬蕈狀岩、燭台石三階段形成 https://newtaipei.travel/zh-tw/column/458 ；仙女鞋（北觀處、野柳地質公園官網，摘要，來源待覆核）（查詢 2026-11-20）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BB%%.#####~~",
+   "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BB%%.#####~~",
+   "~~~~~~~~~~~~~~##############################BB########~~",
+   "~~~~~~~~~~~~~~##############################BB########~~",
+   "~~~~~~~~~~~~~~##############################BB##%%%%%%~~",
+   "~~~~~~~~~~~~~~..############################BB##%%%%%%~~",
+   "~~~~~~~~~~~~~~%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%BB%%%%%%%%~~",
+   "~~~~~~~~~~~~~~%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%BB%%%%%%%%~~",
+   "~~~~~~~~~~~~~~%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%BB%%%%%%%%~~",
+   "~~~~~~~~~~~~~~%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%BB%%%%%%%%~~",
+   "~~~~~~~~~~~~~~%%BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB%%~~~~~~~~",
+   "~~~~~~~~~~~~~~%%BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB%%~~~~~~~~",
+   "~~~~~~~~~~~~~~%%%%%%%%%%%%BB%%%%%%%%FFFFFF%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%#%%%%%%%%%%%%BB%%%%%%%%F****F%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%#%%%%%%%%%%%%BB%%%%%%%%F****F%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%#%%%%%%%%%%%%BB%%%%%%%%F****F%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%U%%%%%%%%%*%%%BB%%%%%%%%FFFFFF%%%%**~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%*%%%%%%%%BB%%%%%%%%*%%%%%%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%*%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%*%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%*%%%%%***%%%%%%~~~~~~~~",
+   "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%***%%%%%%~~~~~~~~",
+   "#.........%%%%%%%%*%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "#.........%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "#.........%%%%%%%%%%%%%%%%BB%%%*%%%%%%%%%%%%%%%%~~~~~~~~",
+   "#TRRRRRRRR%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "#TRRRRRRRR%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "#TRRRRRRRR%%%%============BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
+   "#THHHHHDHHHHHH============BB~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "#.............==============~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "#...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "#...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "#...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "####################~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "start": {
+   "x": 4,
+   "y": 36
+  },
+  "places": [
+   {
+    "name": "遊客中心",
+    "x": 2,
+    "y": 31,
+    "w": 12,
+    "h": 4
+   },
+   {
+    "name": "第一區（蕈狀岩、燭台石）",
+    "x": 14,
+    "y": 18,
+    "w": 30,
+    "h": 14
+   },
+   {
+    "name": "第二區（女王頭、仙女鞋）",
+    "x": 34,
+    "y": 13,
+    "w": 15,
+    "h": 8
+   },
+   {
+    "name": "單面山",
+    "x": 14,
+    "y": 4,
+    "w": 40,
+    "h": 4
+   }
+  ],
+  "exits": [
+   {
+    "x": 3,
+    "y": 37,
+    "label": "716 公車站（往淡水）",
+    "to": "N02",
+    "tx": 67,
+    "ty": 12,
+    "teleport": true
+   },
+   {
+    "x": 4,
+    "y": 37,
+    "label": "716 公車站（同上）",
+    "to": "N02",
+    "tx": 67,
+    "ty": 12,
+    "teleport": true
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_yl_ranger",
+    "x": 29,
+    "y": 15,
+    "sprite": "npc_c02_yl_ranger",
+    "name": "解說員大哥（S7）",
+    "dialog": "D_C02_DRAFT_NPC_c02_yl_ranger",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_yl_photo",
+    "x": 34,
+    "y": 11,
+    "sprite": "npc_c02_yl_photo",
+    "name": "拍照的叔叔（S8）",
+    "dialog": "D_C02_DRAFT_NPC_c02_yl_photo",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_yl_bus",
+    "x": 6,
+    "y": 37,
+    "sprite": "npc_c02_yl_bus",
+    "name": "716 公車司機",
+    "dialog": "D_C02_DRAFT_NPC_c02_yl_bus",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_N06_1",
+    "x": 46,
+    "y": 3,
+    "kind": "normal",
+    "subject": "社會",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "社會-1021"
+   },
+   {
+    "id": "C_N06_P",
+    "x": 15,
+    "y": 9,
+    "kind": "prank",
+    "subject": "—",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_N06_H",
+    "x": 11,
+    "y": 15,
+    "kind": "hidden",
+    "subject": "數學",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "數學-1020"
+   }
+  ],
+  "notes": [
+   {
+    "x": 37,
+    "y": 19,
+    "label": "女王頭（只能看）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N06_37_19"
+   },
+   {
+    "x": 45,
+    "y": 19,
+    "label": "仙女鞋",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N06_45_19"
+   },
+   {
+    "x": 38,
+    "y": 28,
+    "label": "燭台石",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_N06_38_28"
+   },
+   {
+    "x": 24,
+    "y": 31,
+    "label": "海蝕平台說明牌",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_N06_24_31"
+   }
+  ],
+  "safe": [
+   {
+    "x": 4,
+    "y": 36
+   }
+  ],
+  "spawns": []
+ },
+ "NI1": {
+  "name": "菁桐車站站房",
+  "type": "interior",
+  "kind": "interior",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v3",
+  "view": "正面",
+  "real_ref": "菁桐車站（平溪線終點站；木造站房；直轄市定古蹟）（來源待覆核，見地標查證表）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "########################",
+   "########################",
+   "########################",
+   "#cccKKKKKKccccccKKKKccc#",
+   "#cccKKKKKKccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#ccKKKKKKccccccKKKKKKcc#",
+   "#cccccccccccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#ccKKKKKKccccccKKKKKKcc#",
+   "#cccccccccccccccccccccc#",
+   "#ccccccccccccccccccc####",
+   "#cccccccccccccccccccUcc#",
+   "#ccccccccccccccccccc#..#",
+   "#ccccccccc====ccccccccc#",
+   "##########====######...#",
+   "###########==###########"
+  ],
+  "start": {
+   "x": 11,
+   "y": 18
+  },
+  "places": [
+   {
+    "name": "售票口",
+    "x": 4,
+    "y": 3,
+    "w": 6,
+    "h": 2
+   }
+  ],
+  "exits": [
+   {
+    "x": 11,
+    "y": 19,
+    "to": "N04",
+    "tx": 55,
+    "ty": 20
+   },
+   {
+    "x": 12,
+    "y": 19,
+    "to": "N04",
+    "tx": 56,
+    "ty": 20
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_jt_staff",
+    "x": 7,
+    "y": 6,
+    "sprite": "npc_c02_jt_staff",
+    "name": "站務員阿伯（證人 1；M1、M5 委託人）",
+    "dialog": "D_C02_DRAFT_NPC_c02_jt_staff",
+    "quest": null,
+    "quests": [],
+    "station": "菁桐站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     },
+     {
+      "map": "WL1",
+      "name": "烏來",
+      "tx": 24,
+      "ty": 34,
+      "draft_requires": "Q4_C02_S9 接下"
+     }
+    ]
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_NI1_1",
+    "x": 2,
+    "y": 15,
+    "kind": "normal",
+    "subject": "國語",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "國語-1021"
+   }
+  ],
+  "notes": [
+   {
+    "x": 4,
+    "y": 6,
+    "label": "售票口",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI1_4_6"
+   },
+   {
+    "x": 17,
+    "y": 4,
+    "label": "老時刻表",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI1_17_4"
+   },
+   {
+    "x": 10,
+    "y": 9,
+    "label": "木造候車椅",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI1_10_9"
+   }
+  ],
+  "safe": [],
+  "spawns": []
+ },
+ "NI2": {
+  "name": "鶯歌窯場（學徒工作室，虛構）",
+  "type": "interior",
+  "kind": "interior",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "正面",
+  "real_ref": "虛構工作室（靈感：鶯歌陶瓷產業）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "########################",
+   "################.......#",
+   "##############**.......#",
+   "#*######ccccccKccKccKcc#",
+   "#*##K..#ccccccKccKccKcc#",
+   "#cccccccccccccKccKccKcc#",
+   "#cccKKccccccccccccccccc#",
+   "#cccKKccccccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#ccccccccKKKKKKcccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#cccccccccccccccccccccc#",
+   "#ccccccccccccccccccc####",
+   "#cccccccccccccccccccUcc#",
+   "#ccccccccccccccccccc#..#",
+   "#cccccccccccccccccccccc#",
+   "#ccccccccc====ccccccccc#",
+   "##########====##########",
+   "###########==###########"
+  ],
+  "start": {
+   "x": 11,
+   "y": 18
+  },
+  "places": [
+   {
+    "name": "拉坯機",
+    "x": 4,
+    "y": 6,
+    "w": 2,
+    "h": 2
+   }
+  ],
+  "exits": [
+   {
+    "x": 11,
+    "y": 19,
+    "to": "N03",
+    "tx": 14,
+    "ty": 28
+   },
+   {
+    "x": 12,
+    "y": 19,
+    "to": "N03",
+    "tx": 15,
+    "ty": 28
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_apprentice",
+    "x": 7,
+    "y": 8,
+    "sprite": "npc_c02_apprentice",
+    "name": "小陶（M2）",
+    "dialog": "D_C02_DRAFT_NPC_c02_apprentice",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_potter",
+    "x": 16,
+    "y": 8,
+    "sprite": "npc_c02_potter",
+    "name": "陶師傅",
+    "dialog": "D_C02_DRAFT_NPC_c02_potter",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_NI2_1",
+    "x": 2,
+    "y": 15,
+    "kind": "normal",
+    "subject": "數學",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "數學-1020"
+   }
+  ],
+  "notes": [
+   {
+    "x": 6,
+    "y": 6,
+    "label": "拉坯機",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI2_6_6"
+   },
+   {
+    "x": 13,
+    "y": 4,
+    "label": "晾坯架",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI2_13_4"
+   },
+   {
+    "x": 8,
+    "y": 4,
+    "label": "柴窯口（不點火）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI2_8_4"
+   }
+  ],
+  "safe": [],
+  "spawns": []
+ },
+ "NI3": {
+  "name": "昇平戲院",
+  "type": "interior",
+  "kind": "interior",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "正面",
+  "real_ref": "昇平戲院（黃金博物館；1934 年現址重建）來源同 N05",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "################################",
+   "################################",
+   "################################",
+   "#cccccccKKKKKKKKKKKKKKKKccccccc#",
+   "#cccccccKKKKKKKKKKKKKKKKccccccc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#cccKKKKKKKKKccccccKKKKKKKKKccc#",
+   "#cccKKKKKKKKKccccccKKKKKKKKKccc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#cccKKKKKKKKKccccccKKKKKKKKKccc#",
+   "####ccccccccccccccccccccccccccc#",
+   "#ccUccccccccccccccccccccccccccc#",
+   "#..#cccccccccccccccccccccccKKKc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#ccccccccccccc====ccccccccccccc#",
+   "##############====##############",
+   "###############==###############"
+  ],
+  "start": {
+   "x": 15,
+   "y": 18
+  },
+  "places": [
+   {
+    "name": "銀幕",
+    "x": 8,
+    "y": 3,
+    "w": 16,
+    "h": 2
+   }
+  ],
+  "exits": [
+   {
+    "x": 15,
+    "y": 19,
+    "to": "N05",
+    "tx": 22,
+    "ty": 21
+   },
+   {
+    "x": 16,
+    "y": 19,
+    "to": "N05",
+    "tx": 23,
+    "ty": 21
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_jf_usher",
+    "x": 28,
+    "y": 16,
+    "sprite": "npc_c02_jf_usher",
+    "name": "放映員伯伯",
+    "dialog": "D_C02_DRAFT_NPC_c02_jf_usher",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_NI3_1",
+    "x": 29,
+    "y": 6,
+    "kind": "normal",
+    "subject": "社會",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "社會-1021"
+   }
+  ],
+  "notes": [
+   {
+    "x": 15,
+    "y": 5,
+    "label": "銀幕",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI3_15_5"
+   },
+   {
+    "x": 13,
+    "y": 10,
+    "label": "木長椅",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI3_13_10"
+   },
+   {
+    "x": 26,
+    "y": 15,
+    "label": "放映室窗口",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI3_26_15"
+   }
+  ],
+  "safe": [],
+  "spawns": []
+ },
+ "NI4": {
+  "name": "十三行博物館展廳（虛構化）",
+  "type": "interior",
+  "kind": "interior",
+  "level": 3,
+  "bgm": "town",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "正面",
+  "real_ref": "新北市立十三行博物館 人面陶罐（十三行遺址 1800–500 年前；墓葬出土；高 22.9 公分）https://www.sshm.ntpc.gov.tw/xmdoc/cont?xsmsid=0G246502735024421953&sid=0G246507230461349934 （已開頁核對，2026-11-20）。展廳配置虛構",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "################################",
+   "################################",
+   "################################",
+   "#ccKKcccKKcccccccccccccKKcccKK*#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#cccccccccccccKKKKccccccccccccc#",
+   "#cccccccccccccKKKKccccccccccccc#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#ccFFFFFFcccccccccccccccccccccc#",
+   "#ccF,,,,FcccccccccccccccKKKcccc#",
+   "#ccF,,,,FcccccccccccccccKKKcccc#",
+   "#ccF,,,,Fcccccccccccccccccccccc#",
+   "#ccFFccFFccccccccccccccccccc####",
+   "#cccccccccccccccccccccccccccUcc#",
+   "#ccccccccccccccccccccccccccc#..#",
+   "#cccccccccccccccccccccccccccccc#",
+   "#ccccccccccccc====ccccccccccccc#",
+   "##############====##############",
+   "###############==###############"
+  ],
+  "start": {
+   "x": 15,
+   "y": 18
+  },
+  "places": [
+   {
+    "name": "人面陶罐展櫃",
+    "x": 14,
+    "y": 6,
+    "w": 4,
+    "h": 2
+   }
+  ],
+  "exits": [
+   {
+    "x": 15,
+    "y": 19,
+    "to": "N02",
+    "tx": 47,
+    "ty": 42
+   },
+   {
+    "x": 16,
+    "y": 19,
+    "to": "N02",
+    "tx": 48,
+    "ty": 42
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_shl_guide",
+    "x": 20,
+    "y": 8,
+    "sprite": "npc_c02_shl_guide",
+    "name": "解說員姊姊（S2）",
+    "dialog": "D_C02_DRAFT_NPC_c02_shl_guide",
+    "quest": null,
+    "quests": []
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_NI4_1",
+    "x": 29,
+    "y": 6,
+    "kind": "normal",
+    "subject": "英語",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   }
+  ],
+  "notes": [
+   {
+    "x": 13,
+    "y": 8,
+    "label": "人面陶罐展櫃（看板）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI4_13_8"
+   },
+   {
+    "x": 10,
+    "y": 4,
+    "label": "陶片壁櫃",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI4_10_4"
+   },
+   {
+    "x": 5,
+    "y": 14,
+    "label": "考古探坑模型",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_NI4_5_14"
+   }
+  ],
+  "safe": [],
+  "spawns": []
+ },
+ "ND1": {
+  "name": "新平溪煤礦坑 第 1 層",
+  "type": "dungeon",
+  "kind": "dungeon",
+  "level": 3,
+  "bgm": "forest",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v3",
+  "view": "俯視",
+  "real_ref": "虛構坑道（靈感：新平溪煤礦博物園區的礦坑與運煤台車；園區實際開放範圍以官方為準，不照抄）",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "########################################################",
+   "########################################################",
+   "##........#####........#########################SS######",
+   "##........#####........#########################..######",
+   "##........########..############################..######",
+   "##........########..############################..######",
+   "##........########..########################..........##",
+   "##........########..########################..........##",
+   "##........########..########################..........##",
+   "##........####..........................####..........##",
+   "##........####..........................####..........##",
+   "##........####..........................####..........##",
+   "##....................................................##",
+   "##....................................................##",
+   "##........####..........................####..........##",
+   "##........####...........................###..........##",
+   "##........####...........................###..........##",
+   "##........#################..#########*#####..........##",
+   "##........#################..###############..........##",
+   "##........#################..###############..........##",
+   "##........#################..###########################",
+   "#.......############................####################",
+   "#.......############................####################",
+   "###*################................####################",
+   "####################................####################",
+   "####################................####################",
+   "####################................####################",
+   "####################................####################",
+   "###########################..###########################",
+   "###########################..###########################",
+   "###########################..###########################",
+   "###########################..###########........########",
+   "###########################..###########........########",
+   "###########################..###########........########",
+   "######################............######........########",
+   "##############.....###............######........########",
+   "##############.....###..........................########",
+   "##############.....UUU..........................########",
+   "##############.....###............######........########",
+   "######################............######################",
+   "###########################..###########################",
+   "###########################..###########################"
+  ],
+  "start": {
+   "x": 27,
+   "y": 39
+  },
+  "no_minimap": true,
+  "places": [
+   {
+    "name": "入口大廳",
+    "x": 22,
+    "y": 34,
+    "w": 12,
+    "h": 6
+   },
+   {
+    "name": "教學室 A",
+    "x": 20,
+    "y": 21,
+    "w": 16,
+    "h": 7
+   },
+   {
+    "name": "轉轍大廳",
+    "x": 14,
+    "y": 9,
+    "w": 26,
+    "h": 8
+   },
+   {
+    "name": "西廳",
+    "x": 2,
+    "y": 5,
+    "w": 6,
+    "h": 18
+   },
+   {
+    "name": "丘陵死巷",
+    "x": 15,
+    "y": 2,
+    "w": 8,
+    "h": 2
+   },
+   {
+    "name": "教學室 B",
+    "x": 44,
+    "y": 6,
+    "w": 10,
+    "h": 14
+   },
+   {
+    "name": "廢棄採煤面（岔路①）",
+    "x": 40,
+    "y": 31,
+    "w": 8,
+    "h": 8
+   }
+  ],
+  "exits": [
+   {
+    "x": 27,
+    "y": 41,
+    "label": "礦坑口",
+    "to": "N04",
+    "tx": 9,
+    "ty": 12
+   },
+   {
+    "x": 28,
+    "y": 41,
+    "label": "礦坑口",
+    "to": "N04",
+    "tx": 10,
+    "ty": 12
+   },
+   {
+    "x": 48,
+    "y": 2,
+    "label": "往第 2 層的斜坡",
+    "to": "ND2",
+    "tx": 39,
+    "ty": 3,
+    "teleport": true
+   },
+   {
+    "x": 49,
+    "y": 2,
+    "label": "往第 2 層的斜坡",
+    "to": "ND2",
+    "tx": 40,
+    "ty": 3,
+    "teleport": true
+   }
+  ],
+  "npcs": [],
+  "chests": [
+   {
+    "id": "C_ND1_1",
+    "x": 3,
+    "y": 21,
+    "kind": "normal",
+    "subject": "自然",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "自然-1013"
+   },
+   {
+    "id": "C_ND1_K",
+    "x": 53,
+    "y": 7,
+    "kind": "puzzle",
+    "subject": null,
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_ND1_P",
+    "x": 22,
+    "y": 2,
+    "kind": "prank",
+    "subject": "—",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_ND1_H",
+    "x": 14,
+    "y": 35,
+    "kind": "hidden",
+    "subject": "社會",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "社會-1021"
+   }
+  ],
+  "draft_bosses": [
+   {
+    "monster": "c02_e_drill",
+    "count": 1,
+    "area": [
+     4,
+     8,
+     1,
+     1
+    ],
+    "boss": true,
+    "elite": true,
+    "note": "西廳固定位置（帶 1 隻煤灰蟲；可選）",
+    "arena": [
+     2,
+     2,
+     8,
+     15
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "x": 26,
+    "y": 28,
+    "label": "推車規則看板（教學室 A 入口左側牆上）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND1_26_28"
+   },
+   {
+    "x": 26,
+    "y": 9,
+    "label": "老礦工的筆記（地形看板）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND1_26_9"
+   },
+   {
+    "x": 27,
+    "y": 13,
+    "label": "轉轍拉桿（平原／丘陵／山地）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND1_27_13"
+   },
+   {
+    "x": 29,
+    "y": 29,
+    "label": "重來拉桿 A（入口右側牆上）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND1_29_29"
+   },
+   {
+    "x": 43,
+    "y": 14,
+    "label": "重來拉桿 B（坑道口牆上）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND1_43_14"
+   },
+   {
+    "x": 26,
+    "y": 33,
+    "label": "環境記號：往北坑道口掛綠色礦燈＋白色粉筆箭頭（主線）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND1_26_33"
+   },
+   {
+    "x": 34,
+    "y": 35,
+    "label": "環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND1_34_35"
+   }
+  ],
+  "safe": [],
+  "spawns": [],
+  "pushPuzzles": [
+   {
+    "id": "PZ_C02_A",
+    "flag": "PZ_C02_A",
+    "area": [
+     20,
+     21,
+     16,
+     7
+    ],
+    "blocks": [
+     {
+      "id": "cart_A1",
+      "x": 23,
+      "y": 24
+     }
+    ],
+    "targets": [
+     [
+      32,
+      24
+     ]
+    ],
+    "feedback": [],
+    "no_block": [
+     [
+      27,
+      27
+     ],
+     [
+      28,
+      27
+     ],
+     [
+      27,
+      21
+     ],
+     [
+      28,
+      21
+     ],
+     [
+      44,
+      12
+     ],
+     [
+      44,
+      13
+     ],
+     [
+      48,
+      6
+     ],
+     [
+      49,
+      6
+     ]
+    ],
+    "opens": [],
+    "reset": [
+     29,
+     29
+    ],
+    "press": null,
+    "dialogs": {}
+   },
+   {
+    "id": "PZ_C02_B",
+    "flag": "PZ_C02_B",
+    "area": [
+     44,
+     6,
+     10,
+     14
+    ],
+    "blocks": [
+     {
+      "id": "cart_B1",
+      "x": 47,
+      "y": 15
+     }
+    ],
+    "targets": [
+     [
+      51,
+      9
+     ]
+    ],
+    "feedback": [],
+    "no_block": [
+     [
+      27,
+      27
+     ],
+     [
+      28,
+      27
+     ],
+     [
+      27,
+      21
+     ],
+     [
+      28,
+      21
+     ],
+     [
+      44,
+      12
+     ],
+     [
+      44,
+      13
+     ],
+     [
+      48,
+      6
+     ],
+     [
+      49,
+      6
+     ]
+    ],
+    "opens": [],
+    "reset": [
+     43,
+     14
+    ],
+    "press": null,
+    "dialogs": {}
+   }
+  ]
+ },
+ "ND2": {
+  "name": "新平溪煤礦坑 第 2 層（最深處）",
+  "type": "dungeon",
+  "kind": "dungeon",
+  "level": 3,
+  "bgm": "forest",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v3",
+  "view": "俯視",
+  "real_ref": "虛構",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "################################################",
+   "###################*############################",
+   "#################.......##########.....SS.....##",
+   "#################.......##########............##",
+   "##################............................##",
+   "##################............................##",
+   "##################......##########.............#",
+   "##################......##########.............#",
+   "#######################################..###*###",
+   "#######################################..#######",
+   "#######################################..#######",
+   "#######################################..#######",
+   "#######################################..#######",
+   "###########*###########################..#######",
+   "#########....................................###",
+   "#########....................................###",
+   "##########...................................###",
+   "##########........##.........................###",
+   "..................##.........................###",
+   ".............................................###",
+   "##########...................................###",
+   "##########..............##...................###",
+   "##########...................................###",
+   "##########...................................###",
+   "##########...................................###",
+   "#####################U#########..............###",
+   "#####################U#########..............###",
+   "#####################U#########..............###",
+   "#####################U##################..######",
+   "##################........##########..........##",
+   "##################........##########..........##",
+   "##################........##########..........##",
+   "##################........##########..........##",
+   "####################################..........##",
+   "####################################..........##",
+   "################################################"
+  ],
+  "start": {
+   "x": 39,
+   "y": 3
+  },
+  "no_minimap": true,
+  "places": [
+   {
+    "name": "斜坡落點",
+    "x": 34,
+    "y": 2,
+    "w": 12,
+    "h": 6
+   },
+   {
+    "name": "推礦車大廳",
+    "x": 10,
+    "y": 14,
+    "w": 21,
+    "h": 11
+   },
+   {
+    "name": "東側坑道",
+    "x": 31,
+    "y": 14,
+    "w": 14,
+    "h": 14
+   },
+   {
+    "name": "暗門小室",
+    "x": 18,
+    "y": 29,
+    "w": 8,
+    "h": 4
+   },
+   {
+    "name": "舊工具間（岔路②）",
+    "x": 18,
+    "y": 2,
+    "w": 6,
+    "h": 6
+   },
+   {
+    "name": "積水坑（岔路③）",
+    "x": 36,
+    "y": 29,
+    "w": 10,
+    "h": 6
+   }
+  ],
+  "exits": [
+   {
+    "x": 39,
+    "y": 2,
+    "label": "回第 1 層（斜坡）",
+    "to": "ND1",
+    "tx": 48,
+    "ty": 3,
+    "teleport": true
+   },
+   {
+    "x": 40,
+    "y": 2,
+    "label": "回第 1 層（斜坡）",
+    "to": "ND1",
+    "tx": 49,
+    "ty": 3,
+    "teleport": true
+   },
+   {
+    "x": 0,
+    "y": 18,
+    "label": "出口鐵門（捷徑）",
+    "to": "N04",
+    "tx": 16,
+    "ty": 12,
+    "draft_requires": "ND2_exit_lever"
+   },
+   {
+    "x": 0,
+    "y": 19,
+    "label": "出口鐵門（捷徑）",
+    "to": "N04",
+    "tx": 17,
+    "ty": 12,
+    "draft_requires": "ND2_exit_lever"
+   }
+  ],
+  "npcs": [],
+  "chests": [
+   {
+    "id": "C_ND2_1",
+    "x": 19,
+    "y": 3,
+    "kind": "normal",
+    "subject": "數學",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "數學-1020"
+   },
+   {
+    "id": "C_ND2_K",
+    "x": 11,
+    "y": 15,
+    "kind": "puzzle",
+    "subject": null,
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   },
+   {
+    "id": "C_ND2_H",
+    "x": 25,
+    "y": 31,
+    "kind": "hidden",
+    "subject": "英語",
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    }
+   }
+  ],
+  "draft_bosses": [
+   {
+    "monster": "c02_mb_blower",
+    "count": 1,
+    "area": [
+     39,
+     10,
+     1,
+     1
+    ],
+    "boss": true,
+    "quest": "Q4_C02_M4",
+    "note": "迷宮小頭目呼呼號（擋在往大廳的坑道）",
+    "arena": [
+     39,
+     8,
+     2,
+     6
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "x": 31,
+    "y": 21,
+    "label": "推車規則看板＋煤車路線圖",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND2_31_21"
+   },
+   {
+    "x": 31,
+    "y": 16,
+    "label": "重來拉桿（三台礦車回原位）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND2_31_16"
+   },
+   {
+    "x": 8,
+    "y": 17,
+    "label": "出口鐵門拉桿（捷徑）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND2_8_17"
+   },
+   {
+    "x": 22,
+    "y": 25,
+    "label": "有煤灰手印的淺色牆（暗門）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND2_22_25"
+   },
+   {
+    "x": 38,
+    "y": 8,
+    "label": "環境記號：往南坑道地上是黃色礦車軌、牆上刻三道刻痕（主線，往大廳）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND2_38_8"
+   },
+   {
+    "x": 33,
+    "y": 3,
+    "label": "環境記號：往西坑道地上是藍色礦車軌、牆上刻一個圓圈（工具間）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND2_33_3"
+   },
+   {
+    "x": 39,
+    "y": 28,
+    "label": "環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_ND2_39_28"
+   }
+  ],
+  "safe": [],
+  "spawns": []
+ },
+ "WL1": {
+  "name": "烏來獵徑・獵寮與岔路",
+  "type": "dungeon",
+  "kind": "dungeon",
+  "level": 3,
+  "bgm": "forest",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "俯視",
+  "real_ref": "烏來區（新北市）山林與溪谷；獵徑虛構；往哈盆方向只當方向，不畫保留區",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT.............TTTTT====TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT.............TTTTT====TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT.............TTTTT====TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT....*****....TTTTT====TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT.............TTTTT====TT",
+   "T........TTTTTTTTTTTTTTT.............TTTTT====TT",
+   "T........TTTTTTTTTTTTTTT.............TTTTT====TT",
+   "T........TTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTT====TT",
+   "T........TT=================.....TTTTTTTTT====TT",
+   "T........TT=================.....=============TT",
+   "T...**...TT=================.....=============TT",
+   "T...**...T......============.....=============TT",
+   "T...**...=......============.....=========TTTTTT",
+   "T...**...=......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "T...**...T......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "T........T......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "T........T===========TTTTTTTTTTTTT...........TTT",
+   "T........T===========TTTTTTTTTTTTT...........TTT",
+   "T........T===========.......TTTTTT...........TTT",
+   "T........T===========.......TTTTTT...........TTT",
+   "TTTTTTTTTT===========.......======....***....TTT",
+   "TTTTTTTTTT===========.......======....***....TTT",
+   "TTTTTTTTTTTTTTTTTTTTT.......TTTTTT....***....TTT",
+   "TTTTTTTTTTTTTTTTTTTTT.......TTTTTT...........TTT",
+   "TTTTTTTTTTTTTTTTTTTTTTT====TTTTTTT...........TTT",
+   "TTTTTTTTTTTTTTTTT..RRRRR........TT...........TTT",
+   "TTTTTTTTTTTTTTTTT..RRRRR........TT...........TTT",
+   "TTTTTTTTTTTTTTTTT..HHHHH........TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT...............TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT...............================",
+   "TTTTTTTTTTTTTTTTT...............================",
+   "TTTTTTTTTTTTTTTTT...............TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT...............TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTT...............TTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "start": {
+   "x": 24,
+   "y": 34
+  },
+  "no_minimap": true,
+  "places": [
+   {
+    "name": "獵寮（安全區）",
+    "x": 17,
+    "y": 26,
+    "w": 15,
+    "h": 10
+   },
+   {
+    "name": "F1 岔路",
+    "x": 21,
+    "y": 19,
+    "w": 7,
+    "h": 6
+   },
+   {
+    "name": "F2 岔路",
+    "x": 10,
+    "y": 12,
+    "w": 6,
+    "h": 5
+   },
+   {
+    "name": "F3 岔路",
+    "x": 28,
+    "y": 9,
+    "w": 5,
+    "h": 5
+   },
+   {
+    "name": "F1 錯路空地",
+    "x": 34,
+    "y": 17,
+    "w": 11,
+    "h": 11
+   },
+   {
+    "name": "F2 錯路空地",
+    "x": 1,
+    "y": 6,
+    "w": 8,
+    "h": 15
+   },
+   {
+    "name": "F3 錯路空地",
+    "x": 24,
+    "y": 1,
+    "w": 13,
+    "h": 7
+   },
+   {
+    "name": "上坡路",
+    "x": 42,
+    "y": 1,
+    "w": 4,
+    "h": 12
+   },
+   {
+    "name": "下山小路",
+    "x": 32,
+    "y": 30,
+    "w": 16,
+    "h": 2
+   }
+  ],
+  "exits": [
+   {
+    "x": 24,
+    "y": 35,
+    "label": "公車站（和司機說話選站）",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "烏來站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     }
+    ]
+   },
+   {
+    "x": 25,
+    "y": 35,
+    "label": "公車站",
+    "to": "N01",
+    "tx": 31,
+    "ty": 11,
+    "mrt": true,
+    "station": "烏來站",
+    "mrt_stations": [
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     }
+    ]
+   },
+   {
+    "x": 44,
+    "y": 0,
+    "label": "上坡口",
+    "to": "WL2",
+    "tx": 3,
+    "ty": 34
+   },
+   {
+    "x": 45,
+    "y": 0,
+    "label": "上坡口",
+    "to": "WL2",
+    "tx": 4,
+    "ty": 34
+   },
+   {
+    "x": 47,
+    "y": 30,
+    "label": "下山小路柵門（捷徑）",
+    "to": "WL2",
+    "tx": 46,
+    "ty": 30,
+    "draft_requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
+    }
+   },
+   {
+    "x": 47,
+    "y": 31,
+    "label": "下山小路柵門（捷徑）",
+    "to": "WL2",
+    "tx": 46,
+    "ty": 31,
+    "draft_requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
+    }
+   }
+  ],
+  "npcs": [
+   {
+    "id": "c02_wl_uncle",
+    "x": 22,
+    "y": 30,
+    "sprite": "npc_c02_wl_uncle",
+    "name": "c02_wl_uncle",
+    "dialog": "D_C02_DRAFT_NPC_c02_wl_uncle",
+    "quest": null,
+    "quests": []
+   },
+   {
+    "id": "c02_wl_bus",
+    "x": 27,
+    "y": 34,
+    "sprite": "npc_c02_wl_bus",
+    "name": "c02_wl_bus",
+    "dialog": "D_C02_DRAFT_NPC_c02_wl_bus",
+    "quest": null,
+    "quests": [],
+    "station": "烏來站",
+    "mrt_stations": [
+     {
+      "map": "NI1",
+      "name": "菁桐",
+      "tx": 11,
+      "ty": 18,
+      "also": [
+       "N04"
+      ]
+     },
+     {
+      "map": "N01",
+      "name": "板橋",
+      "tx": 31,
+      "ty": 11,
+      "draft_requires": "Q4_C02_M1 接下"
+     },
+     {
+      "map": "N03",
+      "name": "鶯歌",
+      "tx": 8,
+      "ty": 9
+     },
+     {
+      "map": "N02",
+      "name": "淡水",
+      "tx": 60,
+      "ty": 11
+     },
+     {
+      "map": "N05",
+      "name": "九份",
+      "tx": 3,
+      "ty": 13
+     }
+    ]
+   }
+  ],
+  "chests": [
+   {
+    "id": "C_WL1_1",
+    "x": 1,
+    "y": 20,
+    "kind": "normal",
+    "subject": "社會",
+    "level": 2,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "node": "社會-1021",
+    "draft_reward": {
+     "gold": 0,
+     "item": "c02_detox"
+    }
+   }
+  ],
+  "notes": [
+   {
+    "x": 27,
+    "y": 28,
+    "label": "規則告示「跟著希利克走」（畫希利克）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL1_27_28"
+   },
+   {
+    "x": 21,
+    "y": 28,
+    "label": "獵寮（地標，門口）",
+    "kind": "landmark",
+    "dialog": "D_C02_DRAFT_NOTE_WL1_21_28"
+   },
+   {
+    "x": 40,
+    "y": 22,
+    "label": "F1 錯路：倒樹上的回程箭頭",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL1_40_22"
+   },
+   {
+    "x": 5,
+    "y": 14,
+    "label": "F2 錯路：倒樹上的回程箭頭",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL1_5_14"
+   },
+   {
+    "x": 30,
+    "y": 4,
+    "label": "F3 錯路：倒樹上的回程箭頭",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL1_30_4"
+   },
+   {
+    "x": 44,
+    "y": 17,
+    "label": "天燈殘骸 1（S10）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL1_44_17"
+   },
+   {
+    "x": 1,
+    "y": 6,
+    "label": "天燈殘骸 2（S10）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL1_1_6"
+   }
+  ],
+  "safe": [],
+  "spawns": []
+ },
+ "WL2": {
+  "name": "烏來獵徑・大石頭",
+  "type": "dungeon",
+  "kind": "dungeon",
+  "level": 3,
+  "bgm": "forest",
+  "battle_bg": "grass",
+  "tileset": "field",
+  "light": "v1",
+  "view": "俯視",
+  "real_ref": "烏來區山林；獵徑、翹翹板空地虛構",
+  "blockout": true,
+  "draft": true,
+  "grid": [
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T..............TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T..............TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T..............TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T..............TTT#######..######TTTTTTTTTTTTTTT",
+   "T***...........TTT#######..######TTTTTTTTTTTTTTT",
+   "T..............TTT*.....K........TTTTTTTTTTTTTTT",
+   "T..............TTT*.....K........TTTTTTTTTTTTTTT",
+   "T..............TTT*.....K........TTTTTTTTTTTTTTT",
+   "T..............TTT*.....K........TTTTTTTTTTTTTTT",
+   "T.....TT.......TTT*.....K........TTTTTTTTTTTTTTT",
+   "T.....TT.......TTT*.....K........TTTTTTTTTTTTTTT",
+   "T..............TTT*.....K........TTTTTTTTTTTTTTT",
+   "T.........TT...TTT...............TTTTTTTTTTTTTTT",
+   "T.........TT...===...............TTTTTTTTTTTTTTT",
+   "T..............===...............TTTTTTTTTTTTTTT",
+   "T..............===...............TTTTTTTTTTTTTTT",
+   "T..............TTTTTTTTTTT====TTTTTTTTTTTTTTTTTT",
+   "T..............TTTTTTTTTTT====TTTTTTTTTTTTTTTTTT",
+   "T=====TTTTTTTTTTTTTTTTTTTT.....................T",
+   "T=====TTTTTTTTTTTTTTTTTTTT.....................T",
+   "T=====TTTTTTTTTTTTTTTTTTTT.....................T",
+   "T=====TTTTTTTTTTTTTTTTTTTT.......TT............T",
+   "T=====TTTTTTTTTTTTTTTTTTTT.......TT............T",
+   "T=====TTTTTTTTTTTTTTTTTTTT....................FT",
+   "T=====TTTTTTTTTTTTTTTTTTTT.............TT.....FT",
+   "T.......TTTTTTTTTTTTTTTTTT.............TT.....FT",
+   "T.......TTTTTTTTTTTTTTTTTT....................FT",
+   "T.......==================.....................=",
+   "T.......==================.....................=",
+   "T.......==================....................FT",
+   "T.......==================....................FT",
+   "T.......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "start": {
+   "x": 3,
+   "y": 34
+  },
+  "no_minimap": true,
+  "places": [
+   {
+    "name": "落點",
+    "x": 1,
+    "y": 28,
+    "w": 7,
+    "h": 7
+   },
+   {
+    "name": "西邊樹林",
+    "x": 1,
+    "y": 3,
+    "w": 14,
+    "h": 18
+   },
+   {
+    "name": "翹翹板空地（安全區）",
+    "x": 18,
+    "y": 8,
+    "w": 15,
+    "h": 11
+   },
+   {
+    "name": "山邊小平台（安全區）",
+    "x": 22,
+    "y": 1,
+    "w": 6,
+    "h": 5
+   },
+   {
+    "name": "東南山路",
+    "x": 26,
+    "y": 21,
+    "w": 21,
+    "h": 13
+   },
+   {
+    "name": "下緣小路",
+    "x": 8,
+    "y": 30,
+    "w": 18,
+    "h": 4
+   }
+  ],
+  "exits": [
+   {
+    "x": 3,
+    "y": 35,
+    "label": "下坡口（回獵寮方向）",
+    "to": "WL1",
+    "tx": 44,
+    "ty": 1
+   },
+   {
+    "x": 4,
+    "y": 35,
+    "label": "下坡口",
+    "to": "WL1",
+    "tx": 45,
+    "ty": 1
+   },
+   {
+    "x": 47,
+    "y": 30,
+    "label": "下山小路柵門（捷徑）",
+    "to": "WL1",
+    "tx": 46,
+    "ty": 30,
+    "draft_requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
+    }
+   },
+   {
+    "x": 47,
+    "y": 31,
+    "label": "下山小路柵門（捷徑）",
+    "to": "WL1",
+    "tx": 46,
+    "ty": 31,
+    "draft_requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
+    }
+   }
+  ],
+  "npcs": [],
+  "chests": [
+   {
+    "id": "C_WL2_H",
+    "x": 1,
+    "y": 6,
+    "kind": "hidden",
+    "subject": "自然",
+    "level": 3,
+    "reward": {
+     "gold": 12,
+     "item": null
+    },
+    "node": "自然-1013"
+   },
+   {
+    "id": "C_WL2_K",
+    "x": 27,
+    "y": 1,
+    "kind": "puzzle",
+    "subject": null,
+    "level": 3,
+    "reward": {
+     "gold": 1,
+     "item": null
+    },
+    "puzzle": "PZ_C02_WL_LEVER",
+    "draft_reward": {
+     "gold": 0,
+     "item": "c02_meibu"
+    }
+   }
+  ],
+  "notes": [
+   {
+    "x": 19,
+    "y": 16,
+    "label": "翹翹板告示",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL2_19_16"
+   },
+   {
+    "x": 24,
+    "y": 14,
+    "label": "長木頭尾端（按 A＝往下壓）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL2_24_14"
+   },
+   {
+    "x": 18,
+    "y": 15,
+    "label": "重來木樁",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL2_18_15"
+   },
+   {
+    "x": 24,
+    "y": 3,
+    "label": "怪天燈（大石頭移開後）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL2_24_3"
+   },
+   {
+    "x": 46,
+    "y": 29,
+    "label": "下山小路門閂",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL2_46_29"
+   },
+   {
+    "x": 6,
+    "y": 6,
+    "label": "天燈殘骸 3（S10）",
+    "kind": "investigate",
+    "dialog": "D_C02_DRAFT_NOTE_WL2_6_6"
+   }
+  ],
+  "safe": [],
+  "spawns": [],
+  "pushPuzzles": [
+   {
+    "id": "PZ_C02_WL_LEVER",
+    "flag": "PZ_C02_WL_LEVER",
+    "area": [
+     19,
+     8,
+     5,
+     7
+    ],
+    "blocks": [
+     {
+      "id": "stone_wl",
+      "x": 21,
+      "y": 13
+     }
+    ],
+    "targets": [
+     [
+      23,
+      9
+     ]
+    ],
+    "feedback": [
+     {
+      "at": [
+       23,
+       11
+      ],
+      "key": "mid"
+     },
+     {
+      "at": [
+       23,
+       13
+      ],
+      "key": "far"
+     }
+    ],
+    "no_block": [],
+    "opens": [
+     [
+      25,
+      6
+     ],
+     [
+      26,
+      6
+     ],
+     [
+      25,
+      7
+     ],
+     [
+      26,
+      7
+     ]
+    ],
+    "reset": [
+     18,
+     15
+    ],
+    "press": [
+     24,
+     14
+    ],
+    "dialogs": {
+     "none": "D_C02_WL_LEVER_NONE",
+     "far": "D_C02_WL_LEVER_FAR",
+     "mid": "D_C02_WL_LEVER_MID",
+     "near": "D_C02_WL_LEVER_NEAR",
+     "stuck_hint": "D_C02_HINT_WL_LEVER_STUCK"
+    }
+   }
+  ]
+ }
+};
+window.DIALOGS_CH02_DRAFT = {
+ "D_C02_DRAFT_NPC_c02_bq_station": [
+  {
+   "who": "c02_bq_station",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_teacher": [
+  {
+   "who": "c02_bq_teacher",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_shop": [
+  {
+   "who": "c02_bq_shop",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_smith": [
+  {
+   "who": "c02_bq_smith",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_snack": [
+  {
+   "who": "c02_bq_snack",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_guild": [
+  {
+   "who": "c02_guild",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_loco_guide": [
+  {
+   "who": "c02_loco_guide",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_atayal": [
+  {
+   "who": "c02_atayal",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_inn": [
+  {
+   "who": "c02_bq_inn",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_mob1": [
+  {
+   "who": "c02_bq_mob1",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_mob2": [
+  {
+   "who": "c02_bq_mob2",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_35_9": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）板橋車站"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_24_18": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）林本源園邸（只看外觀）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_46_33": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）板橋 435 藝文特區"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_57_33": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）蒸汽機車展示館（新北市藝文中心；D51 原本的位置，空軌道）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_15_33": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）府中商圈的老街屋"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_ts_station": [
+  {
+   "who": "c02_ts_station",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_fort_guide": [
+  {
+   "who": "c02_fort_guide",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_ts_tourist": [
+  {
+   "who": "c02_ts_tourist",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_ferryman": [
+  {
+   "who": "c02_ferryman",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_ferryman_b": [
+  {
+   "who": "c02_ferryman_b",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_ts_bus": [
+  {
+   "who": "c02_ts_bus",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_ts_mob": [
+  {
+   "who": "c02_ts_mob",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n02b": [
+  {
+   "who": "c02_mob_n02b",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n02c": [
+  {
+   "who": "c02_mob_n02c",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n02d": [
+  {
+   "who": "c02_mob_n02d",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_5_12": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）淡水紅毛城"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_23_24": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）淡水渡船頭"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_36_24": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）淡水河與觀音山（遠景）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_39_41": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）新北市立十三行博物館"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_yg_station": [
+  {
+   "who": "c02_yg_station",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_yg_owner": [
+  {
+   "who": "c02_yg_owner",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n03a": [
+  {
+   "who": "c02_mob_n03a",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_yg_mob": [
+  {
+   "who": "c02_yg_mob",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n03c": [
+  {
+   "who": "c02_mob_n03c",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n03d": [
+  {
+   "who": "c02_mob_n03d",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n03e": [
+  {
+   "who": "c02_mob_n03e",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n03f": [
+  {
+   "who": "c02_mob_n03f",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_29_37": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）新北市立鶯歌陶瓷博物館"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_2_22": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）尖山埔路陶瓷老街"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_61_20": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）鶯歌石（遠景：從老街東端往北看）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_12_9": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）鶯歌車站"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_miner": [
+  {
+   "who": "c02_miner",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_rail_kid": [
+  {
+   "who": "c02_rail_kid",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_moon_kid": [
+  {
+   "who": "c02_moon_kid",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jt_inn": [
+  {
+   "who": "c02_jt_inn",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n04a": [
+  {
+   "who": "c02_mob_n04a",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jt_mob": [
+  {
+   "who": "c02_jt_mob",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n04c": [
+  {
+   "who": "c02_mob_n04c",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n04d": [
+  {
+   "who": "c02_mob_n04d",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_57_22": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）菁桐車站（平溪線終點）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_30_27": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）平溪線鐵道"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_50_13": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）許願竹筒與天燈"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_12_12": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）新平溪煤礦（礦坑口）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_66_24": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）鐵道終點車擋"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jf_bus": [
+  {
+   "who": "c02_jf_bus",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_theater_aunt": [
+  {
+   "who": "c02_theater_aunt",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jf_snack": [
+  {
+   "who": "c02_jf_snack",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jf_mob": [
+  {
+   "who": "c02_jf_mob",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n05a": [
+  {
+   "who": "c02_mob_n05a",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n05b": [
+  {
+   "who": "c02_mob_n05b",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n05c": [
+  {
+   "who": "c02_mob_n05c",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n05d": [
+  {
+   "who": "c02_mob_n05d",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_mob_n05e": [
+  {
+   "who": "c02_mob_n05e",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_21_20": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）昇平戲院"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_28_11": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）輕便路"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_47_8": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）基隆山（遠景）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_55_25": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）海景觀景台"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_yl_ranger": [
+  {
+   "who": "c02_yl_ranger",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_yl_photo": [
+  {
+   "who": "c02_yl_photo",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_yl_bus": [
+  {
+   "who": "c02_yl_bus",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_37_19": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）女王頭（只能看）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_45_19": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）仙女鞋"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_38_28": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）燭台石"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_24_31": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）海蝕平台說明牌"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jt_staff": [
+  {
+   "who": "c02_jt_staff",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI1_4_6": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）售票口"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI1_17_4": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）老時刻表"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI1_10_9": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）木造候車椅"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_apprentice": [
+  {
+   "who": "c02_apprentice",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_potter": [
+  {
+   "who": "c02_potter",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI2_6_6": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）拉坯機"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI2_13_4": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）晾坯架"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI2_8_4": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）柴窯口（不點火）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jf_usher": [
+  {
+   "who": "c02_jf_usher",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI3_15_5": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）銀幕"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI3_13_10": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）木長椅"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI3_26_15": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）放映室窗口"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_shl_guide": [
+  {
+   "who": "c02_shl_guide",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI4_13_8": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）人面陶罐展櫃（看板）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI4_10_4": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）陶片壁櫃"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI4_5_14": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）考古探坑模型"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_26_28": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）推車規則看板（教學室 A 入口左側牆上）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_26_9": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）老礦工的筆記（地形看板）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_27_13": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）轉轍拉桿（平原／丘陵／山地）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_29_29": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）重來拉桿 A（入口右側牆上）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_43_14": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）重來拉桿 B（坑道口牆上）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_26_33": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）環境記號：往北坑道口掛綠色礦燈＋白色粉筆箭頭（主線）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_34_35": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_31_21": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）推車規則看板＋煤車路線圖"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_31_16": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）重來拉桿（三台礦車回原位）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_8_17": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）出口鐵門拉桿（捷徑）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_22_25": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）有煤灰手印的淺色牆（暗門）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_38_8": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）環境記號：往南坑道地上是黃色礦車軌、牆上刻三道刻痕（主線，往大廳）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_33_3": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）環境記號：往西坑道地上是藍色礦車軌、牆上刻一個圓圈（工具間）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_39_28": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_wl_uncle": [
+  {
+   "who": "c02_wl_uncle",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_wl_bus": [
+  {
+   "who": "c02_wl_bus",
+   "text": "（第 2 章白模）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_27_28": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）規則告示「跟著希利克走」（畫希利克）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_21_28": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）獵寮（地標，門口）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_40_22": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）F1 錯路：倒樹上的回程箭頭"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_5_14": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）F2 錯路：倒樹上的回程箭頭"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_30_4": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）F3 錯路：倒樹上的回程箭頭"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_44_17": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）天燈殘骸 1（S10）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_1_6": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）天燈殘骸 2（S10）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_19_16": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）翹翹板告示"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_24_14": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）長木頭尾端（按 A＝往下壓）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_18_15": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）重來木樁"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_24_3": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）怪天燈（大石頭移開後）"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_46_29": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）下山小路門閂"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_6_6": [
+  {
+   "who": "narrator",
+   "text": "（第 2 章白模）天燈殘骸 3（S10）"
+  }
+ ]
+};

@@ -3,7 +3,8 @@
  *   （down, downleft, left, upleft, up, upright, right, downright；腳底對齊每格底部中央）；NPC 14 張（64×80、8 列，3 格目前都是站姿）；
  *   阿咕 pet_agu／npc_agu（npc_agu.png，每格 48×48、8 列）；怪物戰鬥圖 mon_*（256×256）、頭目 boss_dudu（448×448）——
  *   地圖上的怪物圖還沒交，先用戰鬥圖縮小（mapH：小怪 64px、頭目 120px）。
- * 其他職業的主角圖仍是沿用的三年級四方向圖（rows 明寫 4 方向；台北切片不能轉職，用不到）；寶箱、招牌、道具圖示沿用。
+ * v0.6.5（2026-12-12）：一轉 13 職業（含盜賊 thief）男女 26 張換成四年級 8 方向走路圖（定稿_一轉_v2），每格 64×80、8 列，列序同上；
+ *   沒有圖的職業（二轉以後）由 engine/assets.js heroKey 退回見習圖。寶箱、招牌、道具圖示沿用。
  * 美術：GPT 繪製＋程式後製。 */
 window.SPRITES = {
  "hero_novice": {
@@ -25,61 +26,81 @@ window.SPRITES = {
  "hero_swordsman": {
   "file": "assets/chars/hero_swordsman.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_mage": {
   "file": "assets/chars/hero_mage.png",
   "type": "walk",
-  "frameW": 37,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_archer": {
   "file": "assets/chars/hero_archer.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_bard": {
   "file": "assets/chars/hero_bard.png",
   "type": "walk",
-  "frameW": 32,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_priest": {
   "file": "assets/chars/hero_priest.png",
   "type": "walk",
-  "frameW": 35,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_novice": {
@@ -101,61 +122,81 @@ window.SPRITES = {
  "heroM_swordsman": {
   "file": "assets/chars/heroM_swordsman.png",
   "type": "walk",
-  "frameW": 30,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_mage": {
   "file": "assets/chars/heroM_mage.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_archer": {
   "file": "assets/chars/heroM_archer.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_bard": {
   "file": "assets/chars/heroM_bard.png",
   "type": "walk",
-  "frameW": 34,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_priest": {
   "file": "assets/chars/heroM_priest.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "chest_closed": {
@@ -269,169 +310,257 @@ window.SPRITES = {
  "hero_fighter": {
   "file": "assets/chars/hero_fighter.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_fighter": {
   "file": "assets/chars/heroM_fighter.png",
   "type": "walk",
-  "frameW": 31,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_dancer": {
   "file": "assets/chars/hero_dancer.png",
   "type": "walk",
-  "frameW": 38,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_dancer": {
   "file": "assets/chars/heroM_dancer.png",
   "type": "walk",
-  "frameW": 31,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_sailor": {
   "file": "assets/chars/hero_sailor.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_sailor": {
   "file": "assets/chars/heroM_sailor.png",
   "type": "walk",
-  "frameW": 29,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_shepherd": {
   "file": "assets/chars/hero_shepherd.png",
   "type": "walk",
-  "frameW": 35,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_shepherd": {
   "file": "assets/chars/heroM_shepherd.png",
   "type": "walk",
-  "frameW": 34,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_jester": {
   "file": "assets/chars/hero_jester.png",
   "type": "walk",
-  "frameW": 37,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_jester": {
   "file": "assets/chars/heroM_jester.png",
   "type": "walk",
-  "frameW": 36,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_tamer": {
   "file": "assets/chars/hero_tamer.png",
   "type": "walk",
-  "frameW": 31,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_tamer": {
   "file": "assets/chars/heroM_tamer.png",
   "type": "walk",
-  "frameW": 27,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "hero_merchant": {
   "file": "assets/chars/hero_merchant.png",
   "type": "walk",
-  "frameW": 33,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
   ]
  },
  "heroM_merchant": {
   "file": "assets/chars/heroM_merchant.png",
   "type": "walk",
-  "frameW": 30,
-  "frameH": 50,
+  "frameW": 64,
+  "frameH": 80,
   "rows": [
    "down",
+   "downleft",
    "left",
+   "upleft",
+   "up",
+   "upright",
    "right",
-   "up"
+   "downright"
+  ]
+ },
+ "hero_thief": {
+  "file": "assets/chars/hero_thief.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_thief": {
+  "file": "assets/chars/heroM_thief.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
   ]
  },
  "item_steel_sword": {

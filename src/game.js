@@ -24,6 +24,7 @@
 
   G.boot = function () {
     G.data = J.World.fromWindow(window);
+    if (J.Content) J.Content.setData(G.data);   // 第 2 章地基：之後各章資料檔載入時併進 G.data（現在全部一次載入，第 1 章已就緒）
     var norm = J.Answer.normalizeQuestions(window.QUESTIONS || []);
     G.questions = norm.valid;
     if (norm.invalid.length) console.warn('[題庫] 有 ' + norm.invalid.length + ' 題格式不對，已略過：', norm.invalid.slice(0, 5));
@@ -212,7 +213,17 @@
     setTimeout(G.onResize, 50);   // HUD 出現後量它的高度（直向時畫面貼在 HUD 下面）
     var loc = st.location && G.data.maps[st.location.map] ? st.location : { map: G.data.startMap, x: undefined, y: undefined };
     G.ensurePhaser(function () {
-      G.phaser.scene.start('Map', { mapId: loc.map, x: loc.x, y: loc.y });
+      var enter = function () { G.phaser.scene.start('Map', { mapId: loc.map, x: loc.x, y: loc.y }); };
+      // 第 2 章地基：進地圖前確定那一章的資料在（JQ.Content；第 1 章已載入 → 當下就進，和以前一樣）
+      // v0.6.5 第五段（審查 S-1）：要等哪一章只看地圖（沒寫＝第 1 章），不拿存檔的 chapter 猜；那一章沒登記或載入失敗 → 退回起點地圖並說一聲
+      if (!J.Content) { enter(); return; }
+      J.Content.whenChapter(J.Content.chapterOf(G.data.maps[loc.map]), enter, function (r) {
+        if (typeof console !== 'undefined') console.warn('[章節] 讀檔時這一章的資料載入失敗，退回起點：', r);
+        loc = { map: G.data.startMap, x: undefined, y: undefined };
+        st.chapter = J.Content.chapterOf(G.data.maps[loc.map]);
+        enter();
+        setTimeout(function () { J.UI.toast('這個地方的資料還沒準備好，先帶你回到起點。存檔還在。', 5000); }, 800);
+      });
     });
     // 整合3（審查 M-1）：v0.5 切片存檔搬進台北章（Save.migrateV05 立 _v06Opening）→ 也播開場
     // 整合6：開場還沒播完就重新整理 → 下次讀檔再播一次（_openingPending 等播完才拿掉）
@@ -289,6 +300,8 @@
    */
   G.save = function (force) {
     if (G.testModeRestoring) return Promise.resolve(false);   // 還原後直到重新載入，定時／切背景／其他存檔都不可蓋掉備份
+    // v0.7 第 2 章色塊可玩版（debug.loadCh02Draft）：載入白模地圖後這次開遊戲都不寫正式存檔，重新整理就回到原本的存檔
+    if (G.draftMode) { G.draftSaveSkipped = (G.draftSaveSkipped || 0) + 1; return Promise.resolve(false); }
     if (!G.state) return Promise.resolve();
     if (G.inBattle()) { G.saveSkipped = (G.saveSkipped || 0) + 1; return Promise.resolve(false); }
     G.lastSave = Date.now();
@@ -551,8 +564,11 @@
 
   G.changeMap = function (to, x, y, facing) {
     if (!G.data.maps[to]) { console.warn('[地圖] 不存在：' + to); return; }
+    // 第 2 章地基：那一章的資料還沒載入 → 先載（JQ.Content.ensureChapter）再換；第 1 章已載入，照舊當下換
+    if (J.Content && !J.Content.ready(G.data.maps[to])) { J.Content.ensureChapter(J.Content.chapterOf(G.data.maps[to])).then(function (r) { if (r.ok) G.changeMap(to, x, y, facing); else { console.warn('[章節] 載入失敗：', r); J.UI.toast('那裡的資料還沒準備好，等一下再試試看。', 4000); } }); return; }
     J.UI.closePassMove();   // v0.9.3 開著放大地圖走到出口：換地圖前把舊地圖關掉
     G.state.location = { map: to, x: x, y: y };
+    if (J.Content) G.state.chapter = J.Content.chapterOf(G.data.maps[to]);   // 存檔 v3：目前在第幾章（v0.6.5 審查 S-1：地圖沒寫 chapter＝第 1 章，和 content.js 檔頭一致）
     G.save();
     var sc = G.mapScene;
     // 上一次換地圖還沒完成（場景重新開始、圖檔還在載入）：等它好了（onMapReady）再換，避免同一張圖被兩個載入器同時載入
@@ -741,6 +757,11 @@
    */
   G.serviceChoice = function (role, f, canComplete) { return J.QuestLog.serviceChoice(role, f, canComplete); };
 
+  /** v0.6.5 第四段（V65-01）：旅店老闆的台詞可以寫 {price}，帶入這家旅店的價錢（maps.js inn.price），金額不寫死在台詞裡 */
+  G.innLines = function (id, inn, fallback) {
+    var D = G.data.dialogs || {}, lines = (id && D[id]) || fallback || [], price = Math.max(0, Number(inn && inn.price) || 0);
+    return lines.map(function (l) { return l && typeof l.text === 'string' && l.text.indexOf('{price}') >= 0 ? Object.assign({}, l, { text: l.text.replace(/\{price\}/g, String(price)) }) : l; });
+  };
   G.talkTo = function (npc, scene, opts) {
     if (G.blocked()) return;
     opts = opts || {};
@@ -767,7 +788,7 @@
       if (how === 'quest') r = { role: 'quest' };
     }
     if (opts.service) f = null;
-    if (r.role === 'inn') { G.say(J.MapInfo.innDialog(map, npc), [{ who: npc.id, text: '歡迎！休息一下，體力就會全滿喔。' }]).then(function () { J.Menus.inn(G, scene.mapId, r.info, npc.id).then(function (ok) { if (ok) G.innRest().then(function () { G.say('D_INN_REST', []); }); }); }); return; }
+    if (r.role === 'inn') { G.say(null, G.innLines(J.MapInfo.innDialog(map, npc), r.info, [{ who: npc.id, text: '歡迎！休息一下，體力就會全滿喔。' }])).then(function () { J.Menus.inn(G, scene.mapId, r.info, npc.id).then(function (ok) { if (ok) G.innRest().then(function () { G.say('D_INN_REST', []); }); }); }); return; }
     if (r.role === 'shop') { G.say(npc.dialog, []).then(function () { J.Menus.shop(G, r.info.shop_id || 'general'); }); return; }
     if (r.role === 'travel') { G.say(npc.dialog, [{ who: npc.id, text: '要搭車去哪裡呢？' }]).then(function () { G.openWorldMap(); }); return; }
     if (r.role === 'guild') { G.jobPlace('guild'); return; }   // v1.0：和慈護宮同一套（立志小考）
@@ -1056,6 +1077,8 @@
   G.dialogDone = function (id) {
     G.dialogLog = (G.dialogLog || []).concat([id]).slice(-400);   // 整合4 S-5：這次開遊戲播過的對話（只在記憶體；存檔只留被條件引用的 _dlg: 旗標）
     var add = J.Puzzle.onDialog(G.state, G.data.quests, id, window.DIALOG_FLAGS || {});
+    var vch = J.Cond && window.DIALOG_VARS ? J.Cond.applyVarOps(G.state, window.DIALOG_VARS[id]) : [];   // 第 2 章地基：對話播完改數值變數（DIALOG_VARS，和 DIALOG_FLAGS 並排）
+    if (vch.length && !add.length) G.save();
     if (add.length) { J.UI.toast('📒 偵探筆記記下了新的線索！', 3000); G.save(); }
     if (G.mapScene && G.mapScene.refreshMarkers && add.length) G.mapScene.refreshMarkers();
     if (G.mapScene && G.mapScene.refreshNpcShow) { G.mapScene.refreshNpcShow(); if (G.mapScene.refreshMarkers) G.mapScene.refreshMarkers(); }   // 整合：show 條件（開場鑑定師消失、陳館長可接 M1）
@@ -1145,7 +1168,7 @@
     G.save(true);
     G.solvedLog = (G.solvedLog || []).concat([pz.id]);   // 測試用
     G.jingle('quest_clear', null, 'chest');
-    if (scene) { scene.refreshGates(); if (scene.refreshV06) scene.refreshV06(); }
+    if (scene) { scene.refreshGates(); if (scene.refreshV06) scene.refreshV06(); if (scene.refreshPlacements && J.Cond && J.Cond.anyPlacements(G.data.maps)) scene.refreshPlacements(); }   // 第 2 章地基：機關旗標／變數改了，NPC 站位（placements）重算（沒有 placements 的資料不跑）
     if (rw.chest) J.UI.toast('🧰 有一個寶箱出現了！', 3500);
     // 整合4 D-14：六燈全亮播 D_C01_TIME_GO（dialog_done）；同一段台詞也是 M5 的 dialog_end，委託完成時不再播第二次
     var said = J.Puzzle.solvedDialog(pz, G.data.dialogs);
@@ -1591,8 +1614,10 @@
     });
     intro.then(function () {
       var names = b.foes.map(function (f) { return f.label; }).join('、');
-      G.bmsg((mon.boss ? '頭目「' + mon.name + '」' : names) + '出現了！' + (mon.boss ? '（不能逃跑）' : '') + (J.BattleV06.showCursor(b.foes) ? '　點敵人（或按 ← →）可以換目標。' : ''));
-      setTimeout(G.bround, 600);
+      var cheer = J.BattleV06.bossCheerMultiplier(b, G.bmode(), st.bossLosses) > 1;
+      var cheerLine = cheer ? J.UI.h('div', { text: '阿咕：別急，這次我幫你多爭取一點時間！' }) : null;
+      G.bmsg((mon.boss ? '頭目「' + mon.name + '」' : names) + '出現了！' + (mon.boss ? '（不能逃跑）' : '') + (J.BattleV06.showCursor(b.foes) ? '　點敵人（或按 ← →）可以換目標。' : ''), cheerLine);
+      setTimeout(G.bround, cheer ? 2400 : 600);
     });
   };
 
@@ -1634,7 +1659,7 @@
     ctx.scene.setTarget(ctx.b.target, J.BattleV06.showCursor(ctx.b.foes) && !ctx.b.boss);
   };
 
-  G.brender = function () {
+  G.brender = function (healed) {
     var ctx = G.battleCtx, st = G.state, s = G.stats(), s6 = G.stats6(), b = ctx.b, h = J.UI.h;
     var pct = function (a, m) { return Math.max(0, Math.min(100, Math.round(a / m * 100))); };
     ctx.el.top.innerHTML = '';
@@ -1650,8 +1675,12 @@
       ctx.el.top.hidden = false;
     } else ctx.el.top.hidden = true;
     ctx.el.status.innerHTML = '';
-    ctx.el.status.appendChild(h('div', { html: '<b style="color:#ffd34d">' + J.UI.esc(st.player.name) + '</b>　等級 ' + st.player.level + '<span class="small bq2-stat">　攻擊 ' + s6.ATK + '　防禦 ' + Math.round(s6.PDEF) + '</span>' }));
-    ctx.el.status.appendChild(h('div', {}, ['體力 ', h('span.bar.hp', { role: 'progressbar', 'aria-label': '體力' }, [h('i', { style: { width: pct(st.player.hp, s.maxHp) + '%' } })]), ' ' + st.player.hp + '/' + s.maxHp]));
+    var heroLine = h('div', { html: '<b style="color:#ffd34d">' + J.UI.esc(st.player.name) + '</b>　等級 ' + st.player.level + '<span class="small bq2-stat">　攻擊 ' + s6.ATK + '　防禦 ' + Math.round(s6.PDEF) + '</span>' });
+    var enchant = ctx.ob.fx.enchant;
+    if (enchant) heroLine.appendChild(h('span.small', { text: '　附魔 ' + ELEM_ICON[enchant.elem] + enchant.elem + ' ×' + enchant.left }));
+    ctx.el.status.appendChild(heroLine);
+    var gain = healed > 0 ? h('b', { text: ' ＋' + healed, style: { color: '#7cfc8a', textShadow: '0 0 5px #308b45' } }) : null;
+    ctx.el.status.appendChild(h('div', {}, ['體力 ', h('span.bar.hp', { role: 'progressbar', 'aria-label': '體力' }, [h('i', { style: { width: pct(st.player.hp, s.maxHp) + '%' } })]), ' ' + st.player.hp + '/' + s.maxHp, gain]));
     ctx.el.status.appendChild(h('div', {}, ['魔力 ', h('span.bar.mp', { role: 'progressbar', 'aria-label': '魔力' }, [h('i', { style: { width: pct(st.player.mp, s.maxMp) + '%' } })]), ' ' + st.player.mp + '/' + s.maxMp]));
     if (ctx.scene) b.foes.forEach(function (f) { ctx.scene.setHp(f.slot, f.hp, f.maxHp); });
   };
@@ -1703,6 +1732,10 @@
 
   /** 技能的小圖示（48 號 2.6：用特效類型的小圖示，不另外畫） */
   G.skillIcon = function (sk) { return J.SkillFx && J.SkillFx.icon ? J.SkillFx.icon(sk) : '✨'; };
+  var ELEM_ICON = { 金: '🪙', 木: '🌳', 水: '💧', 火: '🔥', 土: '🪨', 風: '🌪️', 光: '☀️', 闇: '🌙' };
+  G.skillLabel = function (sk) {
+    return sk.name + (sk.elem ? ' ' + ELEM_ICON[sk.elem] + sk.elem : '') + (sk.target === 'all' ? '・全體' : '');
+  };
   var SKILL_WHY = { mp: '魔力不夠', stun: '這場已經停過一次', armed: '已經在身上了' };
 
   /** 技能清單：魔力不夠變灰；答錯不扣魔力 */
@@ -1714,7 +1747,7 @@
       var c = J.Battle.canUseSkill(ctx.ob, sk, st.player.mp), why = c.ok ? '' : (SKILL_WHY[c.reason] || '');
       var btn = h('button.skill-btn', { disabled: !c.ok, 'data-skill': sk.id, title: (sk.desc || '') + (why ? '（' + why + '）' : ''),
         onclick: function () { G.battack('skill', sk); } },
-        [h('span.skill-icon', { 'aria-hidden': 'true', text: G.skillIcon(sk) }), ' ' + sk.name + '（魔力 ' + sk.mp + '）' + (why ? '・' + why : '')]);
+        [h('span.skill-icon', { 'aria-hidden': 'true', text: G.skillIcon(sk) }), ' ' + G.skillLabel(sk) + '（魔力 ' + sk.mp + '）' + (why ? '・' + why : '')]);
       if (c.ok && !first) first = btn;
       ctx.el.cmds.appendChild(btn);
     });
@@ -1772,7 +1805,7 @@
     var timerMs = Math.round(BV.timeLimitSec(q.level, G.bmode(), (s.timeMult || 1) * (ctx.ob.timeBuff || 1) * J.Battle.nextTimeMult(ctx.ob)) * 1000);
     J.Quiz.ask({
       session: ctx.sess, mode: 'battle', state: st, timerMs: timerMs,
-      title: skill ? '技能「' + skill.name + '」' : '⚔️ 攻擊！', subtitle: '目標：' + (tgt ? tgt.label : ctx.mon.name),
+      title: skill ? '技能「' + skill.name + '」' : '⚔️ 攻擊！', subtitle: '目標：' + (skill && skill.target === 'all' ? '全體敵人' : skill && skill.target === 'self' ? '自己' : (tgt ? tgt.label : ctx.mon.name)),
       onSave: function () { G.save(); },
       onRewards: function (res) { G.refreshHud(); if (res) G.afterReward(res.levelsGained); },
       onDone: function (r) { if (!r.left) J.BattleFlow.noteAnswer(G.bwatch(), r); G.bresolve(kind, skill, q, r); }
@@ -1794,14 +1827,20 @@
     var favored = skill && skill.subject ? true : q.subject === s.favored;
     var use = null, opt = { hits: 1, mult: 1, noCrit: false, sureCrit: false }, pre = [];
     var tgt = G.bfoe(BV.pickTarget(b.foes, b.target));
+    var all = skill && skill.target === 'all' && ['hit', 'hit_weak', 'weaken'].indexOf(skill.eff) >= 0;
     if (skill) {
       st.player.mp = Math.max(0, st.player.mp - (skill.mp || 0));   // 答對才扣魔力
       use = J.Battle.useSkill(ctx.ob, skill, { maxHp: s.maxHp, timerOff: J.Battle.timerOff(G.bmode()), trait: trait });
+      if (all) use.slots = BV.aliveFoes(b).map(function (f) { return f.slot; });
+      else if (skill.target === 'one' && tgt) use.slots = [tgt.slot];
       ctx.lastSkill = { id: skill.id, eff: use.eff, attack: use.attack, counted: !!use.counted, heal: use.heal || 0 };   // 測試用
       ctx.skillLog = (ctx.skillLog || []).concat([skill.id]);
       var fx = ctx.ob.fx || {};
       if (use.stunned && tgt) tgt.stun = 1;                                           // 停止：打在目標身上（新引擎的 foe.stun）
-      if (fx.weak > 0 && tgt) { tgt.weak = fx.weak; tgt.weakM = fx.weakM; fx.weak = 0; }   // 減弱：搬到目標身上
+      if (fx.weak > 0 && tgt) {
+        (all ? BV.aliveFoes(b) : [tgt]).forEach(function (f) { f.weak = fx.weak; f.weakM = fx.weakM; });
+        fx.weak = 0;
+      }
       G.bmsg(G.skillIcon(skill) + ' ' + skill.name + '！');
       if (!use.attack) {
         if (use.heal) st.player.hp = Math.min(s.maxHp, st.player.hp + use.heal);
@@ -1821,40 +1860,65 @@
     if (buff.used.indexOf('power') >= 0) { ctx.powerUsed = (ctx.ob.fx && ctx.ob.fx.powerM) || J.Battle.OFF_SONG_POWER; pre.push('鼓舞的力量！'); }
     if (buff.used.indexOf('charge') >= 0) pre.push('蓄滿力氣的一擊！');
     if (buff.used.indexOf('up') >= 0) pre.push('力量湧上來了！');
-    var atkElem = skill ? (skill.elem || null) : (s6.elem || null);
+    var enchant = !skill && ctx.ob.fx && ctx.ob.fx.enchant;   // 技能重編 N2：附魔只給普通攻擊，蓋過武器屬性
+    var atkElem = skill ? skill.elem : (enchant ? enchant.elem : s6.elem);
+    var elems = skill && skill.eff === 'multi' && skill.arg && skill.arg.elems;
+    var prevElem = b.chain, lastElem = null, pet = 0;
     var limitSec = (r.limitMs || 0) / 1000, elapsed = (r.elapsedMs || 0) / 1000;
     var infos = [], prevMon = b.foes[0].mon, stageMons = b.stages.map(function (g) { return g[0]; });
     var res = BV.heroAttack(b, opt.hits, function (foe, i) {
+      var elem = (elems && elems[i]) || atkElem;
       var hs = BF.heroStrike({ hero: s6, trait: trait, foe: foe, star: q.level || 1, elapsed: elapsed, limit: limitSec, favored: favored, favMult: s.favoredMult,
-        p: opt.mult * buff.mult, elem: atkElem, prevElem: i === 0 ? b.chain : atkElem, phantom: !!trait.chain, boss: b.boss,
+        p: opt.mult * buff.mult, magic: !!(skill && skill.kind === 'magic'), elem: elem, prevElem: prevElem, phantom: !!trait.chain, boss: b.boss,
         jobMult: (trait.power || 1) * (s.dmgMult || 1) * (b.boss && trait.bossDmg ? trait.bossDmg : 1), rand: Math.random(), sureCrit: opt.sureCrit, noCrit: opt.noCrit });
+      lastElem = elem;
+      if (!all) prevElem = elem;
+      if (trait.petHit && Math.random() < trait.petHit) { hs.damage += Math.round(s6.ATK * 0.5); pet++; }
       infos.push({ slot: foe.slot, hs: hs });
       return hs.damage;
-    });
-    b.chain = BV.chainNext(b.chain, { type: 'hit', elem: atkElem });
+    }, all);
+    b.chain = BV.chainNext(b.chain, { type: 'hit', elem: lastElem });
     ctx.lastAttack = { parts: res.parts, infos: infos, stage: res.stage, need: res.need, skill: skill ? skill.id : null };   // 測試用
     var anyCrit = infos.some(function (x) { return x.hs.crit; });
     var fb = infos.length ? BF.elemFeedback(infos[0].hs.elemMult) : null;
     var msg = pre.slice();
     var dealt = res.parts.reduce(function (a, p) { return a + p.dealt; }, 0);
-    msg.push((anyCrit ? '爆擊！' : '') + (fb ? fb.text : '') + '造成 ' + dealt + ' 點傷害！');
+    var groupHit = all && res.parts.length > 1;
+    msg.push((anyCrit ? '爆擊！' : '') + (groupHit ? '打中 ' + res.parts.length + ' 隻，共' : fb ? fb.text : '') + '造成 ' + dealt + ' 點傷害！');
+    if (skill && skill.elem && infos.some(function (x) { return x.hs.elemMult < 1; })) msg.push('被抵抗了！可以換別的屬性或普通攻擊。');   // SK10 A
+    if (pet) msg.push('阿咕也追擊了！');
+    var healed = 0;
+    if (use && use.drain !== undefined && res.parts.length) {
+      healed = Math.max(0, Math.min(s.maxHp - st.player.hp, Math.max(1, Math.round(dealt * use.drain))));   // N1：不超過最大體力、不乘回復特性
+      st.player.hp += healed;
+      if (healed) msg.push('偷回 ' + healed + ' 點體力！');
+    }
+    if (enchant && res.parts.length && --enchant.left === 0) {
+      ctx.ob.fx.enchant = null;
+      msg.push(enchant.elem === '火' ? '劍上的火熄了。' : '劍上的附魔結束了。');
+    }
     if (infos.length && BF.lvDiffText(infos[0].hs.lvd)) msg.push('（' + BF.lvDiffText(infos[0].hs.lvd) + '：先練功再來會更好打）');
     res.killed.forEach(function (sl) { var f = G.bfoe(sl); if (f && !(b.boss && res.nextStage)) msg.push(f.label + '停機了！'); });
     if (res.stage === 'held') msg.push(prevMon.name + '撐住了！再答對 ' + res.need + ' 題' + (res.nextStage || b.stage + 1 < b.stages.length ? '就能識破！' : '就能打倒！'));
     var play = function (done) {
+      function show(p, i) {
+        var inf = infos[i] ? infos[i].hs : {};
+        sc.hitEffect(p.slot, b.boss ? p.dealt : p.damage, !!inf.crit, { elem: BF.elemFeedback(inf.elemMult || 1), chain: inf.chainMult > 1, lvd: BF.lvDiffText(inf.lvd), enchant: enchant && enchant.elem });
+        sc.setHp(p.slot, G.bfoe(p.slot) ? G.bfoe(p.slot).hp : 0, G.bfoe(p.slot) ? G.bfoe(p.slot).maxHp : 1);
+        if (p.killed && !b.boss) sc.downEffect(p.slot);
+      }
+      if (groupHit) { res.parts.forEach(show); done(); return; }
       var i = 0;
       (function next() {
         if (i >= res.parts.length) { done(); return; }
-        var p = res.parts[i], inf = infos[i] ? infos[i].hs : {};
-        sc.hitEffect(p.slot, b.boss ? p.dealt : p.damage, !!inf.crit, { elem: BF.elemFeedback(inf.elemMult || 1), chain: inf.chainMult > 1, lvd: BF.lvDiffText(inf.lvd) });
-        sc.setHp(p.slot, G.bfoe(p.slot) ? G.bfoe(p.slot).hp : 0, G.bfoe(p.slot) ? G.bfoe(p.slot).maxHp : 1);
-        if (p.killed && !b.boss) sc.downEffect(p.slot);
+        show(res.parts[i], i);
         i++;
         setTimeout(next, res.parts.length > 1 ? 320 : 0);
       })();
     };
     var finish = function () {
-      G.brender(); G.btarget(); G.bmsg(msg.join(' '));
+      G.brender(healed); G.btarget(); G.bmsg(msg.join(' '));
+      if (healed) sc.healEffect();
       var dl = BF.bossDialogs(res, prevMon, res.nextStage ? stageMons[b.stage + 1] : null);
       var chain = Promise.resolve();
       dl.forEach(function (d) {
@@ -1908,7 +1972,8 @@
       case 'heal': return n + '體力回復了 ' + use.heal + ' 點。';
       case 'revive': return n + '這場累倒時，會馬上站起來。';
       case 'guard': return n + '接下來被打 ' + (a.t || 1) + ' 次，傷害變成一半。';
-      case 'weaken': return n + name + '變沒力氣了（' + (a.t || 1) + ' 次）。';
+      case 'weaken': return n + (skill.target === 'all' && J.BattleV06.aliveFoes(ctx.b).length > 1 ? '全體敵人' : name) + '變沒力氣了（' + (a.t || 1) + ' 次）。';
+      case 'enchant': return n + '接下來 ' + a.t + ' 次普通攻擊帶' + a.elem + '屬性。';
       case 'stun': return use.stunned ? n + name + '下一次不能攻擊！' : n + '這場已經停過一次，沒有效果。';
       case 'atk_up': return n + '接下來 ' + (a.t || 1) + ' 次攻擊變強了！';
       case 'charge': return n + '下一次攻擊會變超強！';
@@ -1923,7 +1988,7 @@
     var b = ctx.b, BV = J.BattleV06;
     G.bcommands(false);
     G.bwaiting();   // 整合4（UI 工程師回報）：敵方回合指令框不要空白
-    var plan = BV.enemyPlan(b, G.bmode(), Math.random);
+    var plan = BV.enemyPlan(b, G.bmode(), Math.random, G.state.bossLosses);
     ctx.lastPlan = plan;   // 測試用
     if (!plan.question) { G.bmsg('敵人都動不了！'); setTimeout(G.bstep, 800); return; }
     var names = plan.attackers.map(function (a) { var f = G.bfoe(a.slot); return f ? f.label + (a.skill && f.mon.skill ? '（' + f.mon.skill.name + '）' : '') : ''; }).filter(Boolean);
@@ -2108,6 +2173,7 @@
     G.refreshHud();
     var done = [];
     if (boss) vr.mons.forEach(function (m) { if (m.boss) done = done.concat(J.QuestLog.onBossDefeated(st, G.data.quests, m.id, G.data) || []); });
+    st.bossLosses = J.BattleV06.recordBossResult(st.bossLosses, b, 'win');
     ctx.won = true;
     G.save();
     var after = boss && last.dialog_after ? function () { return G.say(last.dialog_after, []); } : function () { return Promise.resolve(); };
@@ -2182,6 +2248,7 @@
     if (hint) setTimeout(function () { J.Settings.suggestRelaxed(G).then(function (r) { if (r === false) G.say(null, [{ who: 'agu', text: J.BattleFlow.HINT_TEXT }]); }); }, 700);
     var mob = ctx.mob && ctx.mob.sprite ? ctx.mob : null;   // 除錯入口開的戰鬥沒有地圖上的怪物
     if (result === 'ko') {
+      G.state.bossLosses = J.BattleV06.recordBossResult(G.state.bossLosses, ctx.b, 'ko');
       var to = J.Character.knockout(G.state, G.data, { map: G.data.startMap, x: undefined, y: undefined });
       G.save();
       G.phaser.scene.wake('Map', { result: 'ko', mob: mob });
@@ -2387,7 +2454,40 @@
     questDoneLog: function () { return (G.questDoneLog || []).slice(); },
     npcFacing: function (id) { var n = G.mapScene.npcs.filter(function (o) { return o.data.id === id; })[0]; return n ? (n.facing || 'down') : null; },
     lastSage: function () { return G.lastSage || null; },
-    blocked: function () { return G.blocked(); }
+    blocked: function () { return G.blocked(); },
+    /**
+     * v0.7 第 2 章色塊可玩版（只有本機 ?debug=1 才有，G.DEBUG）：動態載入 data/maps_ch02_draft.js（不在 index.html 裡，正式玩家不會請求），
+     * 併進地圖表與對話表，把主角傳到第 2 章起點（或指定的地圖、座標）。從這一刻起這次開遊戲都不寫正式存檔（G.draftMode）。
+     * 回傳 Promise：{ ok, map, x, y } 或 { ok:false, reason }
+     */
+    loadCh02Draft: function (mapId, x, y) {
+      if (!G.DEBUG) return Promise.resolve({ ok: false, reason: 'not-debug' });
+      if (!G.state || !G.mapScene) return Promise.resolve({ ok: false, reason: 'no-game' });
+      // v0.6.5 整合：改走章節載入介面 JQ.Content（第 2 章登記成「白模資料檔＋併進地圖表、對話表」；正式第 2 章資料做好後換成正式檔）
+      if (J.Content && !J.Content.isLoaded(2)) {
+        J.Content.register(2, { scripts: ['data/maps_ch02_draft.js'], apply: function (win) {
+          var maps = win.MAPS_CH02_DRAFT || {};
+          Object.keys(maps).forEach(function (mid) {
+            G.data.maps[mid] = maps[mid];
+            (maps[mid].npcs || []).forEach(function (n) { G.npcIndex[n.id] = { npc: n, map: mid }; });
+          });
+          Object.assign(G.data.dialogs, win.DIALOGS_CH02_DRAFT || {});
+        } });
+      }
+      var go = function () {
+        var maps = window.MAPS_CH02_DRAFT, st = window.CH02_DRAFT_START || {};
+        if (!maps) return { ok: false, reason: 'no-data' };
+        var to = mapId || st.map, m = maps[to];
+        if (!m) return { ok: false, reason: 'no-map:' + to };
+        var tx = x !== undefined ? x : (mapId ? m.start.x : st.x), ty = y !== undefined ? y : (mapId ? m.start.y : st.y);
+        G.draftMode = true;   // 先停用存檔，changeMap 裡的 G.save() 就不會把白模地圖寫進存檔
+        J.UI.toast('第 2 章白模：這段不會存檔，重新整理就回到原本的進度。', 5000);
+        G.changeMap(to, tx, ty, 'down');
+        return { ok: true, map: to, x: tx, y: ty };
+      };
+      if (!J.Content) return Promise.resolve({ ok: false, reason: 'no-content' });
+      return J.Content.ensureChapter(2).then(function (r) { return r.ok ? go() : { ok: false, reason: r.reason || 'load-failed' }; });
+    }
   };
 
   // 讓 debug.currentQuestion 在委託／寶箱時也找得到題目

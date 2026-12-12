@@ -35,6 +35,12 @@
   ['normal', 'hidden', 'prank', 'puzzle'].forEach(function (c) { OBJ_ART.push('chest_' + c + '_closed', 'chest_' + c + '_open'); });
   var GLOW_DEPTH = 1;       // 燈光光暈：背景（0）與傳送光圈（0.5）之上、所有角色（深度＝腳底 y ≥ 32）之下
   var BUCKET = 8;          // 大地圖備援圖塊的分區大小（格）：鏡頭外的分區隱藏
+  // v0.7 白模模式（buildBlockout）的顏色：可走＝淺色、不可走＝深色、出口＝黃、安全區＝淺藍
+  var BLOCKOUT_COLORS = {
+    exit: 0xffd34d, safe: 0xa8dcef,
+    walk: { '.': 0xdfe6cf, ',': 0xd2e2b8, '=': 0xebe3cf, '%': 0xe6dcc0, 'B': 0xd9c3a0, 'S': 0xd8d0e0, 'c': 0xe8cfcf, 'U': 0xc9d6bd },
+    block: { '#': 0x3b3d46, 'T': 0x2e4a33, '~': 0x274a6b, 'H': 0x5b4a3c, 'R': 0x6b3c34, 'D': 0x7a4a22, 'F': 0x4d3f2e, '*': 0x4a4a4a, 'K': 0x40385a }
+  };
 
   function G() { return J.Game; }
 
@@ -98,6 +104,7 @@
       A.queue(this, 'pet_agu', '阿咕');
       if (J.Puzzle) J.Puzzle.followers(g.state, g.data.quests).forEach(function (fid) { var ni = g.npcIndex[fid]; if (ni) A.queue(self, ni.npc.sprite || 'npc_unknown', g.speaker(fid).name); });   // v0.6 跟隨夥伴（阿哲）   // 勇者大冒險II：跟著主角的是博覽會吉祥物阿咕（GDD 2.2；美術還沒交時用暫代圖）
       this.npcList().forEach(function (n) { A.queue(self, n.sprite || 'npc_unknown', g.speaker(n.id).name); });
+      if (J.Cond) J.Cond.npcsMaybeOn(g.data.maps, this.mapId).forEach(function (n) { A.queue(self, n.sprite || 'npc_unknown', g.speaker(n.id).name); });   // 第 2 章地基：之後可能換站位到這張的 NPC 也先載圖
       (map.spawns || []).forEach(function (s) {
         var m = g.data.monsters[s.monster];
         if (m) A.queue(self, m.sprite, m.name);
@@ -120,7 +127,9 @@
     }
 
     npcList() {
-      var map = this.map, list = (map.npcs || []).slice();
+      var map = this.map, gc = G();
+      // 第 2 章地基：NPC 依條件換站位（npcs[].placements，systems/cond.js）；沒有任何 placements 時就是 map.npcs 原樣
+      var list = (J.Cond && gc && gc.state && gc.data && gc.data.maps[this.mapId] === map ? J.Cond.npcsFor(gc.state, gc.data.maps, this.mapId, gc.data.quests) : (map.npcs || [])).slice();
       // 整合：npcs[].show（cond）不成立的 NPC 不放（例開場鑑定師：看過 D_C01_THEFT 就消失）
       if (J.Puzzle) { var g0 = G(); list = list.filter(function (n) { return !n.show || J.Puzzle.cond(g0.state, g0.data.quests, n.show); }); }
       if (map.inn && !map.inn.npc && !list.some(function (n) { return n.x === map.inn.x && n.y === map.inn.y; })) {
@@ -156,10 +165,12 @@
       this.lamps = [];
       this.transitioning = false;
       this.encounterCooldown = this.time.now + 1500;
-      this.blocked = J.World.blockers(map);
+      this.blocked = J.World.blockers(Object.assign({}, map, { npcs: (map.npcs || []).filter(function (n) { return !n.placements; }) }));   // 有 placements 的 NPC 只擋現在站的那格（下一行）
       this.npcList().forEach(function (n) { self.blocked[n.x + ',' + n.y] = true; });
       (map.lamps || []).forEach(function (l) { self.blocked[l.x + ',' + l.y] = true; });
       if (J.Puzzle) this.v06Blockers();   // BQ2 v0.6 前端B：休息點、機關物件、隱藏區（沒打開前擋路）、不擋路的地板字
+      this.pushes = null;   // 第 2 章推物謎題（地圖有 pushPuzzles 才有；沒有＝null，下面所有推物接線都不跑）
+      if (J.PushPuzzle && map.pushPuzzles) this.pushSetup();
       this.gates = []; this.notes = []; this.petMark = null;   // 第三批：柵門、告示牌、阿咕頭上的「！」
 
       this.hasBg = !!(this.bgFile && this.textures.exists('map:' + this.bgFile));
@@ -193,6 +204,7 @@
       }
       if (this.hasBg) this.buildBackground();
       else if (this.bgMissing) this.buildMissingCover();
+      else if (!this.bgFile && map.blockout) this.buildBlockout();   // v0.7 第 2 章色塊可玩版：還沒有背景圖的白模地圖
       else this.buildTiles();   // 本來就沒有背景圖的地圖（例如 ?debug=bigpilot 的格子試做）、file:// 模式
       this.buildExits();
       this.buildObjects();
@@ -208,7 +220,7 @@
       var fgS = this.fgSet || {};
       (this.v06Objs || []).forEach(function (o) { if (o.kind === 'hidden' && fgS[o.data.x + ',' + o.data.y]) o.img.setDepth(50001 + o.data.y); });
       this.applyMapLight();   // 整合4 D-11：依 maps.js light 套全圖色調
-      if (g.DEBUG) this.buildDebugOverlay();
+      if (g.DEBUG && !this.blockoutGfx) this.buildDebugOverlay();   // 白模地圖本身就是碰撞色塊，不再疊一層
 
       var cam = this.cameras.main;
       // 鏡頭：限制在地圖範圍內（地圖至少和畫面一樣大，邊界不會露出黑邊）；大地圖跟得柔和一點，主角在中間一小塊範圍內走動時鏡頭不動
@@ -307,6 +319,42 @@
         }
       }
       if (this.bigMap) this.organizeTiles(first);
+    }
+
+    /**
+     * v0.7 白模模式（第 2 章色塊可玩版；maps.js 寫 blockout:true、又沒有背景圖時）：用碰撞格直接畫色塊當背景，不用任何圖檔。
+     * 可走＝淺色、不可走＝深色（依字元分幾種深色，看得出樹、牆、水）、出口＝黃色、安全區（safe）＝淺藍；每格 48px，細格線。
+     * 同一列相鄰同色的格子合成一個長方形（大地圖 72×48 也只有幾百個指令）。顏色在檔頭 BLOCKOUT_COLORS
+     */
+    buildBlockout() {
+      var w = this.size.w, h = this.size.h, map = this.map, self = this;
+      var g = this.add.graphics().setDepth(0);
+      var safe = {};
+      (map.safe || []).forEach(function (s) { safe[s.x + ',' + s.y] = true; });
+      var colorAt = function (x, y) {
+        if (J.World.exitAt(map, x, y)) return BLOCKOUT_COLORS.exit;
+        if (safe[x + ',' + y]) return BLOCKOUT_COLORS.safe;
+        var ch = J.World.charAt(map, x, y);
+        if (self.defAt(x, y).walk) return BLOCKOUT_COLORS.walk[ch] || BLOCKOUT_COLORS.walk['.'];
+        return BLOCKOUT_COLORS.block[ch] || BLOCKOUT_COLORS.block['#'];
+      };
+      for (var y = 0; y < h; y++) {
+        var x0 = 0, c0 = colorAt(0, y);
+        for (var x = 1; x <= w; x++) {
+          var c = x < w ? colorAt(x, y) : -1;
+          if (c === c0) continue;
+          g.fillStyle(c0, 1);
+          g.fillRect(x0 * T, y * T, (x - x0) * T, T);
+          x0 = x; c0 = c;
+        }
+      }
+      g.lineStyle(1, 0x000000, 0.12);
+      for (var gx = 0; gx <= w; gx++) g.lineBetween(gx * T, 0, gx * T, h * T);
+      for (var gy = 0; gy <= h; gy++) g.lineBetween(0, gy * T, w * T, gy * T);
+      this.blockoutGfx = g;
+      var tag = G().DEBUG && document.getElementById('debug-tag');   // ?debug=1 的說明條：換成白模的圖例（不然會留著上一張地圖的字）
+      if (tag) tag.textContent = this.mapId + '（第 2 章白模：淺色＝可走、深色＝擋、黃＝出口、淺藍＝安全區）';
+      G().blockoutLog = (G().blockoutLog || []).concat([this.mapId]);   // 測試用：哪些地圖用白模畫
     }
 
     /**
@@ -621,6 +669,146 @@
       });
       this.refreshGates();
       if (J.Puzzle) this.buildV06();
+      if (this.pushes) this.buildPush();
+    }
+
+    // ---------------------------------------------------------------- BQ2 第 2 章：推物謎題（規則在 systems/push_puzzle.js；這一輪用色塊，不接美術）
+    /** 讀謎題狀態（未解開＝起始；解開＝照存檔）、物件與還沒打開的格子擋路 */
+    pushSetup() {
+      var self = this, tiles = G().data.tilesets, map = this.map, P = J.PushPuzzle;
+      // 主角可走（物件位置由模組自己算，所以物件現在站的格子當可走；其他擋路照 this.blocked：NPC、告示、柵門、寶箱……）
+      var walk = function (x, y) {
+        if (self.blocked[x + ',' + y]) { var t = P.thingAt(self.pushes || [], x, y); if (!t || t.kind !== 'block') return false; }
+        return J.World.isWalkable(tiles, map, x, y, null);
+      };
+      this.pushes = P.loadMap(map, J.Puzzle ? J.Puzzle.flags(G().state) : (G().state.flags || {}), walk);
+      if (!this.pushes.length) { this.pushes = null; return; }
+      this.pushKeys = {};
+      this.pushBlockers();
+    }
+    /** 重算推物謎題擋的格子（推完、重來、解開後） */
+    pushBlockers() {
+      var self = this, now = J.PushPuzzle.blockerKeys(this.pushes);
+      Object.keys(this.pushKeys || {}).forEach(function (k) { if (!now[k]) delete self.blocked[k]; });
+      Object.keys(now).forEach(function (k) { self.blocked[k] = true; });
+      this.pushKeys = now;
+      if (this.areaCache) this.areaCache.clear();
+    }
+    /** 佔位圖：目標格黃框、物件棕色方塊、還沒打開的格子灰色大石、重來機關用拉桿佔位圖、press 用綠框 */
+    buildPush() {
+      var self = this;
+      if (!J.Puzzle) this.v06Textures();
+      this.pushGfx = [];
+      this.pushes.forEach(function (e) {
+        e.targetImgs = e.pz.targets.map(function (c) {
+          return self.add.rectangle(c[0] * T + T / 2, c[1] * T + T / 2, T - 6, T - 6).setStrokeStyle(4, 0xffd34d, 0.95).setDepth(GLOW_DEPTH + 0.4);
+        });
+        e.openImgs = J.PushPuzzle.openCells(e.pz).map(function (c) {
+          return self.add.rectangle(c[0] * T + T / 2, c[1] * T + T / 2, T, T, 0x6e6a64).setStrokeStyle(2, 0x3a3733).setDepth((c[1] + 1) * T - 2);
+        });
+        e.blockImgs = {};
+        Object.keys(e.state.pos).forEach(function (id) {
+          var p = e.state.pos[id];
+          e.blockImgs[id] = self.add.rectangle(p[0] * T + T / 2, p[1] * T + T / 2, T - 8, T - 8, 0x8a5a2b).setStrokeStyle(3, 0x3b2410).setDepth((p[1] + 1) * T - 1);
+        });
+        if (e.pz.reset) e.resetImg = self.add.image(e.pz.reset.x * T + T / 2, e.pz.reset.y * T + T, 'ui:lever_up48').setOrigin(0.5, 1).setDepth((e.pz.reset.y + 1) * T);
+        if (e.pz.press) e.pressImg = self.add.rectangle(e.pz.press.x * T + T / 2, e.pz.press.y * T + T / 2, T - 6, T - 6).setStrokeStyle(4, 0x60d080, 0.95).setDepth(GLOW_DEPTH + 0.4);
+      });
+      this.refreshPush();
+    }
+    /** 依狀態重畫：物件位置、目標格亮不亮、opens 擋不擋 */
+    refreshPush() {
+      var self = this;
+      (this.pushes || []).forEach(function (e) {
+        var st = e.state;
+        Object.keys(st.pos).forEach(function (id) { var p = st.pos[id], img = e.blockImgs && e.blockImgs[id]; if (img) img.setPosition(p[0] * T + T / 2, p[1] * T + T / 2).setDepth((p[1] + 1) * T - 1); });
+        (e.targetImgs || []).forEach(function (img, i) { var c = e.pz.targets[i]; img.setFillStyle(0xffd34d, J.PushPuzzle.blockAt(st, c[0], c[1]) ? 0.45 : 0); });
+        (e.openImgs || []).forEach(function (img) { img.setVisible(!st.done); });
+        if (e.resetImg) e.resetImg.setTexture(st.done ? 'ui:lever_down48' : 'ui:lever_up48');
+      });
+    }
+    /** (x,y) 的推物互動對象 */
+    pushAt(x, y) {
+      var t = J.PushPuzzle.thingAt(this.pushes, x, y);
+      if (!t) return null;
+      return { kind: 'push' + t.kind, entry: t.entry, id: t.id, x: x, y: y };
+    }
+    /** 方向鍵往物件走＝推一格（斜走不推）。有處理（推動或推不動）回 true */
+    pushStep(dir) {
+      var p = this.p, r = J.PushPuzzle.tryPush(this.pushes, p.tx, p.ty, dir);
+      if (!r) return false;
+      p.facing = dir;   // 只有正交方向會推（tryPush 斜走回 null），直接面向推的方向
+      return this.pushApply(r);
+    }
+    /** 互動鍵／點物件：往「主角 → 物件」的方向推（要正交相鄰） */
+    pushInteract(t) {
+      var P = J.PushPuzzle, p = this.p;
+      if (t.kind === 'pushreset') return this.pushReset(t.entry);
+      if (t.kind === 'pushpress') return this.pushPress(t.entry);
+      var dx = t.x - p.tx, dy = t.y - p.ty;
+      if (Math.abs(dx) + Math.abs(dy) !== 1) return false;
+      var dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
+      return this.pushApply(P.tryPush(this.pushes, p.tx, p.ty, dir));
+    }
+    pushApply(r) {
+      var self = this, g = G(), e = r.entry, P = J.PushPuzzle;
+      this.pushLog = (this.pushLog || []).concat([{ id: r.id, ok: r.res.ok, reason: r.res.reason || null }]);   // 測試用
+      if (!r.res.ok) {
+        var img = e.blockImgs && e.blockImgs[r.id];
+        J.Audio.play('select');   // 「喀」：推不動（正式音效之後換）
+        if (img && !img.shaking) { img.shaking = true; var x0 = img.x; this.tweens.add({ targets: img, x: x0 + 3, duration: 40, yoyo: true, repeat: 2, onComplete: function () { img.x = x0; img.shaking = false; } }); }
+        this.player.anims.stop(); this.player.setFrame(this.idleFrame(this.heroKey, this.p.facing));
+        return true;
+      }
+      e.state = r.res.state;
+      this.pushBlockers();
+      this.refreshPush();
+      this.beginStep(r.res.from[0], r.res.from[1]);   // 主角跟著前進一格
+      if (r.res.solved && !e.pz.press) { this.pushDone(e); return true; }
+      // 卡死：阿咕提示去拉重來機關（同一次卡死只講一次）；scene.pushStuck 給 game.js／測試讀
+      var dead = P.stuck(e.state, [r.res.from[0], r.res.from[1]]);
+      this.pushStuck = dead ? e.pz.id : null;
+      if (dead && !e.stuckSaid) {
+        e.stuckSaid = true;
+        this.time.delayedCall(260, function () { g.say(e.pz.def.dialogs && e.pz.def.dialogs.stuck_hint, [{ who: 'agu', text: '咕，推不出來了？拉一下重來的機關，就會重來。' }]); });
+      }
+      return true;
+    }
+    /** 重來機關：未解開 → 物件回起始格（淡出淡入 0.5 秒）；已解開 → 不動 */
+    pushReset(e) {
+      var self = this, g = G();
+      if (e.state.done) { J.UI.toast('已經解開了，不用重來。', 2500); return true; }
+      e.state = J.PushPuzzle.reset(e.state);
+      e.stuckSaid = false; this.pushStuck = null;
+      J.Audio.play('select');
+      var imgs = Object.keys(e.blockImgs || {}).map(function (id) { return e.blockImgs[id]; });
+      this.pushBlockers();
+      this.tweens.add({ targets: imgs, alpha: 0, duration: 250, onComplete: function () { self.refreshPush(); self.tweens.add({ targets: imgs, alpha: 1, duration: 250 }); } });
+      return true;
+    }
+    /** press（翹翹板木頭尾端）：到位 → 解開；沒到位 → 播回饋台詞（none／far／mid） */
+    pushPress(e) {
+      var g = G(), res = J.PushPuzzle.pressResult(e.state), dl = e.pz.def.dialogs || {};
+      if (e.state.done) { J.UI.toast('已經解開了。', 2500); return true; }
+      if (res === 'near') { this.pushDone(e); return true; }
+      var fb = { none: '壓下去了，可是什麼都沒有動。', far: '大石頭動了一點點，又掉回去了。', mid: '大石頭晃了一下！再靠近一點試試。' };
+      g.say(dl[res], [{ who: 'narrator', text: fb[res] || fb.none }]);
+      return true;
+    }
+    /** 解開：鎖住、寫旗標＋位置並存檔、opens 變可走、柵門與機關寶箱重算 */
+    pushDone(e) {
+      var g = G(), fl = J.Puzzle ? J.Puzzle.flags(g.state) : (g.state.flags = g.state.flags || {});
+      e.state = J.PushPuzzle.complete(e.state);
+      J.PushPuzzle.saveDone(fl, e);
+      g.save(true);
+      this.pushStuck = null;
+      this.pushBlockers();
+      this.refreshPush();
+      if (this.gates && this.gates.length) this.refreshGates();
+      if (this.v06Objs) this.refreshV06();
+      J.Audio.play('warp');
+      var dl = e.pz.def.dialogs || {};
+      this.time.delayedCall(260, function () { g.say(dl.done, [{ who: 'narrator', text: '喀啦！路打開了。' }]); });
     }
 
     // ---------------------------------------------------------------- BQ2 v0.6 前端B：休息點、機關、隱藏區、時光機關、跟隨夥伴
@@ -1293,17 +1481,21 @@
       this.petState = null;   // 換地圖時重設跟隨狀態（場景物件會沿用），從朝下站姿重新開始
       this.petDist = 0;
 
-      this.npcList().forEach(function (n) {
-        var tk = J.Assets.texKey(n.sprite || 'npc_unknown');
-        var f0 = self.idleFrame(n.sprite || 'npc_unknown', n.facing || 'down');   // 8 方向圖：預設朝下站姿（每列中間那格）
-        var img = self.add.image(n.x * T + T / 2, n.y * T + T, tk, self.textures.get(tk).has(f0) ? f0 : (self.textures.get(tk).has(1) ? 1 : undefined)).setOrigin(0.5, 1).setDepth((n.y + 1) * T);
-        var t1 = self.tweens.add({ targets: img, y: img.y - 2, duration: 700 + (n.x * 37) % 400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-        var mark = self.add.image(img.x, img.y - img.displayHeight - 4, 'ui:bang').setOrigin(0.5, 1).setScale(2).setDepth(9000).setVisible(false);
-        var t2 = self.tweens.add({ targets: mark, y: mark.y - 4, duration: 500, yoyo: true, repeat: -1 });
-        self.npcs.push({ data: n, img: img, mark: mark, tw: [t1, t2] });
-      });
+      this.npcList().forEach(function (n) { self.spawnNpc(n); });
       this.refreshMarkers();
       this.syncDepths();
+    }
+
+    /** 放一個 NPC 到地圖上（圖、上下飄、頭上的「！」）；create 與換站位（refreshPlacements）共用 */
+    spawnNpc(n) {
+      var self = this;
+      var tk = J.Assets.texKey(n.sprite || 'npc_unknown');
+      var f0 = self.idleFrame(n.sprite || 'npc_unknown', n.facing || 'down');   // 8 方向圖：預設朝下站姿（每列中間那格）
+      var img = self.add.image(n.x * T + T / 2, n.y * T + T, tk, self.textures.get(tk).has(f0) ? f0 : (self.textures.get(tk).has(1) ? 1 : undefined)).setOrigin(0.5, 1).setDepth((n.y + 1) * T);
+      var t1 = self.tweens.add({ targets: img, y: img.y - 2, duration: 700 + (n.x * 37) % 400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      var mark = self.add.image(img.x, img.y - img.displayHeight - 4, 'ui:bang').setOrigin(0.5, 1).setScale(2).setDepth(9000).setVisible(false);
+      var t2 = self.tweens.add({ targets: mark, y: mark.y - 4, duration: 500, yoyo: true, repeat: -1 });
+      self.npcs.push({ data: n, img: img, mark: mark, tw: [t1, t2] });
     }
 
     /** 整合：對話播完後 show 條件不成立的 NPC 從地圖上拿掉（不重開場景） */
@@ -1321,6 +1513,31 @@
         if (n.mark) n.mark.destroy();
         return false;
       });
+      if (J.Cond && J.Cond.anyPlacements(g.data.maps)) this.refreshPlacements();
+    }
+
+    /**
+     * 第 2 章地基：旗標、變數改變後 NPC 站位（placements）重算：不該在這裡的拿掉、格子還回來；新站到這裡的放上去
+     * （同一位 NPC 換格子＝拿掉舊的再放新的）。沒有任何 placements 的資料不會進來。
+     */
+    refreshPlacements() {
+      var g = G(), self = this, map = this.map, key = function (d) { return J.Cond.placementKey([d]); };
+      var want = this.npcList().filter(function (d) { return !d.virtual; }), wantKeys = want.map(key);
+      var stat = J.World.blockers(Object.assign({}, map, { npcs: (map.npcs || []).filter(function (n) { return !n.placements; }) }));
+      var have = [];
+      this.npcs = this.npcs.filter(function (n) {
+        if (n.data.virtual || wantKeys.indexOf(key(n.data)) >= 0) { have.push(key(n.data)); return true; }
+        var k = n.data.x + ',' + n.data.y;
+        if (self.blocked && !stat[k]) delete self.blocked[k];
+        (n.tw || []).forEach(function (t) { if (t && t.stop) t.stop(); });
+        if (n.img) n.img.destroy();
+        if (n.mark) n.mark.destroy();
+        return false;
+      });
+      var added = want.filter(function (d) { return have.indexOf(key(d)) < 0; });
+      added.forEach(function (d) { self.blocked[d.x + ',' + d.y] = true; self.spawnNpc(d); });
+      if (added.length) this.syncDepths();
+      if (g.debug) g.debug.placementLog = (g.debug.placementLog || []).concat([{ map: this.mapId, npcs: this.npcs.map(function (n) { return key(n.data); }) }]);
     }
 
     /** 整合：地圖觸發區（triggers[]：{area:[x,y,w,h], dialog, requires}）——走進去自動播對話 */
@@ -1712,6 +1929,7 @@
      */
     tryStep(dir) {
       var p = this.p, self = this;
+      if (this.pushes && this.pushStep(dir)) return true;   // 第 2 章：往推物謎題的物件走＝推
       var r = J.Move8.resolveStep(p.tx, p.ty, dir, function (x, y) { return self.freeAt(x, y); }, p.facing);
       if (!r.dir) {
         var an = this.blockingAnimal(p.tx, p.ty, dir);
@@ -1815,6 +2033,8 @@
       var i;
       for (i = 0; i < this.npcs.length; i++) if (this.npcs[i].data.x === x && this.npcs[i].data.y === y) return { kind: 'npc', npc: this.npcs[i].data };
       for (i = 0; i < this.chests.length; i++) if (this.chests[i].data.x === x && this.chests[i].data.y === y && this.chests[i].shown !== false) return { kind: 'chest', chest: this.chests[i].data };
+      var pu = this.pushes ? this.pushAt(x, y) : null;   // 第 2 章推物謎題：物件、重來機關、press
+      if (pu) return pu;
       var v6 = J.Puzzle ? this.v06At(x, y) : null;   // v0.6：休息點、燈座、重來拉桿、拉桿、隱藏區調查點
       if (v6) return v6;
       for (i = 0; i < this.lamps.length; i++) if (this.lamps[i].data.x === x && this.lamps[i].data.y === y) return { kind: 'lamp', lamp: this.lamps[i].data };
@@ -1865,6 +2085,7 @@
       else if (t.kind === 'lamp') g.inspectLamp(t.lamp, this);
       else if (t.kind === 'station') g.useStation(t.station, this);
       else if (t.kind === 'shrine') g.shrineJob(this);
+      else if (t.kind === 'pushblock' || t.kind === 'pushreset' || t.kind === 'pushpress') this.pushInteract(t);
       else if (t.kind === 'animal') { t.animal.nextMove = Math.max(t.animal.nextMove, this.time.now + 2500); g.animalTalk(t.animal.spec); }   // 說話時先站著不動
     }
 
@@ -1882,6 +2103,9 @@
       if (t.kind === 'pzreset') return '拉重來拉桿';
       if (t.kind === 'pzlever') return '拉' + (t.pz.label || '拉桿');
       if (t.kind === 'hidden') return '調查';
+      if (t.kind === 'pushblock') return '推推看';
+      if (t.kind === 'pushreset') return '拉重來的機關';
+      if (t.kind === 'pushpress') return '往下壓';
       return '看看' + t.lamp.subject + '燈';
     }
 

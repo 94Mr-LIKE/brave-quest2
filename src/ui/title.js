@@ -2,6 +2,8 @@
  * 不提供 Google 登入（Google 政策不允許以兒童為對象的應用程式使用 Google 登入）；存檔走 SaveProvider（本機＋存檔碼）。 */
 (function () {
   'use strict';
+  // v0.6.5 第四段（V65-03）：存檔是比較新的遊戲存的（存檔版本 > 程式版本）時，給四年級看得懂、知道存檔沒壞的說法
+  var NEWER_SAVE = '這個存檔是比較新的遊戲存的。請把網頁重新整理（或關掉再打開）再試一次，存檔還在。';
   var J = window.JQ;
   function h() { return J.UI.h.apply(null, arguments); }
 
@@ -115,7 +117,7 @@
       box.appendChild(h('button', { onclick: importCode }, ['用存檔碼繼續']));
       var notes = [];
       // v1.0（夜班審查）：舊存檔升級失敗的說明本身就寫了該怎麼做，直接顯示
-      if (o.loadError) notes.push(h('p.note.load-error', { role: 'alert', text: /原本的存檔還在/.test(o.loadError) ? o.loadError : '原本的存檔沒辦法讀取（' + o.loadError + '）。可以用存檔碼還原，或開始新的冒險。' }));
+      if (o.loadError) notes.push(h('p.note.load-error', { role: 'alert', text: /原本的存檔還在/.test(o.loadError) ? o.loadError : /版本比遊戲新/.test(o.loadError) ? NEWER_SAVE : '原本的存檔沒辦法讀取（' + o.loadError + '）。可以用存檔碼還原，或開始新的冒險。' }));
       if (message) notes.push(h('p.note', { role: 'alert', text: message }));
       var tip = saveTipBox();
       if (tip) notes.push(tip);

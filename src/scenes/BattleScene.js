@@ -297,7 +297,8 @@
         if (weak) { this.flash(120, 255, 220, 120); }
       }
       if (extra.lvd) this.floatText(v.x, topY + 28, extra.lvd, { fontSize: '15px', color: '#ffd0d0' }, 12);
-      var em = this.add.particles(v.x, v.footY - m.displayHeight / 2, 'ui:spark', { speed: { min: 70, max: 200 }, lifespan: 420, scale: { start: 2.6, end: 0 }, tint: crit ? 0xffd34d : 0xffffff, emitting: false });
+      var tint = { 金: 0xffd34d, 木: 0x78c864, 水: 0x62bfff, 火: 0xff702f, 土: 0xc8913a, 風: 0x91e2b6, 光: 0xfff5aa, 闇: 0xa180dd }[extra.enchant];
+      var em = this.add.particles(v.x, v.footY - m.displayHeight / 2, 'ui:spark', { speed: { min: 70, max: 200 }, lifespan: 420, scale: { start: 2.6, end: 0 }, tint: tint || (crit ? 0xffd34d : 0xffffff), emitting: false });
       em.setDepth(40);
       em.explode(crit ? 26 : 12);
       this.time.delayedCall(700, function () { em.destroy(); });
