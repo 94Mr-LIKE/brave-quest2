@@ -459,6 +459,42 @@
   /** 整合4 D-14：機關解開時要播的對話（dialog_done 有資料才播；沒有回 null，畫面用通用句） */
   function solvedDialog(pz, dialogs) { return pz && pz.dialog_done && dialogs && dialogs[pz.dialog_done] ? pz.dialog_done : null; }
 
+  // ---------------------------------------------------------------- v0.7 第 2 章：多段轉轍拉桿、同圖傳送（渡輪）、選站條件
+  /**
+   * 多段拉桿（maps[].switches[]，ND1 三段轉轍拉桿）：
+   *   { id, x, y, var:'數值變數名', label, stages:[{ name, cells:[[x,y]…] }], requires?:條件 }
+   * 段數存在數值變數 var（0＝還沒拉過、1..n＝第幾段；存檔 v3 的 state.vars，讀檔就是原本那一段）。
+   * 每拉一次：0→1→2→…→n→1 循環（「可以一直切換；一次只開一條」）。
+   * 哪些格子開：柵門（gates）的 open 寫 {var, eq:段}，由 gateOpen 判斷；switchCells 只是同一份資料的查詢（測試、畫面用）。
+   */
+  function switchAt(map, x, y) { return ((map && map.switches) || []).filter(function (s) { return s.x === x && s.y === y; })[0] || null; }
+  function switchStage(state, sw) { return Cond.getVar(state, sw.var); }
+  function switchName(sw, stage) { var s = sw.stages[stage - 1]; return s ? s.name : ''; }
+  /** 拉一次：條件不成立 → { ok:false, reason:'locked' }；成立 → 段數前進一格，回 { ok, stage, name } */
+  function switchPull(state, quests, sw) {
+    if (sw.requires !== undefined && !cond(state, quests, sw.requires)) return { ok: false, reason: 'locked', stage: switchStage(state, sw) };
+    var n = sw.stages.length, next = switchStage(state, sw) % n + 1;
+    Cond.setVar(state, sw.var, next);
+    return { ok: true, stage: next, name: switchName(sw, next) };
+  }
+  /** 這一段打開的格子（'x,y' 的表）；stage 沒給＝現在那一段 */
+  function switchCells(state, sw, stage) {
+    var st = stage === undefined ? switchStage(state, sw) : stage, out = {};
+    ((sw.stages[st - 1] || {}).cells || []).forEach(function (c) { out[c[0] + ',' + c[1]] = true; });
+    return out;
+  }
+  /**
+   * 同圖傳送（maps[].warps[]，N02 淡水↔八里渡輪）：{ at:[x,y], to:[x,y], kind:'ferry', label, requires?:條件 }
+   * 踩到 at 那一格 → 問要不要搭 → 轉場 → 到同一張圖的 to。條件不成立的不算（回 null）。
+   */
+  function mapWarpAt(map, state, quests, x, y) {
+    return ((map && map.warps) || []).filter(function (w) { return w.at && w.at[0] === x && w.at[1] === y && (w.requires === undefined || cond(state, quests, w.requires)); })[0] || null;
+  }
+  /** 選站選單（有條件版）：去掉自己這一站，再去掉 requires 不成立的站（烏來要 Q4_C02_S9 接下） */
+  function mrtStationsFor(state, quests, mapId, src) {
+    return mrtStations(mapId, src).filter(function (s) { return s.requires === undefined || cond(state, quests, s.requires); });
+  }
+
   var Puzzle = {
     flags: flags, qstatus: qstatus, cond: cond, mapKind: mapKind, noMinimap: noMinimap, v06: v06,
     puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset,
@@ -466,7 +502,8 @@
     hiddenAt: hiddenAt, hiddenOpen: hiddenOpen, investigate: investigate, hiddenBlocked: hiddenBlocked, hiddenCells: hiddenCells, hiddenObstacle: hiddenObstacle,
     chestKind: chestKind, chestVisible: chestVisible, chestNeedsQuestion: chestNeedsQuestion, jokeGet: jokeGet, jokeList: jokeList,
     gateOpen: gateOpen, exitOpen: exitOpen, restOpts: restOpts, restAt: restAt, warpEvents: warpEvents, warpAt: warpAt, talkEvents: talkEvents, lockedRegions: lockedRegions, needsQuest: needsQuest, rescueRegion: rescueRegion,
-    mrtStations: mrtStations, mrtLockExit: mrtLockExit,
+    mrtStations: mrtStations, mrtLockExit: mrtLockExit, mrtStationsFor: mrtStationsFor,
+    switchAt: switchAt, switchStage: switchStage, switchName: switchName, switchPull: switchPull, switchCells: switchCells, mapWarpAt: mapWarpAt,
     respawnMode: respawnMode, spawnAlive: spawnAlive, spawnSpot: spawnSpot, isFixed: isFixed,
     stepDone: stepDone, currentStep: currentStep, stepsDone: stepsDone, talkStep: talkStep, cluesHave: cluesHave, deduceReady: deduceReady, deducePick: deducePick,
     mazeDone: mazeDone, questProgress: questProgress, allowAuto: allowAuto, followers: followers, onDialog: onDialog,

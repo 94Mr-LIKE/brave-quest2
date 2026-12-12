@@ -12,7 +12,13 @@
  *     opens?:[[x,y]...],                  解開前擋路、解開後變可走的格子（大石頭）
  *     reset?:[x,y] 或 {x,y},                       重來機關（一定在 area 外）
  *     press?:[x,y] 或 {x,y},                       有寫＝物件到位後還要在這裡按 A 才算解開（翹翹板的長木頭尾端）
- *     dialogs?:{ none, far, mid, near, stuck_hint, done } }
+ *     dialogs?:{ none, far, mid, near, stuck_hint, many_hint, done },
+ *     ── v0.7 第 2 章機關（ND1、ND2）新增，都是可選 ──
+ *     stuck_cells?:[[x,y]...],            卡住查表：任一個物件停在這些格子之一＝一定卡死（關卡 3 求解器算的「單獨一台就卡死」格）
+ *     search?:false,                      不在遊戲裡即時搜尋卡死（只查 stuck_cells）；沒寫時由 searchable() 估狀態數自動決定
+ *     min_pushes?:n, stuck_after?:n,      最短推數（規格）；推了 stuck_after 次還沒過關就提示一次（「推太多次」提示）
+ *     variants?:{ 名稱:{ blocks, targets, min_pushes?, stuck_after? } }, variant?:'名稱'   降階版等；variant 有寫就用那一組物件與目標
+ *     entry?:[x,y], opens_label?:'…' }    關卡 JSON 原樣帶過來（入口格、打開什麼的說明），模組不用
  *
  * 狀態 state＝{ pz, pos:{物件id:[x,y]}, done }；pz 是 create() 的結果（帶 canWalk）。所有函式都不改輸入、回傳新狀態。
  * 存檔：未解開不存（讀檔、離開地圖再回來＝物件回起始格）；解開後 serialize 存位置，永久保持。
@@ -33,6 +39,7 @@
   /** 由資料建立謎題。canWalk(x,y)：主角能不能站這格（地形、NPC、告示……；不用管可推物件，模組自己算） */
   function create(def, canWalk) {
     if (!def || !def.id) throw new Error('push_puzzle：謎題要有 id');
+    def = withVariant(def, def.variant);
     var blocks = (def.blocks || []).map(function (b) { return { id: b.id, x: b.x, y: b.y }; });
     if (!blocks.length) throw new Error('push_puzzle ' + def.id + '：沒有可推物件');
     var areas = {};
@@ -48,10 +55,40 @@
       targets: (def.targets || []).map(function (t) { return [t[0], t[1]]; }),
       feedback: (def.feedback || []).slice(), reset: pt(def.reset), press: pt(def.press),
       noBlock: noBlock, opens: opens,
+      stuckCells: cellSet(def.stuck_cells), hasStuckCells: !!(def.stuck_cells && def.stuck_cells.length),
+      stuckAfter: typeof def.stuck_after === 'number' && def.stuck_after > 0 ? def.stuck_after : 0,
       /** 靜態可走（不含物件）：地形＋walls＋還沒打開的 opens */
       canWalk: function (x, y) { var k = key(x, y); return !walls[k] && !opens[k] && !!base(x, y); },
-      cache: null
+      cache: null, tooBig: false
     };
+  }
+
+  /** 降階版等：def.variants[name] 的 blocks／targets（與 min_pushes、stuck_after）蓋掉原本的；name 沒寫或找不到 → 原樣 */
+  function withVariant(def, name) {
+    var v = name && def.variants && def.variants[name];
+    if (!v) return def;
+    var out = {};
+    Object.keys(def).forEach(function (k) { out[k] = def[k]; });
+    ['blocks', 'targets', 'min_pushes', 'stuck_after'].forEach(function (k) { if (v[k] !== undefined) out[k] = v[k]; });
+    out.variant = name;
+    return out;
+  }
+
+  /**
+   * 遊戲裡可不可以即時搜尋卡死（v0.7 第 2 章 ND2 保護）：
+   * def.search===false → 不搜；否則估「可推物件能站的格數 n 取 物件數 k 的組合數」，超過 LIMIT 就不搜（只查 stuck_cells）。
+   * ND2：大廳約 200 格、3 台 → 約 130 萬組 > 20 萬 → 不搜；ND1 教學室 1 台、WL2 1 顆 → 搜（狀態少）。
+   */
+  function searchable(pz) {
+    if (pz.def.search === false) return false;
+    var cells = {}, k = pz.blocks.length;
+    pz.blocks.forEach(function (b) {
+      var r = pz.areas[b.id];
+      for (var y = r[1]; y < r[1] + r[3]; y++) for (var x = r[0]; x < r[0] + r[2]; x++) if (!pz.noBlock[key(x, y)] && pz.canWalk(x, y)) cells[key(x, y)] = true;
+    });
+    var n = Object.keys(cells).length, est = 1;
+    for (var i = 0; i < k; i++) est = est * (n - i) / (i + 1);
+    return est <= LIMIT;
   }
 
   function initial(pz) {
@@ -93,7 +130,7 @@
     if (why) return { ok: false, reason: why, state: state };
     var pos = clonePos(state.pos);
     pos[blockId] = [tx, ty];
-    var ns = { pz: pz, pos: pos, done: false };
+    var ns = { pz: pz, pos: pos, done: false, n: (state.n || 0) + 1 };   // n＝重來後推了幾次（「推太多次」提示用）
     return { ok: true, state: ns, from: [p[0], p[1]], to: [tx, ty], solved: isSolved(ns) };
   }
 
@@ -233,17 +270,40 @@
    * 遊戲用：卡死判斷做快取（同一個謎題、同一個起始狀態只搜一次；之後查表）。
    * 推完呼叫 stuck(state, player)；查不到（例：起始狀態不同）就現場算。
    */
-  function stuck(state, player) {
+  function stuck(state, player) { return stuckInfo(state, player).dead; }
+
+  /** 任一個物件停在 stuck_cells 的格子 → 那一格 [x,y]；沒有 → null（查表，不搜尋） */
+  function stuckCellHit(state) {
     var pz = state.pz;
-    if (isSolved(state)) return false;
+    if (!pz.hasStuckCells) return null;
+    for (var id in state.pos) { var p = state.pos[id]; if (pz.stuckCells[key(p[0], p[1])]) return [p[0], p[1]]; }
+    return null;
+  }
+
+  /**
+   * 卡死判斷（給遊戲的提示訊號）：{ dead, by:'cell'|'search'|null, cell?, searched }
+   * 1. 先查表（stuck_cells）：命中就是卡死，不搜尋。
+   * 2. searchable(pz) 才搜：第一次從起始狀態搜一次存快取，之後查快取；搜不完（超過上限）就標 tooBig，之後只查表。
+   * searched＝這一次有沒有跑搜尋（測試用：ND2 一定是 false）。
+   */
+  function stuckInfo(state, player) {
+    var pz = state.pz;
+    if (isSolved(state)) return { dead: false, by: null, searched: false };
+    var hit = stuckCellHit(state);
+    if (hit) return { dead: true, by: 'cell', cell: hit, searched: false };
+    if (pz.tooBig || !searchable(pz)) { pz.tooBig = true; return { dead: false, by: null, searched: false }; }
     if (!pz.cache) {
-      var st0 = initial(pz);
-      pz.cache = explore(st0, player, pz.canWalk);
+      pz.cache = explore(initial(pz), player, pz.canWalk);
+      if (!pz.cache.complete) { pz.cache = null; pz.tooBig = true; return { dead: false, by: null, searched: true }; }
     }
     var r = region(state.pos, player, pz.canWalk), k = stateKey(pz, state.pos, r.canon);
-    if (pz.cache.nodes[k]) return pz.cache.complete && !pz.cache.good[k];
-    return isDead(state, null, player);
+    if (pz.cache.nodes[k]) return { dead: !pz.cache.good[k], by: pz.cache.good[k] ? null : 'search', searched: true };
+    var d = isDead(state, null, player);
+    return { dead: d, by: d ? 'search' : null, searched: true };
   }
+
+  /** 「推太多次」：有 stuck_after、還沒過關、重來後推的次數 ≥ stuck_after */
+  function tooMany(state) { return !!(state.pz.stuckAfter && !isSolved(state) && (state.n || 0) >= state.pz.stuckAfter); }
 
   /** 解開後要變可走的格子 [[x,y]] */
   function openCells(pz) { return Object.keys(pz.opens).map(function (k) { var a = k.split(','); return [+a[0], +a[1]]; }); }
@@ -271,6 +331,20 @@
     };
     if (!def.area) delete def.area;
     if (!def.areas) delete def.areas;
+    // v0.7 第 2 章（ND1、ND2）：入口格、打開什麼的說明原樣帶；卡住查表、推太多次、降階版（關卡格式 carts／plates → blocks／targets）
+    if (p.entry) def.entry = p.entry;
+    if (typeof p.opens === 'string') def.opens_label = p.opens;
+    ['stuck_cells', 'stuck_after', 'min_pushes', 'search', 'variant'].forEach(function (f) { if (p[f] !== undefined) def[f] = p[f]; });
+    if (p.variants) {
+      def.variants = {};
+      Object.keys(p.variants).forEach(function (name) {
+        var v = p.variants[name], o = {};
+        if (v.carts) o.blocks = v.carts.map(function (id) { return { id: id, x: carts[id].x, y: carts[id].y }; });
+        if (v.plates) o.targets = v.plates.map(function (id) { return [plates[id].x, plates[id].y]; });
+        ['min_pushes', 'stuck_after'].forEach(function (f) { if (v[f] !== undefined) o[f] = v[f]; });
+        def.variants[name] = o;
+      });
+    }
     var unsupported = ['pits', 'independent', 'flags_before', 'player_start'].filter(function (f) { return p[f] !== undefined; });
     return { def: def, unsupported: unsupported };
   }
@@ -329,7 +403,8 @@
     loadMap: loadMap, blockerKeys: blockerKeys, thingAt: thingAt, tryPush: tryPush, saveDone: saveDone, saveKey: saveKey,
     DIRS: DIRS, create: create, initial: initial, blockAt: blockAt, push: push, isSolved: isSolved, complete: complete, pressResult: pressResult,
     reset: reset, serialize: serialize, deserialize: deserialize, region: region, explore: explore, solve: solve, isDead: isDead, stuck: stuck,
-    openCells: openCells, fromLevel: fromLevel
+    openCells: openCells, fromLevel: fromLevel,
+    stuckInfo: stuckInfo, stuckCellHit: stuckCellHit, tooMany: tooMany, searchable: searchable, withVariant: withVariant, LIMIT: LIMIT
   };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.PushPuzzle = PushPuzzle; }
   if (typeof module !== 'undefined') module.exports = PushPuzzle;

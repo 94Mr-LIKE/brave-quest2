@@ -1,8 +1,9 @@
 /* 勇者大冒險II 首頁人數＋轉職人數計數器（為什麼這樣寫，一行一條；審查第 1 輪 M-1 補回）
- * 1. 勇者大冒險II（GDD 7.1 A5、老闆 2026-10-19 裁示「3、4 年級分開計算」）：四年級的計數端點還沒建，所以先關閉。
- * 2. ENABLED=false 時，fetchCount、fetchStats、reportNew、reportExisting、reportTier、reportJobChange、reportSavedTiers 一律不送網路請求，也不讀寫旗標。
+ * 1. 勇者大冒險II（GDD 7.1 A5、老闆 2026-10-19 裁示「3、4 年級分開計算」）：v0.6.6 起接四年級自己的 bq2-counter（Worker＋D1 bq2-counter-db，和三年級完全分開）。
+ * 2. ENABLED=false 時，fetchCount、fetchStats、reportNew、reportExisting、reportTier、reportJobChange、reportSavedTiers 一律不送網路請求，也不讀寫旗標（create({ enabled:false }) 仍是這個行為）。
  * 3. 不可以接回三年級版的 bq-counter（兩邊要分開計算）。
- * 4. 啟用步驟：填 URL → 把 ENABLED 改成 true → 在 index.html CSP 的 connect-src 只加這一個網址。發布守門 tools/release/_common.ps1 和 systems.test.js A5 都釘住這兩行。
+ * 4. 啟用步驟（v0.6.6 已做）：填 URL → 把 ENABLED 改成 true → 在 index.html CSP 的 connect-src 只加這一個網址。發布守門 tools/release/_common.ps1 和 systems.test.js A5 都釘住這兩行（釘「開、而且只准這一個網址」）。
+ * 4b. v0.6.6 只在正式網站送「+1」：POST（/new、/tier/N）只有 location.origin 是 REPORT_ORIGIN（後端 CORS 唯一允許的來源）才送；本機 127.0.0.1、區網、file://、node 測試都不送也不寫旗標，免得測試或開發把正式人數加 1（一代吃過這個虧）。讀人數 GET /count 在任何 http(s) 網頁都可以（唯讀，不會加人數）；node 裡沒有 location，不注入 fetch 就不連線。
  * 5. 端點只有 GET /count → {"count":N,"tiers":{"1":a,"2":b,"3":c}}、POST /new、POST /tier/1|2|3；不送名字、存檔或任何資料（也不帶 Cookie、來源網址）。
  * 6. 同一台裝置只送一次（旗標 bq4_counted；轉職是 bq4_tier1～3，和 bq4_counted 分開；一律 bq4_ 開頭，不碰三年級的 bq_ key）。
  * 7. v1.0.2（老闆 2026-10-13「舊玩家也要算進去」）：啟動時已經有存檔、還沒有旗標，也送一次。
@@ -16,13 +17,14 @@
  */
 (function () {
   'use strict';
-  // 勇者大冒險II（老闆 2026-10-19「3、4 年級分開計算」）：四年級的計數端點還沒建，所以先關閉。
+  // 勇者大冒險II（老闆 2026-10-19「3、4 年級分開計算」）：v0.6.6 起接四年級自己的 bq2-counter。
   // ENABLED=false 時所有 fetch／report 函式一律不送網路請求，也不讀寫旗標。
   // 不可以接回三年級版的 bq-counter（兩邊要分開計算）。
   // 啟用步驟：填 URL → 把 ENABLED 改成 true → 在 index.html CSP 的 connect-src 只加這一個網址。
   // 發布守門 tools/release/_common.ps1 和 systems.test.js A5 都釘住下面這兩行（各只能出現一次）。
-  var ENABLED = false;
-  var URL = '';
+  var ENABLED = true;
+  var URL = 'https://bq2-counter.mr-bigboss-office.workers.dev';
+  var REPORT_ORIGIN = 'https://94mr-like.github.io';
   var FLAG_KEY = 'bq4_counted';
   var SAVE_KEY = 'bq4_save';
   var TIMEOUT_MS = 3000;
@@ -119,7 +121,15 @@
     function canFetch(opts) {
       if (!active) return false;
       if (opts && opts.fetch) return true;
-      try { return typeof fetch === 'function' && (typeof location === 'undefined' || location.protocol !== 'file:'); }
+      // v0.6.6：只在 http(s) 網頁裡送；file://、node（沒有 location）都不送
+      try { return typeof fetch === 'function' && typeof location !== 'undefined' && /^https?:$/.test(location.protocol); }
+      catch (e) { return false; }
+    }
+
+    // v0.6.6：「+1」只從正式網站送（見開頭 4b）；測試注入 fetch 時照常走（不會連到正式網址）
+    function canReport(opts) {
+      if (opts && opts.fetch) return true;
+      try { return typeof location !== 'undefined' && location.origin === REPORT_ORIGIN; }
       catch (e) { return false; }
     }
 
@@ -160,7 +170,7 @@
       opts = opts || {};
       try {
         if (storage.getItem(key)) return Promise.resolve('already');
-        if (!canFetch(opts)) return Promise.resolve('skipped');
+        if (!canFetch(opts) || !canReport(opts)) return Promise.resolve('skipped');
         storage.setItem(key, '1');
       } catch (e) { return Promise.resolve('skipped'); }
       return request(path, { method: 'POST', keepalive: true }, opts.timeoutMs, opts.fetch).then(function () { return 'sent'; });

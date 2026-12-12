@@ -265,6 +265,15 @@
     return mode !== 'off' && b.bossId && losses && losses[b.bossId] >= SPEC.BOSS_CHEER_LOSSES
       ? SPEC.BOSS_CHEER_TIME_MULT : 1;
   }
+  /**
+   * D_SYS_AGU_RELAXED（00_共通規格與定案.md 第十四節，老闆 12-12 D3）：阿咕打氣那一場（同一頭目連輸 ≥2 次）、
+   * 家長設定的答題時間是「標準」才接著說；同一頭目只說一次（記在 flags['_agurelax:<頭目>']，打贏清掉）。
+   */
+  var AGU_RELAXED = { id: 'D_SYS_AGU_RELAXED', text: '時間太趕的話，可以請爸媽把答題時間調成「寬鬆」喔！' };
+  function relaxedTipKey(b) { return '_agurelax:' + b.bossId; }
+  function relaxedTip(b, mode, losses, flags) {
+    return mode === 'standard' && bossCheerMultiplier(b, mode, losses) > 1 && !(flags && flags[relaxedTipKey(b)]);
+  }
   /** 累倒時加一次，打贏就清掉同一個頭目的紀錄。 */
   function recordBossResult(losses, b, result) {
     var id = b.bossId;
@@ -524,7 +533,7 @@
     elemMult: elemMult, chainMult: chainMult, chainNext: chainNext,
     answerCoef: answerCoef, lvDiffMult: lvDiffMult, isCrit: isCrit, timeLimitSec: timeLimitSec, heroDamage: heroDamage,
     defenseSeconds: defenseSeconds, defenseQuestion: defenseQuestion, rollSkill: rollSkill, rollStar: rollStar, groupStars: groupStars,
-    bossCheerMultiplier: bossCheerMultiplier, recordBossResult: recordBossResult,
+    bossCheerMultiplier: bossCheerMultiplier, recordBossResult: recordBossResult, AGU_RELAXED: AGU_RELAXED, relaxedTip: relaxedTip, relaxedTipKey: relaxedTipKey,
     defenseTier: defenseTier, evadeRate: evadeRate, enemyDamage: enemyDamage,
     createWatch: createWatch, watchAnswer: watchAnswer, watchBattleEnd: watchBattleEnd,
     minCorrect: minCorrect, bossHit: bossHit, phaseLines: phaseLines, victoryReward: victoryReward,

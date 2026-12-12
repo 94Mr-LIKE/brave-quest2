@@ -716,7 +716,7 @@
     var st = G.state, D = G.data, R = D.jobRules || {};
     var r = J.Character.changeJob(st, jobId, D);
     if (!r.ok) return Promise.resolve(r);
-    if (J.Counter && J.Counter.reportJobChange) {
+    if (J.Counter && J.Counter.reportJobChange && !G.draftMode) {   // 白模（第 2 章草稿）裡的轉職不算進計數器
       try { J.Counter.reportJobChange(window.localStorage, jobId, counterJobs()).then(function (x) { G.tierReport = x; }); }
       catch (e) { G.tierReport = 'skipped'; }
     }
@@ -744,6 +744,58 @@
     });
   };
 
+  /**
+   * v0.7 第 2 章（E08）：板橋冒險者公會的轉職導師（地圖 NPC 有 job_free；第 2 章劇本 5.4、數值 C2N3-B、共通規格第十四節）。
+   *   還沒轉過職、見習不到 Lv10 → D_C02_GUILD_LOCKED；
+   *   還沒轉過職、見習 Lv10 → D_C02_GUILD_MEET → _INFO → _ADVICE → 選「轉職／先不要」→ 轉職清單（初級職業免費、不考立志小考）→
+   *     轉職（光芒、換造型、存檔）→ D_C02_GUILD_DONE → D_C02_GUILD_LV12；
+   *   轉過職以後再來 → D_C02_GUILD_DONE；目前職業 Lv11 以下再接 D_C02_GUILD_LV12（Lv12 起不播）。
+   */
+  G.hasChangedJob = function (st) {
+    var p = (st || G.state).player;
+    return p.job !== 'novice' || Object.keys(p.jobs || {}).some(function (j) { return j !== 'novice'; });
+  };
+  G.c02Guild = function (npc, scene) {
+    if (G.blocked()) return Promise.resolve();
+    var st = G.state, R = G.data.jobRules || {}, who = npc.id;
+    var need = (R.master_level && R.master_level.novice) || R.unlock_level || 10;
+    if (G.hasChangedJob(st)) { G.c02GuildLog = (G.c02GuildLog || []).concat(['done']); return G.c02GuildDone(who); }
+    if (J.JobTrial.noviceLevel(st) < need) {
+      G.c02GuildLog = (G.c02GuildLog || []).concat(['locked']);   // 測試用
+      return G.say('D_C02_GUILD_LOCKED', [{ who: who, text: '見習到 Lv' + need + ' 再來找我吧。' }]);
+    }
+    G.c02GuildLog = (G.c02GuildLog || []).concat(['meet']);
+    return G.say('D_C02_GUILD_MEET', [{ who: who, text: '你已經見習 Lv' + need + ' 了，可以轉職了！' }])
+      .then(function () { return G.say('D_C02_GUILD_INFO', []); })
+      .then(function () { return G.say('D_C02_GUILD_ADVICE', []); })
+      .then(function () {
+        return J.UI.choose(G.speaker(who).name + '：要現在轉職嗎？', [{ value: 'yes', text: '⚔️ 轉職', primary: true }, { value: 'no', text: '先不要' }]);
+      })
+      .then(function (v) {
+        if (v !== 'yes') return;
+        J.Menus.guild(G, { place: 'c02_guild', free: true, title: '⚔️ 冒險者公會・轉職', label: '冒險者公會轉職',
+          onPick: function (jobId, kind) { G.c02JobPick(who, jobId, kind); } });
+      });
+  };
+  /** 第 2 章轉職清單上按了某個職業：不考立志小考（在 state.trial 記一筆 free，讓 Character.changeJob 放行）→ 轉職 → 導師台詞 */
+  G.c02JobPick = function (who, jobId, kind) {
+    var st = G.state;
+    if (kind === 'change') {
+      st.trial = st.trial || {};
+      st.trial[jobId] = Object.assign({}, st.trial[jobId], { passedAt: Date.now(), free: 'c02_guild' });
+    }
+    return G.doJobChange('c02_guild', jobId).then(function (r) {
+      if (r && r.ok) return G.c02GuildDone(who);
+      return r;
+    });
+  };
+  G.c02GuildDone = function (who) {
+    var p = G.state.player;
+    return G.say('D_C02_GUILD_DONE', [{ who: who || 'c02_guild', text: '新的職業，加油！慢慢練就會變強。' }]).then(function () {
+      if (p.job !== 'novice' && (p.level || 1) <= 11) { G.c02GuildLog = (G.c02GuildLog || []).concat(['lv12']); return G.say('D_C02_GUILD_LV12', []); }
+    });
+  };
+
   /** v0.9.5 進廟（有神像的室內地圖）時廟公介紹：D_TEMPLE_INTRO */
   G.templeIntro = function (scene) {
     var R = G.data.jobRules || {};
@@ -765,6 +817,7 @@
   G.talkTo = function (npc, scene, opts) {
     if (G.blocked()) return;
     opts = opts || {};
+    if (npc.job_free) { G.c02Guild(npc, scene); return; }   // v0.7 第 2 章（E08）：板橋冒險者公會的轉職導師
     if (J.Puzzle && !opts.v06done && G.v06Talk(npc, scene, opts)) return;   // v0.6：多步驟「找某人說話」、推理、時光機關選單
     var map = scene.map, st = G.state, Q = G.data.quests;
     var r = npcRole(npc, map);
@@ -1014,6 +1067,8 @@
     // 整合：dialog_after＝條件成立後換一段（T08 旗桿：M6 完成後 D_C01_FLAGPOLE_END）
     if (note.dialog_after && J.Puzzle && J.Puzzle.cond(G.state, G.data.quests, note.dialog_after.when)) id = note.dialog_after.dialog;
     G.noteLog = (G.noteLog || []).concat([id]);
+    // v0.7 第 2 章：調查點 flag＝調查過就立旗標（烏來天燈碎片 IT_C02_SCRAP_1～3、野柳說明牌）；台北章資料沒有這個欄位
+    if (note.flag && !G.flags()[note.flag]) { G.flags()[note.flag] = 1; if (G.mapScene && G.mapScene.refreshMarkers) G.mapScene.refreshMarkers(); }
     return G.say(id, []);
   };   // v0.6：card＝地標知識卡
 
@@ -1122,6 +1177,23 @@
     var f = J.QuestLog.forNpc(st, Q, npc.id, (npc.quests && npc.quests.length) ? npc.quests : (npc.quest ? [npc.quest] : []));
     if (f && f.status === 'active' && Q[f.id].kind === 'deduce' && !J.QuestLog.canComplete(st, Q, f.id, G.data)) { G.deduce(f.id, npc, scene); return true; }
     return false;
+  };
+  /**
+   * v0.7 第 2 章 M3（劇本 2.1：「任何外景都可以和阿哲說話」）：跟隨的夥伴是推理委託的委託人時，走到他旁邊按 A（或點他）就能說話——
+   * 委託可以接 → 播開場、接下；進行中 → 推理（線索不夠會說還差幾條）。只看 kind:'deduce' 的委託（台北章 M4 在阿哲跟隨以前就完成了，不受影響）。
+   */
+  G.followerQuest = function (fid) {
+    var st = G.state, Q = G.data.quests;
+    var ids = Object.keys(Q).filter(function (id) { return Q[id].giver === fid && Q[id].kind === 'deduce'; });
+    if (!ids.length) return null;
+    var f = J.QuestLog.forNpc(st, Q, fid, ids);
+    return f && (f.status === 'available' || f.status === 'active') ? f.id : null;
+  };
+  G.followerTalk = function (fid, scene) {
+    var qid = G.followerQuest(fid);
+    G.followerTalkLog = (G.followerTalkLog || []).concat([fid + ':' + qid]);   // 測試用
+    if (!qid) return;
+    G.talkTo({ id: fid, quests: [qid], quest: qid, dialog: null, follower: true }, scene);
   };
   /** 推理：線索齊了從 4 個身分選 1 個；選錯可以重選，不扣分 */
   G.deduce = function (qid, npc, scene) {
@@ -1297,7 +1369,7 @@
     var lock = J.Puzzle.mrtLockExit(scene.map);
     var onExit = scene.p && J.World.exitAt(scene.map, scene.p.tx, scene.p.ty);
     if (lock && !G.exitOpen(lock)) { if (onExit) scene.bounceBack(); return G.exitLocked(lock); }
-    var list = J.Puzzle.mrtStations(scene.mapId, src);
+    var list = J.Puzzle.mrtStationsFor(G.state, G.data.quests, scene.mapId, src);   // v0.7 第 2 章：站可以帶 requires（烏來要 Q4_C02_S9 接下）；台北章的站沒有 requires，結果不變
     if (onExit) scene.bounceBack();   // 先退回一格：選「先不搭」時不會一直站在光圈上
     return J.UI.choose('🚇 ' + (src.station || '捷運站') + '：要搭到哪一站？', list.map(function (s, i) { return { value: String(i), text: '🚉 ' + s.name }; }).concat([{ value: 'no', text: '先不搭' }]), { cancel: false })   // 整合4 D-13：只留「先不搭」一個取消鍵
       .then(function (v) {
@@ -1310,6 +1382,19 @@
         scene.leaveBy({ to: s.map, tx: s.tx, ty: s.ty });
         return true;
       });
+  };
+  /** v0.7 第 2 章：同圖傳送（maps[].warps，渡輪）：先退回一格 → 問要不要搭 → 淡出 → 到同一張圖的對岸 */
+  G.ferry = function (w, scene) {
+    if (G.riding) return Promise.resolve(false);
+    G.riding = true;
+    scene.bounceBack();   // 選「先不搭」時不會一直站在渡船頭
+    return J.UI.confirm('⛴️ 要搭' + (w.name || '渡輪') + '嗎？', '搭船', '先不搭').then(function (y) {
+      G.riding = false;
+      if (!y) return false;
+      G.ferryLog = (G.ferryLog || []).concat([{ from: w.at.slice(), to: w.to.slice() }]);   // 測試用
+      scene.leaveBy({ to: scene.mapId, tx: w.to[0], ty: w.to[1] });
+      return true;
+    }, function () { G.riding = false; return false; });
   };
   /** 問阿咕：第 1 次＝第 1 層提示，再按＝第 2 層 */
   G.askAgu = function () {
@@ -1615,9 +1700,12 @@
     intro.then(function () {
       var names = b.foes.map(function (f) { return f.label; }).join('、');
       var cheer = J.BattleV06.bossCheerMultiplier(b, G.bmode(), st.bossLosses) > 1;
-      var cheerLine = cheer ? J.UI.h('div', { text: '阿咕：別急，這次我幫你多爭取一點時間！' }) : null;
+      // D3（老闆 12-12）：同一場、答題時間是「標準」時，阿咕接著提醒可以請爸媽調成「寬鬆」；同一頭目只說一次，打贏清掉
+      var relax = cheer && J.BattleV06.relaxedTip(b, G.bmode(), st.bossLosses, st.flags);
+      if (relax) { st.flags = st.flags || {}; st.flags[J.BattleV06.relaxedTipKey(b)] = true; ctx.relaxedTip = true; }
+      var cheerLine = cheer ? J.UI.h('div', {}, [J.UI.h('div', { text: '阿咕：別急，這次我幫你多爭取一點時間！' })].concat(relax ? [J.UI.h('div.agu-relaxed', { text: '阿咕：' + J.BattleV06.AGU_RELAXED.text })] : [])) : null;
       G.bmsg((mon.boss ? '頭目「' + mon.name + '」' : names) + '出現了！' + (mon.boss ? '（不能逃跑）' : '') + (J.BattleV06.showCursor(b.foes) ? '　點敵人（或按 ← →）可以換目標。' : ''), cheerLine);
-      setTimeout(G.bround, cheer ? 2400 : 600);
+      setTimeout(G.bround, relax ? 4400 : cheer ? 2400 : 600);
     });
   };
 
@@ -2131,6 +2219,34 @@
    * 第三批（GDD 4.4）：委託素材（monsters.js drops[].quest）只在那個委託進行中、還沒收集夠的時候掉。回傳掉落表過濾過的怪物（不改原資料）
    */
   G.questDrops = function (mon) { return J.QuestLog.questDrops(G.state, G.data.quests, mon, { map: G.battleCtx ? G.battleCtx.mapId : (G.mapScene && G.mapScene.mapId) }); };   // 整合2：帶地圖（drops[].maps）
+  /** v0.7 第 2 章：拿到道具時立的旗標／變數（目前只有第 2 章草稿資料 ITEM_ON_GET_C02_DRAFT 有規則；台北章沒有規則，不受影響） */
+  G.itemGot = function (it) { return J.QuestLog.itemGot ? J.QuestLog.itemGot(G.state, it, G.itemOnGet) : null; };
+
+  /**
+   * v0.7 第 2 章 C03／C04（只在 debug.loadCh02Draft 載入白模時呼叫）：把 battle_ch02_draft.js 併進這次開遊戲的資料。
+   * 怪物、任務掉落物 → G.data；各圖 spawns、battle_bg、chapter → 白模地圖；第 2 章 4 個節點與 88 題 → 課程表與 G.questions（台北章地圖的出題池不變）
+   */
+  G.applyCh02Battle = function (win, maps) {
+    if (!win.MONSTERS_C02_DRAFT) return false;
+    Object.assign(G.data.monsters, J.World.normalizeMonsters(win.MONSTERS_C02_DRAFT));
+    var items = J.World.normalizeItems(win.ITEMS_C02_DRAFT || {});
+    Object.keys(win.ITEMS_C02_DRAFT || {}).forEach(function (id) { G.data.items[id] = items[id]; });
+    G.itemOnGet = Object.assign(G.itemOnGet || {}, win.ITEM_ON_GET_C02_DRAFT || {});
+    var sp = win.SPAWNS_C02_DRAFT || {}, pt = win.MAP_PATCH_C02_DRAFT || {};
+    Object.keys(maps).forEach(function (mid) {
+      if (pt[mid]) Object.assign(maps[mid], pt[mid]);
+      if (sp[mid]) maps[mid].spawns = sp[mid].map(function (s) { return Object.assign({}, s); });
+    });
+    var cur = window.CURRICULUM || {}, add = win.CURRICULUM_C02_DRAFT || {};
+    if (window.TEACH_CARDS) Object.assign(window.TEACH_CARDS, win.TEACH_CARDS_C02_DRAFT || {});
+    J.Curriculum.use(Object.assign({}, cur, {
+      nodes: Object.assign({}, cur.nodes, add.nodes), route: (cur.route || []).concat(add.route || []),
+      maps: Object.assign({}, cur.maps, add.maps), inherit: Object.assign({}, cur.inherit, add.inherit)
+    }));
+    var have = {}; G.questions.forEach(function (q) { have[q.id] = 1; });
+    G.questions = G.questions.concat(J.Answer.normalizeQuestions(win.QUESTIONS_C02_DRAFT || []).valid.filter(function (q) { return !have[q.id]; }));
+    return true;
+  };
 
   /** 職階（經驗表用；03b R14）：novice／basic／inter／adv */
   G.jobTier = function () { var j = G.data.jobs[G.state.player.job] || {}; return j.tier || 'novice'; };
@@ -2155,7 +2271,7 @@
     var last = vr.mons[vr.mons.length - 1];
     if (vt.friend) { st.bestiary[last.id] = st.bestiary[last.id] || {}; st.bestiary[last.id].friend = true; }
     ctx.traits = vt;   // 測試用
-    drops.forEach(function (it) { J.Character.addItem(st, it, 1); });
+    drops.forEach(function (it) { J.Character.addItem(st, it, 1); G.itemGot(it); });
     st.stats.battles.won = (st.stats.battles.won || 0) + 1;
     vr.mons.forEach(function (m) { J.Bestiary.defeated(st, m.id); });
     G.stopBgm(200);
@@ -2174,6 +2290,7 @@
     var done = [];
     if (boss) vr.mons.forEach(function (m) { if (m.boss) done = done.concat(J.QuestLog.onBossDefeated(st, G.data.quests, m.id, G.data) || []); });
     st.bossLosses = J.BattleV06.recordBossResult(st.bossLosses, b, 'win');
+    if (b.bossId && st.flags) delete st.flags[J.BattleV06.relaxedTipKey(b)];   // D_SYS_AGU_RELAXED：打贏清掉，再連輸才會再說
     ctx.won = true;
     G.save();
     var after = boss && last.dialog_after ? function () { return G.say(last.dialog_after, []); } : function () { return Promise.resolve(); };
@@ -2465,13 +2582,28 @@
       if (!G.state || !G.mapScene) return Promise.resolve({ ok: false, reason: 'no-game' });
       // v0.6.5 整合：改走章節載入介面 JQ.Content（第 2 章登記成「白模資料檔＋併進地圖表、對話表」；正式第 2 章資料做好後換成正式檔）
       if (J.Content && !J.Content.isLoaded(2)) {
-        J.Content.register(2, { scripts: ['data/maps_ch02_draft.js'], apply: function (win) {
-          var maps = win.MAPS_CH02_DRAFT || {};
+        // v0.7 第 2 章內容匯入：content_ch02_draft.js（劇本對話、說話者、委託、對話旗標＋疊在白模上的 NPC／告示／寶箱設定）一起載入
+        // v0.7 第 2 章 C03／C04：battle_ch02_draft.js（怪物、任務掉落物、各圖野怪配置、第 2 章 4 個節點與 88 題）也一起載入
+        J.Content.register(2, { scripts: ['data/maps_ch02_draft.js', 'data/content_ch02_draft.js', 'data/battle_ch02_draft.js'], apply: function (win) {
+          var maps = win.MAPS_CH02_DRAFT || {}, ov = win.CH02_CONTENT_OVERLAY || {};
+          var lay = function (list, table, key) { (list || []).forEach(function (o) { var d = table && table[key(o)]; if (d) Object.assign(o, d); }); };
+          G.applyCh02Battle(win, maps);
           Object.keys(maps).forEach(function (mid) {
+            lay(maps[mid].npcs, (ov.npcs || {})[mid], function (o) { return o.id; });
+            lay(maps[mid].notes, (ov.notes || {})[mid], function (o) { return o.x + ',' + o.y; });
+            lay(maps[mid].chests, (ov.chests || {})[mid], function (o) { return o.id; });
+            lay(maps[mid].pushPuzzles, (ov.pushPuzzles || {})[mid], function (o) { return o.id; });   // 卡住／推太多次提示換劇本台詞
+            if ((ov.triggers || {})[mid]) maps[mid].triggers = (maps[mid].triggers || []).filter(function (t) { return !ov.triggers[mid].some(function (n) { return n.id === t.id; }); }).concat(ov.triggers[mid]);   // 劇本觸發區（ND2 火車頭）
             G.data.maps[mid] = maps[mid];
             (maps[mid].npcs || []).forEach(function (n) { G.npcIndex[n.id] = { npc: n, map: mid }; });
           });
-          Object.assign(G.data.dialogs, win.DIALOGS_CH02_DRAFT || {});
+          Object.assign(G.data.dialogs, win.DIALOGS_CH02_DRAFT || {}, win.DIALOGS_C02_CONTENT || {});
+          Object.assign(G.data.quests, win.QUESTS_C02_CONTENT || {});
+          window.SPEAKERS = Object.assign(window.SPEAKERS || {}, win.SPEAKERS_C02_CONTENT || {});
+          window.DIALOG_FLAGS = Object.assign(window.DIALOG_FLAGS || {}, win.DIALOG_FLAGS_C02_CONTENT || {});
+          // 第 2 章委託條件用到的「播過某段對話」（_dlg:）加進這次開遊戲的記錄清單（WORLD.dialog_flags 只列台北章；白模期間不存檔）
+          var keep = window.WORLD && window.WORLD.dialog_flags;
+          if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, win.QUESTS_C02_CONTENT || {}], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
         } });
       }
       var go = function () {

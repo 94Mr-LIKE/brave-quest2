@@ -670,6 +670,38 @@
       this.refreshGates();
       if (J.Puzzle) this.buildV06();
       if (this.pushes) this.buildPush();
+      if (J.Puzzle && this.map.switches && this.map.switches.length) this.buildSwitches();   // v0.7 第 2 章多段拉桿（沒有 switches 的地圖不跑）
+    }
+
+    // ---------------------------------------------------------------- v0.7 第 2 章：多段轉轍拉桿（規則在 systems/puzzle.js switch*；色塊佔位，不接美術）
+    buildSwitches() {
+      var self = this;
+      this.switchObjs = this.map.switches.map(function (sw) {
+        var box = self.add.rectangle(sw.x * T + T / 2, sw.y * T + T / 2, T - 4, T - 4, 0x3a6ea5).setStrokeStyle(3, 0xffe680).setDepth((sw.y + 1) * T + 0.5);
+        var txt = self.add.text(sw.x * T + T / 2, sw.y * T - 4, '', { fontFamily: 'sans-serif', fontSize: '20px', color: '#fff7c0', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5, 1).setDepth(GLOW_DEPTH + 1);
+        return { sw: sw, box: box, txt: txt };
+      });
+      this.refreshSwitches();
+    }
+    refreshSwitches() {
+      var st = G().state;
+      (this.switchObjs || []).forEach(function (o) {
+        var n = J.Puzzle.switchStage(st, o.sw);
+        o.txt.setText(n ? J.Puzzle.switchName(o.sw, n) : (o.sw.label || '拉桿'));
+        o.box.setFillStyle(n ? 0x4f9a4a : 0x3a6ea5);
+      });
+    }
+    /** 拉一次：段數前進、柵門重算（一次只開一條）。scene.switchLog 給測試讀 */
+    switchPull(sw) {
+      var g = G(), r = J.Puzzle.switchPull(g.state, g.data.quests, sw);
+      this.switchLog = (this.switchLog || []).concat([{ id: sw.id, ok: r.ok, stage: r.stage }]);
+      if (!r.ok) { g.say(sw.locked_dialog, [{ who: 'agu', text: '咕，拉桿卡住了，拉不動。先去別的地方看看吧。' }]); return; }
+      J.Audio.play('select');
+      this.refreshGates();
+      if (this.areaCache) this.areaCache.clear();
+      this.refreshSwitches();
+      J.UI.toast('喀啦！拉桿切到「' + r.name + '」。', 2500);
+      g.save();   // 段數在 state.vars；白模（draftMode）時 save 會跳過
     }
 
     // ---------------------------------------------------------------- BQ2 第 2 章：推物謎題（規則在 systems/push_puzzle.js；這一輪用色塊，不接美術）
@@ -766,11 +798,17 @@
       this.beginStep(r.res.from[0], r.res.from[1]);   // 主角跟著前進一格
       if (r.res.solved && !e.pz.press) { this.pushDone(e); return true; }
       // 卡死：阿咕提示去拉重來機關（同一次卡死只講一次）；scene.pushStuck 給 game.js／測試讀
-      var dead = P.stuck(e.state, [r.res.from[0], r.res.from[1]]);
+      // v0.7：先查表（stuck_cells）；狀態太多的謎題（ND2）不即時搜尋。scene.pushHint＝最後一次提示訊號（測試讀）
+      var info = P.stuckInfo(e.state, [r.res.from[0], r.res.from[1]]), dead = info.dead;
       this.pushStuck = dead ? e.pz.id : null;
       if (dead && !e.stuckSaid) {
         e.stuckSaid = true;
+        this.pushHint = { id: e.pz.id, by: info.by, cell: info.cell || null };
         this.time.delayedCall(260, function () { g.say(e.pz.def.dialogs && e.pz.def.dialogs.stuck_hint, [{ who: 'agu', text: '咕，推不出來了？拉一下重來的機關，就會重來。' }]); });
+      } else if (!dead && P.tooMany(e.state) && !e.manySaid) {
+        e.manySaid = true;   // 推了 stuck_after 次還沒過關：提示一次（重來後再算）
+        this.pushHint = { id: e.pz.id, by: 'many', n: e.state.n };
+        this.time.delayedCall(260, function () { g.say(e.pz.def.dialogs && e.pz.def.dialogs.many_hint, [{ who: 'agu', text: '咕，推了好多次了。卡住的話，拉門口的重來拉桿，從頭再試一次。' }]); });
       }
       return true;
     }
@@ -779,7 +817,7 @@
       var self = this, g = G();
       if (e.state.done) { J.UI.toast('已經解開了，不用重來。', 2500); return true; }
       e.state = J.PushPuzzle.reset(e.state);
-      e.stuckSaid = false; this.pushStuck = null;
+      e.stuckSaid = false; e.manySaid = false; this.pushStuck = null; this.pushHint = null;
       J.Audio.play('select');
       var imgs = Object.keys(e.blockImgs || {}).map(function (id) { return e.blockImgs[id]; });
       this.pushBlockers();
@@ -994,6 +1032,13 @@
       });
     }
     refreshFollowers() { if (this.pet) this.buildFollowers(); }
+    /** 這一格站著的跟隨夥伴 id（只算現在有委託可以接或推理的，見 game.js G.followerQuest）；沒有回 null */
+    followerAt(x, y) {
+      var g = G(), hit = (this.followers || []).filter(function (f) {
+        return f.img && Math.floor(f.img.x / T) === x && Math.floor((f.img.y - 1) / T) === y && g.followerQuest && g.followerQuest(f.id);
+      })[0];
+      return hit ? hit.id : null;
+    }
     updateFollowers() {
       var pet = this.pet, tr = this.trail;
       var last = tr[tr.length - 1];
@@ -1982,6 +2027,8 @@
       var p = this.p, g = G();
       g.state.location = { map: this.mapId, x: p.tx, y: p.ty };
       this.checkLandmark();
+      var fw = J.Puzzle && this.map.warps ? J.Puzzle.mapWarpAt(this.map, g.state, g.data.quests, p.tx, p.ty) : null;   // v0.7 同圖傳送（渡輪）；比同格的出口優先
+      if (fw && !this.transitioning) { p.path = []; p.pending = null; this.player.anims.stop(); g.ferry(fw, this); return true; }
       var ex = J.World.exitAt(this.map, p.tx, p.ty);
       if (ex) { p.path = []; p.pending = null; this.goExit(ex); return true; }
       var wv = J.Puzzle ? J.Puzzle.warpAt(this.map, g.state, g.data.quests, p.tx, p.ty) : null;   // v0.6 時光機關、回程光圈
@@ -2033,6 +2080,8 @@
       var i;
       for (i = 0; i < this.npcs.length; i++) if (this.npcs[i].data.x === x && this.npcs[i].data.y === y) return { kind: 'npc', npc: this.npcs[i].data };
       for (i = 0; i < this.chests.length; i++) if (this.chests[i].data.x === x && this.chests[i].data.y === y && this.chests[i].shown !== false) return { kind: 'chest', chest: this.chests[i].data };
+      var sw = J.Puzzle && this.map.switches ? J.Puzzle.switchAt(this.map, x, y) : null;   // v0.7 多段拉桿（比同格的告示優先）
+      if (sw) return { kind: 'switch', sw: sw };
       var pu = this.pushes ? this.pushAt(x, y) : null;   // 第 2 章推物謎題：物件、重來機關、press
       if (pu) return pu;
       var v6 = J.Puzzle ? this.v06At(x, y) : null;   // v0.6：休息點、燈座、重來拉桿、拉桿、隱藏區調查點
@@ -2043,6 +2092,8 @@
       for (i = 0; i < (this.gates || []).length; i++) if (this.gates[i].closed && this.gates[i].data.x === x && this.gates[i].data.y === y) return { kind: 'gate', gate: this.gates[i].data };
       var pt = this.petTile();
       if (pt && pt.x === x && pt.y === y && G().aguMarker && G().aguMarker()) return { kind: 'agu' };
+      var fo = this.followerAt(x, y);   // v0.7 第 2 章 M3：跟隨的夥伴（阿哲）有委託／推理時可以說話
+      if (fo) return { kind: 'follower', id: fo };
       if (this.station && this.station.x === x && this.station.y === y) return { kind: 'station', station: this.station };
       var sh = J.MapInfo.shrineAt(this.map, x, y);   // v0.9.5 媽祖神像、供桌
       if (sh) return { kind: 'shrine', spot: sh };
@@ -2076,6 +2127,7 @@
       else if (t.kind === 'note') g.readNote(t.note, this);
       else if (t.kind === 'gate') g.gateTalk(t.gate, this);
       else if (t.kind === 'agu') g.aguTalk(this);
+      else if (t.kind === 'follower') g.followerTalk(t.id, this);
       else if (t.kind === 'chest') g.openChest(t.chest, this);
       else if (t.kind === 'rest') g.restUse(t.rest, this);
       else if (t.kind === 'pzlamp') g.lampTouch(t.pz, t.lamp, this);
@@ -2086,6 +2138,7 @@
       else if (t.kind === 'station') g.useStation(t.station, this);
       else if (t.kind === 'shrine') g.shrineJob(this);
       else if (t.kind === 'pushblock' || t.kind === 'pushreset' || t.kind === 'pushpress') this.pushInteract(t);
+      else if (t.kind === 'switch') this.switchPull(t.sw);
       else if (t.kind === 'animal') { t.animal.nextMove = Math.max(t.animal.nextMove, this.time.now + 2500); g.animalTalk(t.animal.spec); }   // 說話時先站著不動
     }
 
@@ -2098,6 +2151,7 @@
       if (t.kind === 'note') return '看看' + (t.note.label || '告示牌');
       if (t.kind === 'gate') return '看看' + (t.gate.label || '柵門');
       if (t.kind === 'agu') return '和阿咕說話';
+      if (t.kind === 'follower') return '和' + G().speaker(t.id).name + '說話';
       if (t.kind === 'rest') return '在' + (t.rest.label || '休息點') + '休息';
       if (t.kind === 'pzlamp') return '點' + (t.lamp.dir || '') + '邊的燈座';
       if (t.kind === 'pzreset') return '拉重來拉桿';
@@ -2106,6 +2160,7 @@
       if (t.kind === 'pushblock') return '推推看';
       if (t.kind === 'pushreset') return '拉重來的機關';
       if (t.kind === 'pushpress') return '往下壓';
+      if (t.kind === 'switch') return '拉' + (t.sw.label || '拉桿');
       return '看看' + t.lamp.subject + '燈';
     }
 

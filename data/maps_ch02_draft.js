@@ -152,7 +152,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -199,7 +210,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -249,7 +271,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ]
    },
@@ -559,7 +592,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -587,7 +631,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -607,7 +662,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -635,7 +701,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -713,7 +790,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "N03",
@@ -732,7 +820,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ]
    },
@@ -914,7 +1013,35 @@ window.MAPS_CH02_DRAFT = {
     "y": 11
    }
   ],
-  "spawns": []
+  "spawns": [],
+  "warps": [
+   {
+    "at": [
+     20,
+     27
+    ],
+    "to": [
+     20,
+     34
+    ],
+    "kind": "ferry",
+    "label": "渡輪（淡水→八里，和船伕說話）",
+    "name": "往八里的渡輪"
+   },
+   {
+    "at": [
+     20,
+     32
+    ],
+    "to": [
+     20,
+     25
+    ],
+    "kind": "ferry",
+    "label": "渡輪（八里→淡水）",
+    "name": "往淡水的渡輪"
+   }
+  ]
  },
  "N03": {
   "name": "鶯歌（陶瓷老街）",
@@ -1028,7 +1155,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -1056,7 +1194,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -1076,7 +1225,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -1104,7 +1264,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -1154,7 +1325,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "N02",
@@ -1173,7 +1355,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ]
    },
@@ -1514,7 +1707,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "N03",
@@ -1539,7 +1743,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ]
    },
@@ -1558,7 +1773,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "N03",
@@ -1583,7 +1809,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ]
    }
@@ -1901,7 +2138,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -1929,7 +2177,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -1949,7 +2208,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -1977,7 +2247,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ],
     "draft_requires": "Q4_C02_M1 接下"
@@ -2027,7 +2308,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "N03",
@@ -2046,7 +2338,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ]
    },
@@ -2509,7 +2812,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "N03",
@@ -2534,7 +2848,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "烏來",
       "tx": 24,
       "ty": 34,
-      "draft_requires": "Q4_C02_S9 接下"
+      "draft_requires": "Q4_C02_S9 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_S9",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_S9"
+        }
+       ]
+      }
      }
     ]
    }
@@ -3280,7 +3605,14 @@ window.MAPS_CH02_DRAFT = {
      29
     ],
     "press": null,
-    "dialogs": {}
+    "dialogs": {},
+    "entry": [
+     27,
+     27
+    ],
+    "opens_label": "教學室 A 北門",
+    "stuck_after": 18,
+    "min_pushes": 9
    },
    {
     "id": "PZ_C02_B",
@@ -3345,7 +3677,168 @@ window.MAPS_CH02_DRAFT = {
      14
     ],
     "press": null,
-    "dialogs": {}
+    "dialogs": {},
+    "entry": [
+     44,
+     12
+    ],
+    "opens_label": "教學室 B 北門",
+    "stuck_after": 20,
+    "min_pushes": 10
+   }
+  ],
+  "switches": [
+   {
+    "id": "SW_C02_TERRAIN",
+    "x": 27,
+    "y": 13,
+    "var": "sw_c02_terrain",
+    "label": "轉轍拉桿",
+    "stages": [
+     {
+      "name": "平原",
+      "key": "SW_C02_PLAIN",
+      "cells": [
+       [
+        13,
+        12
+       ],
+       [
+        13,
+        13
+       ]
+      ]
+     },
+     {
+      "name": "丘陵",
+      "key": "SW_C02_HILL",
+      "cells": [
+       [
+        18,
+        8
+       ],
+       [
+        19,
+        8
+       ]
+      ]
+     },
+     {
+      "name": "山地",
+      "key": "SW_C02_MOUNTAIN",
+      "cells": [
+       [
+        40,
+        12
+       ],
+       [
+        40,
+        13
+       ]
+      ]
+     }
+    ],
+    "requires": {
+     "flag": "PZ_C02_A"
+    }
+   }
+  ],
+  "gates": [
+   {
+    "x": 27,
+    "y": 20,
+    "label": "教學室 A 北門（壓力板亮＝開）",
+    "open": {
+     "flag": "PZ_C02_A"
+    },
+    "draft_quest": "PZ_C02_A"
+   },
+   {
+    "x": 28,
+    "y": 20,
+    "label": "教學室 A 北門",
+    "open": {
+     "flag": "PZ_C02_A"
+    },
+    "draft_quest": "PZ_C02_A"
+   },
+   {
+    "x": 18,
+    "y": 8,
+    "label": "丘陵坑道柵（轉轍拉桿在「丘陵」時開）",
+    "open": {
+     "var": "sw_c02_terrain",
+     "eq": 2
+    },
+    "draft_quest": "SW_C02_HILL"
+   },
+   {
+    "x": 19,
+    "y": 8,
+    "label": "丘陵坑道柵",
+    "open": {
+     "var": "sw_c02_terrain",
+     "eq": 2
+    },
+    "draft_quest": "SW_C02_HILL"
+   },
+   {
+    "x": 13,
+    "y": 12,
+    "label": "平原坑道柵（拉桿在「平原」時開）",
+    "open": {
+     "var": "sw_c02_terrain",
+     "eq": 1
+    },
+    "draft_quest": "SW_C02_PLAIN"
+   },
+   {
+    "x": 13,
+    "y": 13,
+    "label": "平原坑道柵",
+    "open": {
+     "var": "sw_c02_terrain",
+     "eq": 1
+    },
+    "draft_quest": "SW_C02_PLAIN"
+   },
+   {
+    "x": 40,
+    "y": 12,
+    "label": "山地坑道柵（拉桿在「山地」時開；正解）",
+    "open": {
+     "var": "sw_c02_terrain",
+     "eq": 3
+    },
+    "draft_quest": "SW_C02_MOUNTAIN"
+   },
+   {
+    "x": 40,
+    "y": 13,
+    "label": "山地坑道柵",
+    "open": {
+     "var": "sw_c02_terrain",
+     "eq": 3
+    },
+    "draft_quest": "SW_C02_MOUNTAIN"
+   },
+   {
+    "x": 48,
+    "y": 5,
+    "label": "教學室 B 北門（壓力板亮＝開）",
+    "open": {
+     "flag": "PZ_C02_B"
+    },
+    "draft_quest": "PZ_C02_B"
+   },
+   {
+    "x": 49,
+    "y": 5,
+    "label": "教學室 B 北門",
+    "open": {
+     "flag": "PZ_C02_B"
+    },
+    "draft_quest": "PZ_C02_B"
    }
   ]
  },
@@ -3600,7 +4093,330 @@ window.MAPS_CH02_DRAFT = {
    }
   ],
   "safe": [],
-  "spawns": []
+  "spawns": [],
+  "pushPuzzles": [
+   {
+    "id": "PZ_C02_MAIN",
+    "flag": "PZ_C02_MAIN",
+    "area": [
+     10,
+     14,
+     21,
+     11
+    ],
+    "blocks": [
+     {
+      "id": "cart_M1",
+      "x": 14,
+      "y": 16
+     },
+     {
+      "id": "cart_M2",
+      "x": 22,
+      "y": 20
+     },
+     {
+      "id": "cart_M3",
+      "x": 27,
+      "y": 22
+     }
+    ],
+    "targets": [
+     [
+      12,
+      22
+     ],
+     [
+      22,
+      15
+     ],
+     [
+      28,
+      16
+     ]
+    ],
+    "feedback": [],
+    "no_block": [
+     [
+      30,
+      18
+     ],
+     [
+      30,
+      19
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      10,
+      19
+     ]
+    ],
+    "opens": [],
+    "reset": [
+     31,
+     16
+    ],
+    "press": null,
+    "dialogs": {},
+    "entry": [
+     30,
+     18
+    ],
+    "opens_label": "出口鐵門內柵＋機關寶箱＋文物線索",
+    "stuck_cells": [
+     [
+      10,
+      14
+     ],
+     [
+      11,
+      14
+     ],
+     [
+      12,
+      14
+     ],
+     [
+      13,
+      14
+     ],
+     [
+      14,
+      14
+     ],
+     [
+      15,
+      14
+     ],
+     [
+      16,
+      14
+     ],
+     [
+      17,
+      14
+     ],
+     [
+      18,
+      14
+     ],
+     [
+      19,
+      14
+     ],
+     [
+      20,
+      14
+     ],
+     [
+      21,
+      14
+     ],
+     [
+      22,
+      14
+     ],
+     [
+      23,
+      14
+     ],
+     [
+      24,
+      14
+     ],
+     [
+      25,
+      14
+     ],
+     [
+      26,
+      14
+     ],
+     [
+      27,
+      14
+     ],
+     [
+      28,
+      14
+     ],
+     [
+      29,
+      14
+     ],
+     [
+      30,
+      14
+     ],
+     [
+      10,
+      24
+     ],
+     [
+      11,
+      24
+     ],
+     [
+      12,
+      24
+     ],
+     [
+      13,
+      24
+     ],
+     [
+      14,
+      24
+     ],
+     [
+      15,
+      24
+     ],
+     [
+      16,
+      24
+     ],
+     [
+      17,
+      24
+     ],
+     [
+      18,
+      24
+     ],
+     [
+      19,
+      24
+     ],
+     [
+      20,
+      24
+     ],
+     [
+      21,
+      24
+     ],
+     [
+      22,
+      24
+     ],
+     [
+      23,
+      24
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      25,
+      24
+     ],
+     [
+      26,
+      24
+     ],
+     [
+      27,
+      24
+     ],
+     [
+      28,
+      24
+     ],
+     [
+      29,
+      24
+     ],
+     [
+      30,
+      24
+     ],
+     [
+      10,
+      15
+     ],
+     [
+      10,
+      16
+     ],
+     [
+      10,
+      17
+     ],
+     [
+      10,
+      20
+     ],
+     [
+      10,
+      21
+     ],
+     [
+      10,
+      22
+     ],
+     [
+      10,
+      23
+     ]
+    ],
+    "stuck_after": 40,
+    "min_pushes": 20,
+    "search": false,
+    "variants": {
+     "easy": {
+      "blocks": [
+       {
+        "id": "cart_M2",
+        "x": 22,
+        "y": 20
+       },
+       {
+        "id": "cart_M3",
+        "x": 27,
+        "y": 22
+       }
+      ],
+      "targets": [
+       [
+        22,
+        15
+       ],
+       [
+        28,
+        16
+       ]
+      ],
+      "min_pushes": 12,
+      "stuck_after": 24
+     }
+    }
+   }
+  ],
+  "gates": [
+   {
+    "x": 9,
+    "y": 18,
+    "label": "出口鐵門內柵（三板全亮後可拉拉桿打開）",
+    "open": {
+     "flag": "PZ_C02_MAIN"
+    },
+    "draft_quest": "PZ_C02_MAIN"
+   },
+   {
+    "x": 9,
+    "y": 19,
+    "label": "出口鐵門內柵",
+    "open": {
+     "flag": "PZ_C02_MAIN"
+    },
+    "draft_quest": "PZ_C02_MAIN"
+   }
+  ]
  },
  "WL1": {
   "name": "烏來獵徑・獵寮與岔路",
@@ -3739,7 +4555,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -3785,7 +4612,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "NI1",
@@ -3891,7 +4729,18 @@ window.MAPS_CH02_DRAFT = {
       "name": "板橋",
       "tx": 31,
       "ty": 11,
-      "draft_requires": "Q4_C02_M1 接下"
+      "draft_requires": "Q4_C02_M1 接下",
+      "requires": {
+       "any": [
+        {
+         "quest": "Q4_C02_M1",
+         "status": "active"
+        },
+        {
+         "quest": "Q4_C02_M1"
+        }
+       ]
+      }
      },
      {
       "map": "N03",
@@ -4278,7 +5127,8 @@ window.MAPS_CH02_DRAFT = {
      "mid": "D_C02_WL_LEVER_MID",
      "near": "D_C02_WL_LEVER_NEAR",
      "stuck_hint": "D_C02_HINT_WL_LEVER_STUCK"
-    }
+    },
+    "opens_label": "大石頭 rock_wl 滾走＋寶箱 C_WL2_K＋門閂可開"
    }
   ]
  }

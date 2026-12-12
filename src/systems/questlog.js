@@ -218,7 +218,23 @@
     return 'ask';
   }
 
-  var QuestLog = { questDrops: questDrops, autoNext: autoNext, serviceChoice: serviceChoice, status: status, forNpc: forNpc, accept: accept, recordHelp: recordHelp, progress: progress, canComplete: canComplete, complete: complete, onBossDefeated: onBossDefeated, onChestOpened: onChestOpened, journal: journal, bossTarget: bossTarget, chestTarget: chestTarget, helpCount: helpCount, helpSubject: helpSubject, firstLocked: firstLocked };
+  /**
+   * v0.7 第 2 章：拿到某個道具時順便立旗標／數值變數（委託步驟條件用 flag、var 寫，例 M2 的 vars.C02_CLAY、flags.IT_C02_TRIM_KNIFE）。
+   * rules＝{ 道具id: { flag:'X' } 或 { var_count:'X' }（變數＝背包裡的數量，只增不減） }。沒有規則回傳 null
+   */
+  function itemGot(state, itemId, rules) {
+    var r = rules && rules[itemId];
+    if (!r || !state) return null;
+    if (r.flag) { if (!state.flags || typeof state.flags !== 'object') state.flags = {}; state.flags[r.flag] = 1; }
+    if (r.var_count) {
+      if (!state.vars || typeof state.vars !== 'object') state.vars = {};
+      var n = Character.count(state, itemId);
+      if (!(Number(state.vars[r.var_count]) >= n)) state.vars[r.var_count] = n;
+    }
+    return r;
+  }
+
+  var QuestLog = { itemGot: itemGot, questDrops: questDrops, autoNext: autoNext, serviceChoice: serviceChoice, status: status, forNpc: forNpc, accept: accept, recordHelp: recordHelp, progress: progress, canComplete: canComplete, complete: complete, onBossDefeated: onBossDefeated, onChestOpened: onChestOpened, journal: journal, bossTarget: bossTarget, chestTarget: chestTarget, helpCount: helpCount, helpSubject: helpSubject, firstLocked: firstLocked };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.QuestLog = QuestLog; }
   if (typeof module !== 'undefined') module.exports = QuestLog;
 })();

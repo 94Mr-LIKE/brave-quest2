@@ -244,6 +244,7 @@
     var tabs = h('div.tabs', { role: 'tablist' });
     var handle;
     var reading = null;   // 故事冊：正在讀的頁 id（null＝看 17 格）
+    var noteFor = null;   // 故事冊：「說明」展開的是哪一頁（翻到別頁就收起來）
     [['quests', '委託'], ['book', '怪物名冊'], ['story', '故事冊'], ['lights', '集章冊'], ['study', '學習紀錄'], ['daily', '每日小任務']].forEach(function (t) {
       tabs.appendChild(h('button', { role: 'tab', 'data-tab': t[0], onclick: function () { tab = t[0]; reading = null; render(); } }, [t[1]]));
     });
@@ -269,17 +270,25 @@
       if (reading && SB.isUnlocked(st, reading)) {
         var p = SB.page(reading), ids = SB.unlockedIds(st), i = ids.indexOf(reading);
         var tribePages = (SB.tribes(st).filter(function (t) { return t.code === p.tribe; })[0] || { pages: [] }).pages;
+        var hasNote = !!(p.note || p.alt), noteOpen = hasNote && noteFor === p.id;
         var read = h('div.story-read', { 'aria-live': 'polite' }, [
           h('h3', { text: '〈' + p.title + '〉' }),
           h('p.small', { text: p.tribeName + '　第 ' + (tribePages.indexOf(p.id) + 1) + '／' + tribePages.length + ' 則・講故事的人：' + p.teller }),
           h('div.story-text', {}, p.lines.map(function (l) { return h('p', { text: l.replace(/\{name\}/g, nm) }); })),
-          p.alt ? h('div.hintbox.story-alt', {}, [h('p', { text: '另一種說法（' + p.alt.by + '）：' })].concat((p.alt.lines || [p.alt.text]).map(function (l) { return h('p', { text: '「' + l + '」' }); }))) : null
+          // 老闆 12/12 定案 D5：「注音／說明」和「另一種說法」都收在「說明」按鈕裡，點了才展開（沒有的頁不顯示按鈕）
+          hasNote && noteOpen ? h('div.hintbox.story-note', { id: 'story-note' }, [].concat(
+            p.note ? [h('p.story-note-h', { text: '注音／說明' })].concat(String(p.note).split('；').map(function (l) { return h('p', { text: l }); })) : [],
+            p.alt ? [h('p.story-note-h.story-alt', { text: '另一種說法（' + p.alt.by + '）：' })].concat((p.alt.lines || [p.alt.text]).map(function (l) { return h('p', { text: '「' + l + '」' }); })) : [])) : null
         ]);
         body.appendChild(read);
         body.appendChild(h('div.row.story-nav', {}, [
           h('button.story-prev', { disabled: i <= 0, 'aria-label': '上一頁', onclick: function () { flip(-1); } }, ['◀ 上一頁']),
           h('span.story-pageno', { text: (i + 1) + '／' + ids.length }),
           h('button.story-next', { disabled: i >= ids.length - 1, 'aria-label': '下一頁', onclick: function () { flip(1); } }, ['下一頁 ▶']),
+          hasNote ? h('button.story-help', { 'aria-expanded': noteOpen ? 'true' : 'false', 'aria-controls': 'story-note', onclick: function () {
+            noteFor = noteOpen ? null : p.id; render(); storyFocus('.story-help');
+            if (!noteOpen) setTimeout(function () { var nb = body.querySelector('.story-note'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); }, 0);
+          } }, [noteOpen ? '收起說明' : '說明']) : null,
           h('button.story-back', { onclick: function () { var from = p.tribe; reading = null; render(); storyFocus('.story-cell[data-tribe="' + from + '"]'); } }, ['回故事冊'])
         ]));
         return;
@@ -470,11 +479,12 @@
   };
   function traitText(j) { return Object.keys(j.trait || {}).map(function (k) { return TRAIT_TEXT[k]; }).filter(Boolean).join('；'); }
   /** 這個職業在清單上的狀態：current、back（以前當過）、change（小考通過了）、trial（可以考）、today（明天再來）、level（見習還不到 10 級）、closed（即將開放） */
-  function jobState(G, id) {
+  function jobState(G, id, free) {
     var st = G.state, D = G.data;
     if (st.player.job === id) return { kind: 'current' };
     var c = J.Character.canChangeJob(st, id, D);
     if (c.ok) return { kind: c.back ? 'back' : 'change' };
+    if (free && c.reason === 'trial') return { kind: 'change' };   // v0.7 第 2 章公會（free）：見習 Lv10 就能轉初級職業，不考立志小考
     if (c.reason === 'closed') return { kind: 'closed' };
     if (c.reason === 'level') return { kind: 'level', need: c.need };
     var t = J.JobTrial.canStart(st, id, D, Date.now());
@@ -497,11 +507,12 @@
     function render() {
       body.innerHTML = '';
       var need = (D.jobRules && D.jobRules.master_level && D.jobRules.master_level.novice) || 10;
-      body.appendChild(h('p', { text: '見習冒險者 ' + need + ' 級以後，通過「立志小考」就能轉職；以前當過的職業可以免費換回去。轉職後等級從 1 開始，能力有保底，不用擔心。' }));
+      body.appendChild(h('p', { text: opts.free ? '選一個初級職業，按「轉職」。不用錢。轉職後等級從 1 開始，能力會留下七成。' :
+        '見習冒險者 ' + need + ' 級以後，通過「立志小考」就能轉職；以前當過的職業可以免費換回去。轉職後等級從 1 開始，能力有保底，不用擔心。' }));
       body.appendChild(h('p.small', { text: '職業只改變戰鬥方式和外觀，所有委託一樣要五科都學喔！' }));
       var list = h('ul.list.job-list');
       Object.keys(D.jobs).forEach(function (id) {
-        var j = D.jobs[id], s = jobState(G, id);
+        var j = D.jobs[id], s = jobState(G, id, opts.free);
         var key = J.Assets.heroKey(st.player.gender, id);
         var silhouette = s.kind === 'closed';
         var btn = s.kind === 'current' ? h('button.selected', { disabled: true }, ['目前的職業']) :

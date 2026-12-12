@@ -4,7 +4,8 @@
  *   阿咕 pet_agu／npc_agu（npc_agu.png，每格 48×48、8 列）；怪物戰鬥圖 mon_*（256×256）、頭目 boss_dudu（448×448）——
  *   地圖上的怪物圖還沒交，先用戰鬥圖縮小（mapH：小怪 64px、頭目 120px）。
  * v0.6.5（2026-12-12）：一轉 13 職業（含盜賊 thief）男女 26 張換成四年級 8 方向走路圖（定稿_一轉_v2），每格 64×80、8 列，列序同上；
- *   沒有圖的職業（二轉以後）由 engine/assets.js heroKey 退回見習圖。寶箱、招牌、道具圖示沿用。
+ *   沒有圖的職業由 engine/assets.js heroKey 退回見習圖。
+ * v0.6.7（2026-12-12）：二轉 10 職業、三轉 4 職業男女 28 張 8 方向走路圖（定稿_二轉、定稿_三轉），格式同一轉；勇者 id 是 hero，所以檔名是 hero_hero／heroM_hero。寶箱、招牌、道具圖示沿用。
  * 美術：GPT 繪製＋程式後製。 */
 window.SPRITES = {
  "hero_novice": {
@@ -549,6 +550,454 @@ window.SPRITES = {
  },
  "heroM_thief": {
   "file": "assets/chars/heroM_thief.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_battlemaster": {
+  "file": "assets/chars/hero_battlemaster.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_battlemaster": {
+  "file": "assets/chars/heroM_battlemaster.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_magicknight": {
+  "file": "assets/chars/hero_magicknight.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_magicknight": {
+  "file": "assets/chars/heroM_magicknight.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_sage": {
+  "file": "assets/chars/hero_sage.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_sage": {
+  "file": "assets/chars/heroM_sage.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_paladin": {
+  "file": "assets/chars/hero_paladin.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_paladin": {
+  "file": "assets/chars/heroM_paladin.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_superstar": {
+  "file": "assets/chars/hero_superstar.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_superstar": {
+  "file": "assets/chars/heroM_superstar.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_hunter": {
+  "file": "assets/chars/hero_hunter.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_hunter": {
+  "file": "assets/chars/heroM_hunter.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_pirate": {
+  "file": "assets/chars/hero_pirate.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_pirate": {
+  "file": "assets/chars/heroM_pirate.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_ranger": {
+  "file": "assets/chars/hero_ranger.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_ranger": {
+  "file": "assets/chars/heroM_ranger.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_rogue": {
+  "file": "assets/chars/hero_rogue.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_rogue": {
+  "file": "assets/chars/heroM_rogue.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_trickster": {
+  "file": "assets/chars/hero_trickster.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_trickster": {
+  "file": "assets/chars/heroM_trickster.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_godhand": {
+  "file": "assets/chars/hero_godhand.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_godhand": {
+  "file": "assets/chars/heroM_godhand.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_thundersage": {
+  "file": "assets/chars/hero_thundersage.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_thundersage": {
+  "file": "assets/chars/heroM_thundersage.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_hero": {
+  "file": "assets/chars/hero_hero.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_hero": {
+  "file": "assets/chars/heroM_hero.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "hero_phantom": {
+  "file": "assets/chars/hero_phantom.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": [
+   "down",
+   "downleft",
+   "left",
+   "upleft",
+   "up",
+   "upright",
+   "right",
+   "downright"
+  ]
+ },
+ "heroM_phantom": {
+  "file": "assets/chars/heroM_phantom.png",
   "type": "walk",
   "frameW": 64,
   "frameH": 80,
