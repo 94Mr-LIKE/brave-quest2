@@ -10,7 +10,7 @@
  },
  "soundfont": "GeneralUser GS v2.0.3（GeneralUser GS License v2.0）",
  "loopNote": "BGM：用 AudioBufferSourceNode.loop=true，loopStart／loopEnd 用下面的秒數（或 *Sample ÷ sampleRate）。前段 [0, loopStart) 只在第一次播放。",
- "totalBytes": 18705315,
+ "totalBytes": 20074487,
  "songs": [
   {
    "id": "title",
@@ -514,10 +514,36 @@
    "gainCappedByTruePeak": false,
    "bytes": 173624,
    "tempo": 66.0
+  },
+  {
+   "id": "festival",
+   "name": "祭典：圍成大圓圈一起唱",
+   "kind": "bgm",
+   "file": "festival.m4a",
+   "codec": "AAC-LC 128kbps",
+   "sampleRate": 44100,
+   "channels": 2,
+   "seconds": 84.32,
+   "loop": true,
+   "loopStart": 4.96,
+   "loopEnd": 84.32,
+   "loopStartSample": 218736,
+   "loopEndSample": 3718512,
+   "lufs": -16.0,
+   "truePeakDb": -1.7,
+   "lra": 4.5,
+   "targetLufs": -16.0,
+   "gainDb": 0,
+   "gainCappedByTruePeak": false,
+   "bytes": 1369172,
+   "tempo": 96.774,
+   "sourceFile": "festival_R10.m4a",
+   "sourceName": "祭典 完整版（第 10 輪，以 R9_2 為底）"
   }
  ],
  "gainNote": "gainDb：播放時額外提高的分貝數（響度受真峰值限制、比 -14 LUFS 小聲的短曲，最多 2 dB）",
  "updated": "2026-10-19 四年級版：20 首全部換成新寫的原創曲（music_lab2）；final_king 有自己的樂譜（不再借用最終戰）；改編版：每首加對位旋律、應答句、段落輪奏、過門與更多樂器（老闆試聽回饋）",
  "v068": "2026-12-14 老闆選定：title=title_R7_B、field=field_R7_wu、forest=forest_R7、town=town_R7、battle=battle_R5a 換新音檔，新增 maze=maze_R7b（深山迷宮）；循環點照作曲家 *_循環點.json；其他 15 首不變",
- "v069": "2026-12-14 老闆試聽第 8 輪：battle=battle_R8_heavy（「野怪新R8 OK」）、boss=boss_R8_bass（「頭目也OK」）、levelup=levelup_R8_short 3 秒、chest=chest_R8_short 2 秒、victory=victory_R8_short 4 秒；數值照作曲家 *_循環點.json；其他 16 首不變"
+ "v069": "2026-12-14 老闆試聽第 8 輪：battle=battle_R8_heavy（「野怪新R8 OK」）、boss=boss_R8_bass（「頭目也OK」）、levelup=levelup_R8_short 3 秒、chest=chest_R8_short 2 秒、victory=victory_R8_short 4 秒；數值照作曲家 *_循環點.json；其他 16 首不變",
+ "v0610": "2026-12-14 老闆選定祭典 festival=festival_R10（「festival_R9_2  OK」→ 完整版選「festival_R10」）；新增 bgm 鍵 festival，循環點照作曲家 festival_R10_循環點.json；其他 21 首不變"
 }

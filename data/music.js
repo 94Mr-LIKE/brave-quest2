@@ -744,3 +744,13 @@ window.MUSIC.bgm.maze = {
   origin: '預錄音檔：寫譜版第 7 輪乙 maze_R7b（G 自然小調、每分鐘 54 拍，前奏「呼喚＋回答」4 小節只播一次）。合成備援借用本檔 cave 的原創樂譜。',
   tracks: window.MUSIC.bgm.cave.tracks
 };
+
+// v0.6.10 祭典（老闆 2026-12-14「festival_R9_2  OK」，完整版聽完選「festival_R10」；寫譜版第 10 輪 festival_R10）：地圖寫 bgm: 'festival' 時播放（systems/mapinfo.js MAP_BGM）。
+// 這首沒有自己的樂譜：音檔載入失敗時的合成備援借用北投溫泉街 village 的樂譜（fallbackOf）——village 是宮調五聲音階，和祭典曲的 C 宮五聲最接近，所以 tempo、meter 跟 village 一樣。
+window.MUSIC.bgm.festival = {
+  name: '祭典：圍成大圓圈一起唱', key: window.MUSIC.bgm.village.key, tempo: window.MUSIC.bgm.village.tempo, meter: window.MUSIC.bgm.village.meter, loop: true, fallbackOf: 'village',
+  audio: { file: 'assets/music/festival.m4a', seconds: 84.32, loopStart: 4.96, loopEnd: 84.32, gainDb: 0, lufs: -16.0 },
+  mood: '大家手牽手圍成圓圈，踏步、拍手、一起唱，莊重又熱鬧',
+  origin: '預錄音檔：寫譜版第 10 輪 festival_R10（C 宮五聲、每分鐘約 97 拍，前奏 2 小節踏步與低哼只播一次）。合成備援借用本檔 village 的原創樂譜。',
+  tracks: window.MUSIC.bgm.village.tracks
+};

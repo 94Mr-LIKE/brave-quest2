@@ -37,16 +37,20 @@ window.ART = {
    "bg": "bg_TD2.webp"
   },
   "TI1": {
-   "bg": "bg_TI1.webp"
+   "bg": "bg_TI1.webp",
+   "fg": "fg_TI1.webp"
   },
   "TI2": {
-   "bg": "bg_TI2.webp"
+   "bg": "bg_TI2.webp",
+   "fg": "fg_TI2.webp"
   },
   "TI3": {
-   "bg": "bg_TI3.webp"
+   "bg": "bg_TI3.webp",
+   "fg": "fg_TI3.webp"
   },
   "TI4": {
-   "bg": "bg_TI4.webp"
+   "bg": "bg_TI4.webp",
+   "fg": "fg_TI4.webp"
   }
  },
  "battle": {
