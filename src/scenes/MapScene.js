@@ -23,6 +23,7 @@
   var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   var ROWS8 = J.DirRows.ROWS8;   // 走路動畫：8 個方向都建（缺列的走路圖由 DirRows.rowFor 退到最接近的方向）
   var STEP_MS = C.STEP_MS;
+  var CHAR_SHADOW_ALPHA = 0.4;   // v0.6.7 腳下影子透明度（主角、NPC、夥伴、阿咕、怪物）：照一代 v4.2.2 SHADOW_ALPHA（一代實測 0.25～0.3 在石板、草地上看不出來）
   var RESPAWN_MS = C.MONSTER_RESPAWN_MS;
   var FG_CELL_DEPTH = 40000;   // 上層格（'U'：從背景切出來、畫在角色上方的那一格）
   var LABEL_DEPTH = 45000;     // v0.9.6 站名小牌：一定在上層格之上（不然會被背景蓋掉一部分字）；在前景大圖（50000）、剪影（60000）之下
@@ -1019,7 +1020,7 @@
     /** 跟隨夥伴（阿哲）：排在阿咕後面一列，不參戰 */
     buildFollowers() {
       var self = this, g = G();
-      (this.followers || []).forEach(function (f) { if (f.img) f.img.destroy(); });
+      (this.followers || []).forEach(function (f) { if (f.img) f.img.destroy(); if (f.shadow) f.shadow.destroy(); });
       this.followers = [];
       this.trail = [];
       J.Puzzle.followers(g.state, g.data.quests).slice(0, 2).forEach(function (fid, i) {
@@ -1027,8 +1028,10 @@
         if (!ni) return;
         var key = ni.npc.sprite || 'npc_unknown', tk = J.Assets.texKey(key);
         if (!self.textures.exists(tk)) return;
-        var img = self.add.image(self.pet.x, self.pet.y, tk, self.idleFrame(key, 'down')).setOrigin(0.5, 1);
-        self.followers.push({ id: fid, img: img, key: key, lag: 14 * (i + 1) });
+        // v0.6.7（老闆 2026-12-12「NPC 要有走路的動作」）：以前是單張 image 滑過去；改成 sprite，移動時播走路圖、停下來站姿＋呼吸（updateMotionFx）
+        self.ensureWalkAnims(tk, key);
+        var img = self.add.sprite(self.pet.x, self.pet.y, tk, self.npcIdleFrame(key, 'down')).setOrigin(0.5, 1);
+        self.followers.push({ id: fid, img: img, key: key, lag: 14 * (i + 1), facing: 'down', still: 0, sy0: img.scaleY || 1, bp: 2600, bph: 700 * i });
       });
     }
     refreshFollowers() { if (this.pet) this.buildFollowers(); }
@@ -1045,8 +1048,11 @@
       if (!last || Math.abs(last.x - pet.x) + Math.abs(last.y - pet.y) > 2) { tr.push({ x: pet.x, y: pet.y }); if (tr.length > 60) tr.shift(); }
       this.followers.forEach(function (f) {
         var p = tr[Math.max(0, tr.length - 1 - f.lag)] || { x: pet.x, y: pet.y };
-        f.img.x += (p.x - f.img.x) * 0.25; f.img.y += (p.y - f.img.y) * 0.25;
+        var dx = (p.x - f.img.x) * 0.25, dy = (p.y - f.img.y) * 0.25;
+        f.img.x += dx; f.img.y += dy;
         f.img.setDepth(f.img.y - 0.2);
+        f.moved = Math.abs(dx) + Math.abs(dy);   // v0.6.7：這一格移動了幾像素（updateMotionFx 用來決定播走路圖或站姿）
+        if (f.moved > 0.35) { f.dx = dx; f.dy = dy; }
       });
     }
 
@@ -1067,13 +1073,14 @@
     /** 第三批（GDD 7.3 C15）：NPC 被說話時轉向主角（8 方向；走路圖每列中間那格是站姿） */
     faceNpc(npcData) {
       var n = (this.npcs || []).filter(function (o) { return o.data === npcData; })[0];
+      if (n && !npcData.virtual) n.talkStill = true;   // 說話時立正不動（老闆 2026-12-14）；沒有轉向圖格的 NPC 也停
       if (!n || !this.p || npcData.virtual) return null;
       var dir = J.Move8.npcTalkFacing(npcData, this.p);
       var key = npcData.sprite || 'npc_unknown', tk = J.Assets.texKey(key);
-      if (!dir || !this.textures.exists(tk) || !this.textures.get(tk).has(this.idleFrame(key, dir))) return null;
+      if (!dir || !this.textures.exists(tk) || !this.textures.get(tk).has(this.npcIdleFrame(key, dir))) return null;
       // 同一輪互動重複轉向也保留第一次的站姿圖格（缺方向圖格時用）。
       if (!n.talkRest) n.talkRest = { facing: J.Move8.npcRestFacing(npcData, true), frame: n.img.frame.name };
-      n.img.setFrame(this.idleFrame(key, dir));
+      n.img.setFrame(this.npcIdleFrame(key, dir));
       n.facing = dir;
       return dir;
     }
@@ -1082,9 +1089,10 @@
     restoreNpcFacing() {
       var self = this;
       (this.npcs || []).forEach(function (n) {
+        if (n.talkStill) delete n.talkStill;
         if (!n.talkRest) return;
         var rest = n.talkRest, key = n.data.sprite || 'npc_unknown';
-        var tk = J.Assets.texKey(key), frame = self.idleFrame(key, rest.facing);
+        var tk = J.Assets.texKey(key), frame = self.npcIdleFrame(key, rest.facing);
         n.img.setFrame(self.textures.exists(tk) && self.textures.get(tk).has(frame) ? frame : rest.frame);
         n.facing = rest.facing;
         delete n.talkRest;
@@ -1422,7 +1430,7 @@
       // 以前只要身體框碰到「有前景的格子」就亮，前景殘塊或格子另一角的樹冠也會讓站在空地的主角一直是剪影
       var hit = this.hasFg && (this.fgMask ? J.MapInfo.ghostHit(this.fgMask, body, T) : J.MapInfo.rectHitsCells(body, this.fgSet, T));
       this.ghost.setVisible(!!hit);
-      if (hit) { this.ghost.setPosition(pl.x, pl.y); if (this.ghost.texture.key !== pl.texture.key) this.ghost.setTexture(pl.texture.key); this.ghost.setFrame(pl.frame.name); }
+      if (hit) { this.ghost.setPosition(pl.x, pl.y); if (this.ghost.texture.key !== pl.texture.key) this.ghost.setTexture(pl.texture.key); this.ghost.setFrame(pl.frame.name); if (this.ghost.scaleY !== pl.scaleY) this.ghost.setScale(pl.scaleX, pl.scaleY); }
     }
 
     sparkle(x, y, tint) {
@@ -1450,6 +1458,14 @@
     // ---------------------------------------------------------------- 角色
     /** 某個方向站著不動的影格（每列中間那格） */
     idleFrame(spriteKey, dir) { return J.Assets.dirRow(spriteKey, dir) * 3 + 1; }
+    /**
+     * v0.6.7：NPC（assets/npcs）站著的影格。NPC 走路圖每列是「站、跨步、站」，中間那格是跨步（老闆 2026-12-12 截到的阿伯就是停在跨步格）；
+     * 主角圖才是中間那格站姿。idleFrame 回傳數字時換成同一列的第 NPC_STAND_COL 格（見 systems/mapsheet.js）。
+     */
+    npcIdleFrame(spriteKey, dir) {
+      var f = this.idleFrame(spriteKey, dir);
+      return typeof f === 'number' && J.MapSheet && J.MapSheet.NPC_STAND_COL !== undefined ? f - 1 + J.MapSheet.NPC_STAND_COL : f;
+    }
 
     /** 阿咕跟隨（三年級版的番薯仔跟隨）。邏輯在 JQ.PetFollow（可單元測試），這裡只負責套到精靈上。 */
     updatePet(delta) {
@@ -1468,7 +1484,11 @@
       this.petShift += (want - this.petShift) * k;
       if (Math.abs(this.petShift - want) < 0.5) this.petShift = want;
       var ox = 0.5 - this.petShift / (pet.displayWidth || T);
-      if (Math.abs(pet.originX - ox) > 0.001) pet.setOrigin(ox, 1);
+      // v0.6.7：阿咕是貓頭鷹（會飛）＝照一代對沒腳／會飛的做法，上下飄 1～7 像素（只改 origin，pet.y 一直是地面），影子留在地上（updateMotionFx）
+      var MS = J.MapSheet, lift = MS && MS.floatLift ? MS.floatLift(this.time ? this.time.now : 0, 1400, 0, !!this.rmNow, false) : 0;
+      this.petLift = lift;
+      var oy = 1 + lift / Math.max(1, pet.displayHeight || T);
+      if (Math.abs(pet.originX - ox) > 0.001 || pet.originY !== oy) pet.setOrigin(ox, oy);
       if (r.moving) {
         var pk = pet.texture.key + '-' + r.dir;
         if (!pet.anims.isPlaying || pet.anims.currentAnim.key !== pk) pet.anims.play(pk);
@@ -1531,16 +1551,20 @@
       this.syncDepths();
     }
 
-    /** 放一個 NPC 到地圖上（圖、上下飄、頭上的「！」）；create 與換站位（refreshPlacements）共用 */
+    /**
+     * 放一個 NPC 到地圖上（圖、頭上的「！」）；create 與換站位（refreshPlacements）共用。
+     * v0.6.7（老闆 2026-12-12「NPC 要有走路的動作，不是浮空！這個在BQ1就講過了」）：拿掉整個人上下飄 2 像素的補間（腳會離地），
+     * 改成照一代 v4.2.2 的腳底固定呼吸（只改 scaleY）＋腳下影子，都在 updateMotionFx；站姿用 npcIdleFrame（每列第 0 格）。
+     */
     spawnNpc(n) {
       var self = this;
       var tk = J.Assets.texKey(n.sprite || 'npc_unknown');
-      var f0 = self.idleFrame(n.sprite || 'npc_unknown', n.facing || 'down');   // 8 方向圖：預設朝下站姿（每列中間那格）
-      var img = self.add.image(n.x * T + T / 2, n.y * T + T, tk, self.textures.get(tk).has(f0) ? f0 : (self.textures.get(tk).has(1) ? 1 : undefined)).setOrigin(0.5, 1).setDepth((n.y + 1) * T);
-      var t1 = self.tweens.add({ targets: img, y: img.y - 2, duration: 700 + (n.x * 37) % 400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      var f0 = self.npcIdleFrame(n.sprite || 'npc_unknown', n.facing || 'down');   // 8 方向圖：預設朝下站姿（NPC 圖每列第 0 格）
+      var img = self.add.image(n.x * T + T / 2, n.y * T + T, tk, self.textures.get(tk).has(f0) ? f0 : (self.textures.get(tk).has(0) ? 0 : undefined)).setOrigin(0.5, 1).setDepth((n.y + 1) * T);
       var mark = self.add.image(img.x, img.y - img.displayHeight - 4, 'ui:bang').setOrigin(0.5, 1).setScale(2).setDepth(9000).setVisible(false);
       var t2 = self.tweens.add({ targets: mark, y: mark.y - 4, duration: 500, yoyo: true, repeat: -1 });
-      self.npcs.push({ data: n, img: img, mark: mark, tw: [t1, t2] });
+      var MS = J.MapSheet, bp = MS && MS.npcPeriod ? MS.npcPeriod(n.x, n.y) : 0;
+      self.npcs.push({ data: n, img: img, mark: mark, tw: [t2], sy0: img.scaleY || 1, bp: bp, bph: bp ? MS.npcPhase(n.x, n.y, bp) : 0 });
     }
 
     /** 整合：對話播完後 show 條件不成立的 NPC 從地圖上拿掉（不重開場景） */
@@ -1556,6 +1580,7 @@
         (n.tw || []).forEach(function (t) { if (t && t.stop) t.stop(); });
         if (n.img) n.img.destroy();
         if (n.mark) n.mark.destroy();
+        if (n.shadow) n.shadow.destroy();
         return false;
       });
       if (J.Cond && J.Cond.anyPlacements(g.data.maps)) this.refreshPlacements();
@@ -1577,6 +1602,7 @@
         (n.tw || []).forEach(function (t) { if (t && t.stop) t.stop(); });
         if (n.img) n.img.destroy();
         if (n.mark) n.mark.destroy();
+        if (n.shadow) n.shadow.destroy();
         return false;
       });
       var added = want.filter(function (d) { return have.indexOf(key(d)) < 0; });
@@ -1697,7 +1723,8 @@
       mob.sheet = sh; mob.sheetKey = k; mob.face = 'down';
       mob.sprite = this.add.sprite(0, 0, k, MS.frameOf(sh, 'down', 0)).setOrigin(0.5, 1);
       mob.sprite.setScale(MS.displayH(e, mob.boss, C) / sh.frameH);
-      mob.noBob = true;   // 走路圖本身會動，不再上下晃
+      mob.noBob = true;   // 走路圖本身會動，不再用補間晃；v0.6.7 站著的呼吸、沒腳的飄動改在 updateMotionFx（只改 scaleY／origin）
+      mob.baseScale = mob.sprite.scaleX;
       return true;
     }
 
@@ -1714,8 +1741,22 @@
     /** 整合2：引擎統一畫影子（美術圖不含影子）：腳底一個半透明橢圓，跟著怪物移動、顯示與隱藏 */
     monsterShadow(mob) {
       if (!mob.sprite || mob.shadow) return;
-      var sp = J.MapSheet ? J.MapSheet.shadowOf(mob.sprite.displayWidth) : { w: 30, h: 9, alpha: 0.28, color: 0 };
-      mob.shadow = this.add.ellipse(0, 0, sp.w, sp.h, sp.color, sp.alpha);
+      mob.shadow = this.shadowImage(mob, mob.sprite.displayWidth);
+    }
+    /**
+     * v0.6.7：腳下影子改用一張共用的橢圓貼圖（fx:charshadow，64×16，第一次用時畫好），大小用 scale 套 MapSheet.shadowOf（寬＝顯示寬 60%、高＝寬 30%）。
+     * 以前是 add.ellipse（形狀物件）：和角色圖交錯排深度時每個影子都會讓 WebGL 換管線、多一次繪製，手機上 NPC 一多就掉幀（4 倍 CPU 降速實測約少 10 幀）。
+     * 以前填色 0.28 再乘物件透明度 0.28＝實際約 0.08 幾乎看不到；貼圖不透明、透明度只用物件的 CHAR_SHADOW_ALPHA。
+     */
+    shadowImage(hold, dispW) {
+      if (!this.textures.exists('fx:charshadow')) {
+        var g = this.make.graphics({ x: 0, y: 0, add: false });
+        g.fillStyle(0x000000, 1); g.fillEllipse(32, 8, 64, 16);
+        g.generateTexture('fx:charshadow', 64, 16); g.destroy();
+      }
+      var sp = J.MapSheet ? J.MapSheet.shadowOf(dispW) : { w: 30, h: 9 };
+      hold.shBX = sp.w / 64; hold.shBY = sp.h / 16; hold.shK = 1;
+      return this.add.image(0, 0, 'fx:charshadow').setScale(hold.shBX, hold.shBY).setAlpha(CHAR_SHADOW_ALPHA);
     }
 
     /** 每格更新：影子跟著怪物（位置、可見、透明度），深度放在怪物下面 */
@@ -1727,7 +1768,9 @@
         if (sh.visible !== vis) sh.setVisible(vis);
         if (!vis) return;
         if (sh.x !== sp.x || sh.y !== sp.y - 2) sh.setPosition(sp.x, sp.y - 2);
-        sh.setAlpha(0.28 * Math.min(1, sp.alpha));
+        sh.setAlpha(CHAR_SHADOW_ALPHA * Math.min(1, sp.alpha));
+        var k = m.shadowK || 1;   // v0.6.7：沒腳的飄高時影子略縮小（影子一直留在地上）
+        if (m.shK !== k) { m.shK = k; sh.setScale(m.shBX * k, m.shBY * k); }
         if (sh.depth !== sp.depth - 0.5) sh.setDepth(sp.depth - 0.5);
       });
     }
@@ -2206,6 +2249,7 @@
       this.wanderMonsters(time);
       if (!g.busy) this.wanderAnimals(time);
       this.syncDepths();
+      this.updateMotionFx(time);   // v0.6.7：呼吸、走路圖、飄動與影子
       // 5-3 D-05：戰後冷卻在第一個沒有被視窗擋住的畫格才開始算（time 是遊戲時間，不受場景睡著影響）
       if (this.cooldownPending) { var cdw = J.BattleFlow.wakeCooldown(this.cooldownPending, blocked, time, this.encounterCooldown); this.encounterCooldown = cdw.cooldown; this.cooldownPending = cdw.pending; }
       if (!blocked && time > this.encounterCooldown) this.checkEncounter();
@@ -2215,6 +2259,120 @@
         if (near) J.HUD.prompt(this.promptText(near.t), function () { self.face(near.x, near.y); self.interact(near.t); });
         else J.HUD.prompt(null);
       } else if (p.moving || J.UI.isOpen()) J.HUD.prompt(null);
+    }
+
+    /**
+     * v0.6.7（老闆 2026-12-12「NPC 要有走路的動作，不是浮空！這個在BQ1就講過了」）：照一代 v4.2.2 updateSpriteFx。
+     * - NPC 站著（預設＝版本 B，老闆 2026-12-13 選定）：有走路圖的原地踏步（走路格慢速播 0、1、2、1）＋腳下影子；
+     *   沒有走路圖的、或除錯開關 G.debug.npcStep＝false（版本 A）：腳底固定的呼吸（只改 scaleY）＋影子。
+     * - 跟隨的夥伴（阿哲）：移動時播走路圖，停下來站姿＋呼吸＋影子。主角：走路圖照舊，站著呼吸＋影子。
+     * - 阿咕：上下飄（updatePet），影子留在地上。怪物（走路圖）：有腳的站著呼吸、走路播走路圖；沒腳的（蒸氣團、吊環、礦車）走或站都飄。
+     * 不改 sprite.x／y（遇怪判定、深度、擋路、存檔都不受影響）；鏡頭外（隱藏）的不算；減少動態效果時呼吸、飄動、原地踏步都停。
+     */
+    updateMotionFx(now) {
+      var MS = J.MapSheet;
+      if (!MS || !MS.breath || !this.add || !this.npcs) return;
+      if (!(now < this.rmAt)) {
+        this.rmAt = now + 500;
+        var BF = J.BattleFlow, st = G().state;
+        this.rmNow = !!(BF && BF.reduceMotion && BF.reduceMotion(st && st.settings, BF.systemReducedMotion()));
+      }
+      // 版本 B（原地踏步）是預設（MS.NPC_IDLE_STEP，老闆 2026-12-13 選 B）；除錯開關 G.debug.npcStep＝false 切回版本 A
+      var rm = this.rmNow, dbg = G().debug, stepB = dbg && typeof dbg.npcStep === 'boolean' ? dbg.npcStep : MS.NPC_IDLE_STEP === true, i;
+      for (i = 0; i < this.npcs.length; i++) this.npcFx(this.npcs[i], now, rm, stepB);
+      for (i = 0; i < (this.followers || []).length; i++) this.followerFx(this.followers[i], now, rm);
+      var pl = this.player, p = this.p;
+      if (pl && pl.scene && p) {
+        if (!this.heroFx) this.heroFx = { sy0: pl.scaleY || 1 };
+        var hs = this.heroFx.sy0;
+        if (!p.moving && !pl.anims.isPlaying && pl.visible) hs = this.heroFx.sy0 * (1 + MS.breath(now, 2600, MS.NPC_AMP, 0, pl.height * this.heroFx.sy0, rm));
+        if (pl.scaleY !== hs) pl.setScale(pl.scaleX, hs);
+        this.charShadow(this.heroFx, pl, 1, 0);
+      }
+      var pet = this.pet;
+      if (pet && pet.scene) {
+        if (!this.petFx) this.petFx = {};
+        this.charShadow(this.petFx, pet, MS.shadowScale(this.petLift || 0, MS.FLOAT_TOP), (0.5 - pet.originX) * pet.displayWidth);
+      }
+      for (i = 0; i < (this.monsters || []).length; i++) this.mobFx(this.monsters[i], now, rm);
+    }
+    /** NPC：原地踏步（版本 B，預設）或站姿＋呼吸（版本 A，除錯開關 npcStep＝false／沒有走路圖）；影子 */
+    npcFx(n, now, rm, stepB) {
+      var MS = J.MapSheet, img = n.img;
+      if (!img || !img.scene || !img.setScale) { if (n.shadow && (!img || !img.scene)) { n.shadow.destroy(); n.shadow = null; } return; }
+      var sy = n.sy0 || 1, key = n.data.sprite || 'npc_unknown';   // 鏡頭外（隱藏）回到原本大小
+      if (img.visible) {
+        // 沒有走路圖（沒有 sprite、或圖裡沒有這一格）的 NPC 不踏步，照版本 A 呼吸
+        var still = n.talkRest || n.talkStill;   // 正在跟主角說話：不踏步、不呼吸（立正）
+        var f = stepB && !still && n.data.sprite ? this.npcIdleFrame(key, n.facing || n.data.facing || 'down') - MS.NPC_STAND_COL + MS.idleStepCol(now, n.bph, rm) : -1;
+        if (f >= 0 && img.texture.has(f)) {
+          if (img.frame.name !== f) img.setFrame(f);
+          n.stepB = true;
+        } else {
+          if (n.stepB) { var f0 = this.npcIdleFrame(key, n.facing || n.data.facing || 'down'); if (img.texture.has(f0)) img.setFrame(f0); n.stepB = false; }
+          if (!still) sy = (n.sy0 || 1) * (1 + MS.breath(now, n.bp, MS.NPC_AMP, n.bph, img.height * (n.sy0 || 1), rm));
+        }
+      }
+      if (img.scaleY !== sy) img.setScale(img.scaleX, sy);
+      this.charShadow(n, img, 1, 0);
+    }
+    /** 跟隨的夥伴：這一格有移動＝播該方向走路圖；連續 6 格沒動＝站姿（不會一停一走地閃）＋呼吸；影子 */
+    followerFx(f, now, rm) {
+      var MS = J.MapSheet, img = f.img;
+      if (!img || !img.scene) return;
+      var sy = f.sy0 || 1;
+      if (f.moved > 0.35) {
+        f.still = 0;
+        var ax = Math.abs(f.dx || 0), ay = Math.abs(f.dy || 0);
+        var dir = J.Move8.dirOf(ax > ay * 0.5 ? Math.sign(f.dx) : 0, ay > ax * 0.5 ? Math.sign(f.dy) : 0) || f.facing;
+        f.facing = dir;
+        var ak = img.texture.key + '-' + dir;
+        if (this.anims.exists(ak) && (!img.anims.isPlaying || img.anims.currentAnim.key !== ak)) img.anims.play(ak);
+      } else if (++f.still > 6) {
+        if (img.anims.isPlaying) { img.anims.stop(); img.setFrame(this.npcIdleFrame(f.key, f.facing)); }
+        if (img.visible) sy = (f.sy0 || 1) * (1 + MS.breath(now, f.bp, MS.NPC_AMP, f.bph, img.height * (f.sy0 || 1), rm));
+      }
+      if (img.scaleY !== sy) img.setScale(img.scaleX, sy);
+      this.charShadow(f, img, 1, 0);
+    }
+    /** 怪物（走路圖）：有腳的站著呼吸（走路時播走路圖）；沒腳的走或站都飄，影子留在地上、飄高時略縮小（syncMonsterShadows 用 shadowK） */
+    mobFx(mob, now, rm) {
+      var MS = J.MapSheet, s = mob.sprite;
+      if (!s || !s.scene || !mob.sheet || !mob.baseScale) return;
+      if (!mob.motion) {
+        var ix = mob.idx || 0;
+        mob.motion = MS.motionOf(mob.mon.sprite); mob.gnd = MS.grounded(mob.mon.sprite);
+        mob.bP = MS.mobPeriod(ix); mob.bPh = MS.mobPhase(ix, mob.bP); mob.fP = MS.floatPeriod(ix); mob.fPh = MS.floatPhase(ix, mob.fP);
+      }
+      var lift = mob.lift || 0, br = 0;
+      if (s.visible) {
+        if (mob.motion === 'float') lift = MS.floatLift(now, mob.fP, mob.fPh, rm, mob.gnd);
+        else if (mob.active && !mob.moving && !s.anims.isPlaying) br = MS.breath(now, mob.bP, MS.MOB_AMP, mob.bPh, s.height * mob.baseScale, rm);
+      }
+      var sy = mob.baseScale * (1 + br);
+      if (s.scaleY !== sy || s.scaleX !== mob.baseScale || mob.lift !== lift) {
+        mob.lift = lift;
+        s.setScale(mob.baseScale, sy).setOrigin(0.5, 1 + lift / Math.max(1, s.displayHeight));   // 腳底（sprite.y）不變，只把圖往上畫
+      }
+      mob.shadowK = mob.motion === 'float' ? MS.shadowScale(lift, mob.gnd ? MS.GROUND_TOP : MS.FLOAT_TOP) : 1;
+    }
+    /** 腳下影子（和怪物同一種畫法：shadowImage，寬＝顯示寬 60%）：跟著角色的位置、顯示、透明度、銷毀；ox＝圖往旁邊畫的位移（阿咕在主角肩後） */
+    charShadow(hold, spr, k, ox) {
+      var sh = hold.shadow;
+      if (sh && !sh.scene) sh = hold.shadow = null;
+      if (!spr || !spr.scene) { if (sh) { sh.destroy(); hold.shadow = null; } return; }
+      var on = spr.visible && spr.alpha > 0.05;
+      if (!sh) {
+        if (!on) return;
+        sh = hold.shadow = this.shadowImage(hold, spr.displayWidth);
+      }
+      if (sh.visible !== on) sh.setVisible(on);
+      if (!on) return;
+      var x = spr.x + (ox || 0), y = spr.y - 2, a = CHAR_SHADOW_ALPHA * Math.min(1, spr.alpha);
+      if (sh.x !== x || sh.y !== y) sh.setPosition(x, y);
+      if (sh.alpha !== a) sh.setAlpha(a);
+      if (hold.shK !== k) { hold.shK = k; sh.setScale(hold.shBX * k, hold.shBY * k); }
+      if (sh.depth !== spr.depth - 0.5) sh.setDepth(spr.depth - 0.5);
     }
 
     syncDepths() {

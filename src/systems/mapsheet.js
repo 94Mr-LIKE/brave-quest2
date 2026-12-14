@@ -58,7 +58,76 @@
     return { w: w, h: Math.max(4, Math.round(w * 0.3)), alpha: 0.28, color: 0x000000 };
   }
 
-  var MapSheet = { ROWS4: ROWS4, sheetOf: sheetOf, dirOf: dirOf, rowOf: rowOf, frameOf: frameOf, framesOf: framesOf, displayH: displayH, shadowOf: shadowOf };
+  // ------------------------------------------------------------------ v0.6.7 角色動作（老闆 2026-12-12「NPC 要有走路的動作，不是浮空！這個在BQ1就講過了」）
+  // 照一代 v4.2.2 game/docs/src/systems/sprite_anim.js（老闆 2026-11-13「NPC 不動 就做"呼吸樣"的上下微震動，有移動的就要有踏步的動作」
+  // 「野怪有腳的都要有踏步的動作，沒有腳的要有上下飄動」）：純數學，回傳數字、不配置物件（每幀呼叫）。
+  // MapScene 只改 scaleY、origin（圖往上畫）與影子，不改 sprite.x／y（遇怪判定、深度、擋路、存檔都不受影響）。
+  var NPC_AMP = 0.035;      // NPC 呼吸：垂直多長 3.5%（一代參數）
+  var MOB_AMP = 0.08;       // 野怪站著的呼吸：×1.08（一代參數）
+  var FLOAT_AMP = 3;        // 沒腳的上下飄動 ±3 像素（一代參數）
+  var FLOAT_MIN = 1;        // 飄到最低點仍離地 1 像素；減少動態時停在這個高度
+  var FLOAT_TOP = FLOAT_MIN + 2 * FLOAT_AMP;   // 最高 7 像素
+  var GROUND_TOP = 2;       // 貼地的（礦車這類）只在 0～2 像素之間
+  var SHADOW_SHRINK = 0.2;  // 飄到最高點時影子縮成 80%
+  /**
+   * NPC 走路圖（assets/npcs，3 欄 8 列）每列的格序是「站、跨步、站」：第 0 格雙腳著地（v0.6.7 逐張看圖確認 34 張使用中的 NPC＋阿哲＋阿咕），
+   * 中間那格是跨步。主角圖（assets/chars）相反：中間那格才是站姿（左跨、站、右跨），所以主角照舊用 MapScene.idleFrame。
+   */
+  var NPC_STAND_COL = 0;
+  /** 沒腳的怪（地圖圖像 key）：蒸氣團、吊環＝上下飄；礦車＝貼地微浮（一代 GROUNDED 的做法） */
+  var FLOAT_SPRITES = { mon_steam: 1, mon_strap: 1, mon_e_minecart: 1 };
+  var GROUNDED_SPRITES = { mon_e_minecart: 1 };
+
+  function cycle(t, period, phase) { return (((t + (phase || 0)) % period) + period) % period / period; }
+  // 像素圖最近鄰縮放：高度只取整數像素，避免每幀換一列造成整列閃爍
+  function quant(v, h) { return Math.round(v * h) / h; }
+
+  /** NPC 站姿影格：方向列 row（0 起算）×3＋第 0 格 */
+  function npcStandFrame(row) { return row * 3 + NPC_STAND_COL; }
+  /** 怪物動作分類：'float'（沒腳，走或站都上下飄）或 'step'（有腳，走路播走路圖、站著呼吸） */
+  function motionOf(spriteKey) { return FLOAT_SPRITES[spriteKey] === 1 ? 'float' : 'step'; }
+  function grounded(spriteKey) { return GROUNDED_SPRITES[spriteKey] === 1; }
+
+  /** 呼吸多長的比例（0～amp，腳底固定往上長）；最高至少 1 像素；減少動態＝0 */
+  function breath(t, period, amp, phase, h, reduced) {
+    if (reduced || !(period > 0) || !(h > 0)) return 0;
+    var peak = Math.max(1, Math.round(amp * h));
+    return quant(peak / h * (1 - Math.cos(2 * Math.PI * cycle(t, period, phase))) / 2, h);
+  }
+  /** NPC 呼吸週期 2.2～3.0 秒、相位依座標錯開（同一張圖的 NPC 不會一起動） */
+  function npcPeriod(x, y) { return 2200 + ((x * 37 + y * 53) % 9) * 100; }
+  function npcPhase(x, y, period) { return (x * 419 + y * 283) % period; }
+  /** 野怪呼吸：一輪 2×(420＋idx×53 mod 300) 毫秒 */
+  function mobPeriod(idx) { return 2 * (420 + (idx * 53) % 300); }
+  function mobPhase(idx, period) { return (idx * 197) % period; }
+  /** 飄動高度（整數像素）：一般 1～7、貼地 0～2；減少動態停在最低點 */
+  function floatLift(t, period, phase, reduced, gnd) {
+    var lo = gnd ? 0 : FLOAT_MIN, amp = gnd ? GROUND_TOP / 2 : FLOAT_AMP;
+    if (reduced || !(period > 0)) return lo;
+    return lo + amp + Math.round(amp * Math.sin(2 * Math.PI * cycle(t, period, phase)));
+  }
+  function floatPeriod(idx) { return 1200 + ((idx * 7) % 5) * 100; }
+  function floatPhase(idx, period) { return (idx * 331) % period; }
+  /** 影子縮放：離地 lift 像素時縮小，到 top（最高）縮成 80% */
+  function shadowScale(lift, top) { return lift > 0 && top > 0 ? Math.round((1 - SHADOW_SHRINK * Math.min(1, lift / top)) * 100) / 100 : 1; }
+  /**
+   * 版本 B（老闆 2026-12-13「NPC 選B」→ 正式預設）：有走路圖的 NPC 站著時原地踏步，走路格慢速播放（每格 400 毫秒，格序 站、跨、站、跨）。
+   * 回傳這一刻的欄（0～2）；減少動態＝站姿欄。
+   * NPC_IDLE_STEP＝預設要不要踏步；除錯時主控台打 JQ.Game.debug.npcStep = false 切回版本 A（站姿＋呼吸），true 或刪掉這個值＝照預設。
+   */
+  var NPC_IDLE_STEP = true;
+  var IDLE_STEP_MS = 400, IDLE_STEP_SEQ = [0, 1, 2, 1];
+  function idleStepCol(t, phase, reduced) {
+    if (reduced) return NPC_STAND_COL;
+    var p = IDLE_STEP_MS * IDLE_STEP_SEQ.length, k = ((((t + (phase || 0)) % p) + p) % p);
+    return IDLE_STEP_SEQ[Math.floor(k / IDLE_STEP_MS)];
+  }
+
+  var MapSheet = { ROWS4: ROWS4, sheetOf: sheetOf, dirOf: dirOf, rowOf: rowOf, frameOf: frameOf, framesOf: framesOf, displayH: displayH, shadowOf: shadowOf,
+    NPC_AMP: NPC_AMP, MOB_AMP: MOB_AMP, FLOAT_AMP: FLOAT_AMP, FLOAT_MIN: FLOAT_MIN, FLOAT_TOP: FLOAT_TOP, GROUND_TOP: GROUND_TOP, NPC_STAND_COL: NPC_STAND_COL,
+    FLOAT_SPRITES: FLOAT_SPRITES, GROUNDED_SPRITES: GROUNDED_SPRITES, IDLE_STEP_MS: IDLE_STEP_MS, NPC_IDLE_STEP: NPC_IDLE_STEP,
+    npcStandFrame: npcStandFrame, motionOf: motionOf, grounded: grounded, breath: breath, npcPeriod: npcPeriod, npcPhase: npcPhase,
+    mobPeriod: mobPeriod, mobPhase: mobPhase, floatLift: floatLift, floatPeriod: floatPeriod, floatPhase: floatPhase, shadowScale: shadowScale, idleStepCol: idleStepCol };
   if (typeof window !== 'undefined' && window) { window.JQ = window.JQ || {}; window.JQ.MapSheet = MapSheet; }
   if (typeof module !== 'undefined') module.exports = MapSheet;
 })();
