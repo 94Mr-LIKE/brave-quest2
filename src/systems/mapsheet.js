@@ -71,7 +71,7 @@
   var SHADOW_SHRINK = 0.2;  // 飄到最高點時影子縮成 80%
   /**
    * NPC 走路圖（assets/npcs，3 欄 8 列）每列的格序是「站、跨步、站」：第 0 格雙腳著地（v0.6.7 逐張看圖確認 34 張使用中的 NPC＋阿哲＋阿咕），
-   * 中間那格是跨步。主角圖（assets/chars）相反：中間那格才是站姿（左跨、站、右跨），所以主角照舊用 MapScene.idleFrame。
+   * 中間那格是跨步；v0.6.8 起第 2 格是另一隻腳的跨步（正面、背面；側面＝第 1 格）。主角圖（assets/chars）相反：中間那格才是站姿（左跨、站、右跨），所以主角照舊用 MapScene.idleFrame。
    */
   var NPC_STAND_COL = 0;
   /** 沒腳的怪（地圖圖像 key）：蒸氣團、吊環＝上下飄；礦車＝貼地微浮（一代 GROUNDED 的做法） */
@@ -116,18 +116,30 @@
    * NPC_IDLE_STEP＝預設要不要踏步；除錯時主控台打 JQ.Game.debug.npcStep = false 切回版本 A（站姿＋呼吸），true 或刪掉這個值＝照預設。
    */
   var NPC_IDLE_STEP = true;
-  var IDLE_STEP_MS = 400, IDLE_STEP_SEQ = [0, 1, 2, 1];
+  // v0.6.8（老闆 2026-12-14「走路樣子必須 左右腳，此圖只有左腳往前」）：NPC 走路圖第 2 格改成另一隻腳的跨步，
+  // 格序 站 0→跨步甲 1→站 0→跨步乙 2（以前 0→1→2→1 永遠同一隻腳）。
+  var NPC_STEP_SEQ = [0, 1, 0, 2];
+  var IDLE_STEP_MS = 400, IDLE_STEP_SEQ = NPC_STEP_SEQ;
   function idleStepCol(t, phase, reduced) {
     if (reduced) return NPC_STAND_COL;
     var p = IDLE_STEP_MS * IDLE_STEP_SEQ.length, k = ((((t + (phase || 0)) % p) + p) % p);
     return IDLE_STEP_SEQ[Math.floor(k / IDLE_STEP_MS)];
+  }
+  /**
+   * 走路動畫每列用哪幾欄（sprites.js 的一筆）：NPC 走路圖（assets/npcs、每格 64×80，例：跟隨的阿哲）＝0、1、0、2 兩隻腳輪流；
+   * 其他（主角 assets/chars 左跨、站、右跨；阿咕 48×48；沒登記的圖）照舊 0、1、2、1。
+   */
+  var CHAR_WALK_SEQ = [0, 1, 2, 1];
+  function walkCols(e) {
+    return e && /(^|\/)assets\/npcs\//.test(e.file || '') && e.frameW === 64 && e.frameH === 80 ? NPC_STEP_SEQ.slice() : CHAR_WALK_SEQ.slice();
   }
 
   var MapSheet = { ROWS4: ROWS4, sheetOf: sheetOf, dirOf: dirOf, rowOf: rowOf, frameOf: frameOf, framesOf: framesOf, displayH: displayH, shadowOf: shadowOf,
     NPC_AMP: NPC_AMP, MOB_AMP: MOB_AMP, FLOAT_AMP: FLOAT_AMP, FLOAT_MIN: FLOAT_MIN, FLOAT_TOP: FLOAT_TOP, GROUND_TOP: GROUND_TOP, NPC_STAND_COL: NPC_STAND_COL,
     FLOAT_SPRITES: FLOAT_SPRITES, GROUNDED_SPRITES: GROUNDED_SPRITES, IDLE_STEP_MS: IDLE_STEP_MS, NPC_IDLE_STEP: NPC_IDLE_STEP,
     npcStandFrame: npcStandFrame, motionOf: motionOf, grounded: grounded, breath: breath, npcPeriod: npcPeriod, npcPhase: npcPhase,
-    mobPeriod: mobPeriod, mobPhase: mobPhase, floatLift: floatLift, floatPeriod: floatPeriod, floatPhase: floatPhase, shadowScale: shadowScale, idleStepCol: idleStepCol };
+    mobPeriod: mobPeriod, mobPhase: mobPhase, floatLift: floatLift, floatPeriod: floatPeriod, floatPhase: floatPhase, shadowScale: shadowScale, idleStepCol: idleStepCol,
+    NPC_STEP_SEQ: NPC_STEP_SEQ, walkCols: walkCols };
   if (typeof window !== 'undefined' && window) { window.JQ = window.JQ || {}; window.JQ.MapSheet = MapSheet; }
   if (typeof module !== 'undefined') module.exports = MapSheet;
 })();

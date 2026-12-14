@@ -18,6 +18,8 @@
  * 欄位：name 名稱、key 調性、tempo 每分鐘拍數、meter 每小節拍數、loop 是否迴圈、mood 情緒、
  *       origin 原創說明、bgm（短曲專用：'pause' 暫停原 BGM、'duck' 壓低原 BGM）、
  *       audio（預錄管弦樂：檔案、長度、循環點、響度；由 music_lab2/sync_game_music.py 寫入）、
+ *       （v0.6.8：title、field、forest、town、battle 的 audio 換成老闆 2026-12-14 選定的寫譜版新曲、新增 maze 深山迷宮；
+ *        sync_game_music.py 不在版本庫，audio 欄位與 assets/music/manifest.json 手動同步；這 5 首的 tracks 樂譜沒改，只在音檔載入失敗時才播）
  *       tracks[{ instrument, role（melody 主旋律／harmony／pad／bass／drums）, gain（相對音量，預設 1）, notes }]
  * 音色 instrument：lead_square、lead_tri、lead_saw、brass、flute、bell、pluck、pad、bass、bass_pluck、arp、drums
  */
@@ -26,7 +28,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 標題
     title: {
       name: '標題：怪盜與家鄉的印章', key: '降 B 大調', tempo: 100, meter: 4, loop: true,
-      audio: { file: 'assets/music/title.m4a', seconds: 91.4, loopStart: 14.6, loopEnd: 91.4, gainDb: 0, lufs: -16.0 },
+      // v0.6.8：預錄音檔換成 標題 R7B（寫譜版第 7 輪甲，老闆 2026-12-14「標題B」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/title.m4a', seconds: 79.18, loopStart: 10.7, loopEnd: 79.18, gainDb: 0, lufs: -16.1 },
       mood: '冒險出發的雄壯銅管主題，中段換成怪盜「夜光鷗」躡手躡腳、調皮的動機',
       origin: 'A 段以「Si♭ 起音、跳上 Fa 再級進下行」的五度號角動機開頭；B 段（G 小調）是斷奏加半音鄰音的「怪盜動機」，像踮腳偷溜；最後一段把號角動機推到高音 Re 收在主和弦。全部原創。',
       tracks: [
@@ -126,7 +129,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 原野（之後的路線：出發、港口）
     field: {
       name: '原野：出發去跳島', key: 'A 大調', tempo: 120, meter: 4, loop: true,
-      audio: { file: 'assets/music/field.m4a', seconds: 89.0, loopStart: 9.0, loopEnd: 89.0, gainDb: 0, lufs: -16.0 },
+      // v0.6.8：預錄音檔換成 原野 R7戊（寫譜版第 7 輪甲，老闆 2026-12-14「原野戊」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/field.m4a', seconds: 54.08, loopStart: 4.16, loopEnd: 54.08, gainDb: 0, lufs: -16.0 },
       mood: '明亮、出發、想快點看到下一個地方',
       origin: '附點節奏的「Mi 跳上 La、再上到 Do#」開朗動機，第 9 小節用升 Sol（利地亞色彩）讓天空更亮，第 15 小節經 B7 走到屬和弦，像船要出港。全部原創。',
       tracks: [
@@ -173,7 +177,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 地熱谷步道（maps.js 的 bgm: "forest"）
     forest: {
       name: '地熱谷：硫磺霧的祕密', key: 'G 小調（多利安色彩）', tempo: 72, meter: 4, loop: true,
-      audio: { file: 'assets/music/forest.m4a', seconds: 118.56, loopStart: 11.68, loopEnd: 118.56, gainDb: 0, lufs: -16.0 },
+      // v0.6.8：預錄音檔換成 森林 R7（寫譜版第 7 輪乙，老闆 2026-12-14「森林 新」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/forest.m4a', seconds: 72.0, loopStart: 8.0, loopEnd: 72.0, gainDb: 0, lufs: -16.0 },
       mood: '神祕、霧氣、咕嘟咕嘟冒泡，但不可怕',
       origin: '慢板長音旋律，第 3、12 小節用 C 大和弦（多利安調式的「亮的 Mi」）讓霧裡透出一點光；高音鐘琴斷斷續續像溫泉冒泡，通鼓輕輕像地底的心跳。全部原創。',
       tracks: [
@@ -255,7 +260,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 博覽會會場（maps.js 的 bgm: "town"）
     town: {
       name: '博覽會：熱鬧的大會場', key: 'G 大調（五聲音階色彩）', tempo: 128, meter: 4, loop: true,
-      audio: { file: 'assets/music/town.m4a', seconds: 99.0, loopStart: 8.76, loopEnd: 99.0, gainDb: 0, lufs: -16.0 },
+      // v0.6.8：預錄音檔換成 城鎮 R7（寫譜版第 7 輪乙，老闆 2026-12-14「城鎮 新版」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/town.m4a', seconds: 86.4, loopStart: 9.6, loopEnd: 86.4, gainDb: 0, lufs: -16.1 },
       mood: '熱鬧、節慶、城市裡人來人往的開心',
       origin: '切分節奏的「空一拍再接上」旋律，多用 Sol La Si Re Mi 五聲音階；第 17 小節起是 E 小調的問答句，木魚與鈸打出輕快的鑼鼓節奏感，最後經 D7 回到開頭。全部原創。',
       tracks: [
@@ -349,7 +355,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 一般戰鬥
     battle: {
       name: '戰鬥：解題大作戰！', key: 'G 小調', tempo: 152, meter: 4, loop: true,
-      audio: { file: 'assets/music/battle.m4a', seconds: 97.8, loopStart: 8.2, loopEnd: 97.8, gainDb: 0, lufs: -16.0 },
+      // v0.6.8：預錄音檔換成 雜魚戰 R5a（寫譜版第 5 輪，老闆 2026-12-14「野怪 新版」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/battle.m4a', seconds: 70.4, loopStart: 6.4, loopEnd: 70.4, gainDb: 0, lufs: -16.1 },
       mood: '緊湊、有勁、一起動腦的挑戰感（不嚇人）',
       origin: '低音是「噠－噠噠」的奔馬節奏；主旋律以 G 小三和弦一路往上衝的原創動機開頭，中段轉到降 B 大調變明亮，第 20 小節衝到高音 Sol，最後四小節降 E–D 交替把氣勢推回開頭。全部原創。',
       tracks: [
@@ -722,4 +729,14 @@ window.MUSIC = {
       ]
     }
   }
+};
+
+// v0.6.8 深山迷宮（老闆 2026-12-14「深山 R7B」；寫譜版第 7 輪乙 maze_R7b）：地圖寫 bgm: 'maze' 時播放（systems/mapinfo.js MAP_BGM）。
+// 這首沒有自己的樂譜：音檔載入失敗時的合成備援借用洞窟 cave 的樂譜（fallbackOf，專案既有的借用樂譜欄位），所以 tempo、meter 跟 cave 一樣。
+window.MUSIC.bgm.maze = {
+  name: '深山迷宮：獵徑深處的呼喚', key: window.MUSIC.bgm.cave.key, tempo: window.MUSIC.bgm.cave.tempo, meter: window.MUSIC.bgm.cave.meter, loop: true, fallbackOf: 'cave',
+  audio: { file: 'assets/music/maze.m4a', seconds: 159.84, loopStart: 17.76, loopEnd: 159.84, gainDb: 0, lufs: -16.0 },
+  mood: '深山裡又暗又安靜，長長的低音像山在呼吸，要小心找路',
+  origin: '預錄音檔：寫譜版第 7 輪乙 maze_R7b（G 自然小調、每分鐘 54 拍，前奏「呼喚＋回答」4 小節只播一次）。合成備援借用本檔 cave 的原創樂譜。',
+  tracks: window.MUSIC.bgm.cave.tracks
 };

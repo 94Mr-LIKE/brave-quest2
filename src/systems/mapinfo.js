@@ -224,7 +224,7 @@
   }
 
   // ---------------------------------------------------------------- 背景音樂
-  var MAP_BGM = ['village', 'field', 'forest', 'cave', 'town', 'castle'];
+  var MAP_BGM = ['village', 'field', 'forest', 'cave', 'town', 'castle', 'maze'];   // v0.6.8 加深山迷宮 maze（地圖寫 bgm: 'maze' 才會播）
   var TILESET_BGM = { village: 'village', field: 'field', forest: 'forest', swamp: 'field', cave: 'cave', town: 'town', castle: 'castle' };
 
   /** 地圖的 BGM：maps.js 的 bgm 是這六種之一就用它，否則依圖塊組 */

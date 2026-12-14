@@ -1504,9 +1504,11 @@
     ensureWalkAnims(texKey, spriteKey) {
       var self = this;
       if (this.anims.exists(texKey + '-down')) return;
+      // v0.6.8：NPC 走路圖（跟隨的阿哲）兩隻腳輪流 0、1、0、2；主角、阿咕照舊 0、1、2、1（見 MapSheet.walkCols）
+      var cols = J.MapSheet.walkCols((window.SPRITES || {})[spriteKey]);
       ROWS8.forEach(function (dir) {
         var r = J.Assets.dirRow(spriteKey, dir);
-        self.anims.create({ key: texKey + '-' + dir, frames: [r * 3, r * 3 + 1, r * 3 + 2, r * 3 + 1].map(function (f) { return { key: texKey, frame: f }; }), frameRate: 8, repeat: -1 });
+        self.anims.create({ key: texKey + '-' + dir, frames: cols.map(function (c) { return { key: texKey, frame: r * 3 + c }; }), frameRate: 8, repeat: -1 });
       });
     }
 
