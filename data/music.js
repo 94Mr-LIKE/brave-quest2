@@ -355,8 +355,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 一般戰鬥
     battle: {
       name: '戰鬥：解題大作戰！', key: 'G 小調', tempo: 152, meter: 4, loop: true,
-      // v0.6.8：預錄音檔換成 雜魚戰 R5a（寫譜版第 5 輪，老闆 2026-12-14「野怪 新版」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
-      audio: { file: 'assets/music/battle.m4a', seconds: 70.4, loopStart: 6.4, loopEnd: 70.4, gainDb: 0, lufs: -16.1 },
+      // v0.6.9：預錄音檔換成 雜魚戰 R8 加重版 battle_R8_heavy（寫譜版第 8 輪，老闆 2026-12-14「野怪新R8 OK」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/battle.m4a', seconds: 70.4, loopStart: 6.4, loopEnd: 70.4, gainDb: 0, lufs: -16.3 },
       mood: '緊湊、有勁、一起動腦的挑戰感（不嚇人）',
       origin: '低音是「噠－噠噠」的奔馬節奏；主旋律以 G 小三和弦一路往上衝的原創動機開頭，中段轉到降 B 大調變明亮，第 20 小節衝到高音 Sol，最後四小節降 E–D 交替把氣勢推回開頭。全部原創。',
       tracks: [
@@ -407,7 +407,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 頭目戰
     boss: {
       name: '頭目戰：怪盜的大跟班', key: 'F 小調', tempo: 138, meter: 4, loop: true,
-      audio: { file: 'assets/music/boss.m4a', seconds: 79.4, loopStart: 16.04, loopEnd: 79.4, gainDb: 0, lufs: -16.0 },
+      // v0.6.9：預錄音檔換成 頭目 R8 低音層版 boss_R8_bass（寫譜版第 8 輪，老闆 2026-12-14「頭目也OK」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/boss.m4a', seconds: 76.8, loopStart: 6.4, loopEnd: 76.8, gainDb: 0, lufs: -16.0 },
       mood: '有氣場、霸氣、壓得住場面，但仍然是「打得贏」的挑戰',
       origin: '重擊式低音（一拍、兩個半拍、再往上跳八度）推著走；第 7、15 小節用降 Sol 大和弦（拿坡里和弦）製造壓迫感，再由 C 大和弦（屬和弦）拉回；第 17 小節起轉到降 D、降 E 大和弦，氣勢更寬。全部原創。',
       tracks: [
@@ -547,7 +548,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 戰鬥勝利號角
     victory: {
       name: '勝利號角', key: '降 E 大調', tempo: 140, meter: 4, loop: false, bgm: 'pause',
-      audio: { file: 'assets/music/victory.m4a', seconds: 8.7587, gainDb: 0.1, lufs: -14.1 },
+      // v0.6.9：預錄音檔換成 勝利短版 victory_R8_short 4 秒（寫譜版第 8 輪，老闆 2026-12-14「勝利 短4秒」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/victory.m4a', seconds: 4.0, gainDb: 0, lufs: -14.9 },
       mood: '開心、驕傲、「我們做到了！」',
       origin: '「Mi♭-Fa-Sol」快速三連上行、跳上 Si♭ 的原創號角，經 IV–V 停在高音 Mi♭。全部原創。',
       tracks: [
@@ -567,7 +569,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 升級
     levelup: {
       name: '升級了！', key: 'D 大調', tempo: 144, meter: 4, loop: false, bgm: 'pause',
-      audio: { file: 'assets/music/levelup.m4a', seconds: 6.9835, gainDb: 0, lufs: -14.0 },
+      // v0.6.9：預錄音檔換成 升級短版 levelup_R8_short 3 秒（寫譜版第 8 輪，老闆 2026-12-14「升級 短3秒」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/levelup.m4a', seconds: 3.0, gainDb: 0, lufs: -14.1 },
       mood: '閃亮、雀躍、「我變強了！」',
       origin: '四個十六分音符衝上去、在高音 Re 附近轉一圈，再跳到最高的 La 停在 Fa#。全部原創。',
       tracks: [
@@ -689,7 +692,8 @@ window.MUSIC = {
     // ------------------------------------------------------------------ 開寶箱
     chest: {
       name: '開寶箱小號角', key: 'G 大調', tempo: 160, meter: 4, loop: false, bgm: 'duck',
-      audio: { file: 'assets/music/chest.m4a', seconds: 6.3436, gainDb: 0, lufs: -13.8 },
+      // v0.6.9：預錄音檔換成 寶箱短版 chest_R8_short 2 秒（寫譜版第 8 輪，老闆 2026-12-14「寶箱 短2秒」）；下面的 tracks 是舊樂譜（音檔載入失敗時的合成備援），不是同一首
+      audio: { file: 'assets/music/chest.m4a', seconds: 2.0, gainDb: 0, lufs: -14.1 },
       mood: '輕快、俏皮的「登登登－！」',
       origin: '分解和弦跳上去、空半拍後用 Fa#-Sol 小倚音再衝到高音 Re，最後停在最高的 Sol。全部原創。',
       tracks: [

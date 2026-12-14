@@ -327,6 +327,11 @@
   /** JQ.Music 有沒有載入（API：playBgm(id)、stopBgm(ms)、jingle(id,onEnd)、setVolume、setEnabled） */
   G.musicReady = function () { return typeof window.JQ.Music !== 'undefined' && !!window.JQ.Music && typeof window.JQ.Music.playBgm === 'function'; };
   G.musicLog = [];   // 測試用：遊戲要求播過哪些音樂
+  /** v0.6.9 短曲預先下載＋解碼（Music.preload；不能用預錄、file://、沒有 AudioContext 時 preload 本身什麼都不做），第一次勝利／升級／開寶箱就播預錄版 */
+  G.preloadJingles = function (ids) {
+    if (!G.musicReady() || (G.state && G.state.settings.music === false) || typeof window.JQ.Music.preload !== 'function') return;
+    ids.forEach(function (id) { try { window.JQ.Music.preload(id); } catch (e) { /* 音樂出錯不影響遊戲 */ } });
+  };
   G.bgm = function (id) {
     G.musicLog.push('bgm:' + id);
     G.currentBgm = id;
@@ -451,6 +456,7 @@
   G.onMapReady = function (scene) {
     G.mapScene = scene;
     G.mapReadyCount = (G.mapReadyCount || 0) + 1;   // v0.9.5 慈護宮轉職：等轉職後重新開始的場景好了再放光芒
+    G.preloadJingles(['chest']);   // v0.6.9 第一次開寶箱就播預錄短曲
     // v0.9.5 從別張地圖「走進來」才算進廟（轉職換走路圖時同一張地圖重新開始，不再介紹一次）
     var enteredMap = G.lastReadyMap !== scene.mapId;
     G.lastReadyMap = scene.mapId;
@@ -1643,6 +1649,7 @@
    */
   G.startBattle = function (mob, scene) {
     var map = scene.map, mon = mob.mon, BV = J.BattleV06, BF = J.BattleFlow;
+    G.preloadJingles(['victory', 'levelup']);   // v0.6.9 第一場勝利、升級就播預錄短曲
     if (mon && !mon.id && mob.id) mon = Object.assign({ id: mob.id }, mon);
     J.UI.closePassMove();
     var grp = mob.debugGroup || BF.buildGroup(mon, mob.spawn, BF.spawnTable(map.spawns, G.data.monsters), map.chapter || 1, Math.random, G.data.monsters);
