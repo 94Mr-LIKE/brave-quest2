@@ -165,8 +165,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    },
    {
     "x": 33,
@@ -223,8 +222,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    }
   ],
   "npcs": [
@@ -396,7 +394,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "國語",
     "level": 2,
     "reward": {
-     "gold": 1,
+     "gold": 5,
      "item": null
     },
     "node": "國語-1021"
@@ -409,8 +407,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "英語",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_detox"
     }
    },
    {
@@ -421,8 +419,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "herb"
     },
     "node": "社會-1021"
    }
@@ -462,6 +460,32 @@ window.MAPS_CH02_DRAFT = {
     "label": "府中商圈的老街屋",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_N01_15_33"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_N01_1",
+    "name": "園邸西北角假山後",
+    "at": {
+     "x": 3,
+     "y": 17
+    },
+    "cells": [
+     [
+      3,
+      17
+     ]
+    ],
+    "area": [
+     2,
+     17,
+     1,
+     1
+    ],
+    "trigger": "在園邸裡調查西牆邊的假山石 (4,18)；牆上 U 格 (3,17) 可鑽到牆外樹叢",
+    "chests": [
+     "C_N01_H"
+    ]
    }
   ],
   "safe": [
@@ -644,8 +668,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    },
    {
     "x": 61,
@@ -714,8 +737,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    },
    {
     "x": 20,
@@ -761,7 +783,18 @@ window.MAPS_CH02_DRAFT = {
     "tx": 4,
     "ty": 36,
     "teleport": true,
-    "draft_requires": "Q4_C02_M1 接下"
+    "draft_requires": "Q4_C02_M1 接下",
+    "requires": {
+     "any": [
+      {
+       "quest": "Q4_C02_M1",
+       "status": "active"
+      },
+      {
+       "quest": "Q4_C02_M1"
+      }
+     ]
+    }
    }
   ],
   "npcs": [
@@ -935,7 +968,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "數學",
     "level": 2,
     "reward": {
-     "gold": 1,
+     "gold": 5,
      "item": null
     },
     "node": "數學-1020"
@@ -948,8 +981,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "自然",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_smoke"
     }
    },
    {
@@ -960,8 +993,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_ticket"
     }
    },
    {
@@ -972,7 +1005,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "英語",
     "level": 2,
     "reward": {
-     "gold": 1,
+     "gold": 12,
      "item": null
     }
    }
@@ -1005,6 +1038,32 @@ window.MAPS_CH02_DRAFT = {
     "label": "新北市立十三行博物館",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_N02_39_41"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_N02_1",
+    "name": "紅毛城西側樹叢後",
+    "at": {
+     "x": 3,
+     "y": 12
+    },
+    "cells": [
+     [
+      3,
+      12
+     ]
+    ],
+    "area": [
+     2,
+     11,
+     1,
+     2
+    ],
+    "trigger": "調查紅毛城矮牆西南角 (3,13) 外的樹叢；U 格 (3,12)",
+    "chests": [
+     "C_N02_H"
+    ]
    }
   ],
   "safe": [
@@ -1207,8 +1266,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    },
    {
     "x": 9,
@@ -1277,8 +1335,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    },
    {
     "x": 14,
@@ -1450,7 +1507,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "數學",
     "level": 2,
     "reward": {
-     "gold": 1,
+     "gold": 5,
      "item": null
     },
     "node": "數學-1020"
@@ -1463,8 +1520,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "國語",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_detox"
     },
     "node": "國語-1021"
    },
@@ -1476,8 +1533,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "自然",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_smoke"
     }
    },
    {
@@ -1488,8 +1545,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_candy"
     }
    }
   ],
@@ -1521,6 +1578,64 @@ window.MAPS_CH02_DRAFT = {
     "label": "鶯歌車站",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_N03_12_9"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_N03_1",
+    "name": "屋後的晾坯小院",
+    "at": {
+     "x": 28,
+     "y": 19
+    },
+    "cells": [
+     [
+      28,
+      11
+     ],
+     [
+      28,
+      12
+     ],
+     [
+      28,
+      13
+     ],
+     [
+      28,
+      14
+     ],
+     [
+      28,
+      15
+     ],
+     [
+      28,
+      16
+     ],
+     [
+      28,
+      17
+     ],
+     [
+      28,
+      18
+     ],
+     [
+      28,
+      19
+     ]
+    ],
+    "area": [
+     26,
+     8,
+     4,
+     3
+    ],
+    "trigger": "調查北排兩間店之間的窄縫 (28,19)（從老街 (28,20) 往北；U 格 x28, y11–19）",
+    "chests": [
+     "C_N03_H"
+    ]
    }
   ],
   "safe": [
@@ -1661,7 +1776,18 @@ window.MAPS_CH02_DRAFT = {
     "to": "ND1",
     "tx": 27,
     "ty": 39,
-    "teleport": true
+    "teleport": true,
+    "requires": {
+     "any": [
+      {
+       "quest": "Q4_C02_M4",
+       "status": "active"
+      },
+      {
+       "quest": "Q4_C02_M4"
+      }
+     ]
+    }
    },
    {
     "x": 10,
@@ -1670,7 +1796,18 @@ window.MAPS_CH02_DRAFT = {
     "to": "ND1",
     "tx": 28,
     "ty": 39,
-    "teleport": true
+    "teleport": true,
+    "requires": {
+     "any": [
+      {
+       "quest": "Q4_C02_M4",
+       "status": "active"
+      },
+      {
+       "quest": "Q4_C02_M4"
+      }
+     ]
+    }
    },
    {
     "x": 16,
@@ -1680,7 +1817,10 @@ window.MAPS_CH02_DRAFT = {
     "tx": 1,
     "ty": 18,
     "teleport": true,
-    "draft_requires": "ND2_exit_lever"
+    "draft_requires": "ND2_exit_lever",
+    "requires": {
+     "flag": "ND2_exit_lever"
+    }
    },
    {
     "x": 17,
@@ -1690,7 +1830,10 @@ window.MAPS_CH02_DRAFT = {
     "tx": 1,
     "ty": 19,
     "teleport": true,
-    "draft_requires": "ND2_exit_lever"
+    "draft_requires": "ND2_exit_lever",
+    "requires": {
+     "flag": "ND2_exit_lever"
+    }
    },
    {
     "x": 59,
@@ -1916,8 +2059,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "自然",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_detox"
     },
     "node": "自然-1013"
    },
@@ -1929,8 +2072,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "數學",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_detox"
     },
     "node": "數學-1020"
    },
@@ -1939,12 +2082,13 @@ window.MAPS_CH02_DRAFT = {
     "x": 69,
     "y": 9,
     "kind": "prank",
-    "subject": "—",
-    "level": 2,
+    "subject": null,
+    "level": null,
     "reward": {
-     "gold": 1,
+     "gold": 0,
      "item": null
-    }
+    },
+    "joke": "JOKE_C02_1"
    },
    {
     "id": "C_N04_H",
@@ -1954,8 +2098,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "國語",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_detox"
     },
     "node": "國語-1021"
    }
@@ -2016,6 +2160,44 @@ window.MAPS_CH02_DRAFT = {
     "label": "鐵道終點車擋",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_N04_66_24"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_N04_1",
+    "name": "洗煤場後的小空地",
+    "at": {
+     "x": 34,
+     "y": 8
+    },
+    "cells": [
+     [
+      34,
+      5
+     ],
+     [
+      34,
+      6
+     ],
+     [
+      34,
+      7
+     ],
+     [
+      34,
+      8
+     ]
+    ],
+    "area": [
+     35,
+     3,
+     4,
+     3
+    ],
+    "trigger": "調查洗煤場東牆邊堆的舊礦車輪 (34,9)；U 格 x34, y5–8",
+    "chests": [
+     "C_N04_H"
+    ]
    }
   ],
   "safe": [
@@ -2190,8 +2372,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    },
    {
     "x": 2,
@@ -2260,8 +2441,7 @@ window.MAPS_CH02_DRAFT = {
        ]
       }
      }
-    ],
-    "draft_requires": "Q4_C02_M1 接下"
+    ]
    },
    {
     "x": 22,
@@ -2443,7 +2623,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 3,
     "reward": {
-     "gold": 1,
+     "gold": 5,
      "item": null
     },
     "node": "社會-1021"
@@ -2456,8 +2636,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "英語",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_smoke"
     }
    },
    {
@@ -2468,8 +2648,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "自然",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "herb"
     },
     "node": "自然-1013"
    }
@@ -2502,6 +2682,70 @@ window.MAPS_CH02_DRAFT = {
     "label": "海景觀景台",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_N05_55_25"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_N05_1",
+    "name": "戲院西側防火巷",
+    "at": {
+     "x": 15,
+     "y": 20
+    },
+    "cells": [
+     [
+      14,
+      15
+     ],
+     [
+      14,
+      16
+     ],
+     [
+      15,
+      16
+     ],
+     [
+      14,
+      17
+     ],
+     [
+      15,
+      17
+     ],
+     [
+      14,
+      18
+     ],
+     [
+      15,
+      18
+     ],
+     [
+      14,
+      19
+     ],
+     [
+      15,
+      19
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      15,
+      20
+     ]
+    ],
+    "area": [
+     14,
+     19,
+     2,
+     1
+    ],
+    "trigger": "調查戲院西牆的舊海報 (15,21)；U 格 x15, y16–19、(14,20)",
+    "chests": []
    }
   ],
   "safe": [
@@ -2662,7 +2906,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 3,
     "reward": {
-     "gold": 1,
+     "gold": 5,
      "item": null
     },
     "node": "社會-1021"
@@ -2672,12 +2916,13 @@ window.MAPS_CH02_DRAFT = {
     "x": 15,
     "y": 9,
     "kind": "prank",
-    "subject": "—",
-    "level": 2,
+    "subject": null,
+    "level": null,
     "reward": {
-     "gold": 1,
+     "gold": 0,
      "item": null
-    }
+    },
+    "joke": "JOKE_C02_3"
    },
    {
     "id": "C_N06_H",
@@ -2687,8 +2932,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "數學",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_smoke"
     },
     "node": "數學-1020"
    }
@@ -2721,6 +2966,32 @@ window.MAPS_CH02_DRAFT = {
     "label": "海蝕平台說明牌",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_N06_24_31"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_N06_1",
+    "name": "小海蝕洞",
+    "at": {
+     "x": 12,
+     "y": 18
+    },
+    "cells": [
+     [
+      12,
+      18
+     ]
+    ],
+    "area": [
+     10,
+     15,
+     3,
+     3
+    ],
+    "trigger": "調查平台西緣的岩縫 (12,20)；U 格 (12,18)",
+    "chests": [
+     "C_N06_H"
+    ]
    }
   ],
   "safe": [
@@ -2873,8 +3144,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "國語",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_detox"
     },
     "node": "國語-1021"
    }
@@ -2900,6 +3171,30 @@ window.MAPS_CH02_DRAFT = {
     "label": "木造候車椅",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI1_10_9"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_NI1_1",
+    "name": "售票房後的小儲物間",
+    "at": {
+     "x": 20,
+     "y": 15
+    },
+    "cells": [
+     [
+      20,
+      15
+     ]
+    ],
+    "area": [
+     21,
+     15,
+     2,
+     1
+    ],
+    "trigger": "調查 (19,15) 的木門縫",
+    "chests": []
    }
   ],
   "safe": [],
@@ -3000,8 +3295,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "數學",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_detox"
     },
     "node": "數學-1020"
    }
@@ -3027,6 +3322,30 @@ window.MAPS_CH02_DRAFT = {
     "label": "柴窯口（不點火）",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI2_8_4"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_NI2_1",
+    "name": "柴堆後的小倉庫",
+    "at": {
+     "x": 20,
+     "y": 14
+    },
+    "cells": [
+     [
+      20,
+      14
+     ]
+    ],
+    "area": [
+     21,
+     14,
+     2,
+     1
+    ],
+    "trigger": "調查 (19,14) 的柴堆",
+    "chests": []
    }
   ],
   "safe": [],
@@ -3117,7 +3436,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 3,
     "reward": {
-     "gold": 1,
+     "gold": 5,
      "item": null
     },
     "node": "社會-1021"
@@ -3144,6 +3463,30 @@ window.MAPS_CH02_DRAFT = {
     "label": "放映室窗口",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI3_26_15"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_NI3_1",
+    "name": "海報牆後的小隔間",
+    "at": {
+     "x": 3,
+     "y": 14
+    },
+    "cells": [
+     [
+      3,
+      14
+     ]
+    ],
+    "area": [
+     1,
+     14,
+     2,
+     1
+    ],
+    "trigger": "調查 (4,14) 的舊海報牆",
+    "chests": []
    }
   ],
   "safe": [],
@@ -3234,8 +3577,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "英語",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_ticket"
     }
    }
   ],
@@ -3260,6 +3603,30 @@ window.MAPS_CH02_DRAFT = {
     "label": "考古探坑模型",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI4_5_14"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_NI4_1",
+    "name": "展板後的小角落",
+    "at": {
+     "x": 28,
+     "y": 14
+    },
+    "cells": [
+     [
+      28,
+      14
+     ]
+    ],
+    "area": [
+     29,
+     14,
+     2,
+     1
+    ],
+    "trigger": "調查 (27,14) 展板邊緣",
+    "chests": []
    }
   ],
   "safe": [],
@@ -3424,8 +3791,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "自然",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "herb"
     },
     "node": "自然-1013"
    },
@@ -3437,8 +3804,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": null,
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_meibu"
     }
    },
    {
@@ -3446,12 +3813,13 @@ window.MAPS_CH02_DRAFT = {
     "x": 22,
     "y": 2,
     "kind": "prank",
-    "subject": "—",
-    "level": 2,
+    "subject": null,
+    "level": null,
     "reward": {
-     "gold": 1,
+     "gold": 0,
      "item": null
-    }
+    },
+    "joke": "JOKE_C02_2"
    },
    {
     "id": "C_ND1_H",
@@ -3461,7 +3829,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 3,
     "reward": {
-     "gold": 1,
+     "gold": 12,
      "item": null
     },
     "node": "社會-1021"
@@ -3537,6 +3905,96 @@ window.MAPS_CH02_DRAFT = {
     "label": "環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND1_34_35"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_ND1_1",
+    "name": "塌方後的小室",
+    "at": {
+     "x": 21,
+     "y": 37
+    },
+    "cells": [
+     [
+      19,
+      37
+     ],
+     [
+      20,
+      37
+     ],
+     [
+      21,
+      37
+     ]
+    ],
+    "area": [
+     14,
+     35,
+     5,
+     4
+    ],
+    "trigger": "調查入口大廳西牆的裂縫 (22,37)；U 格 x19–21, y37",
+    "chests": [
+     "C_ND1_H"
+    ]
+   }
+  ],
+  "puzzles": [
+   {
+    "id": "PZ_C02_A",
+    "hint": "PZA",
+    "hint_prefix": "D_C02_HINT_",
+    "requires": {
+     "all": [
+      {
+       "active": "Q4_C02_M4"
+      }
+     ]
+    }
+   },
+   {
+    "id": "SW_C02_TERRAIN",
+    "hint": "SW",
+    "hint_prefix": "D_C02_HINT_",
+    "requires": {
+     "all": [
+      {
+       "active": "Q4_C02_M4"
+      },
+      {
+       "flag": "PZ_C02_A"
+      },
+      {
+       "not": {
+        "var": "sw_c02_terrain",
+        "eq": 3
+       }
+      },
+      {
+       "not": {
+        "flag": "PZ_C02_B"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "PZ_C02_B",
+    "hint": "PZB",
+    "hint_prefix": "D_C02_HINT_",
+    "requires": {
+     "all": [
+      {
+       "active": "Q4_C02_M4"
+      },
+      {
+       "var": "sw_c02_terrain",
+       "eq": 3
+      }
+     ]
+    }
    }
   ],
   "safe": [],
@@ -3968,7 +4426,10 @@ window.MAPS_CH02_DRAFT = {
     "to": "N04",
     "tx": 16,
     "ty": 12,
-    "draft_requires": "ND2_exit_lever"
+    "draft_requires": "ND2_exit_lever",
+    "requires": {
+     "flag": "ND2_exit_lever"
+    }
    },
    {
     "x": 0,
@@ -3977,7 +4438,10 @@ window.MAPS_CH02_DRAFT = {
     "to": "N04",
     "tx": 17,
     "ty": 12,
-    "draft_requires": "ND2_exit_lever"
+    "draft_requires": "ND2_exit_lever",
+    "requires": {
+     "flag": "ND2_exit_lever"
+    }
    }
   ],
   "npcs": [],
@@ -3990,7 +4454,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": "數學",
     "level": 3,
     "reward": {
-     "gold": 1,
+     "gold": 5,
      "item": null
     },
     "node": "數學-1020"
@@ -4003,7 +4467,7 @@ window.MAPS_CH02_DRAFT = {
     "subject": null,
     "level": 3,
     "reward": {
-     "gold": 1,
+     "gold": 26,
      "item": null
     }
    },
@@ -4015,8 +4479,8 @@ window.MAPS_CH02_DRAFT = {
     "subject": "英語",
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
+     "gold": 0,
+     "item": "c02_smoke"
     }
    }
   ],
@@ -4090,6 +4554,54 @@ window.MAPS_CH02_DRAFT = {
     "label": "環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND2_39_28"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_ND2_1",
+    "name": "暗門後的小室",
+    "at": {
+     "x": 21,
+     "y": 25
+    },
+    "cells": [
+     [
+      21,
+      25
+     ],
+     [
+      21,
+      26
+     ],
+     [
+      21,
+      27
+     ],
+     [
+      21,
+      28
+     ]
+    ],
+    "area": [
+     18,
+     29,
+     8,
+     4
+    ],
+    "trigger": "調查大廳南牆有煤灰手印的淺色牆 (22,25)，旁邊 (21,25) 的牆縫可以鑽；U 通道 x21, y25–28",
+    "chests": [
+     "C_ND2_H"
+    ]
+   }
+  ],
+  "puzzles": [
+   {
+    "id": "ND2_exit_lever",
+    "type": "lever",
+    "x": 8,
+    "y": 17,
+    "label": "出口鐵門拉桿",
+    "dialog_done": "D_C02_DRAFT_NOTE_ND2_8_17"
    }
   ],
   "safe": [],
@@ -4679,6 +5191,9 @@ window.MAPS_CH02_DRAFT = {
     "ty": 30,
     "draft_requires": {
      "flag": "GT_C02_WL_SHORTCUT"
+    },
+    "requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
     }
    },
    {
@@ -4689,6 +5204,9 @@ window.MAPS_CH02_DRAFT = {
     "tx": 46,
     "ty": 31,
     "draft_requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
+    },
+    "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
     }
    }
@@ -4772,14 +5290,10 @@ window.MAPS_CH02_DRAFT = {
     "subject": "社會",
     "level": 2,
     "reward": {
-     "gold": 1,
-     "item": null
-    },
-    "node": "社會-1021",
-    "draft_reward": {
      "gold": 0,
      "item": "c02_detox"
-    }
+    },
+    "node": "社會-1021"
    }
   ],
   "notes": [
@@ -4962,6 +5476,9 @@ window.MAPS_CH02_DRAFT = {
     "ty": 30,
     "draft_requires": {
      "flag": "GT_C02_WL_SHORTCUT"
+    },
+    "requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
     }
    },
    {
@@ -4972,6 +5489,9 @@ window.MAPS_CH02_DRAFT = {
     "tx": 46,
     "ty": 31,
     "draft_requires": {
+     "flag": "GT_C02_WL_SHORTCUT"
+    },
+    "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
     }
    }
@@ -4999,14 +5519,10 @@ window.MAPS_CH02_DRAFT = {
     "subject": null,
     "level": 3,
     "reward": {
-     "gold": 1,
-     "item": null
-    },
-    "puzzle": "PZ_C02_WL_LEVER",
-    "draft_reward": {
      "gold": 0,
      "item": "c02_meibu"
-    }
+    },
+    "puzzle": "PZ_C02_WL_LEVER"
    }
   ],
   "notes": [
@@ -5051,6 +5567,32 @@ window.MAPS_CH02_DRAFT = {
     "label": "天燈殘骸 3（S10）",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_WL2_6_6"
+   }
+  ],
+  "hidden": [
+   {
+    "id": "HD_C02_WL2_1",
+    "name": "倒木後面",
+    "at": {
+     "x": 2,
+     "y": 7
+    },
+    "cells": [
+     [
+      2,
+      7
+     ]
+    ],
+    "area": [
+     1,
+     3,
+     5,
+     4
+    ],
+    "trigger": "調查倒木 (2,7)",
+    "chests": [
+     "C_WL2_H"
+    ]
    }
   ],
   "safe": [],

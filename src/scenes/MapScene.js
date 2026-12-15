@@ -23,6 +23,7 @@
   var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   var ROWS8 = J.DirRows.ROWS8;   // 走路動畫：8 個方向都建（缺列的走路圖由 DirRows.rowFor 退到最接近的方向）
   var STEP_MS = C.STEP_MS;
+  var PUSH_ZMIN = 0.6;   // v0.7.0 直式推物謎題拉遠的下限（一格約 23 CSS px、主角約 23×31；再小字和人看不清）
   var CHAR_SHADOW_ALPHA = 0.4;   // v0.6.7 腳下影子透明度（主角、NPC、夥伴、阿咕、怪物）：照一代 v4.2.2 SHADOW_ALPHA（一代實測 0.25～0.3 在石板、草地上看不出來）
   var RESPAWN_MS = C.MONSTER_RESPAWN_MS;
   var FG_CELL_DEPTH = 40000;   // 上層格（'U'：從背景切出來、畫在角色上方的那一格）
@@ -226,6 +227,7 @@
       var cam = this.cameras.main;
       // 鏡頭：限制在地圖範圍內（地圖至少和畫面一樣大，邊界不會露出黑邊）；大地圖跟得柔和一點，主角在中間一小塊範圍內走動時鏡頭不動
       cam.setBounds(0, 0, this.size.w * T, this.size.h * T);
+      cam.setZoom(1); this.pushCamOn = false;   // v0.7.0 推物謎題拉遠（pushCamera）換地圖時回到 1 倍
       var lerp = this.bigMap ? 0.12 : 0.2;
       cam.startFollow(this.player, true, lerp, lerp);
       if (this.bigMap) cam.setDeadzone(T * 2, T * 1.5);
@@ -572,6 +574,7 @@
       this.padPx = padPx;   // 測試用
       // 主角放在「HUD 下緣～搖桿上緣」的正中間：鏡頭中心＝主角＋(H/2 − 那段的中點)；地圖上下多留 HUD、搖桿的高度
       var H = this.scale.height, mid = (hudPx + H - padPx) / 2;
+      this.viewMid = mid - H / 2; this.hudPxV = hudPx;   // v0.7.0 pushCamera 用
       cam.setBounds(0, -hudPx, this.size.w * T, this.size.h * T + hudPx + padPx);
       if (!this.map.statue) cam.setFollowOffset(0, mid - H / 2);
     }
@@ -771,6 +774,10 @@
       var p = this.p, r = J.PushPuzzle.tryPush(this.pushes, p.tx, p.ty, dir);
       if (!r) return false;
       p.facing = dir;   // 只有正交方向會推（tryPush 斜走回 null），直接面向推的方向
+      // v0.7.0 搖桿推一次只推一格：同一次拉搖桿推過了就站著，要放開（或回到中心）再拉才推下一格；鍵盤不受影響
+      var joy = G().joy;
+      if (!J.PushPuzzle.joyMayPush(joy, this.pushJoySeq)) { this.player.anims.stop(); this.player.setFrame(this.idleFrame(this.heroKey, p.facing)); return true; }
+      if (joy && joy.dir) this.pushJoySeq = joy.seq;
       return this.pushApply(r);
     }
     /** 互動鍵／點物件：往「主角 → 物件」的方向推（要正交相鄰） */
@@ -1171,6 +1178,29 @@
       if (Math.abs(cur - want) > 0.5) cam.setFollowOffset(0, cur + (want - cur) * 0.15);
       else if (cur !== want) cam.setFollowOffset(0, want);
       this.shrineCamOffset = cam.followOffset.y;   // 測試用
+    }
+
+    /**
+     * v0.7.0（手機實測 P3）直式畫面只有 10 格寬，推物房間看不到壓力板（迷宮沒有小地圖）：
+     * 主角在推物謎題範圍裡、畫布是直式 → 鏡頭慢慢拉遠並對準「全部物件＋目標格」（PushPuzzle.camPlan，下限 PUSH_ZMIN），
+     * 離開範圍慢慢回到 1 倍與原本的跟隨位置。橫式、桌機（畫布 960×540）不動。
+     */
+    pushCamera() {
+      if (!this.pushes || !this.cameras) return;
+      var cam = this.cameras.main, p = this.p;
+      if (!cam || !p || !this.player || this.map.statue) return;
+      var W = this.scale.width, H = this.scale.height, oy0 = this.viewMid || 0;
+      var plan = W < H ? J.PushPuzzle.camPlan(this.pushes, p.tx, p.ty, W, H - (this.padPx || 0) - (this.hudPxV || 0), PUSH_ZMIN, T) : null;
+      if (!plan && !this.pushCamOn) return;
+      if (plan && !this.pushCamOn) cam.setDeadzone();   // 大地圖的跟隨死區會讓鏡頭偏一格：拉遠時先拿掉
+      this.pushCamOn = true;
+      var z = plan ? plan.z : 1, ox = plan ? this.player.x - plan.cx : 0, oy = plan ? this.player.y - (plan.cy - oy0 / z) : oy0;
+      var fo = cam.followOffset, k = 0.15;
+      if (Math.abs(cam.zoom - z) < 0.004 && Math.abs(fo.x - ox) < 0.5 && Math.abs(fo.y - oy) < 0.5) {
+        cam.setZoom(z); cam.setFollowOffset(ox, oy);
+        if (!plan) { this.pushCamOn = false; if (this.bigMap) cam.setDeadzone(T * 2, T * 1.5); }
+      } else { cam.setZoom(cam.zoom + (z - cam.zoom) * k); cam.setFollowOffset(fo.x + (ox - fo.x) * k, fo.y + (oy - fo.y) * k); }
+      this.pushCamZoom = plan ? plan.z : 1;   // 測試用：目標倍率
     }
 
     /**
@@ -2247,6 +2277,7 @@
       if (time >= (this.seeAt || 0)) { this.seeAt = time + 120; this.hudSeeThrough(false); }
 
       this.shrineCamera();
+      this.pushCamera();
       if (time >= this.cullAt) { this.cullAt = time + 150; this.cull(); }
       this.wanderMonsters(time);
       if (!g.busy) this.wanderAnimals(time);
@@ -2513,6 +2544,8 @@
       this.p.path = []; this.p.pending = null;
       this.p.moving = false;
       this.player.setPosition(this.p.tx * T + T / 2, this.p.ty * T + T);
+      // v0.7 smoke_c02：走到一半開戰時主角直接放到下一格、沒經過 arrive() → 存檔位置要跟著改（出口格不寫，讀檔不站在出口上）
+      if (!J.World.exitAt(this.map, this.p.tx, this.p.ty)) g.state.location = { map: this.mapId, x: this.p.tx, y: this.p.ty };
       this.player.anims.stop();
       this.encounterCooldown = Infinity;
       // v0.9.3（老闆核准）最終頭目戰前先看今天還剩多少時間（剩 25 分鐘以上直接進場；10～25 分鐘讓孩子選；不到 10 分鐘明天再來）

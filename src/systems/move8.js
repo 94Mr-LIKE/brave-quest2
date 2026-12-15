@@ -139,6 +139,16 @@
   }
 
   /**
+   * v0.7.0 搖桿狀態：{ dir, force, seq }。seq＝第幾次「拉」搖桿：方向從沒有（放開或回到中心）變成有方向時 +1。
+   * 推物謎題用 seq 判斷「同一次拉搖桿已經推過一格」（push_puzzle.js joyMayPush）。
+   */
+  function joyNext(prev, dir, force) {
+    var seq = (prev && prev.seq) || 0;
+    if (dir && !(prev && prev.dir)) seq++;
+    return { dir: dir || null, force: force || 0, seq: seq };
+  }
+
+  /**
    * 和斜角的對象說話時要面向哪裡（不能隔著牆角說話）。
    * (px, py)＝主角、(x, y)＝斜角的對象、cur＝目前面向、walk(x, y)＝這格可走。
    * 兩個正交鄰格（橫向那格、縱向那格）都不能走 → null（隔著牆角，不算靠近）。
@@ -223,7 +233,7 @@
     npcTalkFacing: npcTalkFacing, npcRestFacing: npcRestFacing,
     DIRS: DIRS, SECTORS: SECTORS, JOY_HYST_DEG: JOY_HYST_DEG, N8: N8, DIAG_SPOT_PENALTY: DIAG_SPOT_PENALTY,
     isDiag: isDiag, dirOf: dirOf, parts: parts, heldDir: heldDir, stepMs: stepMs, facingFor: facingFor, faceFor: faceFor,
-    resolveStep: resolveStep, canStep: canStep, joyDir: joyDir, talkFacing: talkFacing, adjacent: adjacent,
+    resolveStep: resolveStep, canStep: canStep, joyDir: joyDir, joyNext: joyNext, talkFacing: talkFacing, adjacent: adjacent,
     nearby: nearby, pathCost: pathCost, planWalk: planWalk
   };
   if (typeof window !== 'undefined' && window) { window.JQ = window.JQ || {}; window.JQ.Move8 = Move8; }

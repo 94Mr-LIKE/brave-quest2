@@ -393,6 +393,36 @@
     if (!t || t.kind !== 'block') return null;
     return { entry: t.entry, id: t.id, res: push(t.entry.state, t.id, dir) };
   }
+  /**
+   * v0.7.0 搖桿推一次只推一格（手機實測：搖桿按住 0.12 秒就推 2 格）。
+   * 鍵盤、搖桿都走同一條「按住方向就每一步再走一次」的路（MapScene.update → tryStep → pushStep），
+   * 鍵盤一按就放、搖桿是拉著不放，所以搖桿每次都連推。joy＝G.joy（Move8.joyNext 產生，seq＝第幾次拉搖桿），
+   * pushedSeq＝上一次用搖桿推的那一次 seq。不是搖桿（鍵盤、點礦車、A 鍵）→ 一律可以推（行為不變）。
+   */
+  function joyMayPush(joy, pushedSeq) {
+    if (!joy || !joy.dir) return true;
+    return joy.seq !== pushedSeq;
+  }
+  /**
+   * v0.7.0 手機直式看不到壓力板：主角在推物謎題範圍（物件 area 往外 1 格）裡 → 鏡頭要拉遠到看得到全部物件與目標格。
+   * vw、vh＝畫面可用的寬高（畫布像素，扣掉 HUD／搖桿）、zmin＝拉遠的下限、T＝一格像素。
+   * 回傳 null（不在範圍）或 { id, z（≤1，不小於 zmin）, cx, cy（鏡頭中心，世界像素；主角一定留在畫面內）}
+   */
+  function camPlan(entries, px, py, vw, vh, zmin, T) {
+    for (var i = 0; i < (entries || []).length; i++) {
+      var e = entries[i], inside = false;
+      Object.keys(e.pz.areas).forEach(function (id) { var r = e.pz.areas[id]; if (px >= r[0] - 1 && px <= r[0] + r[2] && py >= r[1] - 1 && py <= r[1] + r[3]) inside = true; });
+      if (!inside) continue;
+      var xs = [px], ys = [py];
+      Object.keys(e.state.pos).forEach(function (id) { xs.push(e.state.pos[id][0]); ys.push(e.state.pos[id][1]); });
+      e.pz.targets.forEach(function (c) { xs.push(c[0]); ys.push(c[1]); });
+      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var z = Math.max(zmin, Math.min(1, vw / ((x1 - x0 + 2) * T), vh / ((y1 - y0 + 2) * T)));   // 上下左右各留半格
+      var hw = Math.max(0, vw / z / 2 - T), hh = Math.max(0, vh / z / 2 - T), mx = px * T + T / 2, my = py * T + T / 2;
+      return { id: e.pz.id, z: z, cx: Math.max(mx - hw, Math.min(mx + hw, (x0 + x1 + 1) / 2 * T)), cy: Math.max(my - hh, Math.min(my + hh, (y0 + y1 + 1) / 2 * T)) };
+    }
+    return null;
+  }
   /** 解開：寫旗標＋位置（存檔只寫進 flags，key 是 _push:謎題id） */
   function saveDone(flags, entry) {
     flags[entry.pz.flag] = true;
@@ -400,7 +430,7 @@
   }
 
   var PushPuzzle = {
-    loadMap: loadMap, blockerKeys: blockerKeys, thingAt: thingAt, tryPush: tryPush, saveDone: saveDone, saveKey: saveKey,
+    loadMap: loadMap, blockerKeys: blockerKeys, thingAt: thingAt, tryPush: tryPush, joyMayPush: joyMayPush, camPlan: camPlan, saveDone: saveDone, saveKey: saveKey,
     DIRS: DIRS, create: create, initial: initial, blockAt: blockAt, push: push, isSolved: isSolved, complete: complete, pressResult: pressResult,
     reset: reset, serialize: serialize, deserialize: deserialize, region: region, explore: explore, solve: solve, isDead: isDead, stuck: stuck,
     openCells: openCells, fromLevel: fromLevel,

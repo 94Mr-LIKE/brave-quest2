@@ -58,12 +58,13 @@
     return r;
   }
 
-  /** 回傳 {ok, reason?, item, short?} */
-  function buy(state, id, items) {
+  /** 回傳 {ok, reason?, item, short?}；price：這家店的售價（商店表 prices 覆蓋；沒給就用道具原價） */
+  function buy(state, id, items, price) {
     var it = items[id];
     if (!it || !(it.price > 0)) return { ok: false, reason: 'unknown' };
-    if (state.player.coins < it.price) return { ok: false, reason: 'coins', item: it, short: shortfall(state, it.price) };
-    state.player.coins -= it.price;
+    var cost = price > 0 ? price : it.price;
+    if (state.player.coins < cost) return { ok: false, reason: 'coins', item: it, short: shortfall(state, cost) };
+    state.player.coins -= cost;
     state.inventory[id] = (state.inventory[id] || 0) + 1;
     return { ok: true, item: it };
   }

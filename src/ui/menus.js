@@ -121,6 +121,7 @@
   function shop(G, shopId) {
     var st = G.state, D = G.data;
     var shopInfo = (D.shops && D.shops[shopId]) || { name: { general: '雜貨店', item: '道具店', weapon: '武器店', armor: '防具店' }[shopId] || '商店', items: null };
+    var prices = shopInfo.prices || {};
     var body = h('div');
     var tabBuy = h('button', { role: 'tab', 'aria-selected': 'true', onclick: function () { mode = 'buy'; render(); } }, ['買東西']);
     var tabSell = h('button', { role: 'tab', 'aria-selected': 'false', onclick: function () { mode = 'sell'; render(); } }, ['賣東西']);
@@ -137,6 +138,7 @@
       var list = h('ul.list');
       if (mode === 'buy') {
         var cat = J.Shop.forOpenJobs(J.Shop.catalog(shopId, D.items, D.shops ? (function () { var o = {}; Object.keys(D.shops).forEach(function (k) { o[k] = D.shops[k].items; }); return o; })() : null), D);
+        cat.forEach(function (it) { if (prices[it.id] > 0) it.price = prices[it.id]; });   // 這家店自己的價格（第 2 章板橋道具店）；catalog 回的是複本，不改道具表
         var equipShop = cat.some(function (it) { return it.type === 'weapon' || it.type === 'armor'; });
         if (equipShop) {
           var canUse = function (it) { return (it.type !== 'weapon' && it.type !== 'armor') || J.Character.usable(it, st.player.job, D); };
@@ -187,7 +189,7 @@
       J.UI.confirm('「' + it.name + '」' + whoCan(G, it) + '，現在的職業（' + G.stats().jobName + '）不能用。還是要買嗎？', '要買', '不買').then(function (yes) { if (yes) buy(it.id); });
     }
     function buy(id) {
-      var r = J.Shop.buy(st, id, D.items);
+      var r = J.Shop.buy(st, id, D.items, prices[id]);
       if (!r.ok) { J.UI.toast(r.reason === 'coins' ? '還差 ' + r.short + ' 金幣喔！去打幾隻怪物、完成委託，就能存到錢。' : '買不到。', 4500); return; }
       var it = D.items[id];
       if (it.job && it.type === 'weapon') G.rareItem(); else J.Audio.play('chest');   // 職業武器＝珍貴道具

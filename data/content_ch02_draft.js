@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 221 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
+ * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 285 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
  * 由工具產生（tools/build_ch02_draft.py，讀 content/ch02/*.json；那些檔由 node tools/build_content_import_ch02.js 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡；只有 JQ.Content 第 2 章草稿（?debug=1 的 JQ.Game.debug.loadCh02Draft()）會和白模地圖檔一起載入。
  */
@@ -2725,6 +2725,904 @@ window.DIALOGS_C02_CONTENT = {
    "emotion": "平靜",
    "text": "咕，推不出來了？拉一下木樁，就會重來。"
   }
+ ],
+ "D_C02_DRAFT_NPC_c02_bq_inn": [
+  {
+   "who": "c02_bq_inn",
+   "emotion": "開心",
+   "text": "歡迎光臨！這裡是車站前的旅館。"
+  },
+  {
+   "who": "c02_bq_inn",
+   "emotion": "平靜",
+   "text": "搭車搭累了吧？住一晚 {price} 金幣。"
+  },
+  {
+   "who": "c02_bq_inn",
+   "emotion": "平靜",
+   "text": "睡飽了，明天追怪盜才有力氣。"
+  }
+ ],
+ "D_C02_BQINN_REST": [
+  {
+   "who": "c02_bq_inn",
+   "emotion": "開心",
+   "text": "早安！睡得好嗎？體力都回來了。"
+  },
+  {
+   "who": "c02_bq_inn",
+   "emotion": "平靜",
+   "text": "出門別忘了帶偵探筆記喔。"
+  }
+ ],
+ "D_C02_BQINN_IDLE_END": [
+  {
+   "who": "c02_bq_inn",
+   "emotion": "開心",
+   "text": "火車頭回家了！今晚大家都睡得很安心。"
+  }
+ ],
+ "D_C02_DRAFT_NPC_c02_jf_snack": [
+  {
+   "who": "c02_jf_snack",
+   "emotion": "開心",
+   "text": "來喔！爬完九份的樓梯，吃一點吧。"
+  },
+  {
+   "who": "c02_jf_snack",
+   "emotion": "平靜",
+   "text": "和板橋的名產攤一樣，價錢也一樣喔。"
+  },
+  {
+   "who": "c02_jf_snack",
+   "emotion": "開心",
+   "text": "吃飽了，冒險才有力氣！"
+  }
+ ],
+ "D_BOSS_C02_BLOWER_A": [
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "一台大肚子的吹風機關，擋住了坑道！"
+  },
+  {
+   "who": "c02_mb_blower",
+   "emotion": "生氣",
+   "text": "呼～呼呼～！"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕！燈就是它吹暗的。答對題目讓它停下來！"
+  }
+ ],
+ "D_BOSS_C02_BLOWER_AGAIN": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "呼呼號還在吹風。休息好了再來！"
+  }
+ ],
+ "D_C02_HINT_M4B_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，坑道的燈是被風吹暗的。風從哪裡來？"
+  }
+ ],
+ "D_C02_HINT_M4B_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，跟著黃色的礦車軌走，吹風的就在路上。"
+  }
+ ],
+ "D_C02_HINT_M4C_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，三塊鐵板都亮了，有一道柵門打開了。"
+  }
+ ],
+ "D_C02_HINT_M4C_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，打開的是出口那邊的坑道，進去看看。"
+  }
+ ],
+ "D_C02_HINT_PZA_STUCK": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，礦車不能拉，卡住了就拉門口的重來拉桿。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "也可以點一下礦車，一次只推一格喔。"
+  }
+ ],
+ "D_C02_HINT_PZB_STUCK": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，礦車推進角落出不來了。拉重來拉桿吧。"
+  }
+ ],
+ "D_C02_CARD_GAGA": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【知識卡】進獵場要先打招呼"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "泰雅族有祖先留下來的規矩，叫做 Gaga。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "山林有主人，進別人的獵場要先打招呼。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "不亂丟東西、不亂砍樹，大家一起照顧山林。"
+  }
+ ],
+ "D_C02_MRT_LOCKED": [
+  {
+   "who": "station",
+   "emotion": "平靜",
+   "text": "車子沒有壞喔！接到去那裡的委託，才能搭。"
+  }
+ ],
+ "D_C02_CH3_SOON": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，雨港的冒險還在製作中，先在新北逛逛吧！"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_35_9": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【板橋車站】好大的車站，人來人往。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "臺鐵、高鐵和捷運板南線，都停在這裡。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "大部分的月台，都蓋在地底下喔。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_24_18": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【林本源園邸】從外面看得到白牆和屋簷。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這座園林，是照蘇州的「留園」設計的。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "它是國定古蹟，就是國家保護的老建築。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_46_33": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【板橋 435 藝文特區】草坪好大一片。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這裡以前是給大人上課、受訓練的地方。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "現在交給新北市文化局管理。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_57_33": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【蒸汽機車展示館】玻璃屋裡只剩空軌道。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這裡本來停著一座 D51 型蒸汽火車頭。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "國內的蒸汽火車頭裡，它第一個被列為古物。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "D51 型以前是運貨的大火車頭。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N01_15_33": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "紅磚蓋的老街屋，一間連著一間。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "屋簷下有走廊，下雨也能慢慢逛。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_5_12": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【淡水紅毛城】紅色的城堡，站在山坡上。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "1628 年，西班牙人在這裡蓋了聖多明哥城。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "後來荷蘭人在附近重建，大家叫它紅毛城。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_23_24": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【淡水渡船頭】木棧道伸進淡水河裡。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "渡輪來回淡水和八里，很快就到對岸。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "搭船要坐好，手不要伸出船外喔。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_36_24": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【淡水河】河面好寬，船慢慢開過去。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "對岸那座山，叫做觀音山。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N02_39_41": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【十三行博物館】有一座斜斜的塔，很好認。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "博物館在 2003 年開館，保護十三行遺址。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "遺址，是古時候的人住過、留下東西的地方。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_29_37": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【鶯歌陶瓷博物館】2000 年開館。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "它是臺灣第一座專門介紹陶瓷的博物館。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "牆上用了很多透明玻璃，裡外好像連在一起。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_2_22": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【陶瓷老街】兩邊都是賣碗盤、花瓶的店。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "大約 200 年前，這裡的人就用田土做陶。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這種土黏黏的，很適合捏成碗盤。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_61_20": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "往北邊的山上看，有一塊大石頭。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "大家叫它鶯歌石。仔細看，它像什麼呢？"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N03_12_9": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【鶯歌車站】下了火車，就到鶯歌了。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "出站往南走，就是陶瓷老街。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_57_22": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【菁桐車站】平溪線的最後一站。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "木頭蓋的車站，已經被列為古蹟。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "車站對面，還留著以前洗煤的洗煤場。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_30_27": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【平溪線鐵道】鐵軌彎彎的，穿過山谷。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "平溪線從三貂嶺到菁桐，大約 13 公里。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "以前的小火車很忙，要把煤運出山。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_50_13": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "竹筒上寫滿願望，掛成一大片。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "平溪的天燈節，是新北市的民俗文化資產。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "意思是大家要一起好好保存的節日。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "放天燈要守規定，小朋友不可以自己放。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_12_12": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【新平溪煤礦】這裡以前是挖煤的礦坑。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "現在用博物館的方式保存下來。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "真的礦坑可以坐「獨眼小僧」小火車參觀。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "遊戲裡的坑道是畫的，真的坑道很危險。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N04_66_24": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "鐵軌到這裡就沒了，前面是黑黃條紋的車擋。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "車擋會擋住火車，不讓它衝出去。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_21_20": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【昇平戲院】有圓拱窗的老戲院。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "以前這裡是木造戲台，1934 年蓋成戲院。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "那時候，它是全臺灣最大的戲院。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_28_11": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【輕便路】石板路沿著山坡彎來彎去。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "黑色屋頂的老房子，一間間排在路邊。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_47_8": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【基隆山】遠遠那座尖尖的山。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "它高 588 公尺，是一座靠近海的火山。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "以前在海上的人，會看它來認方向。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N05_55_25": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "從觀景台往下看，山坡一路連到大海。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "天氣好的時候，看得到海上的船。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_37_19": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【女王頭】像一位抬著頭的女王。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "1962 年前後，石頭頂端斷掉一塊，才變成這樣。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "它的脖子越來越細，所以只能遠遠看。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_45_19": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【仙女鞋】靠近海邊，像一隻大鞋子。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "女王頭、仙女鞋、燭台石，都是很有名的奇石。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "只能看，不能踩上去喔。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_38_28": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【燭台石】中間圓圓的，像點著的蠟燭。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "海水先刻出一圈溝，再慢慢切出燭台的樣子。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這要花很久很久的時間。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_N06_24_31": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【海蝕平台】黃褐色的岩石，平平一大片。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "海蝕，就是海浪一直拍，把石頭慢慢磨掉。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "浪大的時候，不要靠近海邊。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI1_4_6": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "小小的木頭窗口，上面寫著「售票」。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "要搭車去別站，跟站務員阿伯說就好。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI1_17_4": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "牆上手寫的老時刻表，字有一點褪色。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "最下面一站是菁桐，因為這裡是終點站。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI1_10_9": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "木頭長椅被坐得亮亮的。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "等火車的時候，大家都坐在這裡聊天。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI2_6_6": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【拉坯機】中間的圓盤會一直轉。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "雙手扶著泥土，就能把它拉成碗的樣子。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這就叫做「拉坯」。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI2_13_4": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "架上排滿還沒燒的碗，這叫做「坯」。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "坯要先晾乾，才能放進窯裡燒。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "咦？有幾個碗歪歪的……"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI2_8_4": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【柴窯】用木柴燒火的窯，窯門關著。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "坯放進去燒過，才會變得硬硬的。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "現在沒有點火，不過還是別靠太近。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI3_15_5": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "大大的銀幕上，正在放黑白的老電影。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "畫面一跳一跳的，好像在說以前的故事。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI3_13_10": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "一排一排的木長椅，看電影就坐這裡。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "戲院在 1986 年停業，整修後又能看電影了。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI3_26_15": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "小窗後面是放映室，擺著以前的放映機。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "放映機會把影片的光，打到前面的銀幕上。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI4_13_8": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【人面陶罐】紅褐色的罐子上，有一張人臉。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "它在十三行遺址出土，高 22.9 公分。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "出土，就是從土裡挖出來的意思。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這裡擺的是看板和複製品喔。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI4_10_4": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "櫃子裡排著一片一片的陶片。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "十三行遺址，是大約 1800 到 500 年前的人留下的。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_NI4_5_14": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【考古探坑模型】土被一層一層挖開。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "考古學家，就是研究古時候生活的人。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "他們很小心，一層一層往下找線索。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_26_33": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "往北的坑道口，掛著一盞綠色礦燈。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "地上有白色粉筆畫的箭頭。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND1_34_35": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "往東的坑道口，掛著一盞紅色礦燈。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "地上的舊鐵軌都生鏽了，好像很久沒人走。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_8_17": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【出口鐵門拉桿】拉下去，鐵門就會打開。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "鐵門外面，就是菁桐的礦坑口。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_22_25": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這塊牆的顏色，比旁邊淺一點。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "上面有好幾個黑黑的煤灰手印……"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "旁邊好像有一道細細的牆縫。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_33_3": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "往西的坑道，地上是藍色的礦車軌。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "牆上刻著一個圓圈。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_38_8": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "往南的坑道，地上是黃色的礦車軌。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "牆上刻著三道刻痕。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_ND2_39_28": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "小坑道口一直在滴水，掛著藍色礦燈。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "往裡面看，地上積了一大片水。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL1_21_28": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【獵寮】上山打獵時，休息用的小屋。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "木頭和竹子蓋的，屋簷下有長椅。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "舅舅說，坐在這裡可以好好休息。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_18_15": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "【重來木樁】插在地上的木頭柱子。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "拉一下，墊的石頭就會回到原來的地方。"
+  }
+ ],
+ "D_C02_DRAFT_NOTE_WL2_24_14": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "長木頭的尾巴，就在這裡。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "先在木頭下面墊好石頭，再按Ⓐ往下壓。"
+  }
+ ],
+ "D_C02_FAINT": [
+  {
+   "who": "agu",
+   "emotion": "擔心",
+   "text": "咕……沒關係，我們先回旅店睡一覺。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "金幣和道具都還在，休息好再試一次吧！"
+  }
  ]
 };
 window.SPEAKERS_C02_CONTENT = {
@@ -2784,7 +3682,11 @@ window.SPEAKERS_C02_CONTENT = {
  "c02_mob_n05d": "撐傘的阿嬤",
  "c02_mob_n05e": "看海的叔叔",
  "c02_wl_uncle": "雅婷的舅舅",
- "c02_wl_bus": "公車司機"
+ "c02_wl_bus": "公車司機",
+ "station": "站務員",
+ "c02_bq_inn": "旅館櫃台哥哥",
+ "c02_jf_snack": "名產攤阿伯",
+ "c02_mb_blower": "呼呼號"
 };
 window.QUESTS_C02_CONTENT = {
  "Q4_C02_M1": {
@@ -2898,11 +3800,11 @@ window.QUESTS_C02_CONTENT = {
   "draft_manual": [
    {
     "step": "CLAY",
-    "how": "打倒黏土羅盤（c02_clay_compass）掉落：戰鬥還沒接 → 除錯立 vars.C02_CLAY=3"
+    "how": "不用手動：打怪掉落道具時由 ITEM_ON_GET 累計這個變數（既有測試 ch02_content_v07:113 只認拉桿變數，所以保留這欄說明）"
    },
    {
     "step": "KNIFE",
-    "how": "打倒發條小天燈（c02_lantern_bug）掉落：戰鬥還沒接 → 除錯立旗標 IT_C02_TRIM_KNIFE"
+    "how": "不用手動：打怪掉落道具時由 ITEM_ON_GET 立這個旗標（既有測試 ch02_content_v07:119 讀不到掉落表，所以保留這欄說明）"
    }
   ]
  },
@@ -2965,7 +3867,7 @@ window.QUESTS_C02_CONTENT = {
     "done": {
      "flag": "clue_lantern_3"
     },
-    "hint": "M3A"
+    "hint": "M3B"
    },
    {
     "id": "T",
@@ -2973,7 +3875,7 @@ window.QUESTS_C02_CONTENT = {
     "done": {
      "flag": "_dedok:Q4_C02_M3"
     },
-    "hint": "M3A"
+    "hint": "M3C"
    }
   ],
   "hint_prefix": "D_C02_HINT_",
@@ -3035,15 +3937,22 @@ window.QUESTS_C02_CONTENT = {
       }
      ]
     },
-    "hint": "SW"
+    "hint": "M4A"
    },
    {
     "id": "BOSS",
     "goal": "在第 2 層停下呼呼號。",
     "done": {
-     "boss": "c02_mb_blower"
+     "any": [
+      {
+       "boss": "c02_mb_blower"
+      },
+      {
+       "flag": "PZ_C02_MAIN"
+      }
+     ]
     },
-    "hint": "M4A"
+    "hint": "M4B"
    },
    {
     "id": "MAIN",
@@ -3059,7 +3968,7 @@ window.QUESTS_C02_CONTENT = {
     "done": {
      "flag": "_dlg:D_C02_ND2_LOCO"
     },
-    "hint": "M4A"
+    "hint": "M4C"
    }
   ],
   "hint_prefix": "D_C02_HINT_",
@@ -3072,13 +3981,7 @@ window.QUESTS_C02_CONTENT = {
   "dialog_start": "D_C02_M4A",
   "dialog_end": "D_C02_ND2_LOCO",
   "dialog_locked": "D_C02_M4L",
-  "draft_spec_steps": "① 老礦工阿公打開礦坑鐵柵 ② 第 1 層學會推礦車、用轉轍拉桿選對坑道、走到下行斜坡 ③ 第 2 層停下呼呼號 ④ 把 3 台礦車推上 3 塊壓力板（出口坑道內柵打開）⑤ 走進出口坑道 (6,17)，看到火車頭被吊走 ⑥ 拉牆上的拉桿，從出口鐵門出來",
-  "draft_manual": [
-   {
-    "step": "BOSS",
-    "how": "小頭目戰還沒接 → 除錯 state.bosses.c02_mb_blower=true"
-   }
-  ]
+  "draft_spec_steps": "① 老礦工阿公打開礦坑鐵柵 ② 第 1 層學會推礦車、用轉轍拉桿選對坑道、走到下行斜坡 ③ 第 2 層停下呼呼號 ④ 把 3 台礦車推上 3 塊壓力板（出口坑道內柵打開）⑤ 走進出口坑道 (6,17)，看到火車頭被吊走 ⑥ 拉牆上的拉桿，從出口鐵門出來"
  },
  "Q4_C02_M5": {
   "title": "鐵道盡頭的天燈師傅",
@@ -3150,13 +4053,7 @@ window.QUESTS_C02_CONTENT = {
   "draft_after_more": [
    "D_C02_CARD_NEXT"
   ],
-  "draft_spec_steps": "① 站務員阿伯說火車頭停在鐵道盡頭 ② 在鐵道盡頭和天燈師傅對決（頭目在接下 M5 後才出現；N04 整張是 v3 夜晚光）③ 到板橋的蒸汽機車展示館，看火車頭回家，跟列車長伯伯說話",
-  "draft_manual": [
-   {
-    "step": "BOSS",
-    "how": "頭目兩段還沒接 → 除錯 state.bosses.b02_lanternmaster=b02_piaopiao=true"
-   }
-  ]
+  "draft_spec_steps": "① 站務員阿伯說火車頭停在鐵道盡頭 ② 在鐵道盡頭和天燈師傅對決（頭目在接下 M5 後才出現；N04 整張是 v3 夜晚光）③ 到板橋的蒸汽機車展示館，看火車頭回家，跟列車長伯伯說話"
  },
  "Q4_C02_S1": {
   "title": "飛行夢的布告欄",
@@ -3307,13 +4204,7 @@ window.QUESTS_C02_CONTENT = {
   },
   "dialog_start": "D_C02_S5A",
   "dialog_end": "D_C02_S5B",
-  "draft_spec_steps": "發條小天燈把小鐵收集的老車票吹走了",
-  "draft_manual": [
-   {
-    "step": "*",
-    "how": "舊火車票（c02_old_ticket）由打倒發條小天燈掉落，戰鬥與道具都還沒接 → 白模無法完成"
-   }
-  ]
+  "draft_spec_steps": "發條小天燈把小鐵收集的老車票吹走了"
  },
  "Q4_C02_S6": {
   "title": "淡水的外國旅客",
@@ -3409,7 +4300,7 @@ window.QUESTS_C02_CONTENT = {
   "title": "被吹走的東西",
   "giver": "c02_yl_photo",
   "map": "N06",
-  "kind": "hunt",
+  "kind": "talk",
   "line": "side",
   "goal": "在野柳和淡水打倒捲捲海風，找回拍照叔叔的帽子、相機蓋、旅遊地圖。",
   "subject": "混合",
@@ -3419,14 +4310,39 @@ window.QUESTS_C02_CONTENT = {
    1,
    2
   ],
-  "hunt": {
-   "item": "c02_uncle_hat",
-   "n": 1,
-   "monster": "c02_seabreeze",
-   "map": "N06"
-  },
+  "hunt": null,
   "requires": [
    "Q4_C02_M1"
+  ],
+  "return_to": {
+   "npc": "c02_yl_photo",
+   "map": "N06"
+  },
+  "steps": [
+   {
+    "id": "HAT",
+    "goal": "從捲捲海風手中找回帽子。",
+    "done": {
+     "flag": "IT_C02_HAT"
+    },
+    "source_item": "c02_uncle_hat"
+   },
+   {
+    "id": "LENS",
+    "goal": "從捲捲海風手中找回相機蓋。",
+    "done": {
+     "flag": "IT_C02_LENS"
+    },
+    "source_item": "c02_lens_cap"
+   },
+   {
+    "id": "MAP",
+    "goal": "從捲捲海風手中找回旅遊地圖。",
+    "done": {
+     "flag": "IT_C02_MAP"
+    },
+    "source_item": "c02_trip_map"
+   }
   ],
   "hint_prefix": "D_C02_HINT_",
   "reward": {
@@ -3440,8 +4356,16 @@ window.QUESTS_C02_CONTENT = {
   "draft_spec_steps": "捲捲海風把拍照叔叔的東西捲走了",
   "draft_manual": [
    {
-    "step": "*",
-    "how": "帽子、相機蓋、旅遊地圖由打倒捲捲海風掉落，戰鬥與道具都還沒接 → 白模無法完成（引擎 hunt 只收一種道具，3 樣不同道具要另做）"
+    "step": "HAT",
+    "how": "不用手動：打怪掉落道具時由 ITEM_ON_GET 立這個旗標（既有測試 ch02_content_v07:119 讀不到掉落表，所以保留這欄說明）"
+   },
+   {
+    "step": "LENS",
+    "how": "不用手動：打怪掉落道具時由 ITEM_ON_GET 立這個旗標（既有測試 ch02_content_v07:119 讀不到掉落表，所以保留這欄說明）"
+   },
+   {
+    "step": "MAP",
+    "how": "不用手動：打怪掉落道具時由 ITEM_ON_GET 立這個旗標（既有測試 ch02_content_v07:119 讀不到掉落表，所以保留這欄說明）"
    }
   ]
  },
@@ -3507,7 +4431,7 @@ window.QUESTS_C02_CONTENT = {
     "done": {
      "any": [
       {
-       "flag": "_dlg:D_C02_WL2_ARRIVE"
+       "flag": "_dlg:D_C02_SIGN_WL_LEVER"
       },
       {
        "flag": "PZ_C02_WL_LEVER"
@@ -3535,22 +4459,16 @@ window.QUESTS_C02_CONTENT = {
   "reward": {
    "exp": 10,
    "gold": 7,
-   "item": null,
-   "light": null
+   "item": "c02_bamboorice",
+   "light": null,
+   "item_n": 3
   },
-  "draft_reward_item": "c02_bamboorice ×3、c02_odd_lantern（劇情物品）",
   "dialog_start": "D_C02_S9A",
   "dialog_end": "D_C02_S9B",
   "after": {
    "dialog": "D_C02_WL_MEAL"
   },
-  "draft_spec_steps": "① 在板橋聽雅婷姊姊說天燈的事 ② 搭公車到烏來，找雅婷的舅舅 ③ 跟著希利克走到山上的大石頭 ④ 用木頭和墊石翹開大石頭，拿到怪天燈 ⑤ 把怪天燈拿回獵寮給舅舅看",
-  "draft_manual": [
-   {
-    "step": "BIRD",
-    "how": "WL2 觸發區 D_C02_WL2_ARRIVE 白模沒放 → 解開翹翹板（PZ_C02_WL_LEVER）也算"
-   }
-  ]
+  "draft_spec_steps": "① 在板橋聽雅婷姊姊說天燈的事 ② 搭公車到烏來，找雅婷的舅舅 ③ 跟著希利克走到山上的大石頭 ④ 用木頭和墊石翹開大石頭，拿到怪天燈 ⑤ 把怪天燈拿回獵寮給舅舅看"
  },
  "Q4_C02_S10": {
   "title": "山林守護小隊",
@@ -3607,10 +4525,12 @@ window.QUESTS_C02_CONTENT = {
    "item": null,
    "light": null
   },
-  "draft_reward_item": "知識卡 D_C02_CARD_GAGA",
   "dialog_start": "D_C02_S10A",
   "dialog_end": "D_C02_S10B",
   "dialog_locked": "D_C02_WL_UNCLE_A",
+  "after": {
+   "dialog": "D_C02_CARD_GAGA"
+  },
   "draft_spec_steps": "① 在獵寮聽舅舅說碎片的事 ② 在烏來的山路上撿 3 個天燈碎片 ③ 拿回獵寮交給舅舅"
  }
 };
@@ -3618,7 +4538,19 @@ window.DIALOG_FLAGS_C02_CONTENT = {
  "D_C02_M1A": "clue_lantern_1",
  "D_C02_WIT2": "clue_lantern_2",
  "D_C02_WIT3": "clue_lantern_3",
- "D_C02_WL_UNCLE_A": "ST_ATAYAL_1"
+ "D_C02_WL_UNCLE_A": "ST_ATAYAL_1",
+ "D_C02_WL_GATE_OPEN": "GT_C02_WL_SHORTCUT"
+};
+window.ITEM_ON_GET_C02_CONTENT = {
+ "c02_uncle_hat": {
+  "flag": "IT_C02_HAT"
+ },
+ "c02_lens_cap": {
+  "flag": "IT_C02_LENS"
+ },
+ "c02_trip_map": {
+  "flag": "IT_C02_MAP"
+ }
 };
 window.CH02_CONTENT_OVERLAY = {
  "npcs": {
@@ -3698,6 +4630,13 @@ window.CH02_CONTENT_OVERLAY = {
       "hidden": true
      }
     ]
+   },
+   "c02_bq_inn": {
+    "name": "旅館櫃台哥哥",
+    "dialog_done": {
+     "quest": "Q4_C02_M5",
+     "dialog": "D_C02_BQINN_IDLE_END"
+    }
    },
    "c02_bq_mob1": {
     "dialog": "D_C02_BQMOB1",
@@ -3948,6 +4887,9 @@ window.CH02_CONTENT_OVERLAY = {
      "Q4_C02_S3"
     ]
    },
+   "c02_jf_snack": {
+    "name": "名產攤阿伯"
+   },
    "c02_jf_mob": {
     "dialog": "D_C02_JFMOB",
     "dialog_done": {
@@ -4050,7 +4992,7 @@ window.CH02_CONTENT_OVERLAY = {
        ]
       },
       "map": "N04",
-      "x": 55,
+      "x": 54,
       "y": 20,
       "facing": "down"
      }
@@ -4184,7 +5126,13 @@ window.CH02_CONTENT_OVERLAY = {
     "dialog": "D_C02_WL_LANTERN"
    },
    "46,29": {
-    "dialog": "D_C02_WL_GATE_OPEN"
+    "dialog": "D_C02_WL_GATE_LOCKED",
+    "dialog_after": {
+     "when": {
+      "flag": "PZ_C02_WL_LEVER"
+     },
+     "dialog": "D_C02_WL_GATE_OPEN"
+    }
    },
    "6,6": {
     "dialog": "D_C02_WL_DEBRIS",
@@ -4192,213 +5140,7 @@ window.CH02_CONTENT_OVERLAY = {
    }
   }
  },
- "chests": {
-  "N01": {
-   "C_N01_1": {
-    "reward": {
-     "gold": 5,
-     "item": null
-    }
-   },
-   "C_N01_2": {
-    "draft_reward": {
-     "spec": "小回復（6 箱）"
-    }
-   },
-   "C_N01_H": {
-    "reward": {
-     "gold": 0,
-     "item": "herb"
-    }
-   }
-  },
-  "N02": {
-   "C_N02_1": {
-    "reward": {
-     "gold": 5,
-     "item": null
-    }
-   },
-   "C_N02_2": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_smoke"
-    }
-   },
-   "C_N02_3": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_ticket"
-    }
-   },
-   "C_N02_H": {
-    "reward": {
-     "gold": 12,
-     "item": null
-    }
-   }
-  },
-  "N03": {
-   "C_N03_1": {
-    "reward": {
-     "gold": 5,
-     "item": null
-    }
-   },
-   "C_N03_2": {
-    "draft_reward": {
-     "spec": "小回復（6 箱）"
-    }
-   },
-   "C_N03_3": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_smoke"
-    }
-   },
-   "C_N03_H": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_candy"
-    }
-   }
-  },
-  "N04": {
-   "C_N04_1": {
-    "draft_reward": {
-     "spec": "小回復（6 箱）"
-    }
-   },
-   "C_N04_2": {
-    "draft_reward": {
-     "spec": "小回復（6 箱）"
-    }
-   },
-   "C_N04_P": {
-    "draft_reward": {
-     "spec": "冷笑話卡①②③"
-    }
-   },
-   "C_N04_H": {
-    "draft_reward": {
-     "spec": "小回復"
-    }
-   }
-  },
-  "N05": {
-   "C_N05_1": {
-    "reward": {
-     "gold": 5,
-     "item": null
-    }
-   },
-   "C_N05_2": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_smoke"
-    }
-   },
-   "C_N05_H": {
-    "reward": {
-     "gold": 0,
-     "item": "herb"
-    }
-   }
-  },
-  "N06": {
-   "C_N06_1": {
-    "reward": {
-     "gold": 5,
-     "item": null
-    }
-   },
-   "C_N06_P": {
-    "draft_reward": {
-     "spec": "冷笑話卡①②③"
-    }
-   },
-   "C_N06_H": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_smoke"
-    }
-   }
-  },
-  "NI1": {
-   "C_NI1_1": {
-    "draft_reward": {
-     "spec": "小回復（6 箱）"
-    }
-   }
-  },
-  "NI2": {
-   "C_NI2_1": {
-    "draft_reward": {
-     "spec": "小回復（6 箱）"
-    }
-   }
-  },
-  "NI3": {
-   "C_NI3_1": {
-    "reward": {
-     "gold": 5,
-     "item": null
-    }
-   }
-  },
-  "NI4": {
-   "C_NI4_1": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_ticket"
-    }
-   }
-  },
-  "ND1": {
-   "C_ND1_1": {
-    "reward": {
-     "gold": 0,
-     "item": "herb"
-    }
-   },
-   "C_ND1_K": {
-    "draft_reward": {
-     "spec": "本章名產（增益型）"
-    }
-   },
-   "C_ND1_P": {
-    "draft_reward": {
-     "spec": "冷笑話卡①②③"
-    }
-   },
-   "C_ND1_H": {
-    "reward": {
-     "gold": 12,
-     "item": null
-    }
-   }
-  },
-  "ND2": {
-   "C_ND2_1": {
-    "reward": {
-     "gold": 5,
-     "item": null
-    }
-   },
-   "C_ND2_K": {
-    "reward": {
-     "gold": 26,
-     "item": null
-    }
-   },
-   "C_ND2_H": {
-    "reward": {
-     "gold": 0,
-     "item": "c01_smoke"
-    }
-   }
-  }
- },
+ "chests": {},
  "pushPuzzles": {
   "ND1": {
    "PZ_C02_A": {
@@ -4422,6 +5164,23 @@ window.CH02_CONTENT_OVERLAY = {
   }
  },
  "triggers": {
+  "ND1": [
+   {
+    "id": "TR_C02_ND1_ENTER",
+    "area": [
+     26,
+     38,
+     4,
+     2
+    ],
+    "dialog": "D_C02_ND1_ENTER",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C02_ND1_ENTER"
+     }
+    }
+   }
+  ],
   "ND2": [
    {
     "id": "TR_C02_ND2_LOCO",
@@ -4444,59 +5203,146 @@ window.CH02_CONTENT_OVERLAY = {
       }
      ]
     }
+   },
+   {
+    "id": "TR_C02_ND2_ENTER",
+    "area": [
+     38,
+     3,
+     4,
+     2
+    ],
+    "dialog": "D_C02_ND2_ENTER",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C02_ND2_ENTER"
+     }
+    }
+   }
+  ],
+  "WL1": [
+   {
+    "id": "TR_C02_WL_ARRIVE",
+    "area": [
+     23,
+     33,
+     4,
+     2
+    ],
+    "dialog": "D_C02_WL_ARRIVE",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C02_WL_ARRIVE"
+     }
+    }
+   },
+   {
+    "id": "TR_C02_WL_BIRD_F1",
+    "area": [
+     21,
+     19,
+     7,
+     6
+    ],
+    "dialog": "D_C02_WL_BIRD_F1",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C02_WL_BIRD_F1"
+     }
+    }
+   },
+   {
+    "id": "TR_C02_WL_BIRD_F2",
+    "area": [
+     10,
+     12,
+     6,
+     5
+    ],
+    "dialog": "D_C02_WL_BIRD_F2",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C02_WL_BIRD_F2"
+     }
+    }
+   },
+   {
+    "id": "TR_C02_WL_BIRD_F3",
+    "area": [
+     28,
+     9,
+     5,
+     5
+    ],
+    "dialog": "D_C02_WL_BIRD_F3",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C02_WL_BIRD_F3"
+     }
+    }
+   }
+  ],
+  "WL2": [
+   {
+    "id": "TR_C02_WL2_ARRIVE",
+    "area": [
+     2,
+     33,
+     4,
+     2
+    ],
+    "dialog": "D_C02_WL2_ARRIVE",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C02_WL2_ARRIVE"
+     }
+    }
+   },
+   {
+    "id": "TR_C02_WL_ROCK_WEST",
+    "area": [
+     18,
+     16,
+     1,
+     3
+    ],
+    "dialog": "D_C02_SIGN_WL_LEVER",
+    "requires": {
+     "all": [
+      {
+       "active": "Q4_C02_S9"
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C02_SIGN_WL_LEVER"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "TR_C02_WL_ROCK_SOUTH",
+    "area": [
+     26,
+     18,
+     4,
+     1
+    ],
+    "dialog": "D_C02_SIGN_WL_LEVER",
+    "requires": {
+     "all": [
+      {
+       "active": "Q4_C02_S9"
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C02_SIGN_WL_LEVER"
+       }
+      }
+     ]
+    }
    }
   ]
  }
 };
-window.DIALOGS_PLACEHOLDER_CH02 = [
- "D_C02_DRAFT_NOTE_N01_15_33",
- "D_C02_DRAFT_NOTE_N01_24_18",
- "D_C02_DRAFT_NOTE_N01_35_9",
- "D_C02_DRAFT_NOTE_N01_46_33",
- "D_C02_DRAFT_NOTE_N01_57_33",
- "D_C02_DRAFT_NOTE_N02_23_24",
- "D_C02_DRAFT_NOTE_N02_36_24",
- "D_C02_DRAFT_NOTE_N02_39_41",
- "D_C02_DRAFT_NOTE_N02_5_12",
- "D_C02_DRAFT_NOTE_N03_12_9",
- "D_C02_DRAFT_NOTE_N03_29_37",
- "D_C02_DRAFT_NOTE_N03_2_22",
- "D_C02_DRAFT_NOTE_N03_61_20",
- "D_C02_DRAFT_NOTE_N04_12_12",
- "D_C02_DRAFT_NOTE_N04_30_27",
- "D_C02_DRAFT_NOTE_N04_50_13",
- "D_C02_DRAFT_NOTE_N04_57_22",
- "D_C02_DRAFT_NOTE_N04_66_24",
- "D_C02_DRAFT_NOTE_N05_21_20",
- "D_C02_DRAFT_NOTE_N05_28_11",
- "D_C02_DRAFT_NOTE_N05_47_8",
- "D_C02_DRAFT_NOTE_N05_55_25",
- "D_C02_DRAFT_NOTE_N06_24_31",
- "D_C02_DRAFT_NOTE_N06_37_19",
- "D_C02_DRAFT_NOTE_N06_38_28",
- "D_C02_DRAFT_NOTE_N06_45_19",
- "D_C02_DRAFT_NOTE_ND1_26_33",
- "D_C02_DRAFT_NOTE_ND1_34_35",
- "D_C02_DRAFT_NOTE_ND2_22_25",
- "D_C02_DRAFT_NOTE_ND2_33_3",
- "D_C02_DRAFT_NOTE_ND2_38_8",
- "D_C02_DRAFT_NOTE_ND2_39_28",
- "D_C02_DRAFT_NOTE_ND2_8_17",
- "D_C02_DRAFT_NOTE_NI1_10_9",
- "D_C02_DRAFT_NOTE_NI1_17_4",
- "D_C02_DRAFT_NOTE_NI1_4_6",
- "D_C02_DRAFT_NOTE_NI2_13_4",
- "D_C02_DRAFT_NOTE_NI2_6_6",
- "D_C02_DRAFT_NOTE_NI2_8_4",
- "D_C02_DRAFT_NOTE_NI3_13_10",
- "D_C02_DRAFT_NOTE_NI3_15_5",
- "D_C02_DRAFT_NOTE_NI3_26_15",
- "D_C02_DRAFT_NOTE_NI4_10_4",
- "D_C02_DRAFT_NOTE_NI4_13_8",
- "D_C02_DRAFT_NOTE_NI4_5_14",
- "D_C02_DRAFT_NOTE_WL1_21_28",
- "D_C02_DRAFT_NOTE_WL2_18_15",
- "D_C02_DRAFT_NOTE_WL2_24_14",
- "D_C02_DRAFT_NPC_c02_bq_inn",
- "D_C02_DRAFT_NPC_c02_jf_snack"
-];
+window.DIALOGS_PLACEHOLDER_CH02 = [];

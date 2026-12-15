@@ -25,6 +25,7 @@
   G.boot = function () {
     G.data = J.World.fromWindow(window);
     if (J.Content) J.Content.setData(G.data);   // 第 2 章地基：之後各章資料檔載入時併進 G.data（現在全部一次載入，第 1 章已就緒）
+    if (J.Chapters && J.Content) J.Chapters.boot(G);
     var norm = J.Answer.normalizeQuestions(window.QUESTIONS || []);
     G.questions = norm.valid;
     if (norm.invalid.length) console.warn('[題庫] 有 ' + norm.invalid.length + ' 題格式不對，已略過：', norm.invalid.slice(0, 5));
@@ -44,7 +45,7 @@
     // v1.0.2（老闆「舊玩家也要算進去」）：這台裝置已經有存檔、還沒送過 +1 → 啟動時送一次（非同步，不擋標題畫面；失敗不重送）
     if (J.Counter) setTimeout(function () { try { J.Counter.reportExisting(storage).then(function (r) { G.counterBoot = r; }); } catch (e) { G.counterBoot = 'skipped'; } }, 0);
     if (J.Counter && J.Counter.reportSavedTiers) setTimeout(function () {
-      try { J.Counter.reportSavedTiers(storage, counterJobs()).then(function (r) { G.tierBoot = r; }); }
+      try { J.Counter.reportSavedTiers(storage, counterJobs(), J.Chapters ? { parse: J.Chapters.counterParse } : undefined).then(function (r) { G.tierBoot = r; }); }
       catch (e) { G.tierBoot = 'skipped'; }
     }, 0);
     // 請瀏覽器把本站資料標成「持久保存」，降低存檔被自動清除的機會（不支援或被拒絕都不影響遊戲）
@@ -56,7 +57,7 @@
       askAgu: function () { G.askAgu(); },
       bag: function () { if (!G.blocked()) J.Menus.bag(G); },
       settings: function () { if (!G.blocked()) J.Settings.open(G); },
-      joystick: function (dir, force) { G.joy = { dir: dir, force: force }; },
+      joystick: function (dir, force) { G.joy = J.Move8.joyNext(G.joy, dir, force); },   // v0.7.0 多記 seq（第幾次拉搖桿；推物一次一格用）
       // 在搖桿上「輕點一下」（沒有拖曳）：當作點了搖桿底下的地圖（例如搖桿蓋住的寶箱）
       mapTap: function (cx, cy) { G.lastMapTap = { x: cx, y: cy }; if (G.mapScene && !G.blocked() && !J.UI.blocksMove()) G.mapScene.tapAtClient(cx, cy); },   // v0.9.5 放大地圖開著也能點
       action: function () { if (G.mapScene && !J.UI.isOpen()) G.mapScene.actionKey(); },
@@ -180,8 +181,10 @@
   /** 整合3（審查 L-9）：捷運到站台詞——台北章新稿 D_C01_MRT_ARRIVE_<地圖>（劇本 4.2）優先，沒有再用舊的 D_MRT_ARRIVE_<地圖> */
   G.mrtArriveId = function (mapId) { var c = 'D_C01_MRT_ARRIVE_' + mapId; return G.data.dialogs && G.data.dialogs[c] ? c : 'D_MRT_ARRIVE_' + mapId; };
 
-  G.startWorld = function (isNew) {
+  G.startWorld = function (isNew, preparedState) {
     var st = G.state;
+    var loading = J.Chapters && J.Content && preparedState !== st && J.Chapters.prepareWorld(G, isNew);
+    if (loading) return loading;
     J.Daily.ensure(st.daily, Date.now());
     // 整合3（審查 S-6、S-7）：位置、旅店的地圖不存在或不可走 → start_map（貼入被改過的存檔碼也不會全黑）；讀到體力 0 先照累倒處理
     // B4 整合3（審查 S-2）：舊存檔站的格子後來變擋路（格子修正）→ 同一張地圖最近的可站格，不要整個送回 start_map
@@ -722,7 +725,7 @@
     var st = G.state, D = G.data, R = D.jobRules || {};
     var r = J.Character.changeJob(st, jobId, D);
     if (!r.ok) return Promise.resolve(r);
-    if (J.Counter && J.Counter.reportJobChange && !G.draftMode) {   // 白模（第 2 章草稿）裡的轉職不算進計數器
+    if (J.Counter && J.Counter.reportJobChange && !G.draftMode && !(J.Chapters && J.Chapters.isPreview(G.state))) {   // 白模與試玩章節的轉職都不計數
       try { J.Counter.reportJobChange(window.localStorage, jobId, counterJobs()).then(function (x) { G.tierReport = x; }); }
       catch (e) { G.tierReport = 'skipped'; }
     }
@@ -847,7 +850,7 @@
       if (how === 'quest') r = { role: 'quest' };
     }
     if (opts.service) f = null;
-    if (r.role === 'inn') { G.say(null, G.innLines(J.MapInfo.innDialog(map, npc), r.info, [{ who: npc.id, text: '歡迎！休息一下，體力就會全滿喔。' }])).then(function () { J.Menus.inn(G, scene.mapId, r.info, npc.id).then(function (ok) { if (ok) G.innRest().then(function () { G.say('D_INN_REST', []); }); }); }); return; }
+    if (r.role === 'inn') { G.say(null, G.innLines(J.MapInfo.innDialog(map, npc), r.info, [{ who: npc.id, text: '歡迎！休息一下，體力就會全滿喔。' }])).then(function () { J.Menus.inn(G, scene.mapId, r.info, npc.id).then(function (ok) { if (ok) G.innRest().then(function () { G.say(G.innRestDialog(r.info), []); }); }); }); return; }
     if (r.role === 'shop') { G.say(npc.dialog, []).then(function () { J.Menus.shop(G, r.info.shop_id || 'general'); }); return; }
     if (r.role === 'travel') { G.say(npc.dialog, [{ who: npc.id, text: '要搭車去哪裡呢？' }]).then(function () { G.openWorldMap(); }); return; }
     if (r.role === 'guild') { G.jobPlace('guild'); return; }   // v1.0：和慈護宮同一套（立志小考）
@@ -1376,12 +1379,20 @@
     var onExit = scene.p && J.World.exitAt(scene.map, scene.p.tx, scene.p.ty);
     if (lock && !G.exitOpen(lock)) { if (onExit) scene.bounceBack(); return G.exitLocked(lock); }
     var list = J.Puzzle.mrtStationsFor(G.state, G.data.quests, scene.mapId, src);   // v0.7 第 2 章：站可以帶 requires（烏來要 Q4_C02_S9 接下）；台北章的站沒有 requires，結果不變
+    if (J.Chapters && J.Content) J.Chapters.addStation(G, scene.map, list);
+    // 第 2 章：條件還沒到的站（requires）顯示成不能搭，選了說明為什麼（對話表有 D_C02_MRT_LOCKED 才這樣；台北章的站沒有 requires，不受影響）
+    var lockedDlg = J.Chapters && J.Chapters.CH[2].mrtLocked, all = J.Puzzle.mrtStations ? J.Puzzle.mrtStations(scene.mapId, src) : list;
+    if (lockedDlg && G.data.dialogs && G.data.dialogs[lockedDlg] && all.some(function (s) { return list.indexOf(s) < 0; })) {
+      list = all.map(function (s) { return list.indexOf(s) >= 0 ? s : Object.assign({}, s, { locked: true }); }).concat(list.filter(function (s) { return all.indexOf(s) < 0; }));
+    }
     if (onExit) scene.bounceBack();   // 先退回一格：選「先不搭」時不會一直站在光圈上
-    return J.UI.choose('🚇 ' + (src.station || '捷運站') + '：要搭到哪一站？', list.map(function (s, i) { return { value: String(i), text: '🚉 ' + s.name }; }).concat([{ value: 'no', text: '先不搭' }]), { cancel: false })   // 整合4 D-13：只留「先不搭」一個取消鍵
+    return J.UI.choose('🚇 ' + (src.station || '捷運站') + '：要搭到哪一站？', list.map(function (s, i) { return { value: String(i), text: (s.locked ? '🔒 ' : '🚉 ') + s.name + (s.locked ? '（還不能搭）' : '') }; }).concat([{ value: 'no', text: '先不搭' }]), { cancel: false })   // 整合4 D-13：只留「先不搭」一個取消鍵
       .then(function (v) {
         if (v === null || v === undefined || v === 'no') return false;
         var s = list[Number(v)];
         if (!s) return false;
+        if (s.locked) return G.say(lockedDlg, []).then(function () { return false; });
+        if (J.Chapters && s.chapter === 2) return G.enterChapter(2);
         G.mrtLog = (G.mrtLog || []).concat([s.map]);   // 測試用
         if (J.SpecialItems) J.SpecialItems.recordMrt(G.state, s);   // 整合2：回程車票回到最後搭過的捷運站
         G.pendingArrive = G.mrtArriveId(s.map);
@@ -1494,7 +1505,7 @@
       if (scene && scene.refreshMarkers) scene.refreshMarkers();
       if (q.dialog_ending || q.ending) return G.ending(q);
       return G.startAuto(id, scene);
-    });
+    }).then(function () { return J.Chapters && J.Chapters.finish(G, id); });
   };
 
   G.ending = function (q) {
@@ -1503,8 +1514,18 @@
     if (G.mapScene && G.mapScene.fireworks) G.mapScene.fireworks();
     G.jingle('ending', null, 'win', 20000);
     J.UI.banner('第一段冒險到這裡。謝謝你的幫忙！');
-    return (q.dialog_ending ? G.say(q.dialog_ending, []) : Promise.resolve()).then(function () { J.UI.toast('冒險可以繼續：解委託、練習五科、找方爺爺學新的一課！', 6000); });
+    return (q.dialog_ending ? G.say(q.dialog_ending, []) : Promise.resolve()).then(function () { J.UI.toast('冒險可以繼續：解委託、練習五科、找方爺爺學新的一課！', 6000); })
+      .then(function () { return J.Chapters && J.Chapters.offer(G); });
   };
+
+  /** 旅店住完的台詞：這家店有自己的（map.inn.dialog_rest，而且對話表裡有）就播它，沒有就播共用的 D_INN_REST */
+  G.innRestDialog = function (inn) { var d = inn && inn.dialog_rest; return d && G.data.dialogs && G.data.dialogs[d] ? d : 'D_INN_REST'; };
+  /** 累倒時阿咕的話：對話表有這一章專用的 D_C0<章>_FAINT（例如 D_C02_FAINT）就播它，沒有就播共用的 D_FAINT（台北章照舊） */
+  G.faintDialog = function () {
+    var c = G.state && G.state.chapter, d = typeof c === 'number' && c >= 1 ? 'D_C' + ('0' + c).slice(-2) + '_FAINT' : null;
+    return d && G.data.dialogs && G.data.dialogs[d] ? d : 'D_FAINT';
+  };
+  G.enterChapter = function (n) { return J.Chapters && J.Chapters.enter(G, n); };
 
   /** 答題委託（help）：一題一題問，答完 count 題就完成 */
   G.runHelp = function (id, npc, scene) {
@@ -2344,7 +2365,7 @@
     G.stopBgm(200);
     G.jingle('faint', null, 'hurt', 7000);
     var again = b.boss ? ((cur && cur.dialog_again) || (firstMon && firstMon.dialog_again)) : null;
-    G.say('D_FAINT', [{ who: 'pet', text: '線索還沒找齊，回休息站整理偵探筆記吧！' }, { who: 'pet', text: '沒關係！金幣和道具都還在喔。' }])
+    G.say(G.faintDialog(), [{ who: 'pet', text: '線索還沒找齊，回休息站整理偵探筆記吧！' }, { who: 'pet', text: '沒關係！金幣和道具都還在喔。' }])
       .then(function () { return again ? G.say(again, []) : null; })
       .then(function () { G.bend('ko'); });
   };
@@ -2587,32 +2608,7 @@
     loadCh02Draft: function (mapId, x, y) {
       if (!G.DEBUG) return Promise.resolve({ ok: false, reason: 'not-debug' });
       if (!G.state || !G.mapScene) return Promise.resolve({ ok: false, reason: 'no-game' });
-      // v0.6.5 整合：改走章節載入介面 JQ.Content（第 2 章登記成「白模資料檔＋併進地圖表、對話表」；正式第 2 章資料做好後換成正式檔）
-      if (J.Content && !J.Content.isLoaded(2)) {
-        // v0.7 第 2 章內容匯入：content_ch02_draft.js（劇本對話、說話者、委託、對話旗標＋疊在白模上的 NPC／告示／寶箱設定）一起載入
-        // v0.7 第 2 章 C03／C04：battle_ch02_draft.js（怪物、任務掉落物、各圖野怪配置、第 2 章 4 個節點與 88 題）也一起載入
-        J.Content.register(2, { scripts: ['data/maps_ch02_draft.js', 'data/content_ch02_draft.js', 'data/battle_ch02_draft.js'], apply: function (win) {
-          var maps = win.MAPS_CH02_DRAFT || {}, ov = win.CH02_CONTENT_OVERLAY || {};
-          var lay = function (list, table, key) { (list || []).forEach(function (o) { var d = table && table[key(o)]; if (d) Object.assign(o, d); }); };
-          G.applyCh02Battle(win, maps);
-          Object.keys(maps).forEach(function (mid) {
-            lay(maps[mid].npcs, (ov.npcs || {})[mid], function (o) { return o.id; });
-            lay(maps[mid].notes, (ov.notes || {})[mid], function (o) { return o.x + ',' + o.y; });
-            lay(maps[mid].chests, (ov.chests || {})[mid], function (o) { return o.id; });
-            lay(maps[mid].pushPuzzles, (ov.pushPuzzles || {})[mid], function (o) { return o.id; });   // 卡住／推太多次提示換劇本台詞
-            if ((ov.triggers || {})[mid]) maps[mid].triggers = (maps[mid].triggers || []).filter(function (t) { return !ov.triggers[mid].some(function (n) { return n.id === t.id; }); }).concat(ov.triggers[mid]);   // 劇本觸發區（ND2 火車頭）
-            G.data.maps[mid] = maps[mid];
-            (maps[mid].npcs || []).forEach(function (n) { G.npcIndex[n.id] = { npc: n, map: mid }; });
-          });
-          Object.assign(G.data.dialogs, win.DIALOGS_CH02_DRAFT || {}, win.DIALOGS_C02_CONTENT || {});
-          Object.assign(G.data.quests, win.QUESTS_C02_CONTENT || {});
-          window.SPEAKERS = Object.assign(window.SPEAKERS || {}, win.SPEAKERS_C02_CONTENT || {});
-          window.DIALOG_FLAGS = Object.assign(window.DIALOG_FLAGS || {}, win.DIALOG_FLAGS_C02_CONTENT || {});
-          // 第 2 章委託條件用到的「播過某段對話」（_dlg:）加進這次開遊戲的記錄清單（WORLD.dialog_flags 只列台北章；白模期間不存檔）
-          var keep = window.WORLD && window.WORLD.dialog_flags;
-          if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, win.QUESTS_C02_CONTENT || {}], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
-        } });
-      }
+      G.registerCh02();
       var go = function () {
         var maps = window.MAPS_CH02_DRAFT, st = window.CH02_DRAFT_START || {};
         if (!maps) return { ok: false, reason: 'no-data' };
@@ -2626,6 +2622,50 @@
       };
       if (!J.Content) return Promise.resolve({ ok: false, reason: 'no-content' });
       return J.Content.ensureChapter(2).then(function (r) { return r.ok ? go() : { ok: false, reason: r.reason || 'load-failed' }; });
+    }
+  };
+
+  /** 章節資料帶來的商店（{ id: { name, items, item_overrides } }）併進這次開遊戲的商店表；item_overrides 目前只用價格（只在這家店有效） */
+  G.addShops = function (raw) {
+    if (!raw) return;
+    G.data.shops = G.data.shops || {};
+    Object.keys(raw).forEach(function (id) {
+      var s = raw[id] || {}, ov = s.item_overrides || {}, price = {};
+      Object.keys(ov).forEach(function (it) { if (ov[it] && ov[it].price > 0) price[it] = ov[it].price; });
+      G.data.shops[id] = { name: s.name || '', items: (s.items || []).slice(), prices: price };
+    });
+  };
+
+  /** 正式入口與白模除錯共用同一份登記，載入時才合併資料。 */
+  G.registerCh02 = function () {
+    if (J.Content && !G._ch02Registered && !J.Content.isLoaded(2)) {
+      // v0.7 第 2 章內容匯入：content_ch02_draft.js（劇本對話、說話者、委託、對話旗標＋疊在白模上的 NPC／告示／寶箱設定）一起載入
+      // v0.7 第 2 章 C03／C04：battle_ch02_draft.js（怪物、任務掉落物、各圖野怪配置、第 2 章 4 個節點與 88 題）也一起載入
+      G._ch02Registered = J.Content.register(2, { scripts: ['data/maps_ch02_draft.js', 'data/content_ch02_draft.js', 'data/battle_ch02_draft.js'], apply: function (win) {
+        var maps = win.MAPS_CH02_DRAFT || {}, ov = win.CH02_CONTENT_OVERLAY || {};
+        var lay = function (list, table, key) { (list || []).forEach(function (o) { var d = table && table[key(o)]; if (d) Object.assign(o, d); }); };
+        G.applyCh02Battle(win, maps);
+        G.itemOnGet = Object.assign(G.itemOnGet || {}, win.ITEM_ON_GET_C02_CONTENT || {});   // 內容資料的第二張「拿到道具立旗標」表（S8 帽子等）
+        G.addShops(win.SHOPS_C02_DRAFT);
+        Object.keys(maps).forEach(function (mid) {
+          lay(maps[mid].npcs, (ov.npcs || {})[mid], function (o) { return o.id; });
+          lay(maps[mid].notes, (ov.notes || {})[mid], function (o) { return o.x + ',' + o.y; });
+          lay(maps[mid].chests, (ov.chests || {})[mid], function (o) { return o.id; });
+          lay(maps[mid].pushPuzzles, (ov.pushPuzzles || {})[mid], function (o) { return o.id; });   // 卡住／推太多次提示換劇本台詞
+          if ((ov.triggers || {})[mid]) maps[mid].triggers = (maps[mid].triggers || []).filter(function (t) { return !ov.triggers[mid].some(function (n) { return n.id === t.id; }); }).concat(ov.triggers[mid]);   // 劇本觸發區（ND2 火車頭）
+          G.data.maps[mid] = maps[mid];
+          (maps[mid].npcs || []).forEach(function (n) { G.npcIndex[n.id] = { npc: n, map: mid }; });
+        });
+        Object.assign(G.data.dialogs, win.DIALOGS_CH02_DRAFT || {}, win.DIALOGS_C02_CONTENT || {});
+        Object.assign(G.data.quests, win.QUESTS_C02_CONTENT || {});
+        var rest = (J.Chapters && J.Chapters.CH[2].innRest) || {};
+        Object.keys(rest).forEach(function (mid) { var inn = maps[mid] && maps[mid].inn; if (inn && !inn.dialog_rest) inn.dialog_rest = rest[mid]; });
+        window.SPEAKERS = Object.assign(window.SPEAKERS || {}, win.SPEAKERS_C02_CONTENT || {});
+        window.DIALOG_FLAGS = Object.assign(window.DIALOG_FLAGS || {}, win.DIALOG_FLAGS_C02_CONTENT || {});
+        // 第 2 章委託條件用到的「播過某段對話」（_dlg:）加進這次開遊戲的記錄清單（WORLD.dialog_flags 只列台北章；白模期間不存檔）
+        var keep = window.WORLD && window.WORLD.dialog_flags;
+        if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, win.QUESTS_C02_CONTENT || {}], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
+      } });
     }
   };
 

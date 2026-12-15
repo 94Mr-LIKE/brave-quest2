@@ -73,6 +73,26 @@ window.ITEMS = {
   c01_cake:         { name: "艋舺糕餅",   sprite: "item_c01_cake",       kind: "consumable", price: 23, effect: { guard: 0.2, battles: 3 }, desc: "萬華老店的糕餅，吃了接下來 3 場防禦變強。" },
   c01_noodle:       { name: "麵線",       sprite: "item_c01_noodle",     kind: "consumable", price: 14, effect: { hp: 17, mp: 5 }, desc: "熱呼呼的麵線，回復 17 點體力和 5 點魔力。" },
 
+  // ── 新北章消耗品與道具店貨品（03_數值 9.4、數值總表 v1.2 第 3 節）──
+  // 圖示暫借現有圖。肉圓的攻擊加成、頭燈的視野加成先保留規格數字，等遊戲程式接上。
+  c02_herb:        { name: "大藥草",     sprite: "item_herb",       kind: "consumable", price: 16, effect: { hp: 28 }, desc: "比較大片的藥草，吃了可以回復 28 點體力。" },
+  c02_detox:       { name: "解毒草",     sprite: "item_c01_detox",  kind: "consumable", price: 9,  effect: { hp: 14 }, desc: "吃了可以回復 14 點體力。" },
+  c02_meibu:       { name: "九份紅糟肉圓", sprite: "item_c01_cake", kind: "consumable", price: 39, effect: { attack: 0.2, battles: 3 }, desc: "吃了之後，接下來 3 場戰鬥的攻擊會強 20%。" },
+  c02_bamboorice:  { name: "竹筒飯",     sprite: "item_c01_noodle", kind: "consumable", price: 31, effect: { hp: 48 }, desc: "竹筒裡的香香米飯，吃了可以回復 48 點體力。" },
+  c02_candy:       { name: "提神糖",     sprite: "item_c01_candy",  kind: "consumable", price: 16, effect: { mp: 8 }, desc: "吃了可以回復 8 點魔力。" },
+  c02_smoke:       { name: "煙霧彈",     sprite: "item_c01_smoke",  kind: "consumable", price: 8,  effect: { flee: true, no_boss: true }, desc: "冒出一團煙，讓你一定能逃掉。頭目戰不能用。" },
+  c02_ticket:      { name: "回程車票",   sprite: "item_c01_ticket", kind: "consumable", price: 5,  effect: { warp: "last_mrt" }, desc: "用這張票，可以回到上次搭捷運的車站。" },
+  c02_headlamp:    { name: "礦工頭燈",   sprite: "item_c01_cap",    kind: "key", price: 40, precious: true, effect: { vision: 1 }, desc: "戴在頭上的小燈，在迷宮裡能多看一圈。" },
+
+  // ── 新北章任務物品（01_劇本 第 2 節、03_數值 2.4、數值總表 v1.2 第 3 節）──
+  c02_uncle_hat:  { name: "叔叔的帽子", sprite: "item_c01_cap",      kind: "key", price: 0, quest: true, effect: {}, desc: "拍照叔叔的帽子，被捲捲海風吹走了。" },
+  c02_lens_cap:   { name: "相機蓋",     sprite: "item_c01_lens_rod", kind: "key", price: 0, quest: true, effect: {}, desc: "蓋住相機鏡頭的小蓋子，可以擋灰塵。" },
+  c02_trip_map:   { name: "旅遊地圖",   sprite: "item_c01_ticket",   kind: "key", price: 0, quest: true, effect: {}, desc: "拍照叔叔帶的地圖，上面畫了想去的地方。" },
+  c02_odd_lantern: { name: "怪天燈",    sprite: "item_star_gear",    kind: "key", price: 0, quest: true, effect: {}, desc: "從山裡撿回的天燈，裡面裝著好多齒輪。" },
+  c02_clay:       { name: "練好的黏土", sprite: "item_c01_cake",     kind: "key", price: 0, quest: true, effect: {}, desc: "小陶揉好的黏土，被陶土指北針捲走了。" },
+  c02_trim_knife: { name: "修坯刀",     sprite: "item_star_gear",    kind: "key", price: 0, quest: true, effect: {}, desc: "小陶用來修整陶土的刀子，握把上刻著海鷗。" },
+  c02_old_ticket: { name: "舊火車票",   sprite: "item_c01_ticket",   kind: "key", price: 0, quest: true, effect: {}, desc: "小鐵收集的老車票，被發條小天燈吹走了。" },
+
   // ── 素材（打獵委託）──
   // v1.0 立志小考通過的護身符（CTO Q6：職業名＋的護身符；珍貴道具，不能賣；不加能力）。圖示 item_amulet（2026-10-12 交件）
   amulet_swordsman: { name: "劍士的護身符", sprite: "item_amulet", kind: "key", price: 0, precious: true, desc: "通過立志小考的紀念。上面刻著「立志的劍士」。" },

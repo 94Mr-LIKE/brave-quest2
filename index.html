@@ -11,16 +11,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="勇者大冒險II（怪盜與消失的文物）：給國小四年級的學習冒險遊戲">
 <title>勇者大冒險II</title>
-<link rel="icon" href="assets/ui/icon-192.png?v=d3cb97a517" type="image/png">
+<link rel="icon" href="assets/ui/icon-192.png?v=da33ec287e" type="image/png">
 <!-- 加入主畫面：Android／Chrome 用 manifest；iPad／iPhone Safari 用下面的 apple-* 設定 -->
-<link rel="manifest" href="manifest.webmanifest?v=d3cb97a517">
+<link rel="manifest" href="manifest.webmanifest?v=da33ec287e">
 <meta name="theme-color" content="#1d2b5e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="勇者大冒險II">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="assets/ui/icon-180.png?v=d3cb97a517">
-<link rel="stylesheet" href="src/ui/style.css?v=d3cb97a517">
+<link rel="apple-touch-icon" href="assets/ui/icon-180.png?v=da33ec287e">
+<link rel="stylesheet" href="src/ui/style.css?v=da33ec287e">
 </head>
 <body>
 <!-- 遊戲畫面（Phaser 畫布會放在這裡） -->
@@ -38,120 +38,121 @@
 <noscript><p class="noscript">這個遊戲需要開啟 JavaScript 才能玩。</p></noscript>
 
 <!-- 遊戲引擎：Phaser 4.2.1（MIT，本機保存一份，不連 CDN） -->
-<script src="data/version.js?v=d3cb97a517"></script>
-<script src="lib/phaser.min.js?v=d3cb97a517"></script>
+<script src="data/version.js?v=da33ec287e"></script>
+<script src="lib/phaser.min.js?v=da33ec287e"></script>
 <!-- QR Code：qrcode-generator 2.0.4（MIT，本機保存一份） -->
-<script src="lib/qrcode.js?v=d3cb97a517"></script>
+<script src="lib/qrcode.js?v=da33ec287e"></script>
 
 <!-- 題庫：四年級切片題庫（數學 1、自然 1、社會 1、國語 1–3 課、英語 Unit 1；GDD 3.5） -->
-<script src="data/questions.js?v=d3cb97a517"></script>
+<script src="data/questions.js?v=da33ec287e"></script>
 <!-- 課程表（地圖→節點累加、配比）、教學卡與賢者教學（GDD 3.2–3.4、7.3 C1–C5；老闆裁示第 10 條） -->
-<script src="data/curriculum.js?v=d3cb97a517"></script>
-<script src="data/teachcards.js?v=d3cb97a517"></script>
+<script src="data/curriculum.js?v=da33ec287e"></script>
+<script src="data/teachcards.js?v=da33ec287e"></script>
 
 <!-- 世界資料（劇情設計師、CTO 撰寫） -->
-<script src="data/tilesets.js?v=d3cb97a517"></script>
-<script src="data/tile_frames.js?v=d3cb97a517"></script>
-<script src="data/maps.js?v=d3cb97a517"></script>
-<script src="data/quests.js?v=d3cb97a517"></script>
-<script src="data/dialogs.js?v=d3cb97a517"></script>
-<script src="data/monsters.js?v=d3cb97a517"></script>
-<script src="data/items.js?v=d3cb97a517"></script>
-<script src="data/shops.js?v=d3cb97a517"></script>
-<script src="data/knowledge_cards.js?v=d3cb97a517"></script>
-<script src="data/stories.js?v=d3cb97a517"></script>
-<script src="data/jobs.js?v=d3cb97a517"></script>
-<script src="data/world.js?v=d3cb97a517"></script>
-<script src="data/sprites.js?v=d3cb97a517"></script>
-<script src="data/dev_world.js?v=d3cb97a517"></script>
-<script src="data/art_manifest.js?v=d3cb97a517"></script>
+<script src="data/tilesets.js?v=da33ec287e"></script>
+<script src="data/tile_frames.js?v=da33ec287e"></script>
+<script src="data/maps.js?v=da33ec287e"></script>
+<script src="data/quests.js?v=da33ec287e"></script>
+<script src="data/dialogs.js?v=da33ec287e"></script>
+<script src="data/monsters.js?v=da33ec287e"></script>
+<script src="data/items.js?v=da33ec287e"></script>
+<script src="data/shops.js?v=da33ec287e"></script>
+<script src="data/knowledge_cards.js?v=da33ec287e"></script>
+<script src="data/stories.js?v=da33ec287e"></script>
+<script src="data/jobs.js?v=da33ec287e"></script>
+<script src="data/world.js?v=da33ec287e"></script>
+<script src="data/sprites.js?v=da33ec287e"></script>
+<script src="data/dev_world.js?v=da33ec287e"></script>
+<script src="data/art_manifest.js?v=da33ec287e"></script>
 <!-- 語音：說話者音色設定（劇情設計師）、預錄音檔清單（tools/pack_assets.py 產生） -->
-<script src="data/voices.js?v=d3cb97a517"></script>
-<script src="data/voice_manifest.js?v=d3cb97a517"></script>
-<script src="data/dev_sprites.js?v=d3cb97a517"></script>
+<script src="data/voices.js?v=da33ec287e"></script>
+<script src="data/voice_manifest.js?v=da33ec287e"></script>
+<script src="data/dev_sprites.js?v=da33ec287e"></script>
 
 <!-- 可調參數 -->
-<script src="src/config.js?v=d3cb97a517"></script>
+<script src="src/config.js?v=da33ec287e"></script>
 
 <!-- 系統邏輯（可在 node 測試） -->
-<script src="src/systems/exp.js?v=d3cb97a517"></script>
-<script src="src/systems/answer.js?v=d3cb97a517"></script>
-<script src="src/systems/rewards.js?v=d3cb97a517"></script>
-<script src="src/systems/adaptive.js?v=d3cb97a517"></script>
-<script src="src/systems/hints.js?v=d3cb97a517"></script>
-<script src="src/systems/guard.js?v=d3cb97a517"></script>
-<script src="src/systems/daily.js?v=d3cb97a517"></script>
-<script src="src/systems/playtime.js?v=d3cb97a517"></script>
-<script src="src/systems/state.js?v=d3cb97a517"></script>
-<script src="src/systems/bestiary.js?v=d3cb97a517"></script>
-<script src="src/systems/storybook.js?v=d3cb97a517"></script>
-<script src="src/systems/parentgate.js?v=d3cb97a517"></script>
-<script src="src/systems/save.js?v=d3cb97a517"></script>
-<script src="src/systems/savecode.js?v=d3cb97a517"></script>
-<script src="src/systems/saveprovider.js?v=d3cb97a517"></script>
-<script src="src/systems/counter.js?v=d3cb97a517"></script>
-<script src="src/systems/savetip.js?v=d3cb97a517"></script>
-<script src="src/systems/quest.js?v=d3cb97a517"></script>
-<script src="src/systems/report.js?v=d3cb97a517"></script>
-<script src="src/systems/curriculum.js?v=d3cb97a517"></script>
-<script src="src/systems/session.js?v=d3cb97a517"></script>
-<script src="src/systems/shop.js?v=d3cb97a517"></script>
-<script src="src/systems/world.js?v=d3cb97a517"></script>
-<script src="src/systems/character.js?v=d3cb97a517"></script>
-<script src="src/systems/battle.js?v=d3cb97a517"></script>
-<script src="src/systems/battle_v06.js?v=d3cb97a517"></script>
-<script src="src/systems/battle_flow.js?v=d3cb97a517"></script>
-<script src="src/systems/jobtrial.js?v=d3cb97a517"></script>
-<script src="src/systems/cond.js?v=d3cb97a517"></script>
-<script src="src/systems/content.js?v=d3cb97a517"></script>
-<script src="src/systems/puzzle.js?v=d3cb97a517"></script>
-<script src="src/systems/push_puzzle.js?v=d3cb97a517"></script>
-<script src="src/systems/questlog.js?v=d3cb97a517"></script>
-<script src="src/systems/chests.js?v=d3cb97a517"></script>
-<script src="src/systems/pathfind.js?v=d3cb97a517"></script>
-<script src="src/systems/move8.js?v=d3cb97a517"></script>
-<script src="src/systems/dirrows.js?v=d3cb97a517"></script>
-<script src="src/systems/mapsheet.js?v=d3cb97a517"></script>
-<script src="src/systems/specialitems.js?v=d3cb97a517"></script>
-<script src="src/systems/family.js?v=d3cb97a517"></script>
-<script src="src/systems/texrelease.js?v=d3cb97a517"></script>
-<script src="src/systems/worldmap.js?v=d3cb97a517"></script>
-<script src="src/systems/dialogtext.js?v=d3cb97a517"></script>
-<script src="src/systems/rarechars.js?v=d3cb97a517"></script>
-<script src="src/systems/zoom.js?v=d3cb97a517"></script>
-<script src="src/systems/feedback.js?v=d3cb97a517"></script>
-<script src="src/systems/mapinfo.js?v=d3cb97a517"></script>
-<script src="src/systems/petfollow.js?v=d3cb97a517"></script>
+<script src="src/systems/exp.js?v=da33ec287e"></script>
+<script src="src/systems/answer.js?v=da33ec287e"></script>
+<script src="src/systems/rewards.js?v=da33ec287e"></script>
+<script src="src/systems/adaptive.js?v=da33ec287e"></script>
+<script src="src/systems/hints.js?v=da33ec287e"></script>
+<script src="src/systems/guard.js?v=da33ec287e"></script>
+<script src="src/systems/daily.js?v=da33ec287e"></script>
+<script src="src/systems/playtime.js?v=da33ec287e"></script>
+<script src="src/systems/state.js?v=da33ec287e"></script>
+<script src="src/systems/bestiary.js?v=da33ec287e"></script>
+<script src="src/systems/storybook.js?v=da33ec287e"></script>
+<script src="src/systems/parentgate.js?v=da33ec287e"></script>
+<script src="src/systems/save.js?v=da33ec287e"></script>
+<script src="src/systems/savecode.js?v=da33ec287e"></script>
+<script src="src/systems/saveprovider.js?v=da33ec287e"></script>
+<script src="src/systems/counter.js?v=da33ec287e"></script>
+<script src="src/systems/savetip.js?v=da33ec287e"></script>
+<script src="src/systems/quest.js?v=da33ec287e"></script>
+<script src="src/systems/report.js?v=da33ec287e"></script>
+<script src="src/systems/curriculum.js?v=da33ec287e"></script>
+<script src="src/systems/session.js?v=da33ec287e"></script>
+<script src="src/systems/shop.js?v=da33ec287e"></script>
+<script src="src/systems/world.js?v=da33ec287e"></script>
+<script src="src/systems/character.js?v=da33ec287e"></script>
+<script src="src/systems/battle.js?v=da33ec287e"></script>
+<script src="src/systems/battle_v06.js?v=da33ec287e"></script>
+<script src="src/systems/battle_flow.js?v=da33ec287e"></script>
+<script src="src/systems/jobtrial.js?v=da33ec287e"></script>
+<script src="src/systems/cond.js?v=da33ec287e"></script>
+<script src="src/systems/content.js?v=da33ec287e"></script>
+<script src="src/systems/puzzle.js?v=da33ec287e"></script>
+<script src="src/systems/push_puzzle.js?v=da33ec287e"></script>
+<script src="src/systems/questlog.js?v=da33ec287e"></script>
+<script src="src/systems/chests.js?v=da33ec287e"></script>
+<script src="src/systems/pathfind.js?v=da33ec287e"></script>
+<script src="src/systems/move8.js?v=da33ec287e"></script>
+<script src="src/systems/dirrows.js?v=da33ec287e"></script>
+<script src="src/systems/mapsheet.js?v=da33ec287e"></script>
+<script src="src/systems/specialitems.js?v=da33ec287e"></script>
+<script src="src/systems/family.js?v=da33ec287e"></script>
+<script src="src/systems/texrelease.js?v=da33ec287e"></script>
+<script src="src/systems/worldmap.js?v=da33ec287e"></script>
+<script src="src/systems/dialogtext.js?v=da33ec287e"></script>
+<script src="src/systems/rarechars.js?v=da33ec287e"></script>
+<script src="src/systems/zoom.js?v=da33ec287e"></script>
+<script src="src/systems/feedback.js?v=da33ec287e"></script>
+<script src="src/systems/mapinfo.js?v=da33ec287e"></script>
+<script src="src/systems/petfollow.js?v=da33ec287e"></script>
 
 <!-- 引擎與畫面 -->
-<script src="src/engine/audio.js?v=d3cb97a517"></script>
-<script src="src/engine/sfx.js?v=d3cb97a517"></script>
-<script src="src/engine/voice.js?v=d3cb97a517"></script>
+<script src="src/engine/audio.js?v=da33ec287e"></script>
+<script src="src/engine/sfx.js?v=da33ec287e"></script>
+<script src="src/engine/voice.js?v=da33ec287e"></script>
 <!-- 音樂（作曲家）：music.js 還沒完成時，遊戲用 typeof JQ.Music 檢查後略過 -->
-<script src="data/music.js?v=d3cb97a517"></script>
-<script src="src/engine/music.js?v=d3cb97a517"></script>
-<script src="src/engine/assets.js?v=d3cb97a517"></script>
-<script src="src/ui/dom.js?v=d3cb97a517"></script>
-<script src="src/ui/teachcard.js?v=d3cb97a517"></script>
-<script src="src/ui/quiz.js?v=d3cb97a517"></script>
-<script src="src/ui/trial.js?v=d3cb97a517"></script>
-<script src="src/ui/hud.js?v=d3cb97a517"></script>
-<script src="src/ui/menus.js?v=d3cb97a517"></script>
-<script src="src/ui/puzzle.js?v=d3cb97a517"></script>
-<script src="src/systems/testmode.js?v=d3cb97a517"></script>
-<script src="src/ui/settings.js?v=d3cb97a517"></script>
-<script src="src/ui/opening.js?v=d3cb97a517"></script>
-<script src="src/ui/title.js?v=d3cb97a517"></script>
+<script src="data/music.js?v=da33ec287e"></script>
+<script src="src/engine/music.js?v=da33ec287e"></script>
+<script src="src/engine/assets.js?v=da33ec287e"></script>
+<script src="src/ui/dom.js?v=da33ec287e"></script>
+<script src="src/ui/teachcard.js?v=da33ec287e"></script>
+<script src="src/ui/quiz.js?v=da33ec287e"></script>
+<script src="src/ui/trial.js?v=da33ec287e"></script>
+<script src="src/ui/hud.js?v=da33ec287e"></script>
+<script src="src/ui/menus.js?v=da33ec287e"></script>
+<script src="src/ui/puzzle.js?v=da33ec287e"></script>
+<script src="src/systems/testmode.js?v=da33ec287e"></script>
+<script src="src/systems/chapters.js?v=da33ec287e"></script>
+<script src="src/ui/settings.js?v=da33ec287e"></script>
+<script src="src/ui/opening.js?v=da33ec287e"></script>
+<script src="src/ui/title.js?v=da33ec287e"></script>
 <!-- 四年級版標題動畫（封面 v1；WebGL 位移貼圖，沒有 WebGL 時留靜態封面） -->
-<script src="src/ui/title_anim_g4.js?v=d3cb97a517"></script>
-<script src="src/ui/jobtree.js?v=d3cb97a517"></script>
-<script src="src/ui/qr.js?v=d3cb97a517"></script>
-<script src="src/ui/worldmap.js?v=d3cb97a517"></script>
-<script src="src/ui/minimap.js?v=d3cb97a517"></script>
-<script src="src/scenes/MapScene.js?v=d3cb97a517"></script>
-<script src="src/scenes/BattleScene.js?v=d3cb97a517"></script>
-<script src="src/fx/skillfx.js?v=d3cb97a517"></script>
-<script src="src/game.js?v=d3cb97a517"></script>
-<script src="src/main.js?v=d3cb97a517"></script>
+<script src="src/ui/title_anim_g4.js?v=da33ec287e"></script>
+<script src="src/ui/jobtree.js?v=da33ec287e"></script>
+<script src="src/ui/qr.js?v=da33ec287e"></script>
+<script src="src/ui/worldmap.js?v=da33ec287e"></script>
+<script src="src/ui/minimap.js?v=da33ec287e"></script>
+<script src="src/scenes/MapScene.js?v=da33ec287e"></script>
+<script src="src/scenes/BattleScene.js?v=da33ec287e"></script>
+<script src="src/fx/skillfx.js?v=da33ec287e"></script>
+<script src="src/game.js?v=da33ec287e"></script>
+<script src="src/main.js?v=da33ec287e"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /*
  * 勇者大冒險II — 第 2 章（新北市）戰鬥草稿資料：怪物 9 隻、野怪配置 9 張圖、題目 88 題
- * 由工具產生（tools/build_battle_ch02_draft.js），請勿手動修改。來源：第 2 章 03_數值.md 第 2 節、關卡白模的 spawns／bosses、tools/qbank/reviewed 的 4 個節點檔
+ * 由工具產生（tools/build_battle_ch02_draft.js），請勿手動修改。來源：第 2 章劇本、關卡、數值，數值總表 v1.2，及審查後題庫。
  * 除錯專用：不在 index.html 的 script 清單裡；只有本機 ?debug=1 載入第 2 章白模時才合併。怪物的圖借台北章現成的（draft_art）。
  */
 window.MONSTERS_C02_DRAFT = {
@@ -38,6 +38,65 @@ window.MONSTERS_C02_DRAFT = {
   "exp": 5,
   "gold": 4,
   "drops": [
+   {
+    "item": "c02_uncle_hat",
+    "rate": 0.6,
+    "quest": "Q4_C02_S8",
+    "need": 1,
+    "maps": [
+     "N06",
+     "N02"
+    ],
+    "cond": {
+     "not": {
+      "flag": "IT_C02_HAT"
+     }
+    }
+   },
+   {
+    "item": "c02_lens_cap",
+    "rate": 0.6,
+    "quest": "Q4_C02_S8",
+    "need": 1,
+    "maps": [
+     "N06",
+     "N02"
+    ],
+    "cond": {
+     "all": [
+      {
+       "flag": "IT_C02_HAT"
+      },
+      {
+       "not": {
+        "flag": "IT_C02_LENS"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "item": "c02_trip_map",
+    "rate": 0.6,
+    "quest": "Q4_C02_S8",
+    "need": 1,
+    "maps": [
+     "N06",
+     "N02"
+    ],
+    "cond": {
+     "all": [
+      {
+       "flag": "IT_C02_LENS"
+      },
+      {
+       "not": {
+        "flag": "IT_C02_MAP"
+       }
+      }
+     ]
+    }
+   },
    {
     "item": "herb",
     "rate": 0.03
@@ -309,6 +368,10 @@ window.MONSTERS_C02_DRAFT = {
    {
     "item": "herb",
     "rate": 0.5
+   },
+   {
+    "item": "c02_meibu",
+    "rate": 0.2
    }
   ],
   "boss": false,
@@ -376,8 +439,9 @@ window.MONSTERS_C02_DRAFT = {
   "ref_mobs": [
    "c02_coal_bug"
   ],
-  "dialog_before": "D_C02_ND2_ENTER",
+  "dialog_before": "D_BOSS_C02_BLOWER_A",
   "dialog_after": "D_C02_ND2_LIT",
+  "dialog_again": "D_BOSS_C02_BLOWER_AGAIN",
   "desc": "怪盜做的發條吹燈機，風箱一壓，就把坑道的燈全吹暗。",
   "wake": "呼呼號的發條轉完了，洩了氣，坑道燈重新亮起。",
   "draft_art": true,
@@ -523,35 +587,7 @@ window.MONSTERS_C02_DRAFT = {
   ]
  }
 };
-window.ITEMS_C02_DRAFT = {
- "c02_clay": {
-  "name": "練好的黏土",
-  "sprite": "item_strap_spring",
-  "kind": "material",
-  "price": 0,
-  "quest": true,
-  "draft": true,
-  "desc": "小陶練好的黏土，被陶土指北針捲走了。"
- },
- "c02_trim_knife": {
-  "name": "修坯刀",
-  "sprite": "item_star_gear",
-  "kind": "material",
-  "price": 0,
-  "quest": true,
-  "draft": true,
-  "desc": "小陶的修坯刀，刀柄上刻著海鷗。"
- },
- "c02_old_ticket": {
-  "name": "舊火車票",
-  "sprite": "item_c01_ticket",
-  "kind": "material",
-  "price": 0,
-  "quest": true,
-  "draft": true,
-  "desc": "小鐵收集的老車票，被發條小天燈吹走了。"
- }
-};
+window.ITEMS_C02_DRAFT = {};
 window.ITEM_ON_GET_C02_DRAFT = {
  "c02_clay": {
   "var_count": "C02_CLAY"
@@ -1116,7 +1152,21 @@ window.SAFE_ZONES_C02_DRAFT = {
 };
 window.MAP_PATCH_C02_DRAFT = {
  "N01": {
-  "chapter": 2
+  "chapter": 2,
+  "inn": {
+   "x": 17,
+   "y": 11,
+   "npc": "c02_bq_inn",
+   "name": "板橋站前旅館",
+   "price": 5,
+   "freeIfBroke": true
+  },
+  "shop": {
+   "x": 36,
+   "y": 19,
+   "npc": "c02_bq_shop",
+   "shop_id": "c02_bq_shop"
+  }
  },
  "N02": {
   "chapter": 2,
@@ -1128,7 +1178,15 @@ window.MAP_PATCH_C02_DRAFT = {
  },
  "N04": {
   "chapter": 2,
-  "battle_bg": "c01_pier_night"
+  "battle_bg": "c01_pier_night",
+  "inn": {
+   "x": 44,
+   "y": 15,
+   "npc": "c02_jt_inn",
+   "name": "菁桐民宿",
+   "price": 5,
+   "freeIfBroke": true
+  }
  },
  "N05": {
   "chapter": 2,
@@ -1167,6 +1225,46 @@ window.MAP_PATCH_C02_DRAFT = {
   "battle_bg": "c01_yuanshan"
  }
 };
+window.SHOPS_C02_DRAFT = {
+ "c02_bq_shop": {
+  "name": "板橋道具店",
+  "items": [
+   "c02_herb",
+   "c02_detox",
+   "c02_candy",
+   "c02_smoke",
+   "c02_ticket",
+   "c02_headlamp",
+   "eraser",
+   "guide"
+  ],
+  "item_overrides": {
+   "eraser": {
+    "price": 43
+   },
+   "guide": {
+    "price": 53
+   }
+  }
+ }
+};
+window.JOKE_CARDS = Object.assign(window.JOKE_CARDS || {}, {
+ "JOKE_C02_1": {
+  "q": "為什麼有一盞天燈一直飛不起來？",
+  "a": "因為上面寫的願望太重了！",
+  "note": "我寫了 100 個願望，所以飄飄號要用螺旋槳。"
+ },
+ "JOKE_C02_2": {
+  "q": "礦車被推了一整天，心情怎麼樣？",
+  "a": "很「推」喪！（頹喪）",
+  "note": "這個好笑吧？阿咕說要扣分。"
+ },
+ "JOKE_C02_3": {
+  "q": "女王頭為什麼從來不去剪頭髮？",
+  "a": "因為她的髮型已經「石」在太完美了！",
+  "note": "不准笑！好啦，可以笑一點點。"
+ }
+});
 window.CURRICULUM_C02_DRAFT = {
  "nodes": {
   "國語-1021": {
