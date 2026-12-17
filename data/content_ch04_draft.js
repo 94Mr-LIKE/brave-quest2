@@ -1,0 +1,3519 @@
+/*
+ * 勇者大冒險II — 第 4 章內容草稿：劇本對話 171 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 由工具產生（python tools/build_chapter_maps.py --ch 4 第二遍，讀 content/ch04/*.json；那些檔由 node tools/build_chapter_content.js --ch 4 從細規格匯入），請勿手動修改
+ * 除錯專用：不在 index.html 裡。
+ */
+window.DIALOGS_C04_CONTENT = {
+ "D_C04_ARRIVE": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "火車鑽進一條好長好長的山洞。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "出了山洞，海上有一座像烏龜的島！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "預告卡說的島！那對面就是……"
+  },
+  {
+   "who": "c04_guide_sis",
+   "emotion": "開心",
+   "text": "歡迎來宜蘭！這片就是蘭陽平原喔。"
+  },
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "請問，最近有沒有奇怪的事？"
+  },
+  {
+   "who": "c04_guide_sis",
+   "emotion": "擔心",
+   "text": "縣史館的李姊姊，一早就在找人幫忙。"
+  },
+  {
+   "who": "c04_guide_sis",
+   "emotion": "擔心",
+   "text": "聽說展示櫃裡的衣服不見了。"
+  },
+  {
+   "who": "agu",
+   "emotion": "驚訝",
+   "text": "咕！一定是怪盜！去縣史館！"
+  }
+ ],
+ "D_C04_M1A": [
+  {
+   "who": "c04_hist_staff",
+   "emotion": "擔心",
+   "text": "你們是博物館的小偵探？請幫幫忙！"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "擔心",
+   "text": "這個櫃子裡，本來放著一件萬民衣。"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "平靜",
+   "text": "它屬於李望洋的後代，是李家的。"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "平靜",
+   "text": "李家寄放在這裡，請我們代為保管。"
+  },
+  {
+   "who": "hero",
+   "emotion": "驚訝",
+   "text": "櫃子裡空空的，只有一張藍色卡片。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "「萬民衣，我借走了，一定會還。」"
+  },
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "「——怪盜夜光鷗」"
+  },
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "「附註：衣服上好多名字，我數不完。」"
+  },
+  {
+   "who": "classmate",
+   "emotion": "生氣",
+   "text": "又是他！這次連衣服都借！"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "平靜",
+   "text": "先幫我看這張宜蘭老地圖，好嗎？"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "平靜",
+   "text": "我想知道，他可能往哪些地方去了。"
+  }
+ ],
+ "D_C04_M1B": [
+  {
+   "who": "c04_hist_staff",
+   "emotion": "開心",
+   "text": "謝謝！地圖上的地方，你都看懂了。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，萬民衣上，是很多人的名字和心意。"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "平靜",
+   "text": "對，以前大家感謝離開的好官，"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "平靜",
+   "text": "就一起出錢做衣服，把名字寫上去。"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "擔心",
+   "text": "聽說羅東林場的林阿公，也被怪風吹亂東西。"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "擔心",
+   "text": "傳藝園區的小美姊姊，也聽到怪鑼鼓聲。"
+  }
+ ],
+ "D_C04_M2A": [
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "擔心",
+   "text": "哎呀，我的照片簿……"
+  },
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "阿公，發生什麼事了？"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "我年輕時，在太平山的林場工作。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "今天想把老照片講給小朋友聽。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "擔心",
+   "text": "結果一陣喀啦喀啦的怪風吹過來，"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "擔心",
+   "text": "5 張照片全被吹散在園區裡了。"
+  },
+  {
+   "who": "agu",
+   "emotion": "神祕",
+   "text": "咕，喀啦喀啦的風……是機關嗎？"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "我們幫你找！照片會發亮嗎？"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "開心",
+   "text": "哈哈，地上亮亮的，大概就是了。"
+  }
+ ],
+ "D_C04_PHOTO_1": [
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "找到了！一片高高的大樹林。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，這是山上的檜木吧？"
+  }
+ ],
+ "D_C04_PHOTO_2": [
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "小火車載著好多木頭！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "火車上的木頭比火車還大！"
+  }
+ ],
+ "D_C04_PHOTO_3": [
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "一個大池子，水面上浮著木頭。"
+  },
+  {
+   "who": "agu",
+   "emotion": "神祕",
+   "text": "咕，跟旁邊的大池子好像。"
+  }
+ ],
+ "D_C04_PHOTO_4": [
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "一個木頭做的小車站。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "就是那邊那個車站嘛！"
+  }
+ ],
+ "D_C04_PHOTO_5": [
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "一家人站在木頭房子前面笑。"
+  },
+  {
+   "who": "hero",
+   "emotion": "驚訝",
+   "text": "照片後面卡著一個齒輪，刻著海鷗！"
+  },
+  {
+   "who": "agu",
+   "emotion": "生氣",
+   "text": "咕！怪風是怪盜的機關吹的！"
+  }
+ ],
+ "D_C04_M2_ORDER": [
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "開心",
+   "text": "全部找回來了！謝謝你們。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "可是順序亂掉了，阿公老了記不清。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "木頭是從山上，一路來到羅東的。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "你照木頭走的路，幫我排排看？"
+  }
+ ],
+ "D_C04_M2_WRONG": [
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "嗯……木頭先到這裡嗎？再想想。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，木頭要先坐火車，才會到車站喔。"
+  }
+ ],
+ "D_C04_M2_STORY": [
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "開心",
+   "text": "對了！第一張，是山上的檜木林。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "砍下來的木頭，用小火車載下山。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "火車開到竹林車站，就是那一間。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "木頭從卸木平台，像溜滑梯滾進池子。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "泡在貯木池裡，木頭才不會裂開。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "開心",
+   "text": "最後一張，是我們一家人。"
+  },
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "現在山上不砍樹了，這裡變成園區。"
+  },
+  {
+   "who": "hero",
+   "emotion": "開心",
+   "text": "照片裡的地方，現在都還看得到！"
+  }
+ ],
+ "D_C04_M2B": [
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "開心",
+   "text": "有空再來，阿公講更多給你聽。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "偵探筆記寫好了：齒輪上有海鷗！"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，傳藝園區的小美姊姊還在等我們。"
+  }
+ ],
+ "D_C04_M3A": [
+  {
+   "who": "c04_arts_staff",
+   "emotion": "擔心",
+   "text": "這兩天晚上，河邊都有怪鑼鼓聲。"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "平靜",
+   "text": "咚、咚、鏘！可是拍子亂七八糟。"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "神祕",
+   "text": "對了，我前天看到一個怪人。"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "平靜",
+   "text": "他臉畫得白白的，眉毛畫得長長的，"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "平靜",
+   "text": "走路一步一步，好像在台上一樣。"
+  },
+  {
+   "who": "agu",
+   "emotion": "神祕",
+   "text": "咕！這是線索，阿哲記下來。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "記好了！白臉、長眉毛、台步！"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "開心",
+   "text": "我先教你們數鑼鼓的拍子吧。"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "平靜",
+   "text": "一小節有 4 拍，敲 4 下剛好一小節。"
+  }
+ ],
+ "D_C04_M3B": [
+  {
+   "who": "c04_arts_staff",
+   "emotion": "開心",
+   "text": "答得好！敲 7 拍，就是 7/4 小節。"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "平靜",
+   "text": "也可以說是 1 又 3/4 小節。"
+  },
+  {
+   "who": "hero",
+   "emotion": "開心",
+   "text": "原來拍子也可以用分數算！"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "平靜",
+   "text": "記住：鑼鼓要跟著拍子，不能亂敲。"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "擔心",
+   "text": "冬山河邊的阿伯說他也看過怪人。"
+  },
+  {
+   "who": "c04_arts_staff",
+   "emotion": "擔心",
+   "text": "清水地熱煮蛋的阿姨，好像也是。"
+  }
+ ],
+ "D_C04_WIT2": [
+  {
+   "who": "c04_river_uncle",
+   "emotion": "平靜",
+   "text": "怪人喔？有啦，昨天在橋邊。"
+  },
+  {
+   "who": "c04_river_uncle",
+   "emotion": "驚訝",
+   "text": "他說話都拉長音，像在唱歌！"
+  },
+  {
+   "who": "c04_river_uncle",
+   "emotion": "平靜",
+   "text": "「今～天～天～氣～真～好～」這樣。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "記下來：說話像唱歌！"
+  }
+ ],
+ "D_C04_WIT3": [
+  {
+   "who": "c04_egg_aunt",
+   "emotion": "平靜",
+   "text": "你們也來煮蛋嗎？小心燙喔。"
+  },
+  {
+   "who": "c04_egg_aunt",
+   "emotion": "驚訝",
+   "text": "早上有個人穿繡花長袍來煮蛋。"
+  },
+  {
+   "who": "c04_egg_aunt",
+   "emotion": "平靜",
+   "text": "袖子長到拖地，蛋都拿不好。"
+  },
+  {
+   "who": "c04_egg_aunt",
+   "emotion": "開心",
+   "text": "最後還是我幫他撈起來的。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "記下來：繡花長袍、長長的袖子！"
+  }
+ ],
+ "D_C04_RIVER_IDLE_END": [
+  {
+   "who": "c04_river_uncle",
+   "emotion": "開心",
+   "text": "晚上那個唱歌的人，沒有再來了。"
+  }
+ ],
+ "D_C04_EGG_IDLE_END": [
+  {
+   "who": "c04_egg_aunt",
+   "emotion": "開心",
+   "text": "蛋煮好了，要不要吃一顆？"
+  }
+ ],
+ "D_C04_M4A": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "筆記給你看！我們來推理吧！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "白臉、長眉毛、走台步、說話像唱歌，"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "穿繡花長袍，袖子長到拖地。"
+  },
+  {
+   "who": "agu",
+   "emotion": "神祕",
+   "text": "咕，這是哪一種人的打扮呢？"
+  }
+ ],
+ "D_C04_M4_WRONG": [
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "嗯……這個人會唱著說話嗎？"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，再看一次三條線索吧。"
+  }
+ ],
+ "D_C04_M4B": [
+  {
+   "who": "hero",
+   "emotion": "開心",
+   "text": "臉譜妝、唱著說話、長長的水袖——"
+  },
+  {
+   "who": "hero",
+   "emotion": "開心",
+   "text": "怪盜這次扮的是「歌仔戲小生」！"
+  },
+  {
+   "who": "agu",
+   "emotion": "開心",
+   "text": "咕咕！推理成功！"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，歌仔戲是台灣的戲，要尊重喔。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "擔心",
+   "text": "石城隧道口的阿姨說，隧道有咚鏘聲。"
+  }
+ ],
+ "D_C04_M5L": [
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "平靜",
+   "text": "隧道今天暫停開放，柵欄先關著。"
+  }
+ ],
+ "D_C04_M5A": [
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "擔心",
+   "text": "隧道裡一直傳出咚、鏘的聲音。"
+  },
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "擔心",
+   "text": "地上還多了會發光的怪地板。"
+  },
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "平靜",
+   "text": "這條隧道很長，以前是火車走的。"
+  },
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "平靜",
+   "text": "現在是腳踏車和走路的人走的。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，裡面沒有小地圖，要記路喔。"
+  },
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "平靜",
+   "text": "柵欄打開了。累了可以先出來休息。"
+  }
+ ],
+ "D_C04_KD_A": [
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "牆邊有一台小小的發條鑼鼓「小咚鏘」。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "說明板：按 Ⓐ 聽題目，照順序踩踏板。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "紅○是咚，黃☆是鏘，藍□是嗒，綠△是叮。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "同一塊踩兩次，要先走出來再踩回去。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "慢慢踩也沒關係，聽幾次都可以。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，我先示範：聽完一次，再開始踩。"
+  }
+ ],
+ "D_C04_KD_A_OK": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "3 顆進度燈一起閃！發條柵欄升起來了。"
+  }
+ ],
+ "D_C04_KD_RETRY": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "「噗」！進度燈全部熄了。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，從頭再來一次。"
+  }
+ ],
+ "D_C04_KD_WEED": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "說明板：水生植物有四種長法。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "① 整株漂在水面（漂浮）。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "② 根在水底、葉子平貼水面（浮葉）。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "③ 整株沉在水裡（沉水）。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "④ 莖和葉伸出水面（挺水）。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "把每盆水草放進一樣長法的水草槽，"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "水就會被吸走。"
+  }
+ ],
+ "D_C04_KD_WEED_WRONG": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "水草輕輕浮起來，飄回水草架上。"
+  }
+ ],
+ "D_C04_KD_WEED_OK": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "水草把滲水吸乾了，池底露出階梯！"
+  }
+ ],
+ "D_C04_YD1_SIGN": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "解說牌：舊草嶺隧道全長 2,167 公尺。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "兩千多公尺！難怪走不完。"
+  }
+ ],
+ "D_C04_KD_SECRET1": [
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "青苔後面，好像有涼涼的風吹出來。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "牆輕輕一推，就打開了！"
+  }
+ ],
+ "D_C04_KD_SECRET2": [
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "牆上有一道裂縫，敲起來空空的。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "牆輕輕一推，就打開了！"
+  }
+ ],
+ "D_C04_KD_B": [
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "這座地板的題目變長了，一共 5 步。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "播放時，木板上會一格一格亮出圖案。"
+  }
+ ],
+ "D_C04_KD_B_OK": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "5 顆燈全亮！西邊的門打開了。"
+  }
+ ],
+ "D_C04_KD_TRACK": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "說明板：4 個四分之一箱，合起來就是 1 整箱。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "把台車推到箱數一樣的終點。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "台車甲 7/4 箱，乙 9/4 箱，丙 11/4 箱。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "擔心",
+   "text": "終點牌寫的是幾又幾分之幾耶……"
+  }
+ ],
+ "D_C04_KD_TRACK_WRONG": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "台車「咕嚕咕嚕」滑回起點了。"
+  }
+ ],
+ "D_C04_KD_TRACK_OK": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "三台台車都到了！軌道門打開了。"
+  },
+  {
+   "who": "hero",
+   "emotion": "開心",
+   "text": "7/4 箱就是 1 又 3/4 箱！"
+  }
+ ],
+ "D_C04_TICK_WIN": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "滴答號的擺錘停下來，停機了。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "燈籠一盞一盞亮回來，小咚鏘可以播了。"
+  }
+ ],
+ "D_C04_KD_C_LOCKED": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "擺錘一直晃，小咚鏘播不出聲音。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先讓滴答號停下來吧。"
+  }
+ ],
+ "D_C04_KD_C": [
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "最後的大地板：一共 7 步，分成兩段。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "播放台有「第一段」「第二段」「整首」。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "要從第一段第一步，一路踩到最後一步。"
+  }
+ ],
+ "D_C04_KD_C_OK": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "7 顆燈全亮！主門慢慢打開了。"
+  }
+ ],
+ "D_C04_HINT_KDA_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先到小咚鏘旁邊按 Ⓐ 聽一次。"
+  }
+ ],
+ "D_C04_HINT_KDA_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，同一個顏色踩兩次，中間先走出來。"
+  }
+ ],
+ "D_C04_HINT_KDB_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，忘了就再聽，聽幾次都可以。"
+  }
+ ],
+ "D_C04_HINT_KDB_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，木板上亮過的圖案，照順序踩。"
+  }
+ ],
+ "D_C04_HINT_KDC_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先只聽第一段，踩熟了再聽第二段。"
+  }
+ ],
+ "D_C04_HINT_KDC_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，第二段只用兩種顏色，換來換去。"
+  }
+ ],
+ "D_C04_HINT_WEED_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，還有一盆水草在舊工具間喔。"
+  }
+ ],
+ "D_C04_HINT_WEED_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，看根有沒有碰到水底、葉子在水上還是水下。"
+  }
+ ],
+ "D_C04_HINT_TRACK_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，7 個四分之一，先湊出 1 整箱，還剩幾個？"
+  }
+ ],
+ "D_C04_HINT_TRACK_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，8 個四分之一是 2 整箱。"
+  }
+ ],
+ "D_C04_TUNNEL_END": [
+  {
+   "who": "hero",
+   "emotion": "驚訝",
+   "text": "這裡是怪盜的工作檯！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "桌上有一張大藍圖：鑼和鼓組成的機器人。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "紙條：「今晚，戲棚外見。」"
+  },
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "「附註：衣服我有折好，沒有皺。」"
+  },
+  {
+   "who": "classmate",
+   "emotion": "擔心",
+   "text": "戲棚外？是傳藝園區那邊嗎？"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，旁邊有一根拉桿，拉下來看看。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "側坑鐵門打開了，可以直接回石城。"
+  }
+ ],
+ "D_C04_TSTAFF_IDLE": [
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "平靜",
+   "text": "隧道的另一頭，就是新北的福隆喔。"
+  }
+ ],
+ "D_C04_TSTAFF_IDLE_END": [
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "開心",
+   "text": "怪地板不見了，隧道又安靜了。"
+  },
+  {
+   "who": "c04_tunnel_staff",
+   "emotion": "平靜",
+   "text": "騎車進去要慢慢騎，注意前後喔。"
+  }
+ ],
+ "D_C04_M6A": [
+  {
+   "who": "c04_boat_sis",
+   "emotion": "擔心",
+   "text": "你們在找「戲棚外」？"
+  },
+  {
+   "who": "c04_boat_sis",
+   "emotion": "平靜",
+   "text": "傳藝園區靠河的地方，有一片廣場。"
+  },
+  {
+   "who": "c04_boat_sis",
+   "emotion": "擔心",
+   "text": "這幾天晚上，那裡都有咚鏘聲。"
+  },
+  {
+   "who": "c04_boat_sis",
+   "emotion": "平靜",
+   "text": "整理中的圍欄，我幫你們打開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，我們不上真的戲台，在廣場等他。"
+  }
+ ],
+ "D_C04_M6B": [
+  {
+   "who": "c04_hist_staff",
+   "emotion": "開心",
+   "text": "萬民衣回來了！謝謝你們！"
+  },
+  {
+   "who": "c04_restorer",
+   "emotion": "平靜",
+   "text": "衣服很老了，由我來放回櫃子。"
+  },
+  {
+   "who": "c04_restorer",
+   "emotion": "平靜",
+   "text": "要戴手套，輕輕的、平平的放。"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "平靜",
+   "text": "我們會好好替李家保管它。"
+  },
+  {
+   "who": "c04_hist_staff",
+   "emotion": "開心",
+   "text": "衣服上的名字，一個都沒有少。"
+  },
+  {
+   "who": "director",
+   "emotion": "開心",
+   "text": "{name}，第 4 枚文物守護章到囉！"
+  },
+  {
+   "who": "director",
+   "emotion": "平靜",
+   "text": "下一站也要注意安全，拜託了。"
+  }
+ ],
+ "D_C04_ZHE_1": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "宜蘭的山洞好長，耳朵都嗡嗡的！"
+  }
+ ],
+ "D_C04_ZHE_EGG": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "我第一次自己煮溫泉蛋耶！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "太好玩了，我都忘記怕野怪了！"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，蛋要放在網袋裡，手不要伸進去。"
+  }
+ ],
+ "D_C04_ZHE_TUNNEL": [
+  {
+   "who": "classmate",
+   "emotion": "擔心",
+   "text": "我不打怪，我幫你數拍子！"
+  }
+ ],
+ "D_C04_ZHE_BATTLE_START": [
+  {
+   "who": "classmate",
+   "emotion": "擔心",
+   "text": "加油！我在後面幫你看！"
+  }
+ ],
+ "D_C04_ZHE_BATTLE_END": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "停機了！你好穩喔！"
+  }
+ ],
+ "D_C04_STATION_IDLE": [
+  {
+   "who": "c04_station_staff",
+   "emotion": "平靜",
+   "text": "要回基隆，在這裡坐火車喔。"
+  }
+ ],
+ "D_C04_STATION_IDLE_END": [
+  {
+   "who": "c04_station_staff",
+   "emotion": "開心",
+   "text": "要去頭城嗎？區間車可以直接到。"
+  }
+ ],
+ "D_C04_STATION_SHORTCUT": [
+  {
+   "who": "c04_station_staff",
+   "emotion": "開心",
+   "text": "隧道的事解決了？區間車開放囉。"
+  },
+  {
+   "who": "c04_station_staff",
+   "emotion": "平靜",
+   "text": "以後宜蘭和頭城之間可以坐車來回。"
+  }
+ ],
+ "D_C04_GUIDE_IDLE": [
+  {
+   "who": "c04_guide_sis",
+   "emotion": "平靜",
+   "text": "設治紀念館前面，有一棵百年老樟樹。"
+  }
+ ],
+ "D_C04_GUIDE_IDLE_END": [
+  {
+   "who": "c04_guide_sis",
+   "emotion": "開心",
+   "text": "萬民衣回來了！大家都在說呢。"
+  }
+ ],
+ "D_C04_GUILD_IDLE": [
+  {
+   "who": "c04_guild",
+   "emotion": "開心",
+   "text": "這裡是冒險者公會的宜蘭攤位。"
+  },
+  {
+   "who": "c04_guild",
+   "emotion": "平靜",
+   "text": "轉職的規則，跟基隆攤位一樣喔。"
+  },
+  {
+   "who": "c04_guild",
+   "emotion": "平靜",
+   "text": "先追怪盜再轉，也可以。"
+  }
+ ],
+ "D_C04_GUILD_LOCKED": [
+  {
+   "who": "c04_guild",
+   "emotion": "平靜",
+   "text": "條件還沒到，再多練習一下吧。"
+  }
+ ],
+ "D_C04_GUILD_DONE": [
+  {
+   "who": "c04_guild",
+   "emotion": "開心",
+   "text": "轉職完成！新的職業要多練習喔。"
+  }
+ ],
+ "D_C04_GUILD_IDLE_END": [
+  {
+   "who": "c04_guild",
+   "emotion": "開心",
+   "text": "聽說你抓到怪盜的尾巴了？厲害！"
+  }
+ ],
+ "D_C04_SNACK_IDLE": [
+  {
+   "who": "c04_snack",
+   "emotion": "開心",
+   "text": "來喔！宜蘭的名產，看看喔！"
+  }
+ ],
+ "D_C04_MEMO_IDLE": [
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "平靜",
+   "text": "這棟房子，以前是官員住的官邸。"
+  },
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "平靜",
+   "text": "因為大家想留住那棵老樟樹，"
+  },
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "開心",
+   "text": "房子也一起留下來，變成紀念館。"
+  }
+ ],
+ "D_C04_MEMO_IDLE_END": [
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "開心",
+   "text": "老樟樹今天也很有精神喔。"
+  }
+ ],
+ "D_C04_MOB_SCOOTER": [
+  {
+   "who": "c04_mob_scooter",
+   "emotion": "平靜",
+   "text": "騎車要戴安全帽，走路要看車喔。"
+  }
+ ],
+ "D_C04_MOB_SCOOTER_END": [
+  {
+   "who": "c04_mob_scooter",
+   "emotion": "開心",
+   "text": "怪盜被趕跑了？晚上可以安心囉。"
+  }
+ ],
+ "D_C04_MOB_GRANDMA": [
+  {
+   "who": "c04_mob_grandma",
+   "emotion": "平靜",
+   "text": "宜蘭常常下雨，出門要帶傘喔。"
+  }
+ ],
+ "D_C04_MOB_GRANDMA_END": [
+  {
+   "who": "c04_mob_grandma",
+   "emotion": "開心",
+   "text": "多謝你！",
+   "taigi": "To-siā lí!"
+  },
+  {
+   "who": "c04_mob_grandma",
+   "emotion": "開心",
+   "text": "（謝謝你！）阿嬤聽說你把衣服找回來了。"
+  }
+ ],
+ "D_C04_LAN_IDLE": [
+  {
+   "who": "c04_mob_student",
+   "emotion": "擔心",
+   "text": "今天我生日，可是蛋糕好難分喔。"
+  }
+ ],
+ "D_C04_LAN_IDLE_END": [
+  {
+   "who": "c04_mob_student",
+   "emotion": "開心",
+   "text": "下次我生日，你也來嘛！"
+  }
+ ],
+ "D_C04_BACKPACK_IDLE": [
+  {
+   "who": "c04_mob_cyclist",
+   "emotion": "開心",
+   "text": "Hello! I am riding around Taiwan."
+  }
+ ],
+ "D_C04_BACKPACK_IDLE_END": [
+  {
+   "who": "c04_mob_cyclist",
+   "emotion": "開心",
+   "text": "Thank you! I like Yilan!"
+  }
+ ],
+ "D_C04_MOB_PAINTER": [
+  {
+   "who": "c04_mob_painter",
+   "emotion": "平靜",
+   "text": "我在畫老樟樹，葉子好難畫。"
+  }
+ ],
+ "D_C04_MOB_PAINTER_END": [
+  {
+   "who": "c04_mob_painter",
+   "emotion": "開心",
+   "text": "畫好了！我把你們也畫進去了。"
+  }
+ ],
+ "D_C04_MOB_VENDOR": [
+  {
+   "who": "c04_mob_vendor",
+   "emotion": "開心",
+   "text": "水果新鮮喔，吃水果才有力氣。"
+  }
+ ],
+ "D_C04_LYM_IDLE": [
+  {
+   "who": "c04_lym_staff",
+   "emotion": "平靜",
+   "text": "你看，博物館像一座斜斜的山。"
+  },
+  {
+   "who": "c04_lym_staff",
+   "emotion": "平靜",
+   "text": "旁邊的告示牌，在講頭城搶孤。"
+  },
+  {
+   "who": "c04_lym_staff",
+   "emotion": "平靜",
+   "text": "我小時候看過一次，大家爬得好高。"
+  },
+  {
+   "who": "c04_lym_staff",
+   "emotion": "平靜",
+   "text": "很危險，所以不是每年都會辦。"
+  }
+ ],
+ "D_C04_LYM_IDLE_END": [
+  {
+   "who": "c04_lym_staff",
+   "emotion": "開心",
+   "text": "下次來，進博物館裡面看看吧。"
+  }
+ ],
+ "D_C04_TCST_IDLE": [
+  {
+   "who": "c04_tc_station",
+   "emotion": "平靜",
+   "text": "這裡是頭城車站，要回宜蘭嗎？"
+  }
+ ],
+ "D_C04_TCST_IDLE_END": [
+  {
+   "who": "c04_tc_station",
+   "emotion": "開心",
+   "text": "區間車開放了，回宜蘭市很快喔。"
+  }
+ ],
+ "D_C04_AN_IDLE": [
+  {
+   "who": "c04_beach_kid",
+   "emotion": "平靜",
+   "text": "那座島，看起來好遠又好近。"
+  }
+ ],
+ "D_C04_AN_IDLE_END": [
+  {
+   "who": "c04_beach_kid",
+   "emotion": "開心",
+   "text": "日記寫好了，老師一定會稱讚。"
+  }
+ ],
+ "D_C04_RIDER_IDLE": [
+  {
+   "who": "c04_cyclist",
+   "emotion": "平靜",
+   "text": "我剛從隧道騎過來，好涼喔。"
+  },
+  {
+   "who": "c04_cyclist",
+   "emotion": "擔心",
+   "text": "可是裡面有咚鏘聲，我不敢停。"
+  }
+ ],
+ "D_C04_RIDER_IDLE_END": [
+  {
+   "who": "c04_cyclist",
+   "emotion": "開心",
+   "text": "隧道安靜了，再騎一趟！"
+  }
+ ],
+ "D_C04_GRANDPA_IDLE": [
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "平靜",
+   "text": "以前，木頭就泡在這個池子裡。"
+  }
+ ],
+ "D_C04_GRANDPA_IDLE_END": [
+  {
+   "who": "c04_log_grandpa",
+   "emotion": "開心",
+   "text": "照片簿我放好了，不會再飛走了。"
+  }
+ ],
+ "D_C04_FGUIDE_IDLE": [
+  {
+   "who": "c04_forest_guide",
+   "emotion": "平靜",
+   "text": "竹林車站的票口木門，有個祕密喔。"
+  },
+  {
+   "who": "c04_forest_guide",
+   "emotion": "平靜",
+   "text": "以前用它看小朋友買全票還是半票。"
+  }
+ ],
+ "D_C04_FGUIDE_IDLE_END": [
+  {
+   "who": "c04_forest_guide",
+   "emotion": "開心",
+   "text": "你比票口木門高了嗎？去量量看！"
+  }
+ ],
+ "D_C04_POND_IDLE": [
+  {
+   "who": "c04_pond_kid",
+   "emotion": "平靜",
+   "text": "這個池子裡，有好多種水草喔。"
+  }
+ ],
+ "D_C04_POND_IDLE_END": [
+  {
+   "who": "c04_pond_kid",
+   "emotion": "開心",
+   "text": "我現在認得浮在水面上的那種了！"
+  }
+ ],
+ "D_C04_MOB_PHOTO": [
+  {
+   "who": "c04_mob_photographer",
+   "emotion": "平靜",
+   "text": "噓，我在拍鳥，小聲一點喔。"
+  },
+  {
+   "who": "c04_mob_photographer",
+   "emotion": "平靜",
+   "text": "藍色長尾巴的是臺灣藍鵲，不要嚇牠。"
+  }
+ ],
+ "D_C04_MOB_PHOTO_END": [
+  {
+   "who": "c04_mob_photographer",
+   "emotion": "開心",
+   "text": "拍到了！機關不吵，鳥都回來了。"
+  }
+ ],
+ "D_C04_ARTS_IDLE": [
+  {
+   "who": "c04_arts_staff",
+   "emotion": "平靜",
+   "text": "文昌街這邊，有很多老手藝喔。"
+  }
+ ],
+ "D_C04_ARTS_IDLE_END": [
+  {
+   "who": "c04_arts_staff",
+   "emotion": "開心",
+   "text": "鑼鼓聲又照著拍子了，真好聽。"
+  }
+ ],
+ "D_C04_BOAT_IDLE": [
+  {
+   "who": "c04_boat_sis",
+   "emotion": "平靜",
+   "text": "划船要穿救生衣，聽工作人員的話。"
+  }
+ ],
+ "D_C04_BOAT_IDLE_END": [
+  {
+   "who": "c04_boat_sis",
+   "emotion": "開心",
+   "text": "廣場安靜了，晚上的河好漂亮。"
+  }
+ ],
+ "D_C04_CRAFT_IDLE": [
+  {
+   "who": "c04_craft_uncle",
+   "emotion": "平靜",
+   "text": "這條是魯班街，我在這裡做木工。"
+  }
+ ],
+ "D_C04_CRAFT_IDLE_END": [
+  {
+   "who": "c04_craft_uncle",
+   "emotion": "開心",
+   "text": "怪盜的機關也是木頭做的？手真巧。"
+  }
+ ],
+ "D_C04_MOB_FAMILY": [
+  {
+   "who": "c04_mob_tourist",
+   "emotion": "平靜",
+   "text": "龍坡上的磁磚，是小朋友貼的喔。"
+  }
+ ],
+ "D_C04_MOB_FAMILY_END": [
+  {
+   "who": "c04_mob_tourist",
+   "emotion": "開心",
+   "text": "我們明天要去騎腳踏車！"
+  }
+ ],
+ "D_C04_NIGHT_IDLE": [
+  {
+   "who": "c04_night_staff",
+   "emotion": "擔心",
+   "text": "廣場那邊有鑼鼓聲，要小心喔。"
+  },
+  {
+   "who": "c04_night_staff",
+   "emotion": "平靜",
+   "text": "劇場和祠堂不要進去，在廣場就好。"
+  }
+ ],
+ "D_C04_Y05_AFTER": [
+  {
+   "who": "c04_night_staff",
+   "emotion": "開心",
+   "text": "晚上的冬山河，又安安靜靜了。"
+  }
+ ],
+ "D_C04_ATAYAL_IDLE": [
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "開心",
+   "text": "lokah su!"
+  },
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "平靜",
+   "text": "這是泰雅族語的問候，你好的意思。"
+  },
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "平靜",
+   "text": "我是大同鄉的泰雅族人，在這裡導覽。"
+  },
+  {
+   "who": "hero",
+   "emotion": "開心",
+   "text": "lokah su!"
+  }
+ ],
+ "D_C04_ATAYAL_IDLE_END": [
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "開心",
+   "text": "lokah su! 解說卡又可以用了。"
+  },
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "平靜",
+   "text": "我們族裡有人會做口簧琴，很好聽。"
+  }
+ ],
+ "D_C04_HOT_IDLE": [
+  {
+   "who": "c04_hot_staff",
+   "emotion": "平靜",
+   "text": "河床的熱水池很燙，要在欄杆外看。"
+  },
+  {
+   "who": "c04_hot_staff",
+   "emotion": "平靜",
+   "text": "煮蛋請在煮食池，用網袋裝好。"
+  }
+ ],
+ "D_C04_WEN_IDLE": [
+  {
+   "who": "c04_egg_kid",
+   "emotion": "擔心",
+   "text": "沙漏一下就漏完，我數不清幾次。"
+  }
+ ],
+ "D_C04_WEN_IDLE_END": [
+  {
+   "who": "c04_egg_kid",
+   "emotion": "開心",
+   "text": "玉米好了！分你一口。"
+  }
+ ],
+ "D_C04_INN_IDLE": [
+  {
+   "who": "c04_inn",
+   "emotion": "平靜",
+   "text": "陳館長打過電話了，好好休息喔。"
+  },
+  {
+   "who": "c04_inn",
+   "emotion": "平靜",
+   "text": "從窗戶看得到龜山島的方向。"
+  }
+ ],
+ "D_C04_INN_IDLE_END": [
+  {
+   "who": "c04_inn",
+   "emotion": "開心",
+   "text": "辛苦了！今晚可以睡個好覺。"
+  }
+ ],
+ "D_C04_HIST_IDLE": [
+  {
+   "who": "c04_hist_staff",
+   "emotion": "擔心",
+   "text": "萬民衣很怕光，也怕被弄皺……"
+  }
+ ],
+ "D_C04_HIST_IDLE_END": [
+  {
+   "who": "c04_hist_staff",
+   "emotion": "開心",
+   "text": "萬民衣在櫃子裡，好好的喔。"
+  }
+ ],
+ "D_C04_HVOL_IDLE": [
+  {
+   "who": "c04_hist_vol",
+   "emotion": "平靜",
+   "text": "宜蘭以前叫「噶瑪蘭」，你知道嗎？"
+  },
+  {
+   "who": "c04_hist_vol",
+   "emotion": "平靜",
+   "text": "牆上的解說板有寫，去看看吧。"
+  }
+ ],
+ "D_C04_HVOL_IDLE_END": [
+  {
+   "who": "c04_hist_vol",
+   "emotion": "開心",
+   "text": "後來有噶瑪蘭族人搬到花蓮、臺東海邊。"
+  }
+ ],
+ "D_C04_SHOP_IDLE": [
+  {
+   "who": "c04_shop",
+   "emotion": "開心",
+   "text": "藥草、點心都有，出門前帶一點！"
+  }
+ ],
+ "D_C04_SMITH_IDLE": [
+  {
+   "who": "c04_smith",
+   "emotion": "平靜",
+   "text": "我以前修腳踏車，現在也修裝備。"
+  }
+ ],
+ "D_C04_S1A": [
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "平靜",
+   "text": "這是很久以前，宜蘭街上的照片。"
+  },
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "平靜",
+   "text": "這張是今天的。你看，哪裡不一樣？"
+  },
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "平靜",
+   "text": "家鄉住了哪些人，我們一起來看。"
+  }
+ ],
+ "D_C04_S1B": [
+  {
+   "who": "c04_memorial_vol",
+   "emotion": "開心",
+   "text": "答得真好！家鄉的人越來越多樣了。"
+  }
+ ],
+ "D_C04_S2A": [
+  {
+   "who": "c04_mob_student",
+   "emotion": "擔心",
+   "text": "每個蛋糕切成 4 塊，我拿了 9 塊。"
+  },
+  {
+   "who": "c04_mob_student",
+   "emotion": "擔心",
+   "text": "這樣是幾個又幾分之幾個蛋糕？"
+  }
+ ],
+ "D_C04_S2B": [
+  {
+   "who": "c04_mob_student",
+   "emotion": "開心",
+   "text": "是 2 又 1/4 個！謝謝你！"
+  }
+ ],
+ "D_C04_S3A": [
+  {
+   "who": "c04_mob_cyclist",
+   "emotion": "開心",
+   "text": "Hi! What's your name?"
+  },
+  {
+   "who": "classmate",
+   "emotion": "擔心",
+   "text": "他在問名字！要怎麼回答？"
+  }
+ ],
+ "D_C04_S3B": [
+  {
+   "who": "c04_mob_cyclist",
+   "emotion": "開心",
+   "text": "Nice to meet you! Bye!"
+  }
+ ],
+ "D_C04_S4A": [
+  {
+   "who": "c04_lym_staff",
+   "emotion": "平靜",
+   "text": "博物館的樣子，學的是海邊的單面山。"
+  },
+  {
+   "who": "c04_lym_staff",
+   "emotion": "平靜",
+   "text": "最高的地方，朝著龜山島喔。"
+  },
+  {
+   "who": "c04_lym_staff",
+   "emotion": "開心",
+   "text": "我出幾題考考你們！"
+  }
+ ],
+ "D_C04_S4B": [
+  {
+   "who": "c04_lym_staff",
+   "emotion": "開心",
+   "text": "全對！外牆的石頭，是照音樂排的喔。"
+  }
+ ],
+ "D_C04_S5A": [
+  {
+   "who": "c04_beach_kid",
+   "emotion": "平靜",
+   "text": "龜山島好遠，可是每天都看得到。"
+  },
+  {
+   "who": "c04_beach_kid",
+   "emotion": "擔心",
+   "text": "日記要怎麼寫？幫我挑字好嗎？"
+  }
+ ],
+ "D_C04_S5B": [
+  {
+   "who": "c04_beach_kid",
+   "emotion": "開心",
+   "text": "就寫「又遠又近的島」！好棒！"
+  }
+ ],
+ "D_C04_S6A": [
+  {
+   "who": "c04_pond_kid",
+   "emotion": "平靜",
+   "text": "有的水草葉子浮著，有的泡在水裡。"
+  },
+  {
+   "who": "c04_pond_kid",
+   "emotion": "擔心",
+   "text": "它們叫什麼？你可以教我嗎？"
+  }
+ ],
+ "D_C04_S6B": [
+  {
+   "who": "c04_pond_kid",
+   "emotion": "開心",
+   "text": "原來水草也分好多種！謝謝！"
+  }
+ ],
+ "D_C04_S7A": [
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "擔心",
+   "text": "我做的解說卡，被跳跳溫泉蛋撞飛了。"
+  },
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "平靜",
+   "text": "一共 3 張，寫著地熱的小知識。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，是一跳一跳、冒白煙的蛋吧。"
+  }
+ ],
+ "D_C04_S7B": [
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "開心",
+   "text": "3 張都回來了！謝謝你。"
+  },
+  {
+   "who": "c04_atayal_youth",
+   "emotion": "開心",
+   "text": "lokah su! 下次再來玩。"
+  }
+ ],
+ "D_C04_S8A": [
+  {
+   "who": "c04_egg_kid",
+   "emotion": "平靜",
+   "text": "這個沙漏，漏一次是半分鐘。"
+  },
+  {
+   "who": "c04_egg_kid",
+   "emotion": "擔心",
+   "text": "我翻了 5 次，一共幾分鐘呢？"
+  }
+ ],
+ "D_C04_S8B": [
+  {
+   "who": "c04_egg_kid",
+   "emotion": "開心",
+   "text": "是 2 又 1/2 分鐘！算得好快！"
+  }
+ ],
+ "D_C04_PRANK_Y01": [
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "「噗！」寶箱裡跳出一張藍色卡片！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "是怪盜的冷笑話卡！我念給你聽。"
+  }
+ ],
+ "D_C04_PRANK_Y03": [
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "「咚鏘！」寶箱裡跳出一張藍色卡片！"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，又是冷笑話……"
+  }
+ ],
+ "D_C04_PRANK_Y04": [
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "「嘩啦！」寶箱裡跳出一張藍色卡片！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "怪盜又來了！這張我來念！"
+  }
+ ],
+ "D_C04_BOSS_1A": [
+  {
+   "who": "c04_xiaosheng",
+   "emotion": "開心",
+   "text": "來～者～何～人～？"
+  },
+  {
+   "who": "c04_xiaosheng",
+   "emotion": "神祕",
+   "text": "本小生～今晚～在此～練功～！"
+  },
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "白臉、長眉毛、說話像唱歌……"
+  },
+  {
+   "who": "c04_xiaosheng",
+   "emotion": "開心",
+   "text": "小朋友，跟著鑼鼓踩步，敢不敢？"
+  },
+  {
+   "who": "dongqiang",
+   "emotion": "生氣",
+   "text": "（咚、咚、鏘！咚、咚、鏘！）"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，跟著拍子，一步一步來。"
+  }
+ ],
+ "D_C04_BOSS_1B": [
+  {
+   "who": "hero",
+   "emotion": "開心",
+   "text": "咚、咚、鏘！我照拍子踩了！"
+  },
+  {
+   "who": "c04_xiaosheng",
+   "emotion": "驚訝",
+   "text": "哼，我也會！咚、鏘、咚……咦？"
+  },
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "長長的水袖，被咚鏘號的鼓棒捲住了！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "「嘶——」袖子扯開，露出藍色的斗篷邊。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "是怪盜的藍斗篷！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "神祕",
+   "text": "長袍一甩，藍色斗篷在夜風裡飄起來。"
+  },
+  {
+   "who": "kaito",
+   "emotion": "開心",
+   "text": "沒錯！我就是怪盜夜光鷗！"
+  },
+  {
+   "who": "kaito",
+   "emotion": "生氣",
+   "text": "不准笑！是咚鏘號先亂敲的！"
+  },
+  {
+   "who": "kaito",
+   "emotion": "開心",
+   "text": "上吧，發條鑼鼓咚鏘號！"
+  },
+  {
+   "who": "dongqiang",
+   "emotion": "生氣",
+   "text": "（咚咚咚鏘——！）"
+  },
+  {
+   "who": "agu",
+   "emotion": "驚訝",
+   "text": "咕！好大聲，小心耳朵！"
+  }
+ ],
+ "D_C04_BOSS_2_WIN": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "咚鏘號敲出最後一聲「鏘——」，停機了。"
+  },
+  {
+   "who": "kaito",
+   "emotion": "驚訝",
+   "text": "哇！耳朵嗡嗡嗡……頭好暈……"
+  },
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "怪盜轉了三圈，一屁股坐在地上。"
+  },
+  {
+   "who": "kaito",
+   "emotion": "生氣",
+   "text": "我是故意坐下來的！是休息！"
+  },
+  {
+   "who": "kaito",
+   "emotion": "平靜",
+   "text": "萬民衣在木盒裡，折得好好的。"
+  },
+  {
+   "who": "kaito",
+   "emotion": "開心",
+   "text": "下一張預告卡，給你們！再見！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "一陣藍色的煙，怪盜不見了。"
+  }
+ ],
+ "D_C04_BOSS_ESCAPE": [
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "木盒裡，萬民衣折得平平的。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "衣服上真的有好多名字耶。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，我們不要摸，直接送回縣史館。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "預告卡我來念，寫進筆記！"
+  }
+ ],
+ "D_C04_CARD_NEXT": [
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "會跳龍門的魚……是什麼魚？"
+  },
+  {
+   "who": "hero",
+   "emotion": "平靜",
+   "text": "湖的名字就是那種魚，我們再想想。"
+  },
+  {
+   "who": "agu",
+   "emotion": "開心",
+   "text": "咕，想不出來可以按「問阿咕」。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "附註說還聽得到，一定很吵啦！"
+  }
+ ],
+ "D_C04_HINT_M1_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，李姊姊想知道，怪盜可能去了哪裡。"
+  }
+ ],
+ "D_C04_HINT_M1_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先看地圖角落的圖例，再找地名。"
+  }
+ ],
+ "D_C04_HINT_M2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，地上亮亮的地方，就是照片喔。"
+  }
+ ],
+ "D_C04_HINT_M2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，照片散在大池子和車站那一帶。"
+  }
+ ],
+ "D_C04_HINT_M2O_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，木頭是從山上，一路來到羅東的。"
+  }
+ ],
+ "D_C04_HINT_M2O_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，木頭坐火車下山，先到哪裡下車？"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，下車以後，木頭又被放到哪裡呢？"
+  }
+ ],
+ "D_C04_HINT_M3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，小美姊姊說，一小節有 4 拍。"
+  }
+ ],
+ "D_C04_HINT_M3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，7 拍比 4 拍多幾拍？"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，多出來的拍子，還不滿一小節喔。"
+  }
+ ],
+ "D_C04_HINT_M4_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，白白的臉、說話像唱歌、長長的袖子。"
+  }
+ ],
+ "D_C04_HINT_M4_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，哪一種戲的演員，會這樣打扮呢？"
+  }
+ ],
+ "D_C04_HINT_M4C2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，冬山河邊散步的人很多，去問問看。"
+  }
+ ],
+ "D_C04_HINT_M4C2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，冬山河從傳藝園區就走得到。"
+  }
+ ],
+ "D_C04_HINT_M4C3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，有人在煮蛋的地方看過他。"
+  }
+ ],
+ "D_C04_HINT_M4C3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，清水地熱在羅東林場再過去的山裡。"
+  }
+ ],
+ "D_C04_HINT_M5_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，石城隧道口的管理阿姨在等我們。"
+  }
+ ],
+ "D_C04_HINT_M5_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，石城在頭城那一帶的海邊。"
+  }
+ ],
+ "D_C04_HINT_M6_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，紙條說：今晚，戲棚外見。"
+  }
+ ],
+ "D_C04_HINT_M6_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，划船區的大姊姊，最熟悉河邊了。"
+  }
+ ],
+ "D_C04_HINT_M6R_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，萬民衣要送回原本寄放的地方。"
+  }
+ ],
+ "D_C04_HINT_M6R_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，李姊姊在宜蘭縣史館等我們。"
+  }
+ ],
+ "D_C04_HINT_CARD_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，會跳龍門的魚，是哪一種魚呢？"
+  }
+ ],
+ "D_C04_HINT_CARD_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，過年的圖畫裡，常有紅色的大魚往上跳。"
+  }
+ ],
+ "D_C04_HINT_SIDE": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，再問問委託人要找什麼。"
+  }
+ ]
+};
+window.SPEAKERS_C04_CONTENT = {
+ "c04_xiaosheng": "歌仔戲小生",
+ "dongqiang": "咚鏘號",
+ "c04_restorer": "文物保存師",
+ "c04_station_staff": "車站站務員",
+ "c04_guide_sis": "車站導覽姊姊",
+ "c04_guild": "公會導師",
+ "c04_snack": "名產攤阿伯",
+ "c04_memorial_vol": "志工阿嬤",
+ "c04_mob_scooter": "騎機車的大叔",
+ "c04_mob_grandma": "買菜的阿嬤",
+ "c04_mob_student": "小蘭",
+ "c04_mob_cyclist": "環島背包客",
+ "c04_mob_painter": "畫畫的大學生",
+ "c04_mob_vendor": "水果攤阿姨",
+ "c04_tunnel_staff": "管理阿姨",
+ "c04_lym_staff": "博物館志工大哥",
+ "c04_tc_station": "頭城車站站務員",
+ "c04_beach_kid": "阿岸",
+ "c04_cyclist": "騎車大哥",
+ "c04_log_grandpa": "林阿公",
+ "c04_forest_guide": "園區解說員",
+ "c04_pond_kid": "小池",
+ "c04_mob_photographer": "拍鳥的叔叔",
+ "c04_arts_staff": "小美姊姊",
+ "c04_river_uncle": "冬山河的阿伯",
+ "c04_boat_sis": "划船區大姊姊",
+ "c04_craft_uncle": "木工阿伯",
+ "c04_mob_tourist": "來玩的媽媽",
+ "c04_night_staff": "夜間巡場叔叔",
+ "c04_egg_aunt": "煮蛋的阿姨",
+ "c04_atayal_youth": "導覽哥哥",
+ "c04_hot_staff": "遊憩區服務員",
+ "c04_egg_kid": "小溫",
+ "c04_inn": "旅店阿姨",
+ "c04_hist_staff": "李姊姊",
+ "c04_hist_vol": "縣史館志工伯伯",
+ "c04_shop": "道具店大哥",
+ "c04_smith": "武器防具店阿姨"
+};
+window.QUESTS_C04_CONTENT = {
+ "Q4_C04_M1": {
+  "title": "空空的展示櫃",
+  "giver": "c04_hist_staff",
+  "map": "YI2",
+  "kind": "help",
+  "line": "main",
+  "goal": "幫宜蘭縣史館的李姊姊看老地圖，答對 2 題社會。",
+  "log_next": "羅東林業文化園區的林阿公，好像也被怪風吹亂了東西。傳藝園區的小美姊姊也聽到奇怪的鑼鼓聲。",
+  "subject": "社會",
+  "units": [],
+  "count": 2,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [],
+  "requires_cond": {
+   "flag": "_dlg:D_C04_ARRIVE"
+  },
+  "hint": "M1",
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 12,
+   "gold": 8,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_M1A",
+  "dialog_end": "D_C04_M1B",
+  "draft_spec_steps": "① 跟李姊姊說話 ② 看展示櫃裡的借條 ③ 答 2 題",
+  "draft_spec_completion": "答對 2 題",
+  "draft_spec_items": "借條（記進偵探筆記）",
+  "draft_spec_dialogs": [
+   "D_C04_M1A",
+   "D_C04_M1B"
+  ]
+ },
+ "Q4_C04_M2": {
+  "title": "阿公的五張老照片（在地小故事）",
+  "giver": "c04_log_grandpa",
+  "map": "Y03",
+  "kind": "talk",
+  "line": "main",
+  "goal": "在羅東林業文化園區找回林阿公的 5 張老照片，再照順序排好。",
+  "log_next": "照片的故事聽完了！傳藝園區的小美姊姊在等你。",
+  "subject": "混合",
+  "units": [],
+  "count": null,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint": "M2",
+  "return_to": {
+   "npc": "c04_log_grandpa",
+   "map": "Y03"
+  },
+  "draft_photo_order": [
+   1,
+   2,
+   4,
+   3,
+   5
+  ],
+  "steps": [
+   {
+    "id": "PHOTOS",
+    "goal": "在羅東林業文化園區找回林阿公的 5 張老照片。",
+    "done": {
+     "all": [
+      {
+       "flag": "_dlg:D_C04_PHOTO_1"
+      },
+      {
+       "flag": "_dlg:D_C04_PHOTO_2"
+      },
+      {
+       "flag": "_dlg:D_C04_PHOTO_3"
+      },
+      {
+       "flag": "_dlg:D_C04_PHOTO_4"
+      },
+      {
+       "flag": "_dlg:D_C04_PHOTO_5"
+      }
+     ]
+    },
+    "hint": "M2"
+   },
+   {
+    "id": "ORDER",
+    "goal": "回到林阿公身邊，把照片照順序排好，聽阿公講故事。",
+    "talk": "c04_log_grandpa",
+    "hint": "M2O"
+   }
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 12,
+   "gold": 8,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_M2A",
+  "dialog_end": "D_C04_M2_STORY",
+  "after": {
+   "dialog": "D_C04_M2B"
+  },
+  "draft_spec_steps": "① 聽阿公說明 ② 撿回 5 張照片 ③ 回阿公身邊排順序 ④ 聽阿公照順序講故事",
+  "draft_spec_completion": "播完 D_C04_M2_STORY",
+  "draft_spec_items": "5 張老照片（還給阿公）、照片簿裡夾著的海鷗齒輪（物證）",
+  "draft_spec_dialogs": [
+   "D_C04_M2A",
+   "D_C04_PHOTO_1",
+   "D_C04_PHOTO_2",
+   "D_C04_PHOTO_3",
+   "D_C04_PHOTO_4",
+   "D_C04_PHOTO_5",
+   "D_C04_M2_ORDER",
+   "D_C04_M2_WRONG",
+   "D_C04_M2_STORY",
+   "D_C04_M2B"
+  ]
+ },
+ "Q4_C04_M3": {
+  "title": "鑼鼓的拍子",
+  "giver": "c04_arts_staff",
+  "map": "Y04",
+  "kind": "help",
+  "line": "main",
+  "goal": "聽傳藝園區的小美姊姊說鑼鼓的拍子，答對 3 題。",
+  "log_next": "冬山河邊的阿伯、清水地熱煮蛋的阿姨，好像也看過怪人。",
+  "subject": "混合",
+  "subjects": [
+   "國語",
+   "數學",
+   "數學"
+  ],
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint": "M3",
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 14,
+   "gold": 9,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_M3A",
+  "dialog_end": "D_C04_M3B",
+  "draft_spec_steps": "① 小美姊姊說明鑼鼓的拍子（同時取得證人 1 線索）② 答 3 題",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "偵探筆記「拍子小知識」頁（**迷宮節奏地板、台車軌道門、頭目第一段都用得到**）",
+  "draft_spec_dialogs": [
+   "D_C04_M3A",
+   "D_C04_M3B"
+  ]
+ },
+ "Q4_C04_M4": {
+  "title": "誰是歌仔戲小生？",
+  "giver": "classmate",
+  "map": null,
+  "kind": "deduce",
+  "line": "main",
+  "goal": "問傳藝園區的小美姊姊、冬山河邊的阿伯、清水地熱煮蛋的阿姨，再和阿哲一起推理。",
+  "log_next": "推理完成！石城隧道口的管理阿姨說，隧道裡有咚鏘咚鏘的聲音。",
+  "subject": "混合",
+  "units": [],
+  "count": null,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M2",
+   "Q4_C04_M3"
+  ],
+  "hint": "M4",
+  "clues": [
+   "clue_xs_1",
+   "clue_xs_2",
+   "clue_xs_3"
+  ],
+  "deduce": {
+   "prompt": "咕，這是哪一種人的打扮呢？",
+   "options": [
+    "歌仔戲小生",
+    "魔術師",
+    "廚師",
+    "太極拳老師"
+   ],
+   "answer": "歌仔戲小生",
+   "dialog_wrong": "D_C04_M4_WRONG"
+  },
+  "steps": [
+   {
+    "id": "C1",
+    "goal": "問傳藝園區的小美姊姊。",
+    "done": {
+     "flag": "clue_xs_1"
+    },
+    "hint": "M4"
+   },
+   {
+    "id": "C2",
+    "goal": "問冬山河邊的阿伯。",
+    "done": {
+     "flag": "clue_xs_2"
+    },
+    "hint": "M4C2"
+   },
+   {
+    "id": "C3",
+    "goal": "問清水地熱煮蛋的阿姨。",
+    "done": {
+     "flag": "clue_xs_3"
+    },
+    "hint": "M4C3"
+   },
+   {
+    "id": "DEDUCE",
+    "goal": "和阿哲一起推理。",
+    "done": {
+     "flag": "_dedok:Q4_C04_M4"
+    },
+    "hint": "M4"
+   }
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 14,
+   "gold": 9,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_M4A",
+  "dialog_end": "D_C04_M4B",
+  "draft_spec_steps": "① 問小美姊姊（M3 開頭就會說）② 問冬山河邊的阿伯 ③ 問清水地熱煮蛋的阿姨 ④ 和阿哲推理",
+  "draft_spec_completion": "3 條線索＋選對「歌仔戲小生」（選錯可重選，不扣分）",
+  "draft_spec_items": "偵探筆記：變裝身分頁",
+  "draft_spec_dialogs": [
+   "D_C04_M4A",
+   "D_C04_M4B",
+   "D_C04_M4_WRONG"
+  ]
+ },
+ "Q4_C04_M5": {
+  "title": "舊草嶺隧道的節奏地板",
+  "giver": "c04_tunnel_staff",
+  "map": "Y02",
+  "kind": "maze",
+  "line": "main",
+  "goal": "進舊草嶺隧道，打開最深處的大門，找出怪盜藏的東西。",
+  "log_next": "紙條寫著：今晚，戲棚外見。冬山河划船區的大姊姊，也許知道是哪裡。",
+  "subject": "混合",
+  "units": [],
+  "count": null,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M4"
+  ],
+  "hint": "M5",
+  "maze": {
+   "maps": [
+    "YD1",
+    "YD2"
+   ],
+   "done": {
+    "flag": "PZ_C04_SIDE_LEVER"
+   }
+  },
+  "steps": [
+   {
+    "id": "RHYTHM_A",
+    "goal": "解開節奏地板 A。",
+    "done": {
+     "flag": "PZ_C04_RA"
+    },
+    "hint": "KDA"
+   },
+   {
+    "id": "TROLLEY",
+    "goal": "停下守在水草閘旁的軋軋號。",
+    "done": {
+     "boss": "c04_e_trolley"
+    },
+    "hint": "WEED"
+   },
+   {
+    "id": "PLANT",
+    "goal": "放對水草，打開水草閘。",
+    "done": {
+     "flag": "PZ_C04_PLANT"
+    },
+    "hint": "WEED"
+   },
+   {
+    "id": "RHYTHM_B",
+    "goal": "解開節奏地板 B。",
+    "done": {
+     "flag": "PZ_C04_RB"
+    },
+    "hint": "KDB"
+   },
+   {
+    "id": "TRACK",
+    "goal": "把三台台車推上對的軌道。",
+    "done": {
+     "flag": "PZ_C04_FRAC"
+    },
+    "hint": "TRACK"
+   },
+   {
+    "id": "TICK",
+    "goal": "停下滴答號。",
+    "done": {
+     "boss": "c04_tick"
+    },
+    "hint": "KDC"
+   },
+   {
+    "id": "RHYTHM_C",
+    "goal": "解開主機關節奏地板 C。",
+    "done": {
+     "flag": "PZ_C04_C"
+    },
+    "hint": "KDC"
+   },
+   {
+    "id": "WORKBENCH",
+    "goal": "查看怪盜的工作檯，拉下側坑拉桿。",
+    "done": {
+     "all": [
+      {
+       "flag": "_note:YD2:WORKBENCH"
+      },
+      {
+       "flag": "PZ_C04_SIDE_LEVER"
+      }
+     ]
+    }
+   }
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 19,
+   "gold": 12,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_M5A",
+  "dialog_end": "D_C04_TUNNEL_END",
+  "dialog_locked": "D_C04_M5L",
+  "draft_spec_steps": "① 阿姨打開隧道口柵欄 ② 解開節奏地板 A ③ 放對水草閘 ④ 停下軋軋號 ⑤ 解開節奏地板 B ⑥ 把三台台車推上對的軌道 ⑦ 停下滴答號 ⑧ 解開主機關節奏地板 C ⑨ 看怪盜的工作檯 ⑩ 拉下側坑拉桿（捷徑①）",
+  "draft_spec_completion": "播完 D_C04_TUNNEL_END",
+  "draft_spec_items": "咚鏘號藍圖（物證）、紙條",
+  "draft_spec_dialogs": [
+   "D_C04_M5L",
+   "D_C04_M5A",
+   "D_C04_TUNNEL_END"
+  ]
+ },
+ "Q4_C04_M6": {
+  "title": "河岸廣場的小生",
+  "giver": "c04_boat_sis",
+  "map": "Y04",
+  "kind": "boss",
+  "line": "main",
+  "goal": "到傳藝園區的河岸廣場，和歌仔戲小生對決。",
+  "goal_after": "把萬民衣送回宜蘭縣史館，交給李姊姊。",
+  "log_next": "第 4 章完成！預告卡指向下一站，偵探筆記可以重看謎題。",
+  "subject": "混合",
+  "units": [],
+  "count": null,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M5"
+  ],
+  "hint": "M6",
+  "boss": "b04_xiaosheng",
+  "boss_chain": [
+   "b04_dongqiang"
+  ],
+  "boss_map": "Y05",
+  "return_to": {
+   "npc": "c04_hist_staff",
+   "map": "YI2"
+  },
+  "steps": [
+   {
+    "id": "BOSS",
+    "goal": "到傳藝園區的河岸廣場，和歌仔戲小生對決。",
+    "done": {
+     "boss": "b04_dongqiang"
+    },
+    "hint": "M6"
+   },
+   {
+    "id": "FIND",
+    "goal": "找到木盒裡的萬民衣。",
+    "done": {
+     "flag": "_dlg:D_C04_BOSS_ESCAPE"
+    }
+   },
+   {
+    "id": "RETURN",
+    "goal": "把萬民衣送回宜蘭縣史館，交給李姊姊。",
+    "talk": "c04_hist_staff",
+    "hint": "M6R"
+   }
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 19,
+   "gold": 12,
+   "item": null,
+   "light": null,
+   "title": "蘭陽小偵探"
+  },
+  "dialog_start": "D_C04_M6A",
+  "dialog_end": "D_C04_M6B",
+  "after": {
+   "dialog": "D_C04_CARD_NEXT"
+  },
+  "draft_spec_steps": "① 大姊姊說「晚上傳藝園區的河岸廣場有鑼鼓聲」→「整理中」圍欄打開 ② 到 Y05 和小生對決（Y05 整張 v3 夜晚光）③ 找到木盒裡的萬民衣 ④ 事件傳送到縣史館，交給李姊姊",
+  "draft_spec_completion": "第 ④ 步對話播完",
+  "draft_spec_items": "萬民衣、預告卡、文物守護章、稱號「蘭陽小偵探」",
+  "draft_spec_dialogs": [
+   "D_C04_M6A",
+   "D_C04_M6B",
+   "D_C04_CARD_NEXT"
+  ]
+ },
+ "Q4_C04_S1": {
+  "title": "老樟樹下的老照片",
+  "giver": "c04_memorial_vol",
+  "map": "Y01",
+  "kind": "help",
+  "line": "side",
+  "goal": "幫設治紀念館的志工阿嬤看照片，答對 3 題社會。",
+  "subject": "社會",
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 7,
+   "gold": 6,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S1A",
+  "dialog_end": "D_C04_S1B",
+  "draft_spec_steps": "阿嬤拿出紀念館的老照片和今天的照片比：家鄉住了哪些年紀的人、從哪裡搬來的人",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "—",
+  "draft_spec_dialogs": [
+   "D_C04_S1A",
+   "D_C04_S1B"
+  ]
+ },
+ "Q4_C04_S2": {
+  "title": "切蛋糕的小蘭",
+  "giver": "c04_mob_student",
+  "map": "Y01",
+  "kind": "help",
+  "line": "side",
+  "goal": "幫宜蘭市的小蘭分蛋糕，答對 3 題數學。",
+  "subject": "數學",
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 7,
+   "gold": 6,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S2A",
+  "dialog_end": "D_C04_S2B",
+  "draft_spec_steps": "小蘭的生日派對，蛋糕切成一塊一塊，算一共幾個又幾分之幾",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "—",
+  "draft_spec_dialogs": [
+   "D_C04_S2A",
+   "D_C04_S2B"
+  ]
+ },
+ "Q4_C04_S3": {
+  "title": "環島的背包客",
+  "giver": "c04_mob_cyclist",
+  "map": "Y01",
+  "kind": "help",
+  "line": "side",
+  "goal": "幫宜蘭市的環島背包客說英文，答對 3 題英語。",
+  "subject": "英語",
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 7,
+   "gold": 6,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S3A",
+  "dialog_end": "D_C04_S3B",
+  "draft_spec_steps": "騎腳踏車環島的外國旅客想跟{name}打招呼、問名字",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "—",
+  "draft_spec_dialogs": [
+   "D_C04_S3A",
+   "D_C04_S3B"
+  ]
+ },
+ "Q4_C04_S4": {
+  "title": "像山一樣的博物館",
+  "giver": "c04_lym_staff",
+  "map": "Y02",
+  "kind": "help",
+  "line": "side",
+  "goal": "聽蘭陽博物館的志工大哥介紹，答對 3 題社會。",
+  "subject": "社會",
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 7,
+   "gold": 6,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S4A",
+  "dialog_end": "D_C04_S4B",
+  "draft_spec_steps": "大哥介紹蘭陽博物館為什麼長得像斜斜的山、為什麼蓋在烏石港",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "—",
+  "draft_spec_dialogs": [
+   "D_C04_S4A",
+   "D_C04_S4B"
+  ]
+ },
+ "Q4_C04_S5": {
+  "title": "又遠又近的島",
+  "giver": "c04_beach_kid",
+  "map": "Y02",
+  "kind": "help",
+  "line": "side",
+  "goal": "幫烏石港的阿岸寫日記，答對 3 題國語。",
+  "subject": "國語",
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 7,
+   "gold": 6,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S5A",
+  "dialog_end": "D_C04_S5B",
+  "draft_spec_steps": "阿岸看著海上的龜山島，說它「看起來又遠又近」，請{name}幫他寫日記挑字",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "—",
+  "draft_spec_dialogs": [
+   "D_C04_S5A",
+   "D_C04_S5B"
+  ]
+ },
+ "Q4_C04_S6": {
+  "title": "水生植物池的水草",
+  "giver": "c04_pond_kid",
+  "map": "Y03",
+  "kind": "help",
+  "line": "side",
+  "goal": "幫羅東林業文化園區的小池認識水草，答對 3 題自然。",
+  "subject": "自然",
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 7,
+   "gold": 6,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S6A",
+  "dialog_end": "D_C04_S6B",
+  "draft_spec_steps": "園區的水生植物池裡，有的葉子浮在水面、有的整株泡在水裡",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "—",
+  "draft_spec_dialogs": [
+   "D_C04_S6A",
+   "D_C04_S6B"
+  ]
+ },
+ "Q4_C04_S7": {
+  "title": "被撞飛的解說卡",
+  "giver": "c04_atayal_youth",
+  "map": "Y06",
+  "kind": "hunt",
+  "line": "side",
+  "goal": "打倒跳跳溫泉蛋，找回清水地熱導覽哥哥的 3 張解說卡。",
+  "subject": "混合",
+  "units": [],
+  "count": null,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": {
+   "item": "c04_guide_card",
+   "n": 3,
+   "monster": "c04_onsen_egg",
+   "extra_monsters": [
+    "c04_drizzle"
+   ],
+   "map": "Y06"
+  },
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 11,
+   "gold": 5,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S7A",
+  "dialog_end": "D_C04_S7B",
+  "draft_spec_steps": "導覽哥哥做的清水地熱解說卡，被跳跳溫泉蛋撞飛、黏走了",
+  "draft_spec_completion": "交回 3 張",
+  "draft_spec_items": "解說卡 ×3（交回）",
+  "draft_spec_dialogs": [
+   "D_C04_S7A",
+   "D_C04_S7B"
+  ]
+ },
+ "Q4_C04_S8": {
+  "title": "煮蛋的時間",
+  "giver": "c04_egg_kid",
+  "map": "Y06",
+  "kind": "help",
+  "line": "side",
+  "goal": "幫清水地熱的小溫算時間，答對 3 題數學。",
+  "subject": "數學",
+  "units": [],
+  "count": 3,
+  "level_range": [
+   1,
+   2
+  ],
+  "hunt": null,
+  "requires": [
+   "Q4_C04_M1"
+  ],
+  "hint_prefix": "D_C04_HINT_",
+  "reward": {
+   "exp": 7,
+   "gold": 6,
+   "item": null,
+   "light": null
+  },
+  "dialog_start": "D_C04_S8A",
+  "dialog_end": "D_C04_S8B",
+  "draft_spec_steps": "小溫用沙漏計時煮玉米和蛋，沙漏一次是半分鐘，算一共幾又幾分之幾分鐘",
+  "draft_spec_completion": "答對 3 題",
+  "draft_spec_items": "—",
+  "draft_spec_dialogs": [
+   "D_C04_S8A",
+   "D_C04_S8B"
+  ]
+ }
+};
+window.DIALOG_FLAGS_C04_CONTENT = {
+ "D_C04_M3A": "clue_xs_1",
+ "D_C04_WIT2": "clue_xs_2",
+ "D_C04_WIT3": "clue_xs_3"
+};
+window.ITEM_ON_GET_C04_CONTENT = {};
+window.CH04_CONTENT_OVERLAY = {
+ "npcs": {
+  "Y01": {
+   "c04_station_staff": {
+    "dialog": "D_C04_STATION_IDLE",
+    "name": "車站站務員",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_STATION_IDLE_END"
+    }
+   },
+   "c04_guide_sis": {
+    "dialog": "D_C04_GUIDE_IDLE",
+    "name": "車站導覽姊姊",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_GUIDE_IDLE_END"
+    }
+   },
+   "c04_guild": {
+    "dialog": "D_C04_GUILD_IDLE",
+    "name": "公會導師",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_GUILD_IDLE_END"
+    }
+   },
+   "c04_snack": {
+    "dialog": "D_C04_SNACK_IDLE",
+    "name": "名產攤阿伯"
+   },
+   "c04_mob_scooter": {
+    "dialog": "D_C04_MOB_SCOOTER",
+    "name": "騎機車的大叔",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_MOB_SCOOTER_END"
+    }
+   },
+   "c04_mob_grandma": {
+    "dialog": "D_C04_MOB_GRANDMA",
+    "name": "買菜的阿嬤",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_MOB_GRANDMA_END"
+    }
+   },
+   "c04_mob_student": {
+    "dialog": "D_C04_LAN_IDLE",
+    "name": "小蘭",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_LAN_IDLE_END"
+    },
+    "quest": "Q4_C04_S2",
+    "quests": [
+     "Q4_C04_S2"
+    ]
+   },
+   "c04_mob_cyclist": {
+    "dialog": "D_C04_BACKPACK_IDLE",
+    "name": "環島背包客",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_BACKPACK_IDLE_END"
+    },
+    "quest": "Q4_C04_S3",
+    "quests": [
+     "Q4_C04_S3"
+    ]
+   },
+   "c04_memorial_vol": {
+    "dialog": "D_C04_MEMO_IDLE",
+    "name": "志工阿嬤",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_MEMO_IDLE_END"
+    },
+    "quest": "Q4_C04_S1",
+    "quests": [
+     "Q4_C04_S1"
+    ]
+   },
+   "c04_mob_painter": {
+    "dialog": "D_C04_MOB_PAINTER",
+    "name": "畫畫的大學生",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_MOB_PAINTER_END"
+    }
+   },
+   "c04_mob_vendor": {
+    "dialog": "D_C04_MOB_VENDOR",
+    "name": "水果攤阿姨"
+   }
+  },
+  "Y02": {
+   "c04_tunnel_staff": {
+    "dialog": "D_C04_TSTAFF_IDLE",
+    "name": "隧道口的管理阿姨",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_TSTAFF_IDLE_END"
+    },
+    "quest": "Q4_C04_M5",
+    "quests": [
+     "Q4_C04_M5"
+    ]
+   },
+   "c04_lym_staff": {
+    "dialog": "D_C04_LYM_IDLE",
+    "name": "博物館志工大哥",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_LYM_IDLE_END"
+    },
+    "quest": "Q4_C04_S4",
+    "quests": [
+     "Q4_C04_S4"
+    ]
+   },
+   "c04_tc_station": {
+    "dialog": "D_C04_TCST_IDLE",
+    "name": "頭城車站站務員",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_TCST_IDLE_END"
+    }
+   },
+   "c04_beach_kid": {
+    "dialog": "D_C04_AN_IDLE",
+    "name": "阿岸",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_AN_IDLE_END"
+    },
+    "quest": "Q4_C04_S5",
+    "quests": [
+     "Q4_C04_S5"
+    ]
+   },
+   "c04_cyclist": {
+    "dialog": "D_C04_RIDER_IDLE",
+    "name": "騎車大哥",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_RIDER_IDLE_END"
+    }
+   }
+  },
+  "Y03": {
+   "c04_log_grandpa": {
+    "dialog": "D_C04_GRANDPA_IDLE",
+    "name": "林阿公",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_GRANDPA_IDLE_END"
+    },
+    "quest": "Q4_C04_M2",
+    "quests": [
+     "Q4_C04_M2"
+    ]
+   },
+   "c04_forest_guide": {
+    "dialog": "D_C04_FGUIDE_IDLE",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_FGUIDE_IDLE_END"
+    }
+   },
+   "c04_pond_kid": {
+    "dialog": "D_C04_POND_IDLE",
+    "name": "小池",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_POND_IDLE_END"
+    },
+    "quest": "Q4_C04_S6",
+    "quests": [
+     "Q4_C04_S6"
+    ]
+   },
+   "c04_mob_photographer": {
+    "dialog": "D_C04_MOB_PHOTO",
+    "name": "拍鳥的叔叔",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_MOB_PHOTO_END"
+    }
+   }
+  },
+  "Y04": {
+   "c04_arts_staff": {
+    "dialog": "D_C04_ARTS_IDLE",
+    "name": "小美姊姊",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_ARTS_IDLE_END"
+    },
+    "quest": "Q4_C04_M3",
+    "quests": [
+     "Q4_C04_M3"
+    ]
+   },
+   "c04_river_uncle": {
+    "dialog": "D_C04_WIT2",
+    "name": "冬山河的阿伯",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_RIVER_IDLE_END"
+    }
+   },
+   "c04_boat_sis": {
+    "dialog": "D_C04_BOAT_IDLE",
+    "name": "划船區大姊姊",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_BOAT_IDLE_END"
+    },
+    "quest": "Q4_C04_M6",
+    "quests": [
+     "Q4_C04_M6"
+    ]
+   },
+   "c04_craft_uncle": {
+    "dialog": "D_C04_CRAFT_IDLE",
+    "name": "魯班街的木工阿伯",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_CRAFT_IDLE_END"
+    }
+   },
+   "c04_mob_tourist": {
+    "dialog": "D_C04_MOB_FAMILY",
+    "name": "來玩的一家人",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_MOB_FAMILY_END"
+    }
+   }
+  },
+  "Y05": {
+   "c04_night_staff": {
+    "dialog": "D_C04_NIGHT_IDLE",
+    "name": "夜間巡場叔叔",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_Y05_AFTER"
+    }
+   }
+  },
+  "Y06": {
+   "c04_egg_aunt": {
+    "dialog": "D_C04_WIT3",
+    "name": "煮蛋的阿姨",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_EGG_IDLE_END"
+    }
+   },
+   "c04_atayal_youth": {
+    "dialog": "D_C04_ATAYAL_IDLE",
+    "name": "導覽哥哥",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_ATAYAL_IDLE_END"
+    },
+    "quest": "Q4_C04_S7",
+    "quests": [
+     "Q4_C04_S7"
+    ]
+   },
+   "c04_hot_staff": {
+    "dialog": "D_C04_HOT_IDLE",
+    "name": "遊憩區服務員"
+   },
+   "c04_egg_kid": {
+    "dialog": "D_C04_WEN_IDLE",
+    "name": "小溫",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_WEN_IDLE_END"
+    },
+    "quest": "Q4_C04_S8",
+    "quests": [
+     "Q4_C04_S8"
+    ]
+   }
+  },
+  "YI1": {
+   "c04_inn": {
+    "dialog": "D_C04_INN_IDLE",
+    "name": "旅店阿姨",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_INN_IDLE_END"
+    }
+   }
+  },
+  "YI2": {
+   "c04_hist_staff": {
+    "dialog": "D_C04_HIST_IDLE",
+    "name": "李姊姊",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_HIST_IDLE_END"
+    },
+    "quest": "Q4_C04_M1",
+    "quests": [
+     "Q4_C04_M1"
+    ]
+   },
+   "c04_hist_vol": {
+    "dialog": "D_C04_HVOL_IDLE",
+    "name": "縣史館志工伯伯",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_HVOL_IDLE_END"
+    }
+   }
+  },
+  "YI3": {
+   "c04_shop": {
+    "dialog": "D_C04_SHOP_IDLE",
+    "name": "道具店大哥"
+   },
+   "c04_smith": {
+    "dialog": "D_C04_SMITH_IDLE",
+    "name": "武器防具店阿姨"
+   }
+  }
+ },
+ "notes": {
+  "Y03": {
+   "11,14": {
+    "dialog": "D_C04_PHOTO_1",
+    "dialog_after": {
+     "when": {
+      "any": [
+       {
+        "not": {
+         "active": "Q4_C04_M2"
+        }
+       },
+       {
+        "flag": "_dlg:D_C04_PHOTO_1"
+       }
+      ]
+     },
+     "dialog": "D_C04_DRAFT_NOTE_Y03_11_14"
+    }
+   },
+   "25,5": {
+    "dialog": "D_C04_PHOTO_2",
+    "dialog_after": {
+     "when": {
+      "any": [
+       {
+        "not": {
+         "active": "Q4_C04_M2"
+        }
+       },
+       {
+        "flag": "_dlg:D_C04_PHOTO_2"
+       }
+      ]
+     },
+     "dialog": "D_C04_DRAFT_NOTE_Y03_25_5"
+    }
+   },
+   "23,12": {
+    "dialog": "D_C04_PHOTO_3",
+    "dialog_after": {
+     "when": {
+      "any": [
+       {
+        "not": {
+         "active": "Q4_C04_M2"
+        }
+       },
+       {
+        "flag": "_dlg:D_C04_PHOTO_3"
+       }
+      ]
+     },
+     "dialog": "D_C04_DRAFT_NOTE_Y03_23_12"
+    }
+   },
+   "48,14": {
+    "dialog": "D_C04_PHOTO_4",
+    "dialog_after": {
+     "when": {
+      "any": [
+       {
+        "not": {
+         "active": "Q4_C04_M2"
+        }
+       },
+       {
+        "flag": "_dlg:D_C04_PHOTO_4"
+       }
+      ]
+     },
+     "dialog": "D_C04_DRAFT_NOTE_Y03_48_14"
+    }
+   },
+   "30,30": {
+    "dialog": "D_C04_PHOTO_5",
+    "dialog_after": {
+     "when": {
+      "any": [
+       {
+        "not": {
+         "active": "Q4_C04_M2"
+        }
+       },
+       {
+        "flag": "_dlg:D_C04_PHOTO_5"
+       }
+      ]
+     },
+     "dialog": "D_C04_DRAFT_NOTE_Y03_30_30"
+    }
+   }
+  },
+  "YD1": {
+   "43,3": {
+    "dialog": "D_C04_KD_WEED"
+   }
+  },
+  "YD2": {
+   "2,21": {
+    "dialog": "D_C04_KD_TRACK"
+   }
+  }
+ },
+ "chests": {
+  "Y01": {
+   "C_Y01_P": {
+    "joke": "JOKE_C04_1"
+   }
+  },
+  "Y03": {
+   "C_Y03_P": {
+    "joke": "JOKE_C04_2"
+   }
+  },
+  "Y04": {
+   "C_Y04_P": {
+    "joke": "JOKE_C04_3"
+   }
+  }
+ },
+ "pushPuzzles": {},
+ "triggers": {
+  "Y01": [
+   {
+    "id": "TR_C04_ARRIVE",
+    "area": [
+     11,
+     13,
+     3,
+     3
+    ],
+    "dialog": "D_C04_ARRIVE",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C04_ARRIVE"
+     }
+    }
+   }
+  ],
+  "Y05": [
+   {
+    "id": "TR_C04_BOSS_ESCAPE",
+    "area": [
+     27,
+     20,
+     1,
+     1
+    ],
+    "dialog": "D_C04_BOSS_ESCAPE",
+    "requires": {
+     "all": [
+      {
+       "boss": "b04_dongqiang"
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C04_BOSS_ESCAPE"
+       }
+      }
+     ]
+    },
+    "to": "YI2",
+    "tx": 15,
+    "ty": 10
+   }
+  ]
+ }
+};
+window.DIALOGS_PLACEHOLDER_CH04 = [
+ "D_C04_DRAFT_NOTE_Y01_30_18",
+ "D_C04_DRAFT_NOTE_Y01_43_8",
+ "D_C04_DRAFT_NOTE_Y01_50_28",
+ "D_C04_DRAFT_NOTE_Y01_60_25",
+ "D_C04_DRAFT_NOTE_Y01_6_9",
+ "D_C04_DRAFT_NOTE_Y02_18_11",
+ "D_C04_DRAFT_NOTE_Y02_28_10",
+ "D_C04_DRAFT_NOTE_Y02_34_30",
+ "D_C04_DRAFT_NOTE_Y02_47_20",
+ "D_C04_DRAFT_NOTE_Y02_52_12",
+ "D_C04_DRAFT_NOTE_Y02_6_28",
+ "D_C04_DRAFT_NOTE_Y03_10_37",
+ "D_C04_DRAFT_NOTE_Y03_11_22",
+ "D_C04_DRAFT_NOTE_Y03_24_11",
+ "D_C04_DRAFT_NOTE_Y03_53_9",
+ "D_C04_DRAFT_NOTE_Y03_55_5",
+ "D_C04_DRAFT_NOTE_Y03_60_31",
+ "D_C04_DRAFT_NOTE_Y04_12_35",
+ "D_C04_DRAFT_NOTE_Y04_17_8",
+ "D_C04_DRAFT_NOTE_Y04_22_12",
+ "D_C04_DRAFT_NOTE_Y04_25_17",
+ "D_C04_DRAFT_NOTE_Y04_36_5",
+ "D_C04_DRAFT_NOTE_Y04_44_32",
+ "D_C04_DRAFT_NOTE_Y04_9_13",
+ "D_C04_DRAFT_NOTE_Y05_12_12",
+ "D_C04_DRAFT_NOTE_Y05_20_27",
+ "D_C04_DRAFT_NOTE_Y05_30_11",
+ "D_C04_DRAFT_NOTE_Y05_43_11",
+ "D_C04_DRAFT_NOTE_Y05_50_15",
+ "D_C04_DRAFT_NOTE_Y06_10_10",
+ "D_C04_DRAFT_NOTE_Y06_21_12",
+ "D_C04_DRAFT_NOTE_Y06_30_10",
+ "D_C04_DRAFT_NOTE_Y06_31_16",
+ "D_C04_DRAFT_NOTE_YD1_20_15",
+ "D_C04_DRAFT_NOTE_YD1_26_30",
+ "D_C04_DRAFT_NOTE_YD1_3_2",
+ "D_C04_DRAFT_NOTE_YD1_3_30",
+ "D_C04_DRAFT_NOTE_YD1_57_12",
+ "D_C04_DRAFT_NOTE_YD2_10_8",
+ "D_C04_DRAFT_NOTE_YD2_16_1",
+ "D_C04_DRAFT_NOTE_YD2_16_11",
+ "D_C04_DRAFT_NOTE_YD2_40_2",
+ "D_C04_DRAFT_NOTE_YD2_4_8",
+ "D_C04_DRAFT_NOTE_YD2_7_8",
+ "D_C04_DRAFT_NOTE_YI1_13_5",
+ "D_C04_DRAFT_NOTE_YI1_18_2",
+ "D_C04_DRAFT_NOTE_YI1_3_3",
+ "D_C04_DRAFT_NOTE_YI2_16_9",
+ "D_C04_DRAFT_NOTE_YI2_26_4",
+ "D_C04_DRAFT_NOTE_YI2_6_4",
+ "D_C04_DRAFT_NOTE_YI3_10_3",
+ "D_C04_DRAFT_NOTE_YI3_16_3",
+ "D_C04_DRAFT_NOTE_YI3_21_3",
+ "D_C04_DRAFT_NOTE_YK1_10_19",
+ "D_C04_DRAFT_NOTE_YK1_14_6",
+ "D_C04_DRAFT_NOTE_YK1_20_29",
+ "D_C04_DRAFT_NOTE_YK1_21_11",
+ "D_C04_DRAFT_NOTE_YK1_21_24",
+ "D_C04_DRAFT_NOTE_YK1_21_3",
+ "D_C04_DRAFT_NOTE_YK1_21_7",
+ "D_C04_DRAFT_NOTE_YK1_23_9",
+ "D_C04_DRAFT_NOTE_YK1_24_1",
+ "D_C04_DRAFT_NOTE_YK1_24_3",
+ "D_C04_DRAFT_NOTE_YK1_26_31",
+ "D_C04_DRAFT_NOTE_YK1_28_12",
+ "D_C04_DRAFT_NOTE_YK1_29_26",
+ "D_C04_DRAFT_NOTE_YK1_29_31",
+ "D_C04_DRAFT_NOTE_YK1_31_16",
+ "D_C04_DRAFT_NOTE_YK1_31_18",
+ "D_C04_DRAFT_NOTE_YK1_32_13",
+ "D_C04_DRAFT_NOTE_YK1_4_18",
+ "D_C04_DRAFT_NOTE_YK1_6_16",
+ "D_C04_DRAFT_NOTE_YK1_8_10",
+ "D_C04_DRAFT_NPC_c04_kavalan_elder",
+ "D_C04_DRAFT_NPC_c04_kavalan_elder_d"
+];

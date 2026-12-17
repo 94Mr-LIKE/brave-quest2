@@ -21,7 +21,13 @@
    */
   function ask(o) {
     h = J.UI.h; esc = J.UI.esc;
-    var sess = o.session, q = sess.q, st = o.state;
+    var sess = o.session, st = o.state;
+    // v0.8 顯示時打亂選項（單選、複選；數字選項由小到大；keep_order:true 不動）。審題統計：資料裡正解偏在第 1 個（單選 46%、複選 64% 從第 1 個連著排）。
+    // sess.q 換成顯示用副本（answer、option_why、option_tags 跟著換；optionOrder＝原本位置），之後作答判定、刪去卡、朗讀、鍵盤、
+    // debug.currentQuestion 都照畫面上的順序。存檔與統計只記題目 id（Report、Adaptive、qhist、answered、recentQ、pendingVariant），不受影響。
+    // 同一題重新打開（已經有 optionOrder）不再洗一次。Session.next 本身不打亂（node 測試照資料順序作答）
+    if (sess.q && !sess.q.optionOrder && J.Answer.shuffleOptions) sess.q = J.Answer.shuffleOptions(sess.q, sess.rng);
+    var q = sess.q;
     var battle = o.mode === 'battle';
     var answer = { choice: null, multi: [], number: '', order: [] };
     var finished = false, locked = false;
@@ -334,7 +340,10 @@
 
     function showHint(text) {
       hintBox.hidden = false;
-      hintBox.appendChild(h('p', { text: '💡 ' + text }));
+      var line = h('p', { text: '💡 ' + text });
+      hintBox.appendChild(line);
+      // v0.8 窄螢幕（390、360 寬）題目框要捲動：新打開的提示可能在下方、被固定的按鈕列擋住 → 捲到看得到（.quiz 的 scroll-padding-bottom 會讓開按鈕列）
+      if (line.scrollIntoView) line.scrollIntoView({ block: 'nearest' });
     }
 
     function hint() {

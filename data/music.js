@@ -754,3 +754,51 @@ window.MUSIC.bgm.festival = {
   origin: '預錄音檔：寫譜版第 10 輪 festival_R10（C 宮五聲、每分鐘約 97 拍，前奏 2 小節踏步與低哼只播一次）。合成備援借用本檔 village 的原創樂譜。',
   tracks: window.MUSIC.bgm.village.tracks
 };
+
+// 第 2 章新北配樂（老闆 2026-12-16 選定：小樣「老街B　礦坑D　怪盜B　野柳B　結尾A」→ 完整版「全OK，選A」；作曲家 第2章_配樂\第2輪_完整版）。
+// 地圖寫 bgm: 'c02_jingtong'／'c02_mine'／'c02_yeliu' 時播放（systems/mapinfo.js MAP_BGM）；怪盜頭目兩段見 mapinfo.js BOSS_BGM；結尾短曲見 game.js DIALOG_JINGLE。
+// 這 6 首沒有自己的樂譜：音檔載入失敗時的合成備援借用既有曲的樂譜（fallbackOf）。每首借不同的一首，也不借別人已經借過的
+// （maze 借 cave、festival 借 village、final_king 借 final），所以 music.test.js 的旋律辨識度比對不會出現兩首一模一樣的樂譜。
+// 音檔第一次用到才下載（engine/music.js recLoad），沒進第 2 章的玩家不會請求這 6 個檔。
+window.MUSIC.bgm.c02_jingtong = {
+  name: '菁桐老街：燈籠下的小火車站', key: window.MUSIC.bgm.town.key, tempo: window.MUSIC.bgm.town.tempo, meter: window.MUSIC.bgm.town.meter, loop: true, fallbackOf: 'town',
+  audio: { file: 'assets/music/c02_jingtong.m4a', seconds: 56.44, loopStart: 3.32, loopEnd: 56.44, gainDb: 0, lufs: -16.1 },
+  mood: '傍晚到了山裡的小車站，燈籠一盞一盞亮起來，溫暖又有點懷舊',
+  origin: '預錄音檔：第 2 章配樂第 2 輪完整版 c02_jingtong（老街 B；每分鐘約 72 拍，前奏 1 小節只播一次）。合成備援借用本檔 town 的原創樂譜（城鎮曲，和老街最接近）。',
+  tracks: window.MUSIC.bgm.town.tracks
+};
+window.MUSIC.bgm.c02_mine = {
+  name: '石底煤礦坑：礦車軌道的深處', key: window.MUSIC.bgm.forest.key, tempo: window.MUSIC.bgm.forest.tempo, meter: window.MUSIC.bgm.forest.meter, loop: true, fallbackOf: 'forest',
+  audio: { file: 'assets/music/c02_mine.m4a', seconds: 70.72, loopStart: 5.44, loopEnd: 70.72, gainDb: 0, lufs: -16.0 },
+  mood: '黑黑的礦坑裡有礦車和滴水聲，要小心一步一步往前走',
+  origin: '預錄音檔：第 2 章配樂第 2 輪完整版 c02_mine（礦坑 D；每分鐘約 88 拍）。合成備援借用本檔 forest 的原創樂譜（「神祕、安靜」；cave 已經借給 maze）。',
+  tracks: window.MUSIC.bgm.forest.tracks
+};
+window.MUSIC.bgm.c02_kaito = {
+  name: '怪盜頭目戰 第 1 段：天燈師傅', key: window.MUSIC.bgm.boss.key, tempo: window.MUSIC.bgm.boss.tempo, meter: window.MUSIC.bgm.boss.meter, loop: true, fallbackOf: 'boss',
+  audio: { file: 'assets/music/c02_kaito.m4a', seconds: 55.08, loopStart: 3.24, loopEnd: 55.08, gainDb: 0, lufs: -16.1 },
+  mood: '怪盜扮成天燈師傅，快速又神氣，天燈在夜空裡轉圈',
+  origin: '預錄音檔：第 2 章配樂第 2 輪完整版 c02_kaito（怪盜 B；G 小調、每分鐘約 148 拍，前奏 2 小節只播一次）。合成備援借用本檔 boss 的原創樂譜。',
+  tracks: window.MUSIC.bgm.boss.tracks
+};
+window.MUSIC.bgm.c02_piao = {
+  name: '怪盜頭目戰 第 2 段：飄飄號', key: window.MUSIC.bgm.battle.key, tempo: window.MUSIC.bgm.battle.tempo, meter: window.MUSIC.bgm.battle.meter, loop: true, fallbackOf: 'battle',
+  audio: { file: 'assets/music/c02_piao.m4a', seconds: 55.08, loopStart: 3.24, loopEnd: 55.08, gainDb: 0, lufs: -16.1 },
+  mood: '識破了！同一首往上推一階，加上合唱，飄飄號飛起來了',
+  origin: '預錄音檔：第 2 章配樂第 2 輪完整版 c02_piao（飄飄號 A＝加合唱；c02_kaito 整首升高一個全音，前奏 2 小節定音鼓滾奏是第 1 段接過來的接口）。合成備援借用本檔 battle 的原創樂譜（boss 已經借給 c02_kaito）。',
+  tracks: window.MUSIC.bgm.battle.tracks
+};
+window.MUSIC.bgm.c02_yeliu = {
+  name: '野柳：海風和女王頭', key: window.MUSIC.bgm.field.key, tempo: window.MUSIC.bgm.field.tempo, meter: window.MUSIC.bgm.field.meter, loop: true, fallbackOf: 'field',
+  audio: { file: 'assets/music/c02_yeliu.m4a', seconds: 64.48, loopStart: 4.96, loopEnd: 64.48, gainDb: 0, lufs: -16.1 },
+  mood: '海風吹過奇怪形狀的石頭，浪一波一波打上來，很開闊',
+  origin: '預錄音檔：第 2 章配樂第 2 輪完整版 c02_yeliu（野柳 B；每分鐘約 97 拍）。合成備援借用本檔 field 的原創樂譜。',
+  tracks: window.MUSIC.bgm.field.tracks
+};
+window.MUSIC.jingle.c02_ending = {
+  name: '第 2 章結尾：燈籠慢慢降', key: window.MUSIC.jingle.ending.key, tempo: window.MUSIC.jingle.ending.tempo, meter: window.MUSIC.jingle.ending.meter, loop: false, bgm: 'pause', fallbackOf: 'ending',
+  audio: { file: 'assets/music/c02_ending.m4a', seconds: 21.5, gainDb: 0, lufs: -14.0 },
+  mood: '打贏怪盜以後，燈籠慢慢降下來，溫暖地收尾',
+  origin: '預錄音檔：第 2 章配樂第 2 輪完整版 c02_ending（結尾 A；音樂 19.0 秒＋殘響 2.5 秒，只播一次）。合成備援借用本檔 ending 的原創樂譜。',
+  tracks: window.MUSIC.jingle.ending.tracks
+};

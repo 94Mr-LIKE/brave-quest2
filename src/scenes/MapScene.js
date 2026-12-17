@@ -23,7 +23,7 @@
   var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   var ROWS8 = J.DirRows.ROWS8;   // 走路動畫：8 個方向都建（缺列的走路圖由 DirRows.rowFor 退到最接近的方向）
   var STEP_MS = C.STEP_MS;
-  var PUSH_ZMIN = 0.6;   // v0.7.0 直式推物謎題拉遠的下限（一格約 23 CSS px、主角約 23×31；再小字和人看不清）
+  var PUSH_ZMIN = 0.5;   // v0.8 直式推物謎題拉遠的下限（老闆 2026-12-15：三塊壓力板要完整入鏡；ND2 17 格寬要 0.526，一格約 20 CSS px、主角約 20×27）
   var CHAR_SHADOW_ALPHA = 0.4;   // v0.6.7 腳下影子透明度（主角、NPC、夥伴、阿咕、怪物）：照一代 v4.2.2 SHADOW_ALPHA（一代實測 0.25～0.3 在石板、草地上看不出來）
   var RESPAWN_MS = C.MONSTER_RESPAWN_MS;
   var FG_CELL_DEPTH = 40000;   // 上層格（'U'：從背景切出來、畫在角色上方的那一格）
@@ -39,7 +39,7 @@
   var BUCKET = 8;          // 大地圖備援圖塊的分區大小（格）：鏡頭外的分區隱藏
   // v0.7 白模模式（buildBlockout）的顏色：可走＝淺色、不可走＝深色、出口＝黃、安全區＝淺藍
   var BLOCKOUT_COLORS = {
-    exit: 0xffd34d, safe: 0xa8dcef,
+    exit: 0xffd34d, exitLocked: 0xd9603b, lockMark: 0x2a1a12, safe: 0xa8dcef,
     walk: { '.': 0xdfe6cf, ',': 0xd2e2b8, '=': 0xebe3cf, '%': 0xe6dcc0, 'B': 0xd9c3a0, 'S': 0xd8d0e0, 'c': 0xe8cfcf, 'U': 0xc9d6bd },
     block: { '#': 0x3b3d46, 'T': 0x2e4a33, '~': 0x274a6b, 'H': 0x5b4a3c, 'R': 0x6b3c34, 'D': 0x7a4a22, 'F': 0x4d3f2e, '*': 0x4a4a4a, 'K': 0x40385a }
   };
@@ -73,10 +73,15 @@
       this.bgFile = map.noBg ? null : (map.bg || artMap.bg || null);   // noBg：試做大地圖只用格子（備援圖塊）
       this.fgFile = map.fg || artMap.fg || null;
       if (map.noFg) this.fgFile = null;   // 試做大地圖（?debug=bigpilot）不用原本小地圖的前景
+      // v0.7 第 2 章 ND2 燈暗→燈亮：maps 寫 lit_when（條件）＋art_manifest 有 bg_<地圖>_lit／fg_<地圖>_lit 時，條件成立就用亮版；
+      // 進圖時已成立 → 直接載亮版；還沒成立 → 進圖後在背景下載亮版，成立當下淡入（checkLit）。亮版檔不存在時照舊用原本的圖
+      this.lit = J.MapInfo.litArt(map, A.art().maps[this.mapId + '_lit'], this.bgFile, this.fgFile, g.state, g.data.quests);
+      if (this.lit && this.lit.on) { this.bgFile = this.lit.bg || this.bgFile; this.fgFile = this.lit.fg || this.fgFile; }
       if (this.bgFile) A.queueMapImage(this, this.bgFile);
       if (this.fgFile) A.queueMapImage(this, this.fgFile);
       // 勇者大冒險II（GDD 7.3 C7）：換地圖時釋放舊地圖的背景／前景貼圖（含切塊）；這張地圖要用的留著。
       // preload 時舊地圖的物件已經隨場景重新開始清掉了，所以可以安全地 textures.remove
+      // 亮版（lit）還沒用到時不保留：換圖時照常釋放，進圖後 litPrepare 會在背景重新下載（同時只留一張地圖的貼圖）
       this.releasedTex = J.TexRelease.release(this.textures, [this.bgFile, this.fgFile]);
       if (this.releasedTex.length) { g.texReleaseLog = g.texReleaseLog || []; g.texReleaseLog.push({ map: this.mapId, removed: this.releasedTex.slice() }); }
       // v0.5：大地圖背景（1–2MB）第一次載入時顯示進度條，並記錄載入時間（debug.mapLoadLog()）
@@ -163,6 +168,9 @@
       this.anims_ = [];
       this.npcs = [];
       this.monsters = [];
+      // v0.8 同一個 MapScene 物件換地圖時會重跑 create：上一張地圖的拉桿字、白模圖已經跟著場景銷毀，要清掉，
+      // 不然 fitView → refreshSwitches 對銷毀的 Text 設字級（Phaser 內部 drawImage 讀到 null），refreshV06 也會在一般地圖上重畫白模
+      this.switchObjs = null; this.blockoutGfx = null; this.blockoutSig = null; this.blockoutLocked = null;
       this.chests = [];
       this.lamps = [];
       this.transitioning = false;
@@ -222,6 +230,7 @@
       var fgS = this.fgSet || {};
       (this.v06Objs || []).forEach(function (o) { if (o.kind === 'hidden' && fgS[o.data.x + ',' + o.data.y]) o.img.setDepth(50001 + o.data.y); });
       this.applyMapLight();   // 整合4 D-11：依 maps.js light 套全圖色調
+      this.litPrepare();      // v0.7 ND2 燈暗→燈亮：亮版還沒用到時先在背景下載
       if (g.DEBUG && !this.blockoutGfx) this.buildDebugOverlay();   // 白模地圖本身就是碰撞色塊，不再疊一層
 
       var cam = this.cameras.main;
@@ -331,12 +340,21 @@
      */
     buildBlockout() {
       var w = this.size.w, h = this.size.h, map = this.map, self = this;
+      var rebuilt = !!this.blockoutGfx;
+      if (rebuilt) this.blockoutGfx.destroy();   // 隱藏區打開、出口解鎖後重畫（refreshV06 → blockoutRefresh）
       var g = this.add.graphics().setDepth(0);
       var safe = {};
       (map.safe || []).forEach(function (s) { safe[s.x + ',' + s.y] = true; });
+      // v0.8 隱形牆：還沒發現的隱藏格其實擋路 → 畫成牆色；上鎖的出口 → 橘紅＋深色框＋鎖頭（條件滿足後變回黃色）
+      var st = G().state;
+      var hiddenShut = (J.Puzzle && st) ? J.Puzzle.hiddenBlocked(map, st) : {};
+      var locked = [];
+      this.blockoutSig = this.blockoutSignature();
       var colorAt = function (x, y) {
-        if (J.World.exitAt(map, x, y)) return BLOCKOUT_COLORS.exit;
+        var ex = J.World.exitAt(map, x, y);
+        if (ex) return G().exitOpen && !G().exitOpen(ex) ? BLOCKOUT_COLORS.exitLocked : BLOCKOUT_COLORS.exit;
         if (safe[x + ',' + y]) return BLOCKOUT_COLORS.safe;
+        if (hiddenShut[x + ',' + y]) return BLOCKOUT_COLORS.block['#'];
         var ch = J.World.charAt(map, x, y);
         if (self.defAt(x, y).walk) return BLOCKOUT_COLORS.walk[ch] || BLOCKOUT_COLORS.walk['.'];
         return BLOCKOUT_COLORS.block[ch] || BLOCKOUT_COLORS.block['#'];
@@ -354,10 +372,31 @@
       g.lineStyle(1, 0x000000, 0.12);
       for (var gx = 0; gx <= w; gx++) g.lineBetween(gx * T, 0, gx * T, h * T);
       for (var gy = 0; gy <= h; gy++) g.lineBetween(0, gy * T, w * T, gy * T);
+      (map.exits || []).forEach(function (ex) {
+        if (!(G().exitOpen && !G().exitOpen(ex))) return;
+        locked.push(ex.x + ',' + ex.y);
+        var px = ex.x * T, py = ex.y * T, k = BLOCKOUT_COLORS.lockMark;
+        g.lineStyle(4, k, 1).strokeRect(px + 2, py + 2, T - 4, T - 4);   // 深色框
+        g.lineStyle(4, k, 1).strokeCircle(px + T / 2, py + 19, 7);       // 鎖頭：上面的環
+        g.fillStyle(k, 1).fillRect(px + 14, py + 20, 20, 16);            // 鎖身
+        g.fillStyle(BLOCKOUT_COLORS.exitLocked, 1).fillRect(px + 22, py + 25, 4, 6);   // 鑰匙孔
+      });
       this.blockoutGfx = g;
+      this.blockoutLocked = locked;   // 測試用：哪些出口格畫成上鎖
       var tag = G().DEBUG && document.getElementById('debug-tag');   // ?debug=1 的說明條：換成白模的圖例（不然會留著上一張地圖的字）
-      if (tag) tag.textContent = this.mapId + '（第 2 章白模：淺色＝可走、深色＝擋、黃＝出口、淺藍＝安全區）';
-      G().blockoutLog = (G().blockoutLog || []).concat([this.mapId]);   // 測試用：哪些地圖用白模畫
+      if (tag) tag.textContent = this.mapId + '（第 2 章白模：淺色＝可走、深色＝擋、黃＝出口、橘紅加鎖＝鎖著的出口、淺藍＝安全區）';
+      if (!rebuilt) G().blockoutLog = (G().blockoutLog || []).concat([this.mapId]);   // 測試用：哪些地圖用白模畫
+    }
+
+    /** 白模重畫的依據：還沒打開的隱藏格＋上鎖的出口。變了才重畫 */
+    blockoutSignature() {
+      var map = this.map, st = G().state;
+      var hb = (J.Puzzle && st) ? Object.keys(J.Puzzle.hiddenBlocked(map, st)).sort().join(';') : '';
+      var lk = (map.exits || []).filter(function (ex) { return G().exitOpen && !G().exitOpen(ex); }).map(function (ex) { return ex.x + ',' + ex.y; }).join(';');
+      return hb + '|' + lk;
+    }
+    blockoutRefresh() {
+      if (this.blockoutGfx && this.blockoutSignature() !== this.blockoutSig) this.buildBlockout();
     }
 
     /**
@@ -379,6 +418,42 @@
       this.events.once('shutdown', function () {
         Object.keys(buckets).forEach(function (k) { buckets[k].forEach(function (o) { if (!o.displayList && o.scene) o.destroy(); }); });
       });
+    }
+
+    /** v0.7 燈暗→燈亮：亮版（bg_<地圖>_lit／fg_<地圖>_lit）還沒用到 → 進圖後在背景下載，下載好時條件已成立就馬上淡入 */
+    litPrepare() {
+      var L = this.lit, self = this;
+      if (!L || L.on || !this.hasBg) return;
+      var files = [L.bg, L.fg].filter(function (f) { return f && !self.textures.exists('map:' + f); });
+      if (!files.length) return;
+      files.forEach(function (f) { J.Assets.queueMapImage(self, f); });
+      this.load.once('complete', function () { if (self.sys && self.sys.isActive()) self.checkLit(); });
+      this.load.start();
+    }
+
+    /** v0.7 燈暗→燈亮：條件成立、亮版貼圖已載好 → 亮版疊在暗版正上方 0.6 秒淡入，淡完拿掉暗版。成立時回傳 true */
+    checkLit() {
+      var L = this.lit, g = G(), self = this;
+      if (!L || L.on || !this.hasBg || !J.Cond || !J.Cond.test(g.state, this.map.lit_when, g.data.quests)) return false;
+      if ((L.bg && !this.textures.exists('map:' + L.bg)) || (L.fg && !this.textures.exists('map:' + L.fg))) return false;   // 還在下載：下載完會再叫一次
+      L.on = true;
+      var W = this.size.w * T, H = this.size.h * T;
+      var swap = function (oldChunks, file, depth) {
+        if (!file || !oldChunks) return oldChunks;
+        var fresh = self.addBigImage('map:' + file, depth + 0.5, W, H);
+        fresh.forEach(function (c) { c.img.setAlpha(0); });
+        self.tweens.add({ targets: fresh.map(function (c) { return c.img; }), alpha: 1, duration: 600, ease: 'Sine.inOut', onComplete: function () {
+          oldChunks.forEach(function (c) { if (c.img) c.img.destroy(); });
+          fresh.forEach(function (c) { c.img.setDepth(depth); });
+        } });
+        return fresh;
+      };
+      this.bgChunks = swap(this.bgChunks, L.bg, 0);
+      this.fgChunks = swap(this.fgChunks, L.fg, 50000);
+      if (L.bg) this.bgFile = L.bg;
+      if (L.fg) this.fgFile = L.fg;
+      g.litLog = (g.litLog || []).concat([this.mapId]);   // 測試用
+      return true;
     }
 
     /** 整張背景圖（GPT 繪製）；尺寸應為 欄數×32 × 列數×32，不合時拉伸並提醒 */
@@ -406,8 +481,8 @@
       var src = this.textures.get(key).getSourceImage();
       var iw = src.width, ih = src.height, kx = W / iw, ky = H / ih, max = this.maxTex();
       if (iw <= max && ih <= max) {
-        this.add.image(0, 0, key).setOrigin(0, 0).setScale(kx, ky).setDepth(depth);
-        return [{ key: key, sx: 0, sy: 0, sw: iw, sh: ih, kx: kx, ky: ky }];
+        var one = this.add.image(0, 0, key).setOrigin(0, 0).setScale(kx, ky).setDepth(depth);
+        return [{ key: key, sx: 0, sy: 0, sw: iw, sh: ih, kx: kx, ky: ky, img: one }];
       }
       var cellW = T / kx, cellH = T / ky;                         // 一格在原圖是幾像素
       var cw = Math.max(1, Math.floor(max / cellW)) * cellW, ch = Math.max(1, Math.floor(max / cellH)) * cellH;
@@ -423,8 +498,8 @@
             c.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
             this.textures.addCanvas(k, c);
           }
-          this.add.image(sx * kx, sy * ky, k).setOrigin(0, 0).setScale(kx, ky).setDepth(depth);
-          out.push({ key: k, sx: sx, sy: sy, sw: sw, sh: sh, kx: kx, ky: ky });
+          var part = this.add.image(sx * kx, sy * ky, k).setOrigin(0, 0).setScale(kx, ky).setDepth(depth);
+          out.push({ key: k, sx: sx, sy: sy, sw: sw, sh: sh, kx: kx, ky: ky, img: part });
         }
       }
       console.info('[地圖] ' + key + ' ' + iw + '×' + ih + ' 超過最大貼圖尺寸 ' + max + '，切成 ' + nx + '×' + ny + ' 塊');
@@ -572,6 +647,7 @@
       if (!force && key === this.fitKey) return;
       this.fitKey = key;
       this.padPx = padPx;   // 測試用
+      if (this.switchObjs) this.refreshSwitches();   // v0.8 畫布大小變了：拉桿頭上的字重算字級
       // 主角放在「HUD 下緣～搖桿上緣」的正中間：鏡頭中心＝主角＋(H/2 − 那段的中點)；地圖上下多留 HUD、搖桿的高度
       var H = this.scale.height, mid = (hudPx + H - padPx) / 2;
       this.viewMid = mid - H / 2; this.hudPxV = hudPx;   // v0.7.0 pushCamera 用
@@ -660,9 +736,11 @@
       // 勇者大冒險II 第三批：告示牌（知識卡，擋路，按 A 播台詞）、柵門（委託完成前擋路；備援圖塊畫柵欄，打開後拿掉）
       // 有 GPT 高解析背景時用程式畫的 48px 柵門、告示牌（ui:gate48、ui:note48）；備援圖塊模式維持原本的圖塊
       var hd = this.hasBg && this.textures.exists('ui:gate48');
+      var mechAt = J.MapInfo.mechCells(this.map);   // 第 2 章礦坑：告示和拉桿／轉轍拉桿畫在同一格時，小看板不畫（調查與提示照舊）
       (this.map.notes || []).forEach(function (n) {
         var img = hd ? self.add.image(n.x * T + T / 2, n.y * T + T, 'ui:note48').setOrigin(0.5, 1).setDepth((n.y + 1) * T)
           : self.add.image(n.x * T, n.y * T + T, self.tex, self.frameOf('banner')).setOrigin(0, 1).setScale(S).setDepth((n.y + 1) * T);
+        if (mechAt[n.x + ',' + n.y]) img.setVisible(false);
         self.notes.push({ data: n, img: img });
       });
       (this.map.gates || []).forEach(function (gt) {
@@ -687,9 +765,16 @@
       });
       this.refreshSwitches();
     }
+    /** v0.8 畫布上的字在手機上至少 px 個 CSS 像素（直式畫布縮到 0.8 倍、橫式約 0.72 倍，世界座標 20px 的字只剩 14～16px） */
+    screenFont(px) {
+      var cv = this.game && this.game.canvas, r = cv ? cv.getBoundingClientRect() : null, cam = this.cameras && this.cameras.main;
+      var k = r && r.height > 0 && this.scale.height > 0 ? r.height / this.scale.height * (cam ? cam.zoom : 1) : 1;
+      return Math.max(20, Math.ceil(px / Math.min(1, k)));
+    }
     refreshSwitches() {
-      var st = G().state;
+      var st = G().state, fs = this.screenFont(21) + 'px';
       (this.switchObjs || []).forEach(function (o) {
+        if (o.txt.style.fontSize !== fs) o.txt.setFontSize(fs);
         var n = J.Puzzle.switchStage(st, o.sw);
         o.txt.setText(n ? J.Puzzle.switchName(o.sw, n) : (o.sw.label || '拉桿'));
         o.box.setFillStyle(n ? 0x4f9a4a : 0x3a6ea5);
@@ -898,7 +983,14 @@
       };
       (map.rests || []).forEach(function (r) { add(r, self.artOr('obj_rest_lamp_bench', 'ui:rest48'), { kind: 'rest' }); });
       (map.puzzles || []).forEach(function (pz) {
-        (pz.lamps || []).forEach(function (l) { add(l, self.artOr('obj_lamp_base_off', 'ui:lamp_off48'), { kind: 'lamp', pz: pz }); });
+        (pz.lamps || []).forEach(function (l) {
+          var rec = add(l, self.artOr('obj_lamp_base_off', 'ui:lamp_off48'), { kind: 'lamp', pz: pz });
+          // 第 3 章：燈座有名字（puzzles[].lamps[].label，例 KD1「閘門甲」「閘門乙」，排水說明板靠這兩個字對應）→ 頭上放站名小牌同款的白底藍字牌；沒寫 label 的燈座照舊
+          if (l.label) {
+            var lab = self.stationLabelTexture(l.label, 20);
+            rec.label = self.add.image(rec.img.x, rec.img.y - rec.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
+          }
+        });
         (pz.bases || []).forEach(function (bs) { add(bs, self.artOr('obj_lamp_base_empty', 'ui:base48'), { kind: 'base', pz: pz }); });
         if (pz.reset) add(pz.reset, self.artOr('obj_lever_up', 'ui:lever_up48'), { kind: 'reset', pz: pz });
         if (pz.type === 'lever') add(pz, self.artOr('obj_lever_up', 'ui:lever_up48'), { kind: 'lever', pz: pz });
@@ -933,6 +1025,8 @@
 
     /** 依存檔重畫：燈座亮暗、拉桿、隱藏區打開、隱藏／機關寶箱出現、光圈出現 */
     refreshV06() {
+      if (this.blockoutGfx) this.blockoutRefresh();
+      this.checkLit();
       if (!J.Puzzle || !this.v06Objs) return;
       var self = this, g = G(), st = g.state, map = this.map;
       this.v06Objs.forEach(function (o) {
@@ -1207,10 +1301,11 @@
      * v0.9.6 站名小牌：白底藍字。用同一個畫布量字寬再畫，框寬＝字寬＋左右各 5px（不會切字）。
      * 畫布用 2 倍解析度畫（res），顯示時縮回 1 倍，字比較清楚。回傳 { key, textW, boxW, res }（textW、boxW 是 1 倍的像素）
      */
-    stationLabelTexture(name) {
-      var res = 2, padX = 5, h = 19;
-      var font = 'bold 13px "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
-      var key = 'ui:stationlabel:' + name;
+    stationLabelTexture(name, px) {
+      // px：字級（沒給＝原本站名小牌的 13px）。第 3 章燈座名牌用 20px（專案規定字級至少 20px），框高跟著字放大
+      var fs = px || 13, res = 2, padX = px ? 7 : 5, h = px ? Math.round(fs * 1.4) : 19;
+      var font = 'bold ' + fs + 'px "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+      var key = 'ui:stationlabel:' + name + (px ? ':' + fs : '');
       var m = document.createElement('canvas').getContext('2d'); m.font = font;
       var textW = Math.ceil(m.measureText(name).width), boxW = textW + padX * 2;
       if (!this.textures.exists(key)) {
@@ -1420,7 +1515,7 @@
         (self.fgBuckets[bk] || (self.fgBuckets[bk] = [])).push(img);
       });
       if (this.fgFile && this.textures.exists('map:' + this.fgFile)) {
-        this.addBigImage('map:' + this.fgFile, 50000, W, H);
+        this.fgChunks = this.addBigImage('map:' + this.fgFile, 50000, W, H);
         this.maskFromFg('map:' + this.fgFile);
       }
       this.hasFg = Object.keys(this.fgSet).length > 0;
@@ -2228,7 +2323,7 @@
       if (t.kind === 'agu') return '和阿咕說話';
       if (t.kind === 'follower') return '和' + G().speaker(t.id).name + '說話';
       if (t.kind === 'rest') return '在' + (t.rest.label || '休息點') + '休息';
-      if (t.kind === 'pzlamp') return '點' + (t.lamp.dir || '') + '邊的燈座';
+      if (t.kind === 'pzlamp') return t.lamp.label ? '點' + t.lamp.label + '的燈座' : '點' + (t.lamp.dir || '') + '邊的燈座';
       if (t.kind === 'pzreset') return '拉重來拉桿';
       if (t.kind === 'pzlever') return '拉' + (t.pz.label || '拉桿');
       if (t.kind === 'hidden') return '調查';
@@ -2618,6 +2713,7 @@
 
     onWake(data) {
       this.cameras.main.fadeIn(250, 0, 0, 0);
+      this.checkLit();   // v0.7 ND2：打倒呼呼號（戰鬥）回到地圖時燈亮
       // 5-3 D-05：場景睡著時 this.time.now 停在戰鬥開始那一刻，不能拿來起算；改記「還沒開始算的 2 秒」，update 在可以操作時才起算
       this.encounterCooldown = Infinity;
       this.cooldownPending = J.BattleFlow.ENCOUNTER_COOLDOWN_MS;

@@ -1,7 +1,7 @@
 /*
  * 勇者大冒險II — 第 2 章（新北市）色塊可玩版地圖：14 張（N01、N02、N03、N04、N05、N06、NI1、NI2、NI3、NI4、ND1、ND2、WL1、WL2）
  * 由工具產生（tools/build_ch02_draft.py），請勿手動修改：改來源 json 再重跑 python tools/build_ch02_draft.py
- * 來源：企劃/03_第2期/D_第2到9章細規格/ch02_新北市/圖/ch02_maps_draft.json（SHA1 ec4cd3295837dd27fbf9ab8da2e2e7d90f56b4ac）、WL1.json（定案原檔 SHA1 a633ef5950b8dc33768b170fec4e4729ef152e18）、WL2.json（定案原檔 SHA1 c18969521924834a1968a6d17beea0f82eeaa9bd）
+ * 來源：企劃/03_第2期/D_第2到9章細規格/ch02_新北市/圖/ch02_maps_draft.json（SHA1 57e0f061b1a6a5feb4457f36b7bbac627bb7e2ea）、WL1.json（定案原檔 SHA1 a633ef5950b8dc33768b170fec4e4729ef152e18）、WL2.json（定案原檔 SHA1 c18969521924834a1968a6d17beea0f82eeaa9bd）
  * 除錯專用：不在 index.html 的 script 清單裡；只有本機 ?debug=1 的 JQ.Game.debug.loadCh02Draft() 會載入。白模地圖不寫正式存檔。
  */
 window.CH02_DRAFT_START = {"map": "NI1", "x": 11, "y": 18};
@@ -794,7 +794,8 @@ window.MAPS_CH02_DRAFT = {
        "quest": "Q4_C02_M1"
       }
      ]
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_N02_716"
    }
   ],
   "npcs": [
@@ -1651,24 +1652,24 @@ window.MAPS_CH02_DRAFT = {
   "type": "field",
   "kind": "field",
   "level": 3,
-  "bgm": "village",
+  "bgm": "c02_jingtong",
   "battle_bg": "grass",
   "tileset": "field",
   "light": "v3",
   "view": "俯視",
-  "real_ref": "菁桐車站（平溪線終點站；直轄市定古蹟；木造站房）（來源待覆核，見地標查證表）；新平溪煤礦博物園區（平溪區新寮里，十分站附近；獨眼小僧礦車）（來源待覆核）；平溪天燈（來源待覆核）（查詢 2026-11-20）",
+  "real_ref": "菁桐車站（平溪線終點站；直轄市定古蹟；木造站房）（來源待覆核，見地標查證表）；石底大斜坑（菁桐車站上方，1937 年開鑿）、選洗煤場（車站對面）；平溪天燈（來源待覆核）（查詢 2026-11-20）",
   "blockout": true,
   "draft": true,
   "grid": [
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTT.............TTTTTT.............................TTT",
-   "TT#################**................................................**T",
+   "TTTTTTTTTTTTTTTTTTTTT.............TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TT#################**...................TTTTTTTTTTTTTTTTTTTTTTTTTTTTT**T",
    "TT##################RRRRRRRRRRRRRR......RRRRRRRHRRRRRRHRRRRRRRHRRRRRRRTT",
    "TT##################RRRRRRRRRRRRRR......RRRRRRRHRRRRRRHRRRRRRRHRRRRRRRTT",
-   "TT##################RRRRRRRRRRRRRRU.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
-   "TT##################RRRRRRRRRRRRRRU.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
-   "TT##################HHHHHHHHHHHHHHU.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
-   "TT##################HHHHHHDHHHHHHHU.....HHHDHHHHHHDHHHHHHHDHHHHHHHDHHHTT",
+   "TT##################RRRRRRRRRRRRRRUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT##################RRRRRRRRRRRRRRUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT##################HHHHHHHHHHHHHHUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT##################HHHHHHDHHHHHHHUHHHHHHHHDHHHHHHDHHHHHHHDHHHHHHHDHHHTT",
    "TT######====#######...............====================================TT",
    "TT######====#######...............====================================TT",
    "TT......====....==#.................==..RRRRRRRR..............=RRRRRRRTT",
@@ -1713,6 +1714,7 @@ window.MAPS_CH02_DRAFT = {
    "x": 55,
    "y": 20
   },
+  "light_baked": true,
   "places": [
    {
     "name": "礦坑口",
@@ -1772,7 +1774,7 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 9,
     "y": 9,
-    "label": "礦坑口（新平溪煤礦坑）",
+    "label": "礦坑口（石底煤礦坑）",
     "to": "ND1",
     "tx": 27,
     "ty": 39,
@@ -1787,7 +1789,8 @@ window.MAPS_CH02_DRAFT = {
        "quest": "Q4_C02_M4"
       }
      ]
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_N04_MINE"
    },
    {
     "x": 10,
@@ -1807,7 +1810,8 @@ window.MAPS_CH02_DRAFT = {
        "quest": "Q4_C02_M4"
       }
      ]
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_N04_MINE"
    },
    {
     "x": 16,
@@ -1820,7 +1824,8 @@ window.MAPS_CH02_DRAFT = {
     "draft_requires": "ND2_exit_lever",
     "requires": {
      "flag": "ND2_exit_lever"
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_N04_SHORTCUT"
    },
    {
     "x": 17,
@@ -1833,7 +1838,8 @@ window.MAPS_CH02_DRAFT = {
     "draft_requires": "ND2_exit_lever",
     "requires": {
      "flag": "ND2_exit_lever"
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_N04_SHORTCUT"
    },
    {
     "x": 59,
@@ -2032,7 +2038,7 @@ window.MAPS_CH02_DRAFT = {
    {
     "id": "c02_mob_n04c",
     "x": 24,
-    "y": 29,
+    "y": 30,
     "sprite": "npc_c02_mob_n04c",
     "name": "路人：鐵道攝影的叔叔（待劇情）",
     "dialog": "D_C02_DRAFT_NPC_c02_mob_n04c",
@@ -2150,7 +2156,7 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 12,
     "y": 12,
-    "label": "新平溪煤礦（礦坑口）",
+    "label": "石底煤礦（礦坑口）",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_N04_12_12"
    },
@@ -2761,7 +2767,7 @@ window.MAPS_CH02_DRAFT = {
   "type": "field",
   "kind": "field",
   "level": 3,
-  "bgm": "village",
+  "bgm": "c02_yeliu",
   "battle_bg": "grass",
   "tileset": "field",
   "light": "v1",
@@ -2788,7 +2794,7 @@ window.MAPS_CH02_DRAFT = {
    "~~~~~~~~~~%%%#%%%%%%%%%%%%BB%%%%%%%%F****F%%%%%%~~~~~~~~",
    "~~~~~~~~~~%%%#%%%%%%%%%%%%BB%%%%%%%%F****F%%%%%%~~~~~~~~",
    "~~~~~~~~~~%%%#%%%%%%%%%%%%BB%%%%%%%%F****F%%%%%%~~~~~~~~",
-   "~~~~~~~~~~%%U%%%%%%%%%*%%%BB%%%%%%%%FFFFFF%%%%**~~~~~~~~",
+   "~~~~~~~~~~##U%%%%%%%%%*%%%BB%%%%%%%%FFFFFF%%%%**~~~~~~~~",
    "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
    "~~~~~~~~~~%%%%%%%*%%%%%%%%BB%%%%%%%%*%%%%%%%%%%%~~~~~~~~",
    "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%%%%%%%%~~~~~~~~",
@@ -2852,7 +2858,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "716 公車站（往淡水）",
     "to": "N02",
     "tx": 67,
-    "ty": 12,
+    "ty": 13,
     "teleport": true
    },
    {
@@ -2861,7 +2867,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "716 公車站（同上）",
     "to": "N02",
     "tx": 67,
-    "ty": 12,
+    "ty": 13,
     "teleport": true
    }
   ],
@@ -3007,7 +3013,7 @@ window.MAPS_CH02_DRAFT = {
   "type": "interior",
   "kind": "interior",
   "level": 3,
-  "bgm": "town",
+  "bgm": "c02_jingtong",
   "battle_bg": "grass",
   "tileset": "field",
   "light": "v3",
@@ -3032,7 +3038,7 @@ window.MAPS_CH02_DRAFT = {
    "#cccccccccccccccccccccc#",
    "#ccccccccccccccccccc####",
    "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc#..#",
+   "#ccccccccccccccccccc####",
    "#ccccccccc====ccccccccc#",
    "##########====######...#",
    "###########==###########"
@@ -3194,7 +3200,11 @@ window.MAPS_CH02_DRAFT = {
      1
     ],
     "trigger": "調查 (19,15) 的木門縫",
-    "chests": []
+    "chests": [],
+    "content": "隱藏知識卡：菁桐站名由來",
+    "dialog": "D_C02_CARD_HID_JINGTONG_NAME",
+    "card": "D_C02_CARD_HID_JINGTONG_NAME",
+    "dialog_again": "D_C02_CARD_HID_JINGTONG_NAME"
    }
   ],
   "safe": [],
@@ -3229,7 +3239,7 @@ window.MAPS_CH02_DRAFT = {
    "#cccccccccccccccccccccc#",
    "#ccccccccccccccccccc####",
    "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc#..#",
+   "#ccccccccccccccccccc####",
    "#cccccccccccccccccccccc#",
    "#ccccccccc====ccccccccc#",
    "##########====##########",
@@ -3345,7 +3355,11 @@ window.MAPS_CH02_DRAFT = {
      1
     ],
     "trigger": "調查 (19,14) 的柴堆",
-    "chests": []
+    "chests": [],
+    "content": "隱藏知識卡：拉坯是什麼",
+    "dialog": "D_C02_CARD_HID_THROWING",
+    "card": "D_C02_CARD_HID_THROWING",
+    "dialog_again": "D_C02_CARD_HID_THROWING"
    }
   ],
   "safe": [],
@@ -3380,7 +3394,7 @@ window.MAPS_CH02_DRAFT = {
    "#cccKKKKKKKKKccccccKKKKKKKKKccc#",
    "####ccccccccccccccccccccccccccc#",
    "#ccUccccccccccccccccccccccccccc#",
-   "#..#cccccccccccccccccccccccKKKc#",
+   "####cccccccccccccccccccccccKKKc#",
    "#cccccccccccccccccccccccccccccc#",
    "#ccccccccccccc====ccccccccccccc#",
    "##############====##############",
@@ -3486,7 +3500,11 @@ window.MAPS_CH02_DRAFT = {
      1
     ],
     "trigger": "調查 (4,14) 的舊海報牆",
-    "chests": []
+    "chests": [],
+    "content": "隱藏知識卡：戲院的老放映機",
+    "dialog": "D_C02_CARD_HID_PROJECTOR",
+    "card": "D_C02_CARD_HID_PROJECTOR",
+    "dialog_again": "D_C02_CARD_HID_PROJECTOR"
    }
   ],
   "safe": [],
@@ -3521,7 +3539,7 @@ window.MAPS_CH02_DRAFT = {
    "#ccF,,,,Fcccccccccccccccccccccc#",
    "#ccFFccFFccccccccccccccccccc####",
    "#cccccccccccccccccccccccccccUcc#",
-   "#ccccccccccccccccccccccccccc#..#",
+   "#ccccccccccccccccccccccccccc####",
    "#cccccccccccccccccccccccccccccc#",
    "#ccccccccccccc====ccccccccccccc#",
    "##############====##############",
@@ -3626,23 +3644,27 @@ window.MAPS_CH02_DRAFT = {
      1
     ],
     "trigger": "調查 (27,14) 展板邊緣",
-    "chests": []
+    "chests": [],
+    "content": "隱藏知識卡：十三行人會煉鐵",
+    "dialog": "D_C02_CARD_HID_IRON",
+    "card": "D_C02_CARD_HID_IRON",
+    "dialog_again": "D_C02_CARD_HID_IRON"
    }
   ],
   "safe": [],
   "spawns": []
  },
  "ND1": {
-  "name": "新平溪煤礦坑 第 1 層",
+  "name": "石底煤礦坑 第 1 層",
   "type": "dungeon",
   "kind": "dungeon",
   "level": 3,
-  "bgm": "forest",
+  "bgm": "c02_mine",
   "battle_bg": "grass",
   "tileset": "field",
   "light": "v3",
   "view": "俯視",
-  "real_ref": "虛構坑道（靈感：新平溪煤礦博物園區的礦坑與運煤台車；園區實際開放範圍以官方為準，不照抄）",
+  "real_ref": "虛構坑道（靈感：菁桐的石底煤礦與運煤台車；真的石底大斜坑沒有開放，不照抄）",
   "blockout": true,
   "draft": true,
   "grid": [
@@ -3693,6 +3715,7 @@ window.MAPS_CH02_DRAFT = {
    "x": 27,
    "y": 39
   },
+  "light_baked": true,
   "no_minimap": true,
   "places": [
    {
@@ -4209,7 +4232,8 @@ window.MAPS_CH02_DRAFT = {
     "open": {
      "flag": "PZ_C02_A"
     },
-    "draft_quest": "PZ_C02_A"
+    "draft_quest": "PZ_C02_A",
+    "dialog": "D_C02_GATE_ND1_CART"
    },
    {
     "x": 28,
@@ -4218,7 +4242,8 @@ window.MAPS_CH02_DRAFT = {
     "open": {
      "flag": "PZ_C02_A"
     },
-    "draft_quest": "PZ_C02_A"
+    "draft_quest": "PZ_C02_A",
+    "dialog": "D_C02_GATE_ND1_CART"
    },
    {
     "x": 18,
@@ -4228,7 +4253,8 @@ window.MAPS_CH02_DRAFT = {
      "var": "sw_c02_terrain",
      "eq": 2
     },
-    "draft_quest": "SW_C02_HILL"
+    "draft_quest": "SW_C02_HILL",
+    "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
     "x": 19,
@@ -4238,7 +4264,8 @@ window.MAPS_CH02_DRAFT = {
      "var": "sw_c02_terrain",
      "eq": 2
     },
-    "draft_quest": "SW_C02_HILL"
+    "draft_quest": "SW_C02_HILL",
+    "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
     "x": 13,
@@ -4248,7 +4275,8 @@ window.MAPS_CH02_DRAFT = {
      "var": "sw_c02_terrain",
      "eq": 1
     },
-    "draft_quest": "SW_C02_PLAIN"
+    "draft_quest": "SW_C02_PLAIN",
+    "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
     "x": 13,
@@ -4258,7 +4286,8 @@ window.MAPS_CH02_DRAFT = {
      "var": "sw_c02_terrain",
      "eq": 1
     },
-    "draft_quest": "SW_C02_PLAIN"
+    "draft_quest": "SW_C02_PLAIN",
+    "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
     "x": 40,
@@ -4268,7 +4297,8 @@ window.MAPS_CH02_DRAFT = {
      "var": "sw_c02_terrain",
      "eq": 3
     },
-    "draft_quest": "SW_C02_MOUNTAIN"
+    "draft_quest": "SW_C02_MOUNTAIN",
+    "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
     "x": 40,
@@ -4278,7 +4308,8 @@ window.MAPS_CH02_DRAFT = {
      "var": "sw_c02_terrain",
      "eq": 3
     },
-    "draft_quest": "SW_C02_MOUNTAIN"
+    "draft_quest": "SW_C02_MOUNTAIN",
+    "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
     "x": 48,
@@ -4287,7 +4318,8 @@ window.MAPS_CH02_DRAFT = {
     "open": {
      "flag": "PZ_C02_B"
     },
-    "draft_quest": "PZ_C02_B"
+    "draft_quest": "PZ_C02_B",
+    "dialog": "D_C02_GATE_ND1_CART"
    },
    {
     "x": 49,
@@ -4296,16 +4328,17 @@ window.MAPS_CH02_DRAFT = {
     "open": {
      "flag": "PZ_C02_B"
     },
-    "draft_quest": "PZ_C02_B"
+    "draft_quest": "PZ_C02_B",
+    "dialog": "D_C02_GATE_ND1_CART"
    }
   ]
  },
  "ND2": {
-  "name": "新平溪煤礦坑 第 2 層（最深處）",
+  "name": "石底煤礦坑 第 2 層（最深處）",
   "type": "dungeon",
   "kind": "dungeon",
   "level": 3,
-  "bgm": "forest",
+  "bgm": "c02_mine",
   "battle_bg": "grass",
   "tileset": "field",
   "light": "v3",
@@ -4354,6 +4387,10 @@ window.MAPS_CH02_DRAFT = {
   "start": {
    "x": 39,
    "y": 3
+  },
+  "light_baked": true,
+  "lit_when": {
+   "boss": "c02_mb_blower"
   },
   "no_minimap": true,
   "places": [
@@ -4429,7 +4466,8 @@ window.MAPS_CH02_DRAFT = {
     "draft_requires": "ND2_exit_lever",
     "requires": {
      "flag": "ND2_exit_lever"
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_ND2_EXIT"
    },
    {
     "x": 0,
@@ -4441,7 +4479,8 @@ window.MAPS_CH02_DRAFT = {
     "draft_requires": "ND2_exit_lever",
     "requires": {
      "flag": "ND2_exit_lever"
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_ND2_EXIT"
    }
   ],
   "npcs": [],
@@ -4917,7 +4956,8 @@ window.MAPS_CH02_DRAFT = {
     "open": {
      "flag": "PZ_C02_MAIN"
     },
-    "draft_quest": "PZ_C02_MAIN"
+    "draft_quest": "PZ_C02_MAIN",
+    "dialog": "D_C02_GATE_ND2_INNER"
    },
    {
     "x": 9,
@@ -4926,7 +4966,8 @@ window.MAPS_CH02_DRAFT = {
     "open": {
      "flag": "PZ_C02_MAIN"
     },
-    "draft_quest": "PZ_C02_MAIN"
+    "draft_quest": "PZ_C02_MAIN",
+    "dialog": "D_C02_GATE_ND2_INNER"
    }
   ]
  },
@@ -4935,7 +4976,7 @@ window.MAPS_CH02_DRAFT = {
   "type": "dungeon",
   "kind": "dungeon",
   "level": 3,
-  "bgm": "forest",
+  "bgm": "maze",
   "battle_bg": "grass",
   "tileset": "field",
   "light": "v1",
@@ -4944,7 +4985,7 @@ window.MAPS_CH02_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTT",
    "TTTTTTTTTTTTTTTTTTTTTTTT.............TTTTT====TT",
    "TTTTTTTTTTTTTTTTTTTTTTTT.............TTTTT====TT",
    "TTTTTTTTTTTTTTTTTTTTTTTT.............TTTTT====TT",
@@ -5167,7 +5208,7 @@ window.MAPS_CH02_DRAFT = {
     ]
    },
    {
-    "x": 44,
+    "x": 43,
     "y": 0,
     "label": "上坡口",
     "to": "WL2",
@@ -5175,7 +5216,7 @@ window.MAPS_CH02_DRAFT = {
     "ty": 34
    },
    {
-    "x": 45,
+    "x": 44,
     "y": 0,
     "label": "上坡口",
     "to": "WL2",
@@ -5194,7 +5235,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
-    }
+    },
+    "locked_dialog": "D_C02_WL_GATE_LOCKED"
    },
    {
     "x": 47,
@@ -5208,7 +5250,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
-    }
+    },
+    "locked_dialog": "D_C02_WL_GATE_LOCKED"
    }
   ],
   "npcs": [
@@ -5355,7 +5398,7 @@ window.MAPS_CH02_DRAFT = {
   "type": "dungeon",
   "kind": "dungeon",
   "level": 3,
-  "bgm": "forest",
+  "bgm": "maze",
   "battle_bg": "grass",
   "tileset": "field",
   "light": "v1",
@@ -5367,11 +5410,11 @@ window.MAPS_CH02_DRAFT = {
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T..............TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T..............TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T..............TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T..............TTT#######..######TTTTTTTTTTTTTTT",
-   "T***...........TTT#######..######TTTTTTTTTTTTTTT",
+   "T.....T........TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T.....T........TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T.....T........TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T.....T........TTT#######..######TTTTTTTTTTTTTTT",
+   "T*U***.........TTT#######..######TTTTTTTTTTTTTTT",
    "T..............TTT*.....K........TTTTTTTTTTTTTTT",
    "T..............TTT*.....K........TTTTTTTTTTTTTTT",
    "T..............TTT*.....K........TTTTTTTTTTTTTTT",
@@ -5456,7 +5499,7 @@ window.MAPS_CH02_DRAFT = {
     "y": 35,
     "label": "下坡口（回獵寮方向）",
     "to": "WL1",
-    "tx": 44,
+    "tx": 43,
     "ty": 1
    },
    {
@@ -5464,7 +5507,7 @@ window.MAPS_CH02_DRAFT = {
     "y": 35,
     "label": "下坡口",
     "to": "WL1",
-    "tx": 45,
+    "tx": 44,
     "ty": 1
    },
    {
@@ -5479,7 +5522,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_WL2_GATE"
    },
    {
     "x": 47,
@@ -5493,7 +5537,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
-    }
+    },
+    "locked_dialog": "D_C02_LOCK_WL2_GATE"
    }
   ],
   "npcs": [],
@@ -5856,6 +5901,12 @@ window.DIALOGS_CH02_DRAFT = {
    "text": "（第 2 章白模）新北市立十三行博物館"
   }
  ],
+ "D_C02_LOCK_N02_716": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）716 公車站（往野柳）"
+  }
+ ],
  "D_C02_DRAFT_NPC_c02_yg_station": [
   {
    "who": "c02_yg_station",
@@ -5997,13 +6048,25 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N04_12_12": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）新平溪煤礦（礦坑口）"
+   "text": "（第 2 章白模）石底煤礦（礦坑口）"
   }
  ],
  "D_C02_DRAFT_NOTE_N04_66_24": [
   {
    "who": "narrator",
    "text": "（第 2 章白模）鐵道終點車擋"
+  }
+ ],
+ "D_C02_LOCK_N04_MINE": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）礦坑口（石底煤礦坑）"
+  }
+ ],
+ "D_C02_LOCK_N04_SHORTCUT": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）出口鐵門（捷徑，從迷宮裡拉開後雙向）"
   }
  ],
  "D_C02_DRAFT_NPC_c02_jf_bus": [
@@ -6150,6 +6213,12 @@ window.DIALOGS_CH02_DRAFT = {
    "text": "（第 2 章白模）木造候車椅"
   }
  ],
+ "D_C02_CARD_HID_JINGTONG_NAME": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）隱藏知識卡：菁桐站名由來"
+  }
+ ],
  "D_C02_DRAFT_NPC_c02_apprentice": [
   {
    "who": "c02_apprentice",
@@ -6180,6 +6249,12 @@ window.DIALOGS_CH02_DRAFT = {
    "text": "（第 2 章白模）柴窯口（不點火）"
   }
  ],
+ "D_C02_CARD_HID_THROWING": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）隱藏知識卡：拉坯是什麼"
+  }
+ ],
  "D_C02_DRAFT_NPC_c02_jf_usher": [
   {
    "who": "c02_jf_usher",
@@ -6204,6 +6279,12 @@ window.DIALOGS_CH02_DRAFT = {
    "text": "（第 2 章白模）放映室窗口"
   }
  ],
+ "D_C02_CARD_HID_PROJECTOR": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）隱藏知識卡：戲院的老放映機"
+  }
+ ],
  "D_C02_DRAFT_NPC_c02_shl_guide": [
   {
    "who": "c02_shl_guide",
@@ -6226,6 +6307,12 @@ window.DIALOGS_CH02_DRAFT = {
   {
    "who": "narrator",
    "text": "（第 2 章白模）考古探坑模型"
+  }
+ ],
+ "D_C02_CARD_HID_IRON": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）隱藏知識卡：十三行人會煉鐵"
   }
  ],
  "D_C02_DRAFT_NOTE_ND1_26_28": [
@@ -6270,6 +6357,18 @@ window.DIALOGS_CH02_DRAFT = {
    "text": "（第 2 章白模）環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）"
   }
  ],
+ "D_C02_GATE_ND1_CART": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）教學室 A 北門（壓力板亮＝開）"
+  }
+ ],
+ "D_C02_GATE_ND1_SWITCH": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）丘陵坑道柵（轉轍拉桿在「丘陵」時開）"
+  }
+ ],
  "D_C02_DRAFT_NOTE_ND2_31_21": [
   {
    "who": "narrator",
@@ -6310,6 +6409,18 @@ window.DIALOGS_CH02_DRAFT = {
   {
    "who": "narrator",
    "text": "（第 2 章白模）環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）"
+  }
+ ],
+ "D_C02_LOCK_ND2_EXIT": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）出口鐵門（捷徑）"
+  }
+ ],
+ "D_C02_GATE_ND2_INNER": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）出口鐵門內柵（三板全亮後可拉拉桿打開）"
   }
  ],
  "D_C02_DRAFT_NPC_c02_wl_uncle": [
@@ -6366,6 +6477,12 @@ window.DIALOGS_CH02_DRAFT = {
    "text": "（第 2 章白模）天燈殘骸 2（S10）"
   }
  ],
+ "D_C02_WL_GATE_LOCKED": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）下山小路柵門（捷徑）"
+  }
+ ],
  "D_C02_DRAFT_NOTE_WL2_19_16": [
   {
    "who": "narrator",
@@ -6400,6 +6517,12 @@ window.DIALOGS_CH02_DRAFT = {
   {
    "who": "narrator",
    "text": "（第 2 章白模）天燈殘骸 3（S10）"
+  }
+ ],
+ "D_C02_LOCK_WL2_GATE": [
+  {
+   "who": "agu",
+   "text": "（第 2 章白模）下山小路柵門（捷徑）"
   }
  ]
 };

@@ -79,7 +79,52 @@
     return q.answer;
   }
 
-  var Answer = { SUBJECTS: SUBJECTS, TYPES: TYPES, validateQuestion: validateQuestion, normalizeQuestions: normalizeQuestions, checkAnswer: checkAnswer, correctResponse: correctResponse };
+  // ---------------------------------------------------------------- v0.8 顯示時打亂選項
+  // 審題統計：單選 46% 正解在第 1 個、複選 64% 從第 1 個連著排 → 小朋友會發現「選 1 就對」。
+  // 戰鬥、寶箱、委託（Session.next）和立志小考（ui/trial.js）共用這一份。
+  // 回傳「顯示用的副本」：options、answer（單選位置／複選位置陣列）、option_why、option_tags 跟著顯示順序換；
+  // optionOrder[顯示位置] = 原本資料的位置。題目 id 與其他欄位不變（存檔、統計、錯題、adaptive 都只記 id）。
+  //  - keep_order: true → 不打亂（照資料順序）
+  //  - 選項全是數字（或數字＋同一個單位，例如「3 公尺」「1/5」）→ 不隨機，由小到大排
+  //  - order（排序題）、number（數字鍵盤）題不動
+  var NUM_OPT = /^\s*(-?\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?\s*([^\d\s.+\-×÷＋－()（）\/]*)\s*$/;
+  function numericValues(options) {
+    if (!Array.isArray(options) || options.length < 2) return null;
+    var unit = null, vals = [];
+    for (var i = 0; i < options.length; i++) {
+      var m = NUM_OPT.exec(String(options[i]));
+      if (!m) return null;
+      if (unit === null) unit = m[3]; else if (m[3] !== unit) return null;
+      vals.push(m[2] ? Number(m[1]) / Number(m[2]) : Number(m[1]));
+    }
+    return vals;
+  }
+  function optionOrder(q, rng) {
+    var n = q.options.length, idx = [];
+    for (var i = 0; i < n; i++) idx.push(i);
+    if (q.keep_order === true) return idx;
+    var vals = numericValues(q.options);
+    if (vals) return idx.sort(function (a, b) { return vals[a] - vals[b] || a - b; });
+    rng = rng || Math.random;
+    for (var k = n - 1; k > 0; k--) { var j = Math.floor(rng() * (k + 1)); var t = idx[k]; idx[k] = idx[j]; idx[j] = t; }
+    return idx;
+  }
+  function shuffleOptions(q, rng) {
+    if (!q || (q.type !== 'choice' && q.type !== 'multi') || !Array.isArray(q.options)) return q;
+    var idx = optionOrder(q, rng);
+    var c = Object.assign({}, q);
+    c.options = idx.map(function (k) { return q.options[k]; });
+    var map = function (a) { return idx.indexOf(a); };
+    c.answer = Array.isArray(q.answer) ? q.answer.map(map).sort(function (a, b) { return a - b; }) : map(q.answer);
+    ['option_why', 'option_tags'].forEach(function (key) { if (Array.isArray(q[key]) && q[key].length === q.options.length) c[key] = idx.map(function (k) { return q[key][k]; }); });
+    c.optionOrder = idx;
+    return c;
+  }
+  /** 顯示位置 → 原本資料的位置（沒打亂的題原樣回傳） */
+  function originalIndex(c, i) { return c && Array.isArray(c.optionOrder) ? c.optionOrder[i] : i; }
+
+  var Answer = { SUBJECTS: SUBJECTS, TYPES: TYPES, validateQuestion: validateQuestion, normalizeQuestions: normalizeQuestions, checkAnswer: checkAnswer, correctResponse: correctResponse,
+    shuffleOptions: shuffleOptions, optionOrder: optionOrder, numericValues: numericValues, originalIndex: originalIndex };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.Answer = Answer; }
   if (typeof module !== 'undefined') module.exports = Answer;
 })();

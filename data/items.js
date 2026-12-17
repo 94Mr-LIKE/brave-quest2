@@ -83,6 +83,9 @@ window.ITEMS = {
   c02_smoke:       { name: "煙霧彈",     sprite: "item_c01_smoke",  kind: "consumable", price: 8,  effect: { flee: true, no_boss: true }, desc: "冒出一團煙，讓你一定能逃掉。頭目戰不能用。" },
   c02_ticket:      { name: "回程車票",   sprite: "item_c01_ticket", kind: "consumable", price: 5,  effect: { warp: "last_mrt" }, desc: "用這張票，可以回到上次搭捷運的車站。" },
   c02_headlamp:    { name: "礦工頭燈",   sprite: "item_c01_cap",    kind: "key", price: 40, precious: true, effect: { vision: 1 }, desc: "戴在頭上的小燈，在迷宮裡能多看一圈。" },
+  // 板橋武器防具店 c02_bq_smith（03_數值 3.2 普通款通用；老闆 2026-12-15 裁示上架）。圖示暫借船錨斧、皮衣
+  c02_wrench:      { name: "鐵道大扳手", sprite: "item_anchor_axe", kind: "weapon", fam: "gen", price: 250, atk: 5, def: 0, mdef: 0, mp: 0, elem: null, jobs: null, effect: {}, desc: "修火車用的大扳手，又重又結實。大家都能用。" },
+  c02_coat:        { name: "列車長外套", sprite: "item_leather",    kind: "armor",  fam: "gen", price: 200, atk: 0, def: 4, mdef: 0, mp: 0, jobs: null, effect: {}, desc: "列車長穿的厚外套，擋風又耐磨。大家都能穿。" },
 
   // ── 新北章任務物品（01_劇本 第 2 節、03_數值 2.4、數值總表 v1.2 第 3 節）──
   c02_uncle_hat:  { name: "叔叔的帽子", sprite: "item_c01_cap",      kind: "key", price: 0, quest: true, effect: {}, desc: "拍照叔叔的帽子，被捲捲海風吹走了。" },

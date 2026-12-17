@@ -308,6 +308,10 @@ body.panel-open #toasts { top: auto; right: auto; left: 50%; bottom: max(14px, e
 .toast { padding: 8px 16px; font-size: 21px; animation: toastin .25s ease-out; max-width: 70vw; }
 @keyframes toastin { from { transform: translateX(30px); opacity: 0; } }
 .big-banner { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); font-size: 34px; padding: 16px 32px; text-align: center; pointer-events: none; animation: fadeout 2.4s forwards; }
+/* 第 3 章試玩修正：left:50% 的絕對定位，寬度預設只會縮到「右半邊」那麼寬 → 手機直式 390 寬被擠成一行 2～3 字的直條。
+   寬度改成照內容（max-content），最多到畫面寬扣兩邊 12px；窄畫面字小一點、內距小一點，一行排得下 10 個字左右。 */
+.big-banner { width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; white-space: pre-line; }
+@media (max-width: 560px) { .big-banner { font-size: 26px; padding: 12px 18px; } }
 
 /* 窄螢幕（手機橫向）縮小一些間距，但字級不低於 20px */
 @media (max-height: 460px) {
@@ -590,6 +594,25 @@ body.portrait:has(#hud[hidden]) #game { padding-top: 0; }
   .pz-num { width: 60px; height: 68px; line-height: 68px; font-size: 40px; }
   .pz-label { font-size: 18px; }
 }
+/* 第 3 章主門 C：分段密碼（segments:[3,3,2]）——每段一個色塊框；8 位數放得下 960×540 一排、直式手機兩排（＋／－ 仍 ≥44px） */
+.pz-panel:has(.pz-segs) { max-width: min(760px, 96vw); }
+.pz-dials.pz-segs { flex-wrap: wrap; gap: 10px; }
+.pz-seg { display: flex; flex-wrap: nowrap; gap: 4px; padding: 30px 6px 6px; position: relative; border-radius: 12px; border: 3px solid #6fa8dc; background: rgba(111, 168, 220, 0.18); }
+.pz-seg:nth-child(2) { border-color: #93c47d; background: rgba(147, 196, 125, 0.18); }
+.pz-seg:nth-child(3) { border-color: #f6b26b; background: rgba(246, 178, 107, 0.18); }
+.pz-seg-title { position: absolute; top: 3px; left: 0; right: 0; font-size: 20px; font-weight: bold; }
+.pz-segs .pz-label { display: none; }
+.pz-segs .pz-dial { padding: 2px; gap: 4px; }
+.pz-segs .pz-btn { min-width: 48px; min-height: 44px; font-size: 24px; padding: 0; }
+.pz-segs .pz-num { width: 52px; height: 58px; line-height: 58px; font-size: 38px; }
+@media (max-width: 520px) {   /* 直式手機：兩段一排、第三段在下一排，確定鍵留在畫面內 */
+  .pz-dials.pz-segs { gap: 8px; margin: 6px 0; }
+  .pz-seg { padding: 28px 4px 4px; gap: 2px; }
+  .pz-segs .pz-dial { padding: 0; }
+  .pz-segs .pz-btn { min-width: 44px; }
+  .pz-segs .pz-num { width: 44px; height: 52px; line-height: 52px; font-size: 34px; }
+}
+
 /* D-24、D-26：答題視窗的按鈕列（sticky）不可以蓋住內容——
    版面變矮（題型提示收起、選項與按鈕變矮），並在內容最後留出按鈕列的高度，捲到底時最後一個選項／提示框完整露出 */
 .quiz { scroll-padding-bottom: 140px; }
@@ -795,3 +818,116 @@ body.portrait:has(#hud[hidden]) #game { padding-top: 0; }
 .story-nav .story-help[aria-expanded="true"] { background: #f2c14e; color: #2a1e22; }
 .story-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .story-nav .story-pageno { font-size: 21px; min-width: 64px; text-align: center; }
+
+/* ---------------- v0.8 第 2 章合格修正：手機／平板字級至少 20px、按鈕至少 44px、B 鍵至少 64px、不互相遮擋（tests/layout_c02_v08.py 量） ---------------- */
+/* 面板（有 ✕ 關閉鈕、關閉鈕固定在上緣）開著時不再放 B 鍵：以前 B（60×60）固定在左下，蓋住商店最下面的「買」、轉職清單的「轉職」。
+   沒有 ✕ 的面板（舊瀏覽器不支援 :has 時也一樣）B 鍵維持在左下角、放大到 64px，面板底部多留 B 鍵的高度 */
+body.modal-open.panel-open #pad .bbtn { width: 64px !important; height: 64px !important; }
+body.modal-open.panel-open:has(#layer .panel > .close) #pad .bbtn { display: none; }
+#pad:not([hidden]) ~ #layer .panel { padding-bottom: 84px; }
+body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bottom: 14px; }
+/* 地名字幕：有觸控搖桿時蓋在狀態列（名字、體力那一框）上面 2.6 秒，不蓋地圖、主角、小地圖（hud.js 照狀態列的位置擺） */
+.map-banner.on-card { transform: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 20px; line-height: 1.25; padding: 2px 10px; margin: 0; }
+/* 轉職清單「▶ 說明卡」：字 20px、點的範圍 44px 高 */
+.job-card summary { font-size: 20px; min-height: 44px; display: flex; align-items: center; }
+/* 戰鬥倒數秒數 */
+.timer .label { font-size: 20px; }
+.bq2-victory > div { font-size: 20px; }
+.bq2-tier .small { font-size: 20px; }
+@media (max-width: 600px) {
+  .bq2-battle .status, .bq2-battle .msg { font-size: 20px; }
+  .bq2-victory > div { font-size: 20px; }
+}
+/* 直式手機：狀態列與上方五顆按鈕字 20px（按鈕的圖示和字分兩行，五顆仍然一排）、小地圖說明字 20px */
+@media (orientation: portrait) and (max-width: 700px) {
+  .hud-card { font-size: 20px; line-height: 1.3; gap: 0 8px; padding: 2px 8px; }
+  .hud-card .bar { width: 52px; }
+  .hud-buttons button { font-size: 20px; line-height: 1.1; white-space: normal; letter-spacing: 0; padding: 2px 1px; word-break: keep-all; }
+  #hud .minimap .mm-caption, #hud .minimap .mm-level { font-size: 20px; white-space: normal; text-align: center; }
+  #hud .minimap[data-off="true"] { min-height: 44px; justify-content: center; max-width: 46vw; }
+  .bq2-battle .status, .bq2-battle .msg { font-size: 20px; }
+  .bq2-battle .cmds button { font-size: 20px; }
+  .bq2-tier > b { font-size: 21px; }
+  .bq2-tier .small { font-size: 20px; }
+  .quiz .hintbox { font-size: 20px; }
+  .quiz .options button { font-size: 20px; }
+  .quiz-foot button { font-size: 20px; padding: 4px 6px; }
+  .quiz-foot .feedback { font-size: 20px; }
+  .quiz > .row:not(.quiz-foot) .small { font-size: 20px; line-height: 1.3; }
+}
+/* 小地圖說明字（寶箱還剩幾個、建議等級、迷宮裡看不到地圖） */
+.minimap .mm-caption, .minimap .mm-level { font-size: 20px; }
+.minimap[data-off="true"] { min-height: 44px; justify-content: center; }
+/* 橫放手機（矮）：狀態列、按鈕、戰鬥、答題字 20px */
+@media (orientation: landscape) and (max-height: 460px) {
+  .hud-card { font-size: 20px; line-height: 1.25; }
+  .hud-card .bar { width: 80px; }
+  .hud-buttons button { font-size: 20px; padding: 2px 6px; }
+  .bq2-battle .msg, .bq2-battle .status { font-size: 20px; }
+  .bq2-battle .cmds button { font-size: 20px; }
+  .battle-ui .cmds .cmd-wait { font-size: 20px; }
+  .quiz-head { font-size: 20px; }
+  .quiz > .row:not(.quiz-foot) button { font-size: 20px; }
+  .quiz > .row:not(.quiz-foot) .small { font-size: 20px; }
+  .quiz .options button { font-size: 20px; }
+  .quiz .scene { font-size: 20px; }
+  .quiz-foot button { font-size: 20px; }
+  .quiz .hintbox { font-size: 20px; }
+  .minimap .mm-caption, .minimap .mm-level { font-size: 20px; }
+}
+@media (max-height: 620px), (orientation: portrait) and (max-width: 700px) {
+  .quiz .hintbox, .quiz .options button, .quiz-foot button, .quiz-foot .feedback { font-size: 20px; }
+}
+@media (orientation: portrait) and (max-width: 700px) { .battle-ui .cmds .cmd-wait { font-size: 20px; } }
+/* 直式手機（有搖桿）的提示泡泡：以前在小地圖下方右側、長句橫跨畫面中間，蓋住主角 6 秒 → 放到 HUD 下方左邊、不超過畫面寬的一半多一點（右邊是小地圖），主角在畫面中間不會被蓋 */
+@media (orientation: portrait) and (max-width: 700px) {
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts { top: calc(var(--hud-h, 60px) + 6px); left: max(8px, env(safe-area-inset-left)); right: auto; align-items: flex-start; }
+  body:has(#pad:not([hidden])):not(.panel-open) .toast { max-width: calc(54vw - 16px); font-size: 20px; padding: 6px 10px; }
+}
+/* 家長設定的語音下拉選單、背包清單裡的小標籤、矮橫式的題目字 */
+.voice-select { min-height: 44px; font-size: 20px; }
+.win.panel .badge { font-size: 20px; line-height: 26px; }
+@media (max-height: 460px) { .quiz .stem { font-size: 20px; } .quiz-head .chip, .quiz-head { font-size: 20px; } }
+/* 橫放手機（矮）：上方五顆按鈕的圖示和字分兩行（按鈕變窄），狀態列有空間排成三行；
+   提示泡泡放在「Ⓐ 說話」提示的正上方、搖桿和 A／B 鍵中間（以前在右側壓到 A 鍵） */
+@media (orientation: landscape) and (max-height: 460px) {
+  .hud-buttons button { white-space: normal; line-height: 1.1; padding: 2px 4px; min-width: 64px; max-width: 72px; word-break: keep-all; }
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts { top: auto; right: auto; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); transform: translateX(-50%); align-items: center; }
+  body:has(#pad:not([hidden])):not(.panel-open) .toast { max-width: calc(100vw - 390px); font-size: 20px; padding: 6px 12px; }
+}
+/* 直式手機（有搖桿）：地圖可見範圍小（360×640 只剩約 6 排），提示泡泡改成蓋在狀態列（名字、體力那一框）上面幾秒，不壓地圖與主角 */
+@media (orientation: portrait) and (max-width: 700px) {
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts { top: max(4px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); align-items: stretch; }
+  body:has(#pad:not([hidden])):not(.panel-open) .toast { max-width: none; font-size: 20px; padding: 6px 10px; }
+}
+@media (orientation: landscape) and (max-height: 460px) { .minimap { top: 72px; } }   /* 上方按鈕兩行變高，小地圖往下讓 */
+/* 手機（直式窄、橫式矮）：字放大到 20px 後狀態列變高、壓縮地圖 → 金幣排到名字那一行（名字、等級、金幣／體力、魔力），盡量兩行就放完 */
+@media (orientation: portrait) and (max-width: 700px), (orientation: landscape) and (max-height: 460px) {
+  .hud-card > :nth-child(6) { order: 3; }
+  .hud-card > :nth-child(4), .hud-card > :nth-child(5) { order: 4; }
+  .hud-card { row-gap: 0; }
+}
+@media (orientation: landscape) and (max-height: 460px) { .hud-card .bar { width: 64px; } }
+.job-card summary { display: list-item; line-height: 44px; }   /* 保留「▶」展開記號（flex 會把記號拿掉） */
+/* 第 3 章試玩修正（手機橫放 844×390 這類矮畫面）：
+   1. 「筆記」按鈕的未讀數字以前排在按鈕裡第三行，按鈕列變高 24px，壓到下面「迷宮裡看不到地圖」12px → 數字改成貼在按鈕右上角（和直式手機一樣）。
+   2. 密碼門數字盤以前一欄排下來，比畫面高，「確定」貼在下緣或要捲才看得到 → 確定／先離開移到數字盤右邊一欄，整個盤面放得進畫面（按鈕仍 ≥44px）。 */
+@media (orientation: landscape) and (max-height: 460px) {
+  .hud-buttons button { position: relative; }
+  .hud-buttons .badge { position: absolute; top: -6px; right: -4px; margin: 0; }
+  .pz-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t c" "d a" "m a"; column-gap: 12px; align-items: center; padding-top: 8px; padding-bottom: 10px; }
+  .pz-panel > .close { grid-area: c; float: none; justify-self: end; align-self: start; }
+  .pz-panel > h2 { grid-area: t; margin: 0; font-size: 24px; }
+  .pz-panel > .pz-dials { grid-area: d; margin: 4px 0; }
+  .pz-panel > .pz-msg { grid-area: m; margin: 0; }
+  .pz-panel > .pz-actions { grid-area: a; flex-direction: column; align-self: end; gap: 10px; }
+  .pz-actions button { min-height: 52px; min-width: 112px; }
+  .pz-label { min-height: 0; }
+  .pz-label:empty { display: none; }
+  .pz-btn { min-height: 48px; }
+  .pz-num { height: 56px; line-height: 56px; font-size: 40px; }
+  .pz-segs .pz-btn { min-width: 44px; min-height: 44px; }
+  .pz-segs .pz-num { width: 46px; height: 48px; line-height: 48px; font-size: 32px; }
+  .pz-seg { padding-top: 26px; }
+}

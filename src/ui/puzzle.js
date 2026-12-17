@@ -19,6 +19,16 @@
     function paint() { cells.forEach(function (c, i) { c.num.textContent = String(vals[i]); c.box.classList.toggle('cur', i === cur); }); }
     function step(i, d) { vals[i] = J.Puzzle.dialStep(vals[i], d); cur = i; paint(); J.Audio.play('select'); }
     var row = h('div.pz-dials');
+    // 第 3 章主門 C：segments:[3,3,2] → 分成三格（每格一個色塊框、上面寫第幾段），數字盤照舊一位一位轉
+    var segs = opts.segments, segBoxes = [], segOf = [];
+    if (segs) {
+      row.classList.add('pz-segs');
+      segs.forEach(function (len, si) {
+        var box = h('div.pz-seg', { 'data-seg': String(si + 1), role: 'group', 'aria-label': '第 ' + (si + 1) + ' 段' }, [h('div.pz-seg-title', { text: '第 ' + (si + 1) + ' 段' })]);
+        segBoxes.push(box); row.appendChild(box);
+        for (var d = 0; d < len; d++) segOf.push(box);
+      });
+    }
     for (var k = 0; k < n; k++) (function (i) {
       var num = h('div.pz-num', { text: '0', 'aria-label': (labels[i] || ('第 ' + (i + 1) + ' 位')) });
       var box = h('div.pz-dial', {}, [
@@ -28,7 +38,7 @@
         h('button.pz-btn', { onclick: function () { step(i, -1); }, 'aria-label': (labels[i] || '') + '減一' }, ['－'])
       ]);
       cells.push({ box: box, num: num });
-      row.appendChild(box);
+      (segOf[i] || row).appendChild(box);
     })(k);
     return new Promise(function (resolve) {
       var done = false;

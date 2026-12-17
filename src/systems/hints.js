@@ -19,8 +19,23 @@
   /** opened = 已開到第幾層（0~4）。回傳下一層資訊或 null */
   function nextStep(opened) { return STEPS[opened] || null; }
 
+  /**
+   * v0.8 給孩子看的課本位置：拿掉給大人看的括號註記（「（同主題原創題，非課本題）」「（…；情境原創，非課本對話）」等）。
+   * 判斷：全形或半形括號裡有「原創、非課、延伸、超綱、裁示、教育百科、自製、虛構」這些字就整段拿掉；括號外帶「；不算進…」的說明也拿掉。
+   * 拿掉後沒有內容（或整句是「超綱延伸…」這種註記）→ 回傳空字串，呼叫端用後備句
+   */
+  var ADULT_NOTE = /原創|非課|延伸|超綱|裁示|教育百科|自製|虛構|不算進/;
+  function kidSourceRef(ref) {
+    var s = String(ref || ''), prev;
+    do { prev = s; s = s.replace(/[（(][^（）()]*[）)]/g, function (m) { return ADULT_NOTE.test(m) ? '' : m; }); } while (s !== prev);
+    s = s.split(/[；;]/)[0];
+    s = s.replace(/\s+/g, ' ').trim();
+    if (!s || ADULT_NOTE.test(s)) return '';
+    return s;
+  }
   function sourceText(q) {
-    return q.source_ref ? ('翻開 ' + q.source_ref + ' 找找看') : '這題沒有標課本位置，請再讀一次題目喔。';
+    var ref = kidSourceRef(q.source_ref);
+    return ref ? ('翻開 ' + ref + ' 找找看') : '這題沒有標課本位置，請再讀一次題目喔。';
   }
 
   function stepText(q, step) {
@@ -57,7 +72,7 @@
     return wrong[Math.floor(rng() * wrong.length)];
   }
 
-  var Hints = { HINT_COIN_COST: HINT_COIN_COST, STEPS: STEPS, nextStep: nextStep, sourceText: sourceText, stepText: stepText, pay: pay, pickEraseOption: pickEraseOption };
+  var Hints = { HINT_COIN_COST: HINT_COIN_COST, STEPS: STEPS, nextStep: nextStep, sourceText: sourceText, kidSourceRef: kidSourceRef, stepText: stepText, pay: pay, pickEraseOption: pickEraseOption };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.Hints = Hints; }
   if (typeof module !== 'undefined') module.exports = Hints;
 })();

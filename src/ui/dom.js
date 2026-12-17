@@ -150,6 +150,14 @@
     setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 2700);
     announce(text);
   }
+  /**
+   * 第 3 章試玩修正：先收掉畫面上的大字幕（委託完成……），章末「要搭火車去＿＿嗎？」確認框才不會和字幕疊在一起。
+   * 字幕在預告卡播的時候已經看過了；不用「等字幕播完」是因為等待那 1～2 秒畫面上什麼都沒有，玩家會以為卡住。
+   */
+  function clearBanners() {
+    var ui = document.getElementById('ui');
+    Array.prototype.slice.call(ui ? ui.querySelectorAll('.big-banner') : []).forEach(function (n) { n.parentNode.removeChild(n); });
+  }
 
   /** 載入進度條（v0.5 大地圖背景）：回傳 { set(0–1), close() } */
   function progress(label) {
@@ -219,6 +227,7 @@
         nextBtn.textContent = i === lines.length - 1 ? '好 ✓' : '下一句 ▶';
         skipBtn.hidden = lines.length <= 2;
         if (ctx.tts !== false && ctx.voiceAuto) say();
+        if (typeof ctx.onLine === 'function') { try { ctx.onLine(lines[i].idx); } catch (e) { /* 提示音樂出錯不影響對話 */ } }   // 第 2 章：句子出現時（原本的句序）
       }
       function advance() { window.JQ.Voice.stop(); window.JQ.Audio.play('select'); i++; if (i >= lines.length) finish(); else render(); }
       function finish() { window.JQ.Voice.stop(); handle.close(); }
@@ -260,5 +269,5 @@
   }
 
   window.JQ = window.JQ || {};
-  window.JQ.UI = { choose: choose, init: init, h: h, esc: esc, open: open, closeAll: closeAll, isOpen: isOpen, blocksMove: blocksMove, closePassMove: closePassMove, toast: toast, progress: progress, closeLoadBars: closeLoadBars, banner: banner, announce: announce, dialog: dialog, fill: fill, confirm: confirmBox };
+  window.JQ.UI = { choose: choose, init: init, h: h, esc: esc, open: open, closeAll: closeAll, isOpen: isOpen, blocksMove: blocksMove, closePassMove: closePassMove, toast: toast, progress: progress, closeLoadBars: closeLoadBars, banner: banner, clearBanners: clearBanners, announce: announce, dialog: dialog, fill: fill, confirm: confirmBox };
 })();

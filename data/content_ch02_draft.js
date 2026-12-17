@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 285 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
+ * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 298 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
  * 由工具產生（tools/build_ch02_draft.py，讀 content/ch02/*.json；那些檔由 node tools/build_content_import_ch02.js 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡；只有 JQ.Content 第 2 章草稿（?debug=1 的 JQ.Game.debug.loadCh02Draft()）會和白模地圖檔一起載入。
  */
@@ -1803,6 +1803,18 @@ window.DIALOGS_C02_CONTENT = {
    "text": "所以剛轉完，會比現在弱一點喔。"
   }
  ],
+ "D_C02_GUILD_WARN": [
+  {
+   "who": "c02_guild",
+   "emotion": "擔心",
+   "text": "轉職後血量會剩一半，要從 1 級練起。"
+  },
+  {
+   "who": "c02_guild",
+   "emotion": "擔心",
+   "text": "礦坑和頭目，會比現在難打很多喔。"
+  }
+ ],
  "D_C02_GUILD_ADVICE": [
   {
    "who": "c02_guild",
@@ -3152,17 +3164,17 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "【新平溪煤礦】這裡以前是挖煤的礦坑。"
+   "text": "【石底煤礦】菁桐這裡，以前有很大的煤礦。"
   },
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "現在用博物館的方式保存下來。"
+   "text": "挖出來的煤，從大斜坑運出來，送到選洗煤場。"
   },
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "真的礦坑可以坐「獨眼小僧」小火車參觀。"
+   "text": "真的大斜坑現在沒有開放，不能進去。"
   },
   {
    "who": "narrator",
@@ -3623,6 +3635,190 @@ window.DIALOGS_C02_CONTENT = {
    "emotion": "平靜",
    "text": "金幣和道具都還在，休息好再試一次吧！"
   }
+ ],
+ "D_C02_LOCK_N02_716": [
+  {
+   "who": "c02_ts_bus",
+   "emotion": "平靜",
+   "text": "小朋友，716 公車要有車票才能搭喔。"
+  },
+  {
+   "who": "c02_ts_bus",
+   "emotion": "開心",
+   "text": "菁桐車站的站務員阿伯，會給你們車票。"
+  }
+ ],
+ "D_C02_LOCK_N04_MINE": [
+  {
+   "who": "agu",
+   "emotion": "擔心",
+   "text": "咕，礦坑口鎖著，裡面又暗又危險。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "先去找附近的老礦工阿公問問看吧！"
+  }
+ ],
+ "D_C02_LOCK_N04_SHORTCUT": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，這扇鐵門是從裡面鎖住的。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "要走到礦坑深處，才打得開喔。"
+  }
+ ],
+ "D_C02_LOCK_ND2_EXIT": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "鐵門鎖著，用推的推不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，找找看附近有沒有能打開它的機關。"
+  }
+ ],
+ "D_C02_LOCK_WL2_GATE": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，柵門被一根橫木鎖住了，過不去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "先解開大石頭那邊的機關，再來拉開橫木吧！"
+  }
+ ],
+ "D_C02_GATE_ND1_CART": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，這扇門關得緊緊的。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "推車規則說過：礦車壓住黃框鐵板，門就會開。"
+  }
+ ],
+ "D_C02_GATE_ND1_SWITCH": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "柵門關著，好像和中間的轉轍拉桿有關。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先看看牆上「老礦工的筆記」吧。"
+  }
+ ],
+ "D_C02_GATE_ND2_INNER": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "這道柵門關得緊緊的，打不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，三塊黃框鐵板都要壓住，柵門才會開。"
+  }
+ ],
+ "D_C02_CARD_HID_JINGTONG_NAME": [
+  {
+   "who": "agu",
+   "emotion": "驚訝",
+   "text": "（知識卡）咕！門縫後面夾著一張舊卡片！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "菁桐以前叫「菁桐坑」，車站也用這個名字。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "有一種說法：早期這裡有很多野生的菁桐樹。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "人們拿它綠色的樹皮做繩子，就叫這裡菁桐坑。"
+  }
+ ],
+ "D_C02_CARD_HID_THROWING": [
+  {
+   "who": "agu",
+   "emotion": "驚訝",
+   "text": "（知識卡）咕！柴堆後面有一張沾泥的卡片！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "拉坯，是把黏土揉成一團，放在轉盤上。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "轉盤轉起來，用兩隻手把黏土拉高，做出圓圓的形狀。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "以前臺灣做陶瓷主要靠手工，手拉坯就是其中一種。"
+  }
+ ],
+ "D_C02_CARD_HID_PROJECTOR": [
+  {
+   "who": "agu",
+   "emotion": "驚訝",
+   "text": "（知識卡）咕！舊海報後面藏著一張卡片！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "戲院裡的老放映機，是吳滄富家族捐出來的。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "裡面照 1950、60 年代的樣子布置。"
+  }
+ ],
+ "D_C02_CARD_HID_IRON": [
+  {
+   "who": "agu",
+   "emotion": "驚訝",
+   "text": "（知識卡）咕！展板後面藏著一張卡片！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "考古學家在十三行遺址，挖到很多鐵渣和煉鐵爐。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "鐵渣，是煉鐵時剩下來的渣。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這是臺灣發現的第一座史前煉鐵爐。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "驚訝",
+   "text": "原來十三行人不只會用鐵器，還會自己做鐵器！"
+  }
  ]
 };
 window.SPEAKERS_C02_CONTENT = {
@@ -3895,7 +4091,7 @@ window.QUESTS_C02_CONTENT = {
   "map": "N04",
   "kind": "maze",
   "line": "main",
-  "goal": "進新平溪煤礦坑，把礦車推上最深處的 3 塊壓力板。",
+  "goal": "進石底煤礦坑，把礦車推上最深處的 3 塊壓力板。",
   "log_next": "火車頭被吊到菁桐的鐵道去了！跟菁桐車站的站務員阿伯說。",
   "subject": "混合",
   "units": [],

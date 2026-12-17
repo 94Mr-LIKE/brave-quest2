@@ -182,6 +182,14 @@
   /** 地名提示（換地圖時的地圖名稱；v0.9.5 也用在地標，cls＝'place-banner'） */
   function mapBanner(name, cls) {
     var n = J.UI.h('div.win.map-banner' + (cls ? '.' + cls : ''), { text: name, 'aria-hidden': 'true' });
+    // v0.8 有觸控搖桿（手機、平板）：字幕蓋在狀態列那一框上面（同位置同大小），不壓地圖、主角、小地圖；電腦照舊
+    var pad = document.getElementById('pad'), card = document.querySelector('#hud:not([hidden]) .hud-card');
+    var cr = pad && !pad.hidden && card ? card.getBoundingClientRect() : null;
+    if (cr && cr.width > 40 && cr.height > 20) {
+      n.classList.add('on-card');
+      n.style.left = Math.round(cr.left) + 'px'; n.style.top = Math.round(cr.top) + 'px';
+      n.style.width = Math.round(cr.width) + 'px'; n.style.minHeight = Math.round(cr.height) + 'px';
+    }
     document.getElementById('ui').appendChild(n);
     setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 2700);
     J.UI.announce('來到了' + name);

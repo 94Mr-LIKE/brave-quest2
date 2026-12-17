@@ -190,10 +190,10 @@
     placeFoes() {
       var self = this, list = this.foeList || [], n = list.length; if (!n) return;
       var boss = n === 1 && list[0].mon.boss, portrait = this.H > this.W;
-      // 名字字級：畫面上實際字高至少 13px（橫放手機畫布縮小時字跟著放大）；放不下這一格時再縮，但不小於畫面 11px
+      // 名字字級：畫面上實際字高至少 20px（v0.8 四年級標準；以前 13px，手機上只剩 14～16px）；放不下這一格時再縮，但不小於畫面 20px
       var cv = this.game.canvas.getBoundingClientRect(), k = cv.width > 0 ? cv.width / this.W : 1;
       var want = portrait ? (n >= 4 ? 22 : 24) : (n >= 4 ? 16 : 18);
-      var fs = Math.max(want, Math.ceil(13 / k)), fsMin = Math.ceil(11 / k);
+      var fs = Math.max(want, Math.ceil(20.5 / k)), fsMin = Math.ceil(20.2 / k);
       list.forEach(function (f) { var v = self.views[f.slot]; if (v && v.name) v.name.setFontSize(fs + 'px'); });
       var v0 = this.views[list[0].slot], nameH = v0 && v0.name ? Math.ceil(v0.name.height) : 24;
       var labelH = nameH + 18;   // 名字＋體力條
@@ -222,7 +222,7 @@
         if (v.down) v.down.setPosition(x, footY - 40);
         self.setHp(f.slot, v.hp, v.maxHp);
       });
-      if (this.cursor) this.cursor.setFontSize(Math.max(20, Math.ceil(14 / k)) + 'px');
+      if (this.cursor) this.cursor.setFontSize(Math.max(20, Math.ceil(20.5 / k)) + 'px');   // v0.8 「▼ 目標」畫面上至少 20px（以前 14px）
       if (this.cursor && this.cursor.visible && this.targetSlot) this.setTarget(this.targetSlot, true);
       if (this.decorImg) this.decorImg.setPosition(this.W - 90, this.safe.bottom - 40);
     }

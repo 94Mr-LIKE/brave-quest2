@@ -223,14 +223,45 @@
     return (inn && inn.name ? inn.name : '旅店') + '老闆';
   }
 
+  // ---------------------------------------------------------------- 燈暗→燈亮（v0.7 第 2 章 ND2）
+  /**
+   * 地圖寫 lit_when（條件，寫法同 Cond.test，例 { boss: 'c02_mb_blower' }），而且 art_manifest 有 <地圖>_lit 的 bg／fg
+   * （檔名 bg_<地圖>_lit.webp、fg_<地圖>_lit.webp）→ 回傳 { on: 條件現在成立嗎, bg, fg }。
+   * 沒寫 lit_when、沒有亮版圖、或暗版背景本身沒有（色塊／格子備援）→ null（照舊，不會壞）。
+   */
+  function litArt(map, art, bgFile, fgFile, state, quests) {
+    if (!map || !map.lit_when || !art || !(art.bg || art.fg)) return null;
+    if (art.bg && !bgFile) return null;
+    var C = isNode ? require('./cond.js') : window.JQ.Cond;
+    var on = !!(state && C && C.test(state, map.lit_when, quests));
+    return { on: on, bg: (bgFile && art.bg) || null, fg: (fgFile && art.fg) || null };
+  }
+
+  /**
+   * 拉桿類機關所在的格子 { 'x,y': true }：puzzles 的 lever、推物謎題的重來拉桿 reset、轉轍拉桿 switches。
+   * MapScene 用它決定告示小看板要不要畫（同格已有拉桿圖時不畫，免得兩張圖疊在一起；告示的調查與提示照舊）。
+   */
+  function mechCells(map) {
+    var out = {};
+    if (!map) return out;
+    (map.puzzles || []).forEach(function (pz) { if (pz && pz.type === 'lever' && typeof pz.x === 'number') out[pz.x + ',' + pz.y] = true; });
+    (map.pushPuzzles || []).forEach(function (pp) { if (pp && Array.isArray(pp.reset)) out[pp.reset[0] + ',' + pp.reset[1]] = true; });
+    (map.switches || []).forEach(function (sw) { if (sw && typeof sw.x === 'number') out[sw.x + ',' + sw.y] = true; });
+    return out;
+  }
+
   // ---------------------------------------------------------------- 背景音樂
   var MAP_BGM = ['village', 'field', 'forest', 'cave', 'town', 'castle', 'maze', 'festival'];   // v0.6.8 加深山迷宮 maze、v0.6.10 加祭典 festival（地圖寫 bgm: 'maze'／'festival' 才會播）
+  // 第 2 章（老闆 2026-12-16 選定）：老街 c02_jingtong（NI1、N04）、礦坑 c02_mine（ND1、ND2）、野柳 c02_yeliu（N06）
+  MAP_BGM.push('c02_jingtong', 'c02_mine', 'c02_yeliu');
   var TILESET_BGM = { village: 'village', field: 'field', forest: 'forest', swamp: 'field', cave: 'cave', town: 'town', castle: 'castle' };
+  /** 室內地圖可以指定的曲子（其他室內圖一律 forest）：castle 莊嚴；c02_jingtong 菁桐車站站房 NI1 和外面 N04 同一首，進出不重新開始 */
+  var INTERIOR_BGM = ['castle', 'c02_jingtong'];
 
-  /** 地圖的 BGM：maps.js 的 bgm 是這六種之一就用它，否則依圖塊組 */
+  /** 地圖的 BGM：maps.js 的 bgm 是 MAP_BGM 裡的一首就用它，否則依圖塊組 */
   function bgmFor(map) {
     // v0.9.5 室內地圖（MT1 金包里慈護宮正殿）：用安靜的曲子（沿用現有的 forest「神祕、安靜」；maps.js 寫 castle 時用莊嚴的 castle）
-    if (map && map.type === 'interior') return map.bgm === 'castle' ? 'castle' : 'forest';
+    if (map && map.type === 'interior') return INTERIOR_BGM.indexOf(map.bgm) >= 0 ? map.bgm : 'forest';
     if (map && MAP_BGM.indexOf(map.bgm) >= 0) return map.bgm;
     return TILESET_BGM[map && map.tileset] || 'field';
   }
@@ -239,11 +270,13 @@
    * 戰鬥 BGM：最終頭目 final、頭目 boss、其他 battle。
    * 勇者大冒險II：最終頭目要在 monsters.js 明寫 final:true。三年級版用「五科輪流或最高等級地圖」推定，
    * 但四年級每一區的頭目都五科輪流（GDD 1.4：台北的嘟嘟號是第一隻頭目，不是最終頭目），所以不再推定。
+   * 第 2 章怪盜頭目（老闆 2026-12-16 選定）：第 1 段天燈師傅 c02_kaito、第 2 段飄飄號 c02_piao（換段見 game.js bnextStage）；其他頭目照舊。
    */
+  var BOSS_BGM = { b02_lanternmaster: 'c02_kaito', b02_piaopiao: 'c02_piao' };
   function battleBgm(mon, map) {
     if (!mon || !mon.boss) return 'battle';
     if (mon.final) return 'final';
-    return 'boss';
+    return BOSS_BGM[mon.id] || 'boss';
   }
 
   // ---------------------------------------------------------------- 怪物遊走、寵物站位
@@ -516,7 +549,7 @@
     return { x: view.x + Math.min(view.w - 1, Math.floor(px / cssW * view.w)), y: view.y + Math.min(view.h - 1, Math.floor(py / cssH * view.h)) };
   }
 
-  var MapInfo = { STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM,
+  var MapInfo = { STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
     wanderTarget: wanderTarget, petSpot: petSpot, glowRgb: glowRgb, lightSpots: lightSpots, scaleMap: scaleMap, scalePoint: scalePoint, snapCell: snapCell,
     LEGACY_DIMS: LEGACY_DIMS, currentDims: currentDims, remapPoint: remapPoint, migrateCoords: migrateCoords };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.MapInfo = MapInfo; }

@@ -17,17 +17,8 @@
 
   function h() { return J.UI.h.apply(null, arguments); }
 
-  /** 選擇題、多選題打亂選項（答案跟著換） */
-  function shuffled(q, rng) {
-    if (q.type !== 'choice' && q.type !== 'multi') return q;
-    var idx = q.options.map(function (_, i) { return i; });
-    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
-    var c = Object.assign({}, q);
-    c.options = idx.map(function (k) { return q.options[k]; });
-    var map = function (a) { return idx.indexOf(a); };
-    c.answer = Array.isArray(q.answer) ? q.answer.map(map) : map(q.answer);
-    return c;
-  }
+  /** 選擇題、多選題打亂選項（答案跟著換）。v0.8 和戰鬥答題共用 systems/answer.js 的 shuffleOptions（數字題由小到大、keep_order 不動） */
+  function shuffled(q, rng) { return J.Answer.shuffleOptions(q, rng); }
 
   function petLine(G, id, fallback, k) {
     var d = G.data.dialogs && G.data.dialogs[id];

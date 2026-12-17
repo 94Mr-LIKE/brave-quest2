@@ -89,6 +89,14 @@
     var id = pz && pz.dialog_wrong;
     return id && dialogs && dialogs[id] ? id : null;
   }
+  /** 第 3 章：密碼門分段（segments:[3,3,2]＝畫面分三格輸入）；沒寫或加起來不等於位數 → null（照舊一整排） */
+  function codeSegments(pz) {
+    var s = pz && pz.segments, n = codeDigits(pz);
+    if (!Array.isArray(s) || !s.length || !s.every(function (k) { return k >= 1 && Math.floor(k) === k; })) return null;
+    return s.reduce(function (a, b) { return a + b; }, 0) === n ? s.slice() : null;
+  }
+  /** 第 3 章：機關的使用條件（puzzles[].requires，例 {boss:'c03_e_pump'} 打倒咕嚕號才能轉閘門）；沒寫＝隨時可用 */
+  function puzzleReady(state, quests, pz) { return !pz || pz.requires === undefined || cond(state, quests, pz.requires); }
   /** 數字盤 ＋／－：0–9 循環 */
   function dialStep(v, d) { return ((Number(v) || 0) + d + 10) % 10; }
 
@@ -498,7 +506,7 @@
   var Puzzle = {
     flags: flags, qstatus: qstatus, cond: cond, mapKind: mapKind, noMinimap: noMinimap, v06: v06,
     puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset,
-    codeDigits: codeDigits, codeLabels: codeLabels, codeTry: codeTry, codeWrongDialog: codeWrongDialog, dialStep: dialStep, leverPull: leverPull, reward: reward,
+    codeDigits: codeDigits, codeLabels: codeLabels, codeSegments: codeSegments, puzzleReady: puzzleReady, codeTry: codeTry, codeWrongDialog: codeWrongDialog, dialStep: dialStep, leverPull: leverPull, reward: reward,
     hiddenAt: hiddenAt, hiddenOpen: hiddenOpen, investigate: investigate, hiddenBlocked: hiddenBlocked, hiddenCells: hiddenCells, hiddenObstacle: hiddenObstacle,
     chestKind: chestKind, chestVisible: chestVisible, chestNeedsQuestion: chestNeedsQuestion, jokeGet: jokeGet, jokeList: jokeList,
     gateOpen: gateOpen, exitOpen: exitOpen, restOpts: restOpts, restAt: restAt, warpEvents: warpEvents, warpAt: warpAt, talkEvents: talkEvents, lockedRegions: lockedRegions, needsQuest: needsQuest, rescueRegion: rescueRegion,

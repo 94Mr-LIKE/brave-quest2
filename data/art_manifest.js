@@ -1,6 +1,22 @@
 /* 由 tools/pack_assets.py 自動產生：已放好的 GPT 美術清單（地圖背景 bg_/fg_、戰鬥背景 bb_、介面圖）。請勿手動修改。 */
 window.ART = {
  "maps": {
+  "N04": {
+   "bg": "bg_N04.webp",
+   "fg": "fg_N04.webp"
+  },
+  "ND1": {
+   "bg": "bg_ND1.webp",
+   "fg": "fg_ND1.webp"
+  },
+  "ND2": {
+   "bg": "bg_ND2.webp",
+   "fg": "fg_ND2.webp"
+  },
+  "ND2_lit": {
+   "bg": "bg_ND2_lit.webp",
+   "fg": "fg_ND2_lit.webp"
+  },
   "T01": {
    "bg": "bg_T01.webp",
    "fg": "fg_T01.webp"
