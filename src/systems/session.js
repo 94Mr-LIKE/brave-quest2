@@ -74,9 +74,17 @@
   }
 
   /** 軟條件（偏好、指定難度、題型）：篩完是空的就不用（narrow 只會縮小、不會變空） */
+  // v0.7.2 寶箱 2～4 星（老闆 2026-12-17）：有 levelFirst（只有帶分級星數 chest.star 的寶箱，見 Chests.questionSpec）時
+  // 先照星數（找不到用最接近的）、再在同星數裡優先題型；沒有 levelFirst 時（第 1、2 章寶箱、戰鬥）和以前完全一樣
   function narrow(set, o) {
     var out = set;
-    if (o.preferType) { var typed = out.filter(function (x) { return x.type === o.preferType; }); if (typed.length) out = typed; }
+    var byType = function () { var typed = out.filter(function (x) { return x.type === o.preferType; }); if (typed.length) out = typed; };
+    if (o.levelFirst && o.forceLevel && o.preferType) {
+      if (out.length) out = nearestLevel(out, o.forceLevel);
+      byType();
+      return out;
+    }
+    if (o.preferType) byType();
     if (o.forceLevel && out.length) out = nearestLevel(out, o.forceLevel);
     return out;
   }

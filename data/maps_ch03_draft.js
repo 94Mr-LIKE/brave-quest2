@@ -291,36 +291,39 @@ window.MAPS_CH03_DRAFT = {
     "y": 25,
     "id": "C_K01_1",
     "kind": "normal",
-    "level": 9,
+    "level": 2,
     "subject": "國語",
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 57,
     "y": 44,
     "id": "C_K01_2",
     "kind": "normal",
-    "level": 9,
+    "level": 2,
     "subject": "數學",
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 68,
     "y": 41,
     "id": "C_K01_H",
     "kind": "hidden",
-    "level": 10,
+    "level": 3,
     "subject": "社會",
     "reward": {
      "gold": 0,
      "item": "c03_potion"
     },
+    "star": 3,
     "hidden": "HD_C03_K01_1"
    },
    {
@@ -749,36 +752,39 @@ window.MAPS_CH03_DRAFT = {
     "y": 11,
     "id": "C_K02_1",
     "kind": "normal",
-    "level": 10,
+    "level": 2,
     "subject": "自然",
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 46,
     "y": 6,
     "id": "C_K02_2",
     "kind": "normal",
-    "level": 10,
+    "level": 2,
     "subject": "英語",
     "reward": {
      "gold": 0,
      "item": "c03_smoke"
-    }
+    },
+    "star": 2
    },
    {
     "x": 51,
     "y": 33,
     "id": "C_K02_H",
     "kind": "hidden",
-    "level": 10,
+    "level": 3,
     "subject": "數學",
     "reward": {
-     "gold": 0,
-     "item": "c03_halfpotion"
+     "gold": 17,
+     "item": null
     },
+    "star": 3,
     "hidden": "HD_C03_K02_1"
    }
   ],
@@ -1083,36 +1089,39 @@ window.MAPS_CH03_DRAFT = {
     "y": 20,
     "id": "C_K03_1",
     "kind": "normal",
-    "level": 10,
+    "level": 2,
     "subject": "國語",
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 61,
     "y": 11,
     "id": "C_K03_2",
     "kind": "normal",
-    "level": 11,
+    "level": 3,
     "subject": "自然",
     "reward": {
      "gold": 0,
-     "item": "c03_halfpotion"
-    }
+     "item": "c03_potion"
+    },
+    "star": 3
    },
    {
     "x": 33,
     "y": 12,
     "id": "C_K03_H",
     "kind": "hidden",
-    "level": 11,
+    "level": 4,
     "subject": "英語",
     "reward": {
-     "gold": 17,
-     "item": null
+     "gold": 0,
+     "item": "c03_meibu"
     },
+    "star": 4,
     "hidden": "HD_C03_K03_1"
    },
    {
@@ -1343,24 +1352,26 @@ window.MAPS_CH03_DRAFT = {
     "y": 13,
     "id": "C_K04_1",
     "kind": "normal",
-    "level": 11,
+    "level": 3,
     "subject": "社會",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c03_potion"
+    },
+    "star": 3
    },
    {
     "x": 51,
     "y": 33,
     "id": "C_K04_H",
     "kind": "hidden",
-    "level": 12,
+    "level": 4,
     "subject": "自然",
     "reward": {
      "gold": 0,
-     "item": "c03_smoke"
+     "item": "c03_meibu2"
     },
+    "star": 4,
     "hidden": "HD_C03_K04_1"
    }
   ],
@@ -1581,36 +1592,39 @@ window.MAPS_CH03_DRAFT = {
     "y": 6,
     "id": "C_K05_1",
     "kind": "normal",
-    "level": 11,
+    "level": 3,
     "subject": "數學",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c03_candy"
+    },
+    "star": 3
    },
    {
     "x": 51,
     "y": 17,
     "id": "C_K05_2",
     "kind": "normal",
-    "level": 11,
+    "level": 2,
     "subject": "國語",
     "reward": {
      "gold": 0,
      "item": "c03_halfpotion"
-    }
+    },
+    "star": 2
    },
    {
     "x": 4,
     "y": 35,
     "id": "C_K05_H",
     "kind": "hidden",
-    "level": 12,
+    "level": 4,
     "subject": "英語",
     "reward": {
      "gold": 0,
-     "item": "c03_halfpotion"
+     "item": "eraser"
     },
+    "star": 4,
     "hidden": "HD_C03_K05_1"
    },
    {
@@ -1972,24 +1986,26 @@ window.MAPS_CH03_DRAFT = {
     "y": 9,
     "id": "C_K06_1",
     "kind": "normal",
-    "level": 11,
+    "level": 2,
     "subject": "社會",
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 2,
     "y": 8,
     "id": "C_K06_H",
     "kind": "hidden",
-    "level": 11,
+    "level": 3,
     "subject": "國語",
     "reward": {
      "gold": 0,
-     "item": "c03_halfpotion"
+     "item": "c03_potion"
     },
+    "star": 3,
     "hidden": "HD_C03_K06_1"
    }
   ],
@@ -2156,12 +2172,13 @@ window.MAPS_CH03_DRAFT = {
     "y": 15,
     "id": "C_KI1_1",
     "kind": "normal",
-    "level": 9,
+    "level": 2,
     "subject": "數學",
     "reward": {
      "gold": 0,
      "item": "c03_smoke"
-    }
+    },
+    "star": 2
    }
   ],
   "places": [],
@@ -2308,12 +2325,13 @@ window.MAPS_CH03_DRAFT = {
     "y": 15,
     "id": "C_KI2_1",
     "kind": "normal",
-    "level": 10,
+    "level": 2,
     "subject": "英語",
     "reward": {
      "gold": 0,
      "item": "c03_halfpotion"
-    }
+    },
+    "star": 2
    }
   ],
   "places": [],
@@ -2453,12 +2471,13 @@ window.MAPS_CH03_DRAFT = {
     "y": 15,
     "id": "C_KI3_1",
     "kind": "normal",
-    "level": 10,
+    "level": 2,
     "subject": "自然",
     "reward": {
      "gold": 0,
      "item": "c03_smoke"
-    }
+    },
+    "star": 2
    }
   ],
   "places": [],
@@ -2643,12 +2662,13 @@ window.MAPS_CH03_DRAFT = {
     "y": 3,
     "id": "C_KD1_1",
     "kind": "normal",
-    "level": 12,
+    "level": 3,
     "subject": "自然",
     "reward": {
      "gold": 0,
-     "item": "c03_halfpotion"
-    }
+     "item": "c03_potion"
+    },
+    "star": 3
    },
    {
     "x": 40,
@@ -2681,12 +2701,14 @@ window.MAPS_CH03_DRAFT = {
     "y": 38,
     "id": "C_KD1_H",
     "kind": "hidden",
-    "level": 12,
+    "level": 4,
     "subject": "國語",
     "reward": {
-     "gold": 17,
-     "item": null
+     "gold": 0,
+     "item": "c03_potion",
+     "n": 2
     },
+    "star": 4,
     "hidden": "HD_C03_KD1_1"
    }
   ],
@@ -3069,12 +3091,13 @@ window.MAPS_CH03_DRAFT = {
     "y": 21,
     "id": "C_KD2_1",
     "kind": "normal",
-    "level": 13,
+    "level": 3,
     "subject": "社會",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c03_candy"
+    },
+    "star": 3
    },
    {
     "x": 34,
@@ -3107,12 +3130,13 @@ window.MAPS_CH03_DRAFT = {
     "y": 32,
     "id": "C_KD2_H",
     "kind": "hidden",
-    "level": 13,
+    "level": 4,
     "subject": "數學",
     "reward": {
      "gold": 0,
-     "item": "c03_potion"
+     "item": "guide"
     },
+    "star": 4,
     "hidden": "HD_C03_KD2_1"
    }
   ],

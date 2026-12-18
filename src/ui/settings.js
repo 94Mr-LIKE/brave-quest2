@@ -287,6 +287,29 @@
               G.changeMap(t.id, t.x, t.y, 'down');
             } }, ['前往地圖'])]));
           }
+          // 還沒公開的章：第 3、4 章各一個開關（開 4 會帶 3、關 3 會帶 4；測試模式關掉時一起關）＋從第 3 章開頭開始試玩
+          var CHS = J.Chapters;
+          if (CHS && CHS.setPreview) {
+            body.appendChild(h('p.small.testmode-ch-note', { text: '還沒公開的章節：打開開關以後，到車站找站務員就能坐火車去。' }));
+            [[3, '試玩第 3 章 基隆'], [4, '試玩第 4 章 宜蘭']].forEach(function (c) {
+              var on = CHS.isOpen(c[0]);
+              body.appendChild(h('div.row', {}, [h('button.testmode-ch.testmode-ch' + c[0] + (on ? '.primary' : ''), { role: 'switch', 'aria-checked': String(on), 'aria-pressed': String(on),
+                style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
+                  var now = CHS.setPreview(c[0], !on);
+                  J.UI.toast(c[1] + (now[c[0]] ? '：開了' : '：關了') + (c[0] === 4 && now[4] ? '（第 3 章也一起開）' : c[0] === 3 && !now[3] ? '（第 4 章也一起關）' : ''));
+                  render();
+                } }, [(on ? '✅ ' : '⬜ ') + c[1] + (on ? '（開著）' : '（關著）')])]));
+            });
+            if (CHS.TRIAL_START && CHS.TRIAL_START[3]) body.appendChild(h('div.row', {}, [h('button.testmode-ch3-start', { style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
+              if (G.testModeRestoring || G.inTrial || G.warping || G.busy || document.querySelector('.quiz, .dialog, .opening')) { J.UI.toast('現在不能換（戰鬥、對話、過場或答題中）。'); return; }
+              return J.UI.choose('會蓋掉這台裝置目前的冒險紀錄，確定嗎？' + (hasBackup ? '（開啟測試模式前的存檔有備份，試完按「關掉，回到開啟前的存檔」就能回去。）' : ''),
+                [{ value: 'no', text: '先不要', primary: true }, { value: 'yes', text: '確定，蓋掉' }], { cancel: false }).then(function (v) {
+                if (v !== 'yes') return;
+                handle.close();
+                return CHS.trialStart(G, 3).then(function (ok) { if (!ok) J.UI.toast('沒有成功，請再試一次。', 5000); });
+              });
+            } }, ['🚉 從第 3 章開頭開始試玩'])]));
+          }
           if (hasBackup) body.appendChild(h('button.primary.testmode-restore', { onclick: function () {
             return J.UI.confirm('會回到開啟測試模式那時候的存檔，測試期間的位置與進度不保留。', '確定還原', '取消').then(function (yes) {
               if (!yes || !J.TestMode.on() || G.testModeRestoring) return;

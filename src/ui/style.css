@@ -306,6 +306,24 @@ table.report th, table.report td { border-bottom: 1px solid rgba(255, 255, 255, 
 #toasts { position: absolute; right: 10px; top: 70px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; }
 body.panel-open #toasts { top: auto; right: auto; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); align-items: center; }   /* 視窗開著時不蓋住右上角的「關閉」 */
 .toast { padding: 8px 16px; font-size: 21px; animation: toastin .25s ease-out; max-width: 70vw; }
+/* 第 4 章節奏地板：譜板（顏色＋形狀＋字）、進度燈、字幕；不擋點擊。桌機放右下角（上方是狀態欄和按鈕，地板在畫面中央），
+   手機直式放在上方按鈕列下面、靠左（右邊留給「迷宮裡看不到地圖」小字；下方是搖桿和 A／B）；MapScene.fitView 把它算進上方 HUD 高度，地圖往下讓 */
+.rhythm-hud { position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; font-size: 20px; text-align: center; pointer-events: none; max-width: calc(100% - 16px); box-sizing: border-box; }
+body:has(#pad:not([hidden])) .rhythm-hud { top: 152px; bottom: auto; left: 6px; right: auto; max-width: 268px; padding: 4px 6px; }
+body:has(#pad:not([hidden])) .rhythm-hud .rh-slot { min-width: 30px; padding: 0; }
+body:has(#pad:not([hidden])) .rhythm-hud .rh-row { gap: 2px; }
+body:has(#pad:not([hidden])) .rhythm-hud .rh-snd { display: none; }   /* 手機：譜板格只放形狀（聲音字在下面的字幕） */
+.rhythm-hud .rh-row { display: flex; gap: 3px; justify-content: center; align-items: center; flex-wrap: nowrap; margin: 3px 0; }
+.rhythm-hud .rh-title { font-weight: bold; margin-right: 6px; white-space: nowrap; }
+.rhythm-hud .rh-slot { min-width: 34px; height: 34px; padding: 0 2px; border-radius: 7px; border: 2px dashed #8a8a9a; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #ccc; box-sizing: border-box; white-space: nowrap; }
+.rhythm-hud .rh-slot.c-red { background: #e5484d; color: #fff; border: 2px solid #fff; }
+.rhythm-hud .rh-slot.c-yellow { background: #f2c014; color: #222; border: 2px solid #fff; }
+.rhythm-hud .rh-slot.c-blue { background: #3b82f6; color: #fff; border: 2px solid #fff; }
+.rhythm-hud .rh-slot.c-green { background: #22a55a; color: #fff; border: 2px solid #fff; }
+.rhythm-hud .rh-sep { font-size: 20px; opacity: .8; }
+.rhythm-hud .rh-dot { width: 14px; height: 14px; border-radius: 50%; background: #3a3a48; border: 2px solid #9090a0; display: inline-block; flex: none; }
+.rhythm-hud .rh-dot.on { background: #ffe066; border-color: #fff; }
+.rhythm-hud .rh-cap { font-size: 20px; }
 @keyframes toastin { from { transform: translateX(30px); opacity: 0; } }
 .big-banner { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); font-size: 34px; padding: 16px 32px; text-align: center; pointer-events: none; animation: fadeout 2.4s forwards; }
 /* 第 3 章試玩修正：left:50% 的絕對定位，寬度預設只會縮到「右半邊」那麼寬 → 手機直式 390 寬被擠成一行 2～3 字的直條。
@@ -930,4 +948,19 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
   .pz-segs .pz-btn { min-width: 44px; min-height: 44px; }
   .pz-segs .pz-num { width: 46px; height: 48px; line-height: 48px; font-size: 32px; }
   .pz-seg { padding-top: 26px; }
+}
+/* v0.7.2 版面（第 3 章量測 喀啦號_題目 844×390）：矮橫式的數字鍵盤題，鍵盤原本 5 欄排 3 排（每顆 56px），第二排以後被底下固定的
+   「需要幫忙／看教學卡」那一列蓋住、要捲才看得到 → 畫面夠寬（≥760）時 0～9、小數點、⌫、清除排成一排；比較窄的橫放手機排兩排。按鈕仍 ≥44px、字 22px */
+@media (orientation: landscape) and (max-height: 460px) {
+  .quiz .keypad { grid-template-columns: repeat(7, minmax(44px, 1fr)); gap: 4px; margin: 4px 0; max-width: none; }
+  .quiz .keypad button { min-height: 44px; font-size: 22px; padding: 0 4px; }
+  .quiz .number-display { min-height: 44px; font-size: 26px; padding: 0 12px; }
+}
+@media (orientation: landscape) and (max-height: 460px) and (min-width: 760px) {
+  .quiz .keypad { grid-template-columns: repeat(14, minmax(44px, 1fr)); }
+}
+/* v0.7.2 版面（第 3 章量測 章末_先不要的提示）：手機（有觸控搖桿）同時有兩則提示時疊成兩框，直式往下壓到上方按鈕列與小地圖、
+   橫放往上蓋到主角 → 手機一次只顯示最新的一則（舊的那則時間還沒到、新的先消失時會再出現；讀屏軟體照樣念每一則）。電腦不變 */
+@media (orientation: portrait) and (max-width: 700px), (orientation: landscape) and (max-height: 460px) {
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts .toast:not(:last-child) { display: none; }
 }

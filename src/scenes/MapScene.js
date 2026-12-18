@@ -35,6 +35,11 @@
     'obj_hd_bush', 'obj_hd_crates', 'obj_hd_rocks', 'obj_hd_panel', 'obj_hd_curtain', 'obj_hd_blind', 'obj_hd_cloth', 'obj_hd_screen'];
   ['code', 'iron', 'fence', 'bars'].forEach(function (g) { OBJ_ART.push('gate_' + g + '_closed', 'gate_' + g + '_open'); });
   ['normal', 'hidden', 'prank', 'puzzle'].forEach(function (c) { OBJ_ART.push('chest_' + c + '_closed', 'chest_' + c + '_open'); });
+  // v0.7.2 第 2 章礦坑物件（地圖寫 obj_art: 'mine' 才載入、才用；美術 ND\物件\物件_交工程規格.md 第五節：全部預設錨點、不位移、不縮放）
+  var MINE_ART = ['obj_minecart_a', 'obj_minecart_b', 'obj_mine_lever_up', 'obj_mine_lever_down', 'obj_switch3_left', 'obj_switch3_mid', 'obj_switch3_right',
+    'fx_plate_glow', 'gate_mine_bars_closed', 'gate_mine_bars_open'];
+  var MINE_CARTS = ['obj_minecart_a', 'obj_minecart_b'];                                  // 依 blocks 順序輪用
+  var SWITCH3_ART = ['obj_switch3_mid', 'obj_switch3_left', 'obj_switch3_mid', 'obj_switch3_right'];   // 段 0（沒拉過）用 mid；1 左、2 中、3 右
   var GLOW_DEPTH = 1;       // 燈光光暈：背景（0）與傳送光圈（0.5）之上、所有角色（深度＝腳底 y ≥ 32）之下
   var BUCKET = 8;          // 大地圖備援圖塊的分區大小（格）：鏡頭外的分區隱藏
   // v0.7 白模模式（buildBlockout）的顏色：可走＝淺色、不可走＝深色、出口＝黃、安全區＝淺藍
@@ -105,6 +110,13 @@
       var hdArt = {};
       (map.hidden || []).forEach(function (hd) { hdArt[J.Puzzle.hiddenObstacle(map, hd)] = true; });
       if (map.kind) OBJ_ART.forEach(function (k) { if (A.has(k) && (k.indexOf('obj_hd_') !== 0 || hdArt[k])) A.queue(self, k); });
+      // v0.7.2 礦坑物件、暗門蓋板（hidden[].covers／covers_lit）、上鎖出口擋門圖（exits[].locked_art）：資料有寫才載入
+      if (map.kind) {
+        var more = map.obj_art === 'mine' ? MINE_ART.slice() : [];
+        (map.hidden || []).forEach(function (hd) { more = more.concat(hd.covers || [], hd.covers_lit || [], hd.obstacle ? [hd.obstacle] : []); });   // 資料指定、不在 OBJ_ART 的障礙圖（NI1 關著的木門）也要載
+        (map.exits || []).forEach(function (ex) { if (ex.locked_art) more.push(ex.locked_art.sprite); });
+        more.forEach(function (k) { if (A.has(k)) A.queue(self, k); });
+      }
       J.MapInfo.signSpots(map).forEach(function (sg) { if (A.has('sign_' + sg.kind)) A.queue(self, 'sign_' + sg.kind); });
       this.heroKey = A.heroKey(g.state.player.gender, g.state.player.job);
       A.queue(this, this.heroKey, g.state.player.name);
@@ -171,6 +183,7 @@
       // v0.8 同一個 MapScene 物件換地圖時會重跑 create：上一張地圖的拉桿字、白模圖已經跟著場景銷毀，要清掉，
       // 不然 fitView → refreshSwitches 對銷毀的 Text 設字級（Phaser 內部 drawImage 讀到 null），refreshV06 也會在一般地圖上重畫白模
       this.switchObjs = null; this.blockoutGfx = null; this.blockoutSig = null; this.blockoutLocked = null;
+      this.lockArts = [];
       this.chests = [];
       this.lamps = [];
       this.transitioning = false;
@@ -179,6 +192,11 @@
       this.npcList().forEach(function (n) { self.blocked[n.x + ',' + n.y] = true; });
       (map.lamps || []).forEach(function (l) { self.blocked[l.x + ',' + l.y] = true; });
       if (J.Puzzle) this.v06Blockers();   // BQ2 v0.6 前端B：休息點、機關物件、隱藏區（沒打開前擋路）、不擋路的地板字
+      // 第 4 章節奏地板：換圖／讀檔都從「還沒開始」重來（進度不存檔）；沒有 rhythm 機關的地圖＝null，下面節奏地板接線都不跑
+      this.rhythmPzs = (map.puzzles || []).filter(function (p) { return p.type === 'rhythm'; });
+      if (!this.rhythmPzs.length) { this.rhythmPzs = null; this.rhythmHudRemove(); }
+      this.rhythmObjs = null; this.rhythmOn = null; this.rhythmPending = null; this.rhythmCam = null;
+      if (g.rhythmResetAll) g.rhythmResetAll();
       this.pushes = null;   // 第 2 章推物謎題（地圖有 pushPuzzles 才有；沒有＝null，下面所有推物接線都不跑）
       if (J.PushPuzzle && map.pushPuzzles) this.pushSetup();
       this.gates = []; this.notes = []; this.petMark = null;   // 第三批：柵門、告示牌、阿咕頭上的「！」
@@ -437,6 +455,7 @@
       if (!L || L.on || !this.hasBg || !J.Cond || !J.Cond.test(g.state, this.map.lit_when, g.data.quests)) return false;
       if ((L.bg && !this.textures.exists('map:' + L.bg)) || (L.fg && !this.textures.exists('map:' + L.fg))) return false;   // 還在下載：下載完會再叫一次
       L.on = true;
+      (this.v06Objs || []).forEach(function (o) { if (o.kind === 'hidden' && o.coverIdx !== undefined) self.refreshCover(o); });   // v0.7.2 暗門蓋板換亮版那組
       var W = this.size.w * T, H = this.size.h * T;
       var swap = function (oldChunks, file, depth) {
         if (!file || !oldChunks) return oldChunks;
@@ -642,7 +661,19 @@
       // HUD 疊在畫布上的高度（橫放、電腦：HUD 蓋在畫面上；直放：畫布在 HUD 下面＝0）
       var hudPx = 0, card = hud && !hud.hidden ? hud.querySelector('.hud-card') : null;
       if (card && cv.height > 0) { var rc = card.getBoundingClientRect(); if (rc.height > 0) hudPx = Math.max(0, rc.bottom - cv.top) / (cv.height / this.scale.height); }
+      // 第 4 章節奏地板：手機直式的譜板放在 HUD 下面 → 一起算進上方高度（地圖往下讓，地板不被蓋住）；沒有譜板的地圖不受影響
+      var rhud = this.rhythmPzs ? document.getElementById('rhythm-hud') : null;
+      if (rhud) this.rhythmHudPlace();
+      if (rhud && cv.height > 0) { var rr = rhud.getBoundingClientRect(); if (rr.height > 0) hudPx = Math.max(hudPx, Math.max(0, rr.bottom - cv.top) / (cv.height / this.scale.height)); }
       if (!padPx) hudPx = 0;   // 沒有搖桿（電腦）：照舊鏡頭置中
+      // v0.7.2 第 4 章節奏地板（電腦）：站在小咚鏘旁邊時，上方按鈕列會壓到他頭上的名字
+      //   → 只在節奏地板的地圖把「按鈕列」的高度算進上方，地圖往下讓（狀態卡、小地圖框不算：讓太多，最下面的踏板會被切掉）
+      if (!padPx && this.rhythmPzs && hud && !hud.hidden && cv.height > 0) {
+        ['.hud-buttons'].forEach(function (sel) {
+          var e = hud.querySelector(sel), rb = e && !e.hidden ? e.getBoundingClientRect() : null;
+          if (rb && rb.height > 0) hudPx = Math.max(hudPx, Math.max(0, rb.bottom - cv.top) / (cv.height / this.scale.height));
+        }, this);
+      }
       var key = key0 + '|' + Math.round(padPx) + '|' + Math.round(hudPx);
       if (!force && key === this.fitKey) return;
       this.fitKey = key;
@@ -652,7 +683,8 @@
       var H = this.scale.height, mid = (hudPx + H - padPx) / 2;
       this.viewMid = mid - H / 2; this.hudPxV = hudPx;   // v0.7.0 pushCamera 用
       cam.setBounds(0, -hudPx, this.size.w * T, this.size.h * T + hudPx + padPx);
-      if (!this.map.statue) cam.setFollowOffset(0, mid - H / 2);
+      var rcam = this.rhythmCam;   // 第 4 章節奏地板示範中：鏡頭對準地板中央（rhythmDemo）
+      if (!this.map.statue) cam.setFollowOffset(rcam ? rcam.dx : 0, mid - H / 2 + (rcam ? rcam.dy : 0));
     }
 
     /** v0.9.3 背景圖讀不到（重試後）：不畫備援方塊，鏡頭前蓋一層深色畫面＋文字，等玩家按「重新整理」 */
@@ -749,6 +781,15 @@
           : self.add.image(gt.x * T, gt.y * T + T, self.tex, self.frameOf('fence')).setOrigin(0, 1).setScale(S).setDepth((gt.y + 1) * T - 1);
         self.gates.push({ data: gt, img: img, closed: true });
       });
+      // v0.7.2 上鎖出口的擋門圖（例 N04 礦坑口）：左上角貼背景像素 (px,py)；深度＝圖的底邊（主角站在門前時畫在主角後面）；開關在 refreshGates
+      this.lockArts = [];
+      if (this.hasBg) (this.map.exits || []).forEach(function (ex) {
+        var la = ex.locked_art;
+        if (!la || !self.hasArt(la.sprite) || !self.map.kind) return;
+        var img = self.add.image(la.px, la.py, J.Assets.texKey(la.sprite)).setOrigin(0, 0);
+        img.setDepth(la.py + img.height);
+        self.lockArts.push({ exit: ex, img: img });
+      });
       this.refreshGates();
       if (J.Puzzle) this.buildV06();
       if (this.pushes) this.buildPush();
@@ -759,9 +800,12 @@
     buildSwitches() {
       var self = this;
       this.switchObjs = this.map.switches.map(function (sw) {
-        var box = self.add.rectangle(sw.x * T + T / 2, sw.y * T + T / 2, T - 4, T - 4, 0x3a6ea5).setStrokeStyle(3, 0xffe680).setDepth((sw.y + 1) * T + 0.5);
-        var txt = self.add.text(sw.x * T + T / 2, sw.y * T - 4, '', { fontFamily: 'sans-serif', fontSize: '20px', color: '#fff7c0', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5, 1).setDepth(GLOW_DEPTH + 1);
-        return { sw: sw, box: box, txt: txt };
+        // v0.7.2 礦坑：三段各一張圖（obj_switch3_left／mid／right，預設錨點）；字的底邊＝格子上緣往上 6px，畫在拉桿圖之上（規格第五節）
+        var art = self.mineKey(SWITCH3_ART[0], null);
+        var box = art ? self.add.image(sw.x * T + T / 2, (sw.y + 1) * T, art).setOrigin(0.5, 1).setDepth((sw.y + 1) * T)
+          : self.add.rectangle(sw.x * T + T / 2, sw.y * T + T / 2, T - 4, T - 4, 0x3a6ea5).setStrokeStyle(3, 0xffe680).setDepth((sw.y + 1) * T + 0.5);
+        var txt = self.add.text(sw.x * T + T / 2, sw.y * T - (art ? 6 : 4), '', { fontFamily: 'sans-serif', fontSize: '20px', color: '#fff7c0', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5, 1).setDepth(art ? (sw.y + 1) * T + 1 : GLOW_DEPTH + 1);
+        return { sw: sw, box: box, txt: txt, art: !!art };
       });
       this.refreshSwitches();
     }
@@ -772,12 +816,13 @@
       return Math.max(20, Math.ceil(px / Math.min(1, k)));
     }
     refreshSwitches() {
-      var st = G().state, fs = this.screenFont(21) + 'px';
+      var st = G().state, fs = this.screenFont(21) + 'px', self = this;
       (this.switchObjs || []).forEach(function (o) {
         if (o.txt.style.fontSize !== fs) o.txt.setFontSize(fs);
         var n = J.Puzzle.switchStage(st, o.sw);
         o.txt.setText(n ? J.Puzzle.switchName(o.sw, n) : (o.sw.label || '拉桿'));
-        o.box.setFillStyle(n ? 0x4f9a4a : 0x3a6ea5);
+        if (o.art) o.box.setTexture(self.mineKey(SWITCH3_ART[n] || SWITCH3_ART[0], o.box.texture.key));
+        else o.box.setFillStyle(n ? 0x4f9a4a : 0x3a6ea5);
       });
     }
     /** 拉一次：段數前進、柵門重算（一次只開一條）。scene.switchLog 給測試讀 */
@@ -820,19 +865,25 @@
       var self = this;
       if (!J.Puzzle) this.v06Textures();
       this.pushGfx = [];
+      // v0.7.2 礦坑（obj_art: 'mine'）：礦車圖（a／b 依 blocks 順序輪用，預設錨點＝格子底邊中央）、壓力板亮光（相加混合、中心＝格子正中、不縮放；
+      // 沒壓時不畫，背景已有鐵板）、礦坑拉桿。其他地圖照舊用色塊與 ui:lever_*48
+      var glow = this.mineKey('fx_plate_glow', null);
       this.pushes.forEach(function (e) {
         e.targetImgs = e.pz.targets.map(function (c) {
+          if (glow) { var gi = self.add.image(c[0] * T + T / 2, c[1] * T + T / 2, glow).setBlendMode(Phaser.BlendModes.ADD).setDepth(GLOW_DEPTH + 0.4).setVisible(false); gi.glowArt = true; return gi; }
           return self.add.rectangle(c[0] * T + T / 2, c[1] * T + T / 2, T - 6, T - 6).setStrokeStyle(4, 0xffd34d, 0.95).setDepth(GLOW_DEPTH + 0.4);
         });
         e.openImgs = J.PushPuzzle.openCells(e.pz).map(function (c) {
           return self.add.rectangle(c[0] * T + T / 2, c[1] * T + T / 2, T, T, 0x6e6a64).setStrokeStyle(2, 0x3a3733).setDepth((c[1] + 1) * T - 2);
         });
         e.blockImgs = {};
+        var order = (e.pz.blocks || []).map(function (b) { return b.id; });
         Object.keys(e.state.pos).forEach(function (id) {
-          var p = e.state.pos[id];
+          var p = e.state.pos[id], ck = self.mineKey(MINE_CARTS[Math.max(0, order.indexOf(id)) % MINE_CARTS.length], null);
+          if (ck) { e.blockImgs[id] = self.add.image(p[0] * T + T / 2, (p[1] + 1) * T, ck).setOrigin(0.5, 1).setDepth((p[1] + 1) * T - 1); e.blockImgs[id].cartArt = true; return; }
           e.blockImgs[id] = self.add.rectangle(p[0] * T + T / 2, p[1] * T + T / 2, T - 8, T - 8, 0x8a5a2b).setStrokeStyle(3, 0x3b2410).setDepth((p[1] + 1) * T - 1);
         });
-        if (e.pz.reset) e.resetImg = self.add.image(e.pz.reset.x * T + T / 2, e.pz.reset.y * T + T, 'ui:lever_up48').setOrigin(0.5, 1).setDepth((e.pz.reset.y + 1) * T);
+        if (e.pz.reset) e.resetImg = self.add.image(e.pz.reset.x * T + T / 2, e.pz.reset.y * T + T, self.mineKey('obj_mine_lever_up', 'ui:lever_up48')).setOrigin(0.5, 1).setDepth((e.pz.reset.y + 1) * T);
         if (e.pz.press) e.pressImg = self.add.rectangle(e.pz.press.x * T + T / 2, e.pz.press.y * T + T / 2, T - 6, T - 6).setStrokeStyle(4, 0x60d080, 0.95).setDepth(GLOW_DEPTH + 0.4);
       });
       this.refreshPush();
@@ -842,10 +893,13 @@
       var self = this;
       (this.pushes || []).forEach(function (e) {
         var st = e.state;
-        Object.keys(st.pos).forEach(function (id) { var p = st.pos[id], img = e.blockImgs && e.blockImgs[id]; if (img) img.setPosition(p[0] * T + T / 2, p[1] * T + T / 2).setDepth((p[1] + 1) * T - 1); });
-        (e.targetImgs || []).forEach(function (img, i) { var c = e.pz.targets[i]; img.setFillStyle(0xffd34d, J.PushPuzzle.blockAt(st, c[0], c[1]) ? 0.45 : 0); });
+        Object.keys(st.pos).forEach(function (id) { var p = st.pos[id], img = e.blockImgs && e.blockImgs[id]; if (img) img.setPosition(p[0] * T + T / 2, img.cartArt ? (p[1] + 1) * T : p[1] * T + T / 2).setDepth((p[1] + 1) * T - 1); });
+        (e.targetImgs || []).forEach(function (img, i) {
+          var c = e.pz.targets[i], on = !!J.PushPuzzle.blockAt(st, c[0], c[1]);
+          if (img.glowArt) img.setVisible(on); else img.setFillStyle(0xffd34d, on ? 0.45 : 0);
+        });
         (e.openImgs || []).forEach(function (img) { img.setVisible(!st.done); });
-        if (e.resetImg) e.resetImg.setTexture(st.done ? 'ui:lever_down48' : 'ui:lever_up48');
+        if (e.resetImg) e.resetImg.setTexture(st.done ? self.mineKey('obj_mine_lever_down', 'ui:lever_down48') : self.mineKey('obj_mine_lever_up', 'ui:lever_up48'));
       });
     }
     /** (x,y) 的推物互動對象 */
@@ -948,7 +1002,7 @@
       var self = this, map = this.map, st = G().state, b = this.blocked;
       var on = function (o) { if (o) b[o.x + ',' + o.y] = true; };
       (map.rests || []).forEach(on);
-      (map.puzzles || []).forEach(function (pz) { (pz.lamps || []).forEach(on); (pz.bases || []).forEach(on); on(pz.reset); if (pz.type === 'lever') on(pz); });
+      (map.puzzles || []).forEach(function (pz) { (pz.lamps || []).forEach(on); (pz.bases || []).forEach(on); on(pz.reset); if (pz.type === 'lever' || pz.type === 'rhythm') on(pz); });
       // B4 整合2：調查點只在沒打開時擋（新規則 at 在封鎖格裡，打開後一起解除；以前打開了 at 還是擋 → T04／TD2 隱藏寶箱拿不到）
       (map.hidden || []).forEach(function (hd) { if (!J.Puzzle.hiddenOpen(st, hd)) on(hd.at); });
       (map.notes || []).forEach(function (n) { if (n.block === false) delete b[n.x + ',' + n.y]; });
@@ -968,6 +1022,8 @@
       make('ui:lever_up48', function (gr) { gr.fillStyle(0x444).fillRect(14, 50, 20, 20); gr.lineStyle(6, 0xb08040).lineBetween(24, 52, 14, 22); gr.fillStyle(0xd04040).fillCircle(14, 20, 6); });
       make('ui:lever_down48', function (gr) { gr.fillStyle(0x444).fillRect(14, 50, 20, 20); gr.lineStyle(6, 0xb08040).lineBetween(24, 52, 36, 34); gr.fillStyle(0x40c060).fillCircle(37, 33, 6); });
       make('ui:warp48', function (gr) { gr.lineStyle(4, 0x7be0ff, 0.9).strokeEllipse(24, 58, 44, 18); gr.lineStyle(2, 0xffffff, 0.8).strokeEllipse(24, 58, 30, 11); });
+      // 第 4 章節奏地板的播放台「小咚鏘」：發條小鑼鼓（佔位圖）
+      make('ui:drum48', function (gr) { gr.fillStyle(0x6b4a2b).fillRect(10, 56, 28, 14); gr.fillStyle(0xb03a2e).fillEllipse(24, 40, 30, 22); gr.fillStyle(0xf3e2c0).fillEllipse(24, 34, 26, 10); gr.fillStyle(0xd9a520).fillCircle(24, 14, 10); gr.fillStyle(0x8a6510).fillCircle(24, 14, 4); gr.lineStyle(3, 0x5a3a1a).lineBetween(24, 24, 24, 30); });
       make('ui:crack48', function (gr) { gr.lineStyle(3, 0xe8d8b0, 0.9).lineBetween(20, 30, 26, 44).lineBetween(26, 44, 22, 56).lineBetween(26, 44, 32, 52); });
     }
 
@@ -992,9 +1048,15 @@
           }
         });
         (pz.bases || []).forEach(function (bs) { add(bs, self.artOr('obj_lamp_base_empty', 'ui:base48'), { kind: 'base', pz: pz }); });
-        if (pz.reset) add(pz.reset, self.artOr('obj_lever_up', 'ui:lever_up48'), { kind: 'reset', pz: pz });
-        if (pz.type === 'lever') add(pz, self.artOr('obj_lever_up', 'ui:lever_up48'), { kind: 'lever', pz: pz });
+        if (pz.reset) add(pz.reset, self.leverKey(false), { kind: 'reset', pz: pz });
+        if (pz.type === 'lever') add(pz, self.leverKey(false), { kind: 'lever', pz: pz });
+        if (pz.type === 'rhythm') {
+          var rr = add(pz, 'ui:drum48', { kind: 'rhythm', pz: pz });
+          var lab = self.stationLabelTexture(pz.label || '小咚鏘', 20);
+          rr.label = self.add.image(rr.img.x, rr.img.y - rr.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
+        }
       });
+      if (this.rhythmPzs) this.rhythmBuild();
       // 可疑的地方（O-1 照 B）：坑道用裂縫牆、戶外與室內用可疑樹叢
       // B4 整合2（隱藏區障礙設計 5-2）：每一格封鎖格都畫障礙（obstacle 圖；沒圖退回裂縫圖，寧可醜不要隱形），點任一格都能調查
       var crack = J.Puzzle.mapKind(map) === 'dungeon' ? 'obj_crack_wall' : 'obj_crack_bush';
@@ -1005,7 +1067,9 @@
           cells = cells.concat([hd.at]);
         }
         var key = self.artOr(J.Puzzle.hiddenObstacle(map, hd), self.artOr(crack, 'ui:crack48'));
+        var covers = hd.covers ? self.hiddenCovers(hd) : null;   // v0.7.2 礦坑暗門：第 i 格用 covers[i]（和四周同一塊岩壁），不翻轉
         cells.forEach(function (c, i) {
+          if (covers && covers[i]) { add(c, covers[i], { kind: 'hidden', hidden: hd, coverIdx: i }); return; }
           var r = add(c, key, { kind: 'hidden', hidden: hd });
           if (i % 2 === 1 && cells.length > 1) r.img.setFlipX(true);   // 並排兩格（T07 巷口）第二張水平翻轉
         });
@@ -1037,9 +1101,9 @@
           if (lit && !o.glow && !self.hasArt('obj_lamp_base_on')) o.glow = self.addGlow(o.img.x, o.img.y - T * 1.1, 0.9);
           if (!lit && o.glow) { self.removeGlow(o.glow); o.glow = null; }
         }
-        if (o.kind === 'reset') o.img.setTexture(J.Puzzle.solved(st, o.pz.id) ? self.artOr('obj_lever_down', 'ui:lever_down48') : self.artOr('obj_lever_up', 'ui:lever_up48'));
-        if (o.kind === 'lever') o.img.setTexture(J.Puzzle.solved(st, o.pz.id) ? self.artOr('obj_lever_down', 'ui:lever_down48') : self.artOr('obj_lever_up', 'ui:lever_up48'));
+        if (o.kind === 'reset' || o.kind === 'lever') o.img.setTexture(self.leverKey(J.Puzzle.solved(st, o.pz.id)));
         if (o.kind === 'hidden' && !o.fading) o.img.setVisible(!J.Puzzle.hiddenOpen(st, o.hidden)).setAlpha(1);
+        if (o.kind === 'hidden' && o.coverIdx !== undefined) self.refreshCover(o);
         if (o.kind === 'warp') o.img.setVisible(J.Puzzle.cond(st, g.data.quests, o.data.requires));
       });
       // 隱藏區打開後 U 格可以走
@@ -1079,6 +1143,184 @@
       });
     }
 
+    // ---------------------------------------------------------------- 第 4 章節奏地板（puzzles[].type:'rhythm'；地圖沒有就不跑）
+    // 踏板（map.pads，每塊 2×2）畫顏色＋形狀；牆上進度燈（pz.lights）；畫面上方的譜板＋進度＋字幕（DOM，字級 ≥ 20px）
+    rhythmBuild() {
+      var self = this;
+      this.rhythmObjs = {};
+      this.rhythmPzs.forEach(function (pz) {
+        var pads = J.Puzzle.rhythmPads(self.map, pz).map(function (pad) {
+          var gfx = self.add.graphics().setDepth(0.8);
+          var rec = { pad: pad, gfx: gfx, timer: null };
+          self.rhythmDrawPad(rec, 'idle');
+          return rec;
+        });
+        var dots = null;
+        if (pz.lights) {
+          dots = self.add.graphics().setDepth(LABEL_DEPTH - 1);
+        }
+        var xs = pads.map(function (r) { return r.pad.x; }).concat([pz.x]), ys = pads.map(function (r) { return r.pad.y; }).concat([pz.y]);
+        var box = [Math.min.apply(null, xs) - 3, Math.min.apply(null, ys) - 3, Math.max.apply(null, xs) + 5, Math.max.apply(null, ys) + 5];
+        self.rhythmObjs[pz.id] = { pz: pz, pads: pads, dots: dots, box: box };
+        self.rhythmRefresh(pz);
+      });
+      this.rhythmHud();
+      this.time.delayedCall(0, function () { if (self.rhythmObjs) self.rhythmHud(); });   // 主角在 buildV06 之後才放好：讀檔、傳送到房間裡也馬上顯示譜板
+      this.events.once('shutdown', function () { self.rhythmHudRemove(); });
+    }
+    rhythmDrawPad(rec, mode) {
+      var COL = { '紅': 0xe5484d, '黃': 0xf2c014, '藍': 0x3b82f6, '綠': 0x22a55a };
+      var g = rec.gfx, pad = rec.pad, x = pad.x * T, y = pad.y * T, c = mode === 'wrong' ? 0x8c8c8c : (COL[pad.color] || 0xffffff);
+      g.clear();
+      g.fillStyle(c, mode === 'idle' ? 0.5 : 0.95).fillRect(x + 3, y + 3, 2 * T - 6, 2 * T - 6);
+      g.lineStyle(mode === 'on' ? 8 : 4, mode === 'on' ? 0xffffff : c, 1).strokeRect(x + 4, y + 4, 2 * T - 8, 2 * T - 8);
+      var cx = x + T, cy = y + T, r = 28, ink = mode === 'idle' ? 0xffffff : 0xffffff;
+      g.fillStyle(ink, mode === 'idle' ? 0.85 : 1); g.lineStyle(3, 0x222222, 0.8);
+      if (pad.shape === '○') { g.lineStyle(9, ink, mode === 'idle' ? 0.9 : 1).strokeCircle(cx, cy, r - 4); }
+      else if (pad.shape === '□') { g.fillRect(cx - r + 4, cy - r + 4, 2 * r - 8, 2 * r - 8).strokeRect(cx - r + 4, cy - r + 4, 2 * r - 8, 2 * r - 8); }
+      else if (pad.shape === '△') { g.fillTriangle(cx, cy - r, cx - r, cy + r - 4, cx + r, cy + r - 4).strokeTriangle(cx, cy - r, cx - r, cy + r - 4, cx + r, cy + r - 4); }
+      else {
+        var pts = [];
+        for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; pts.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr }); }
+        g.fillPoints(pts, true).strokePoints(pts, true);
+      }
+      rec.mode = mode;
+    }
+    /** 一塊踏板亮一下（on＝顏色加亮＋白框；wrong＝閃灰色），約 0.45 秒後回到平常 */
+    rhythmFlash(pz, pad, mode) {
+      var o = this.rhythmObjs && this.rhythmObjs[pz.id], self = this;
+      var rec = o && o.pads.filter(function (r) { return r.pad === pad || (r.pad.x === pad.x && r.pad.y === pad.y); })[0];
+      if (!rec) return;
+      if (rec.timer) rec.timer.remove(false);
+      this.rhythmDrawPad(rec, mode);
+      rec.timer = this.time.delayedCall(mode === 'wrong' ? 700 : 450, function () { rec.timer = null; if (rec.gfx.active) self.rhythmDrawPad(rec, 'idle'); });
+      this.rhythmFlashLog = (this.rhythmFlashLog || []).concat([pz.id + ':' + pad.color + ':' + mode]);   // 測試用
+    }
+    /** 牆上進度燈＋畫面上方的譜板與進度 */
+    rhythmRefresh(pz) {
+      var o = this.rhythmObjs && this.rhythmObjs[pz.id];
+      if (!o) return;
+      var g = G(), n = (pz.seq || []).length, lit = J.Puzzle.solved(g.state, pz.id) ? n : g.rhythmRun(pz).lit;
+      if (o.dots) {
+        var d = o.dots, cx = pz.lights.x * T + T / 2, cy = pz.lights.y * T + T / 2, gap = 22, x0 = cx - (n - 1) * gap / 2;
+        d.clear();
+        d.fillStyle(0x2a2018, 0.9).fillRoundedRect(x0 - 16, cy - 14, (n - 1) * gap + 32, 28, 8);
+        for (var i = 0; i < n; i++) {
+          d.fillStyle(i < lit ? 0xffe066 : 0x3a3a48, 1).fillCircle(x0 + i * gap, cy, 8);
+          if (i < lit) d.fillStyle(0xffffff, 1).fillCircle(x0 + i * gap, cy, 3);
+        }
+      }
+      this.rhythmHud();
+    }
+    /** 主角在哪一座節奏地板的房間裡（譜板只在房間裡顯示） */
+    rhythmHere() {
+      var p = this.p, objs = this.rhythmObjs || {};
+      if (!p) return null;
+      return Object.keys(objs).map(function (k) { return objs[k]; }).filter(function (o) { var b = o.box; return p.tx >= b[0] && p.tx <= b[2] && p.ty >= b[1] && p.ty <= b[3]; })[0] || null;
+    }
+    rhythmHudRemove() { var el = document.getElementById('rhythm-hud'); if (el && el.parentNode) el.parentNode.removeChild(el); }
+    /** v0.7.2 手機（有搖桿）：譜板放在上方按鈕列下面；右上角小地圖（迷宮裡是「迷宮裡看不到地圖」那一框）和譜板左右重疊時，再往下放到小地圖下面。電腦照 CSS 放右下角 */
+    rhythmHudPlace() {
+      var el = document.getElementById('rhythm-hud'), pad = document.getElementById('pad');
+      if (!el) return;
+      if (!pad || pad.hidden) { el.style.top = ''; return; }
+      var base = (el.offsetParent || document.body).getBoundingClientRect().top, er = el.getBoundingClientRect(), y = 0;
+      // 手機橫放（矮畫面）：狀態卡在左上、和譜板同一直排 → 也要放到狀態卡下面（v0.7.2 844×390 量到重疊 3px）
+      ['#hud .hud-buttons', '#hud .hud-card', '#hud .minimap'].forEach(function (sel) {
+        var e = document.querySelector(sel), r = e && !e.hidden ? e.getBoundingClientRect() : null;
+        if (r && r.height > 0 && r.left < er.right + 4 && r.right > er.left) y = Math.max(y, r.bottom);
+      });
+      var top = y > 0 ? Math.round(y - base + 6) + 'px' : '';
+      if (el.style.top !== top) el.style.top = top;
+    }
+    rhythmHud(caption) {
+      var o = this.rhythmHere(), g = G();
+      if (!o) { this.rhythmHudRemove(); return; }
+      var pz = o.pz, n = (pz.seq || []).length, run = g.rhythmRun(pz), done = J.Puzzle.solved(g.state, pz.id);
+      var lit = done ? n : run.lit, steps = J.Puzzle.rhythmSteps(this.map, pz), show = run.boardRange || null;
+      var h = J.UI.h, el = document.getElementById('rhythm-hud');
+      if (!el) { el = h('div.win.rhythm-hud', { id: 'rhythm-hud', 'aria-live': 'polite' }); document.getElementById('ui').appendChild(el); }
+      if (caption !== undefined) run.caption = caption;
+      var slots = steps.map(function (pad, i) {
+        var on = done || (show && i >= show[0] && i < show[1] && i < run.board);
+        var cls = 'span.rh-slot' + (on ? '.c-' + ({ '紅': 'red', '黃': 'yellow', '藍': 'blue', '綠': 'green' }[pad && pad.color] || 'red') : '');
+        // 譜板用實心形狀（●★■▲，小字也看得清楚）＋聲音字；字幕照劇本用 ○☆□△
+        var solid = { '○': '●', '☆': '★', '□': '■', '△': '▲' };
+        if (!(on && pad)) return h(cls, { text: '？', 'aria-label': '還沒播' });
+        return h(cls, { 'aria-label': J.Puzzle.rhythmCaption(pad) }, [h('span.rh-shape', { text: solid[pad.shape] || pad.shape }), h('span.rh-snd', { text: String(pad.sound || '').charAt(0) })]);
+      });
+      var dots = [];
+      for (var i = 0; i < n; i++) dots.push(h('span.rh-dot' + (i < lit ? '.on' : '')));
+      var segs = J.Puzzle.rhythmSegments(pz);
+      if (segs.length > 1) segs.slice(0, -1).forEach(function (s, k) { slots.splice(s[1] + k, 0, h('span.rh-sep', { text: '／' })); });
+      var locked = !done && !J.Puzzle.puzzleReady(g.state, g.data.quests, pz);
+      var title = pz.title || '節奏地板';   // 狀態寫在下面的字幕（標題加字在手機上會太寬）
+      while (el.firstChild) el.removeChild(el.firstChild);
+      [h('div.rh-row', {}, [h('span.rh-title', { text: title })].concat(dots)), h('div.rh-row', {}, slots),
+        h('div.rh-cap', { text: run.caption || (done ? '解開了！可以自由踩' : locked ? '卡住了：先去停下滴答號' : '到小咚鏘旁按 Ⓐ 聽題目') })].forEach(function (c) { el.appendChild(c); });
+      this.rhythmHudPlace();
+    }
+    rhythmCaption(text) { this.rhythmHud(text); }
+    /** 播放示範 [a,b)：每步踏板亮＋音＋譜板亮出圖示＋字幕；間隔 700ms。回傳 Promise */
+    rhythmDemo(pz, a, b) {
+      var self = this, g = G(), run = g.rhythmRun(pz), steps = J.Puzzle.rhythmSteps(this.map, pz), gap = 700;
+      run.boardRange = [a, b]; run.board = a;
+      this.rhythmRefresh(pz);
+      // 示範時鏡頭移到地板中央（站在播放台旁時，手機直式看不到另一邊的踏板）；播完回到原本的跟隨位置
+      var cam = this.cameras.main, o = this.rhythmObjs && this.rhythmObjs[pz.id];
+      var pads = o ? o.pads.map(function (r) { return r.pad; }) : [];
+      if (pads.length) {
+        var cx = (Math.min.apply(null, pads.map(function (d) { return d.x; })) + Math.max.apply(null, pads.map(function (d) { return d.x; })) + 2) / 2 * T;
+        var cy = (Math.min.apply(null, pads.map(function (d) { return d.y; })) + Math.max.apply(null, pads.map(function (d) { return d.y; })) + 2) / 2 * T;
+        this.rhythmCam = { dx: this.player.x - cx, dy: this.player.y - cy };
+        if (!this.map.statue) cam.setFollowOffset(this.rhythmCam.dx, (this.viewMid || 0) + this.rhythmCam.dy);
+      }
+      var restore = function () { self.rhythmCam = null; if (cam && self.sys && self.sys.isActive() && !self.map.statue) cam.setFollowOffset(0, self.viewMid || 0); };
+      this.rhythmDemoLog = (this.rhythmDemoLog || []).concat([pz.id + ':' + a + '-' + b]);   // 測試用
+      return new Promise(function (done) {
+        var i = a;
+        var next = function () {
+          if (!self.sys || !self.sys.isActive()) { done(); return; }   // 場景已經換掉（換圖）：不用還原鏡頭
+          if (i >= b) { self.rhythmHud('換你了！照順序踩踏板。'); restore(); done(); return; }
+          var pad = steps[i];
+          run.board = i + 1;
+          J.Audio.play('rhythm', J.Puzzle.rhythmSound(pad));
+          self.rhythmFlash(pz, pad, 'on');
+          self.rhythmHud('第 ' + (i + 1) + ' 步：' + J.Puzzle.rhythmCaption(pad));
+          i++;
+          self.time.delayedCall(gap, next);
+        };
+        self.time.delayedCall(300, next);
+      });
+    }
+    /** 全部踩對：進度燈一起閃三下、整首再播一次當獎勵音 */
+    rhythmWin(pz) {
+      var self = this, o = this.rhythmObjs && this.rhythmObjs[pz.id], steps = J.Puzzle.rhythmSteps(this.map, pz);
+      if (!o) return Promise.resolve();
+      this.rhythmHud('全部踩對了！');
+      return new Promise(function (done) {
+        steps.forEach(function (pad, i) { self.time.delayedCall(i * 260, function () { J.Audio.play('rhythm', J.Puzzle.rhythmSound(pad)); self.rhythmFlash(pz, pad, 'on'); }); });
+        [0, 1, 2].forEach(function (k) {
+          self.time.delayedCall(k * 360, function () { if (o.dots) o.dots.setAlpha(0.2); });
+          self.time.delayedCall(k * 360 + 180, function () { if (o.dots) o.dots.setAlpha(1); });
+        });
+        self.time.delayedCall(Math.max(1100, steps.length * 260 + 300), done);
+      });
+    }
+    /** 每走完一格：「從踏板外走進一塊踏板」才算一步；點地移動經過的踏板不算，停在上面才算 */
+    rhythmArrive() {
+      var p = this.p, hit = J.Puzzle.rhythmAt(this.map, p.tx, p.ty);
+      var cur = hit ? hit.pz.id + '@' + hit.pad.x + ',' + hit.pad.y : null;
+      if (cur !== this.rhythmOn) { this.rhythmOn = cur; this.rhythmPending = hit; }
+      if (!hit) this.rhythmPending = null;
+      this.rhythmHud();
+      if (hit && this.rhythmPending && !p.path.length) {
+        var h = this.rhythmPending;
+        this.rhythmPending = null;
+        G().rhythmPad(h.pz, h.pad, this);
+      }
+    }
+
     /** 點錯燈座或拉重來拉桿：亮著的燈慢慢熄掉（約 1.2 秒）回到全暗 */
     lampsFade(pz) {
       var self = this;
@@ -1101,6 +1343,7 @@
       if (o.kind === 'lamp') return { kind: 'pzlamp', pz: o.pz, lamp: o.data };
       if (o.kind === 'reset') return { kind: 'pzreset', pz: o.pz };
       if (o.kind === 'lever') return { kind: 'pzlever', pz: o.pz };
+      if (o.kind === 'rhythm') return { kind: 'pzrhythm', pz: o.pz };
       // B4 整合3（審查 S-1）：隱藏區打開後障礙格就是一般可走格，不再攔截成「再調查」（以前點那格會播 dialog_again、走不過去）
       if (o.kind === 'hidden' && !J.Puzzle.hiddenOpen(st, o.hidden)) return { kind: 'hidden', hidden: o.hidden };
       if (o.kind === 'base' && o.data.dialog) return { kind: 'note', note: { x: o.data.x, y: o.data.y, label: '燈座的底座', dialog: o.data.dialog } };   // 01b：空燈座
@@ -1169,6 +1412,8 @@
         if (gk) { gt.img.setTexture(J.Assets.texKey(gk)).setVisible(true); return; }
         gt.img.setVisible(closed);
       });
+      // v0.7.2 上鎖出口擋門圖：出口條件（requires）不成立時顯示，成立後拿掉（接下委託時 game.js 也會呼叫 refreshGates）
+      (this.lockArts || []).forEach(function (o) { o.img.setVisible(!g.exitOpen(o.exit)); });
     }
 
     /** 第三批（GDD 7.3 C15）：NPC 被說話時轉向主角（8 方向；走路圖每列中間那格是站姿） */
@@ -1235,8 +1480,24 @@
     /** 台北章寶箱的正式圖鍵名（chest_<kind>_closed／open）；不是 v0.6 地圖或沒有圖回傳 null */
     chestKey(c, open) { var k = 'chest_' + ((c && c.kind) || 'normal') + '_' + (open ? 'open' : 'closed'); return this.map && this.map.kind && this.hasArt(k) ? k : null; }
     /** 門的正式圖鍵名：code（密碼門）、bars（鐵柵）、fence（木柵）；其他 kind 用鐵門 iron */
+    /** v0.7.2 這張地圖用礦坑版物件（maps 的 obj_art: 'mine'；ND1、ND2） */
+    mineArt() { return !!(this.map && this.map.kind && this.map.obj_art === 'mine'); }
+    /** v0.7.2 礦坑地圖而且有這張圖 → 它的材質鍵；不然回傳 fallback（其他地圖照舊） */
+    mineKey(key, fallback) { return this.mineArt() && this.hasArt(key) ? J.Assets.texKey(key) : fallback; }
+    /** 拉桿（puzzles 的 reset／lever）：礦坑用 obj_mine_lever_*，其他照舊 obj_lever_*（沒有圖用 ui:lever_*48） */
+    leverKey(down) {
+      return down ? this.mineKey('obj_mine_lever_down', this.artOr('obj_lever_down', 'ui:lever_down48'))
+        : this.mineKey('obj_mine_lever_up', this.artOr('obj_lever_up', 'ui:lever_up48'));
+    }
+    /** v0.7.2 暗門蓋板材質鍵陣列（hidden[].covers；lit_when 成立後用 covers_lit）；資料沒寫或圖不齊回傳 null（照舊用障礙圖） */
+    hiddenCovers(hd) {
+      var self = this, list = (this.lit && this.lit.on && hd.covers_lit) || hd.covers;
+      if (!list || !list.length || !this.map || !this.map.kind || !list.every(function (k) { return self.hasArt(k); })) return null;
+      return list.map(function (k) { return J.Assets.texKey(k); });
+    }
+    refreshCover(o) { var cv = this.hiddenCovers(o.hidden); if (cv && cv[o.coverIdx] && o.img.texture.key !== cv[o.coverIdx]) o.img.setTexture(cv[o.coverIdx]); }
     gateKey(gt, closed) {
-      var kind = ({ code: 'code', bars: 'bars', fence: 'fence', iron: 'iron' })[gt && gt.kind] || 'iron';
+      var kind = ({ code: 'code', bars: 'bars', fence: 'fence', iron: 'iron', mine: 'mine_bars' })[gt && gt.kind] || 'iron';
       var k = 'gate_' + kind + '_' + (closed ? 'closed' : 'open');
       return this.map && this.map.kind && this.hasArt(k) ? k : null;
     }
@@ -2204,6 +2465,7 @@
       var wv = J.Puzzle ? J.Puzzle.warpAt(this.map, g.state, g.data.quests, p.tx, p.ty) : null;   // v0.6 時光機關、回程光圈
       if (wv && !this.transitioning) { p.path = []; p.pending = null; this.player.anims.stop(); g.warp(wv, this); return true; }
       if (!this.transitioning && this.checkTrigger()) return true;   // 整合：觸發區（開場鑑定師）
+      if (this.rhythmPzs) this.rhythmArrive();   // 第 4 章節奏地板：走進踏板（不擋後面的動作）
       if (!p.path.length && p.pending) {
         var pend = p.pending; p.pending = null;
         this.player.anims.stop();
@@ -2303,6 +2565,7 @@
       else if (t.kind === 'pzlamp') g.lampTouch(t.pz, t.lamp, this);
       else if (t.kind === 'pzreset') g.lampReset(t.pz, this);
       else if (t.kind === 'pzlever') g.leverPull(t.pz, this);
+      else if (t.kind === 'pzrhythm') g.rhythmStand(t.pz, this);
       else if (t.kind === 'hidden') g.investigate(t.hidden, this);
       else if (t.kind === 'lamp') g.inspectLamp(t.lamp, this);
       else if (t.kind === 'station') g.useStation(t.station, this);
@@ -2326,6 +2589,7 @@
       if (t.kind === 'pzlamp') return t.lamp.label ? '點' + t.lamp.label + '的燈座' : '點' + (t.lamp.dir || '') + '邊的燈座';
       if (t.kind === 'pzreset') return '拉重來拉桿';
       if (t.kind === 'pzlever') return '拉' + (t.pz.label || '拉桿');
+      if (t.kind === 'pzrhythm') return '聽' + (t.pz.label || '小咚鏘') + '的題目';
       if (t.kind === 'hidden') return '調查';
       if (t.kind === 'pushblock') return '推推看';
       if (t.kind === 'pushreset') return '拉重來的機關';

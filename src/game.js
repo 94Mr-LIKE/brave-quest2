@@ -1337,6 +1337,65 @@
     scene.lampsFade(pz);
     return G.say(pz.dialog_reset, [{ who: 'agu', text: '燈全熄了。再試一次！' }]);
   };
+  /**
+   * 第 4 章節奏地板（puzzles[].type:'rhythm'）。進度只放記憶體（G._rhythm），換圖、讀檔就回到「還沒開始」，不存檔、不會卡住。
+   * 播放台（小咚鏘）：按 Ⓐ 重聽示範，不限次數；有分段（C）時選「第一段／第二段／整首」。重聽＝進度歸零。
+   */
+  G.rhythmRun = function (pz) {
+    G._rhythm = G._rhythm || {};
+    return G._rhythm[pz.id] || (G._rhythm[pz.id] = { lit: 0, board: 0 });
+  };
+  G.rhythmResetAll = function () { G._rhythm = {}; };
+  G.rhythmStand = function (pz, scene) {
+    if (G.blocked()) return Promise.resolve();
+    var done = J.Puzzle.solved(G.state, pz.id);
+    var pg = done ? {} : G.puzzleGate(pz);
+    if (pg.locked) return pg.locked;
+    if (pg.intro) return pg.intro.then(function () { return G.rhythmStand(pz, scene); });
+    var segs = J.Puzzle.rhythmSegments(pz), n = (pz.seq || []).length;
+    var pick = segs.length < 2 ? Promise.resolve([0, n]) : J.UI.choose('小咚鏘：要聽哪一段？', segs.map(function (s, i) {
+      return { value: s, text: (i === 0 ? '第一段' : i === 1 ? '第二段' : '第' + (i + 1) + '段') + '（' + (s[1] - s[0]) + ' 步）' };
+    }).concat([{ value: [0, n], text: '整首（' + n + ' 步）', primary: true }]));
+    return pick.then(function (range) {
+      if (!range) return;
+      var run = G.rhythmRun(pz);
+      if (!done) J.Puzzle.rhythmReplay(run);
+      run.board = range[1]; run.boardRange = range;   // 譜板保留到踩對第一步或離開房間
+      G.rhythmLog = (G.rhythmLog || []).concat(['play:' + pz.id + ':' + range.join('-')]);   // 測試用
+      if (!scene || !scene.rhythmDemo) return;
+      G.busy = true;   // 只鎖播放這幾秒
+      return scene.rhythmDemo(pz, range[0], range[1]).catch(function () {}).then(function () { G.busy = false; if (scene.rhythmRefresh) scene.rhythmRefresh(pz); });
+    });
+  };
+  /** 走進一塊踏板（「從踏板外走進來」才算一步；MapScene.rhythmArrive 判斷） */
+  G.rhythmPad = function (pz, pad, scene) {
+    var st = G.state, run = G.rhythmRun(pz), snd = J.Puzzle.rhythmSound(pad);
+    var cap = J.Puzzle.rhythmCaption(pad);
+    if (!J.Puzzle.solved(st, pz.id) && !J.Puzzle.puzzleReady(st, G.data.quests, pz)) {
+      J.Audio.play('rhythm', snd);
+      if (scene && scene.rhythmFlash) scene.rhythmFlash(pz, pad, 'on');
+      G.rhythmLog = (G.rhythmLog || []).concat(['locked:' + pz.id]);
+      if (!run.lockedTold) { run.lockedTold = true; J.UI.toast('小咚鏘被擺錘卡住，現在不會出題。先去停下滴答號吧！', 4000); }
+      return Promise.resolve('locked');
+    }
+    var r = J.Puzzle.rhythmStep(st, scene ? scene.map : G.mapScene.map, pz, run, pad);
+    G.rhythmLog = (G.rhythmLog || []).concat([pz.id + ':' + pad.color + ':' + r.result]);   // 測試用
+    if (r.result === 'free') { J.Audio.play('rhythm', snd); if (scene && scene.rhythmFlash) scene.rhythmFlash(pz, pad, 'on'); return Promise.resolve('free'); }
+    if (r.result === 'wrong') {   // 譜板不收（照 02 第 5.2 節：保留到踩對第一步或離開房間）
+      J.Audio.play('rhythm', 'pu');
+      if (scene && scene.rhythmFlash) { scene.rhythmFlash(pz, pad, 'wrong'); scene.rhythmRefresh(pz); }
+      if (scene && scene.rhythmCaption) scene.rhythmCaption('噗！從第 1 步重來');
+      return G.say(pz.dialog_reset, [{ who: 'agu', text: '咕，從頭再來一次。' }]).then(function () { return 'wrong'; });
+    }
+    J.Audio.play('rhythm', snd);
+    run.board = 0; run.boardRange = null;   // 踩對第一步後譜板收起來
+    if (scene && scene.rhythmFlash) { scene.rhythmFlash(pz, pad, 'on'); scene.rhythmRefresh(pz); }
+    if (scene && scene.rhythmCaption) scene.rhythmCaption(cap + '　第 ' + r.lit + '／' + pz.seq.length + ' 步 ✔');
+    if (r.result === 'ok') return Promise.resolve('ok');
+    G.busy = true;
+    var fx = scene && scene.rhythmWin ? scene.rhythmWin(pz) : Promise.resolve();
+    return fx.catch(function () {}).then(function () { G.busy = false; return G.puzzleSolved(pz, scene); }).then(function () { return 'solved'; });
+  };
   /** 拉桿：拉開捷徑（雙向）並存檔 */
   G.leverPull = function (pz, scene) {
     if (G.blocked()) return Promise.resolve();
@@ -1537,6 +1596,8 @@
     // 第三批：dialog_end → after（Q4_T01_3 捷運路線圖謎題、Q4_T03_1 領角鴞知識卡）→ 獎勵 → 下一步 → 自動開始的委託／片尾
     var after = q.after || {};
     var endId = G.skipEndDialog && G.skipEndDialog === q.dialog_end ? null : q.dialog_end;   // 整合4 D-14：剛播過就不重播
+    // v0.7.2：迷宮委託的完成條件就是「看過這段結束台詞」（第 2 章 M4＝_dlg:D_C02_ND2_LOCO）→ 已經播過，完成時不再播第二次
+    if (endId && q.maze && q.maze.done && q.maze.done.flag === '_dlg:' + endId) endId = null;
     return (endId ? G.say(endId, []) : Promise.resolve()).then(function () {
       return after.mrt_puzzle && !G.flags().mrtPuzzle ? G.mrtPuzzle() : null;
     }).then(function () {
@@ -1560,6 +1621,8 @@
       }
     }).then(function () {
       if (q.log_next) J.UI.toast('下一步：' + q.log_next, 6000);
+      // v0.7.2：委託完成後 NPC 站位／出現條件重算（以前靠完成時播的結束台詞順便重算；M4 不重播火車頭台詞後，站務員阿伯要等換圖才站到 N04）
+      if (scene && scene.refreshNpcShow) scene.refreshNpcShow();
       if (scene && scene.refreshMarkers) scene.refreshMarkers();
       if (q.dialog_ending || q.ending) return G.ending(q);
       return G.startAuto(id, scene);
@@ -1631,10 +1694,12 @@
     if (J.Chests.isOpened(st, chest.id)) { G.say('D_CHEST_DONE', [{ who: 'pet', text: '這個寶箱已經打開過了。' }]); return; }
     if (J.Puzzle && !J.Puzzle.chestNeedsQuestion(chest)) { G.openChestFree(chest, scene); return; }   // v0.6 惡作劇、機關寶箱：不出題
     var spec = J.Chests.questionSpec(chest);
-    G.say('D_CHEST_LOCKED', [{ who: 'pet', text: '寶箱上有數字鎖！答對就能打開。' }]).then(function () {
+    // v0.7.2 寶箱 2～4 星：有星數（chest.star，第 3 章起）的寶箱依星數換一句（Chests.lockLine）；沒有星數的照舊播 D_CHEST_LOCKED
+    var locked = chest.star ? G.say(null, [{ who: 'agu', emotion: '平靜', text: J.Chests.lockLine(chest) }]) : G.say('D_CHEST_LOCKED', [{ who: 'pet', text: J.Chests.lockLine(chest) }]);
+    locked.then(function () {
       // 勇者大冒險II（GDD 7.3 C1）：寶箱也只出這張地圖已開放的節點；「寶箱情境的題目」只當偏好
       var sess = J.Session.create(st, G.questions, spec.subject, { mode: 'free', expMult: G.coef(scene.mapId), mapId: scene.mapId, prefer: J.Chests.isChestQuestion });
-      var q = J.Session.next(sess, Date.now(), { forceLevel: spec.level, preferType: spec.preferType });
+      var q = J.Session.next(sess, Date.now(), { forceLevel: spec.level, preferType: spec.preferType, levelFirst: spec.levelFirst });
       if (!q) { J.UI.toast('題目還在準備中。'); return; }
       J.Quiz.ask({
         session: sess, mode: 'chest', state: st, title: '寶箱的數字鎖', subtitle: '答對就能打開（可以一直重試）',
@@ -1649,7 +1714,7 @@
           G.jingle('chest', null, 'chest');
           var parts = [];
           if (o.gold) parts.push('金幣 +' + o.gold);
-          if (o.item) parts.push('得到「' + ((G.data.items[o.item] || {}).name || o.item) + '」');
+          if (o.item) parts.push('得到「' + ((G.data.items[o.item] || {}).name || o.item) + '」' + (o.n > 1 ? ' ×' + o.n : ''));
           J.UI.banner('寶箱打開了！' + (parts.length ? parts.join('、') : ''));
           G.refreshHud();
           G.save();

@@ -1790,7 +1790,12 @@ window.MAPS_CH02_DRAFT = {
       }
      ]
     },
-    "locked_dialog": "D_C02_LOCK_N04_MINE"
+    "locked_dialog": "D_C02_LOCK_N04_MINE",
+    "locked_art": {
+     "sprite": "obj_n04_mine_gate_locked",
+     "px": 403,
+     "py": 355
+    }
    },
    {
     "x": 10,
@@ -3047,6 +3052,7 @@ window.MAPS_CH02_DRAFT = {
    "x": 11,
    "y": 18
   },
+  "light_baked": true,
   "places": [
    {
     "name": "售票口",
@@ -3201,6 +3207,7 @@ window.MAPS_CH02_DRAFT = {
     ],
     "trigger": "調查 (19,15) 的木門縫",
     "chests": [],
+    "obstacle": "obj_hd_door_NI1",
     "content": "隱藏知識卡：菁桐站名由來",
     "dialog": "D_C02_CARD_HID_JINGTONG_NAME",
     "card": "D_C02_CARD_HID_JINGTONG_NAME",
@@ -3356,6 +3363,7 @@ window.MAPS_CH02_DRAFT = {
     ],
     "trigger": "調查 (19,14) 的柴堆",
     "chests": [],
+    "obstacle": "obj_hd_crates",
     "content": "隱藏知識卡：拉坯是什麼",
     "dialog": "D_C02_CARD_HID_THROWING",
     "card": "D_C02_CARD_HID_THROWING",
@@ -3501,6 +3509,7 @@ window.MAPS_CH02_DRAFT = {
     ],
     "trigger": "調查 (4,14) 的舊海報牆",
     "chests": [],
+    "obstacle": "obj_hd_panel",
     "content": "隱藏知識卡：戲院的老放映機",
     "dialog": "D_C02_CARD_HID_PROJECTOR",
     "card": "D_C02_CARD_HID_PROJECTOR",
@@ -3645,6 +3654,7 @@ window.MAPS_CH02_DRAFT = {
     ],
     "trigger": "調查 (27,14) 展板邊緣",
     "chests": [],
+    "obstacle": "obj_hd_panel",
     "content": "隱藏知識卡：十三行人會煉鐵",
     "dialog": "D_C02_CARD_HID_IRON",
     "card": "D_C02_CARD_HID_IRON",
@@ -3716,6 +3726,7 @@ window.MAPS_CH02_DRAFT = {
    "y": 39
   },
   "light_baked": true,
+  "obj_art": "mine",
   "no_minimap": true,
   "places": [
    {
@@ -3961,6 +3972,11 @@ window.MAPS_CH02_DRAFT = {
     "trigger": "調查入口大廳西牆的裂縫 (22,37)；U 格 x19–21, y37",
     "chests": [
      "C_ND1_H"
+    ],
+    "covers": [
+     "obj_hd_cover_ND1_0",
+     "obj_hd_cover_ND1_1",
+     "obj_hd_cover_ND1_2"
     ]
    }
   ],
@@ -4233,6 +4249,7 @@ window.MAPS_CH02_DRAFT = {
      "flag": "PZ_C02_A"
     },
     "draft_quest": "PZ_C02_A",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_CART"
    },
    {
@@ -4243,6 +4260,7 @@ window.MAPS_CH02_DRAFT = {
      "flag": "PZ_C02_A"
     },
     "draft_quest": "PZ_C02_A",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_CART"
    },
    {
@@ -4254,6 +4272,7 @@ window.MAPS_CH02_DRAFT = {
      "eq": 2
     },
     "draft_quest": "SW_C02_HILL",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4265,6 +4284,7 @@ window.MAPS_CH02_DRAFT = {
      "eq": 2
     },
     "draft_quest": "SW_C02_HILL",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4276,6 +4296,7 @@ window.MAPS_CH02_DRAFT = {
      "eq": 1
     },
     "draft_quest": "SW_C02_PLAIN",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4287,6 +4308,7 @@ window.MAPS_CH02_DRAFT = {
      "eq": 1
     },
     "draft_quest": "SW_C02_PLAIN",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4298,6 +4320,7 @@ window.MAPS_CH02_DRAFT = {
      "eq": 3
     },
     "draft_quest": "SW_C02_MOUNTAIN",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4309,6 +4332,7 @@ window.MAPS_CH02_DRAFT = {
      "eq": 3
     },
     "draft_quest": "SW_C02_MOUNTAIN",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4319,6 +4343,7 @@ window.MAPS_CH02_DRAFT = {
      "flag": "PZ_C02_B"
     },
     "draft_quest": "PZ_C02_B",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_CART"
    },
    {
@@ -4329,6 +4354,7 @@ window.MAPS_CH02_DRAFT = {
      "flag": "PZ_C02_B"
     },
     "draft_quest": "PZ_C02_B",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND1_CART"
    }
   ]
@@ -4392,6 +4418,7 @@ window.MAPS_CH02_DRAFT = {
   "lit_when": {
    "boss": "c02_mb_blower"
   },
+  "obj_art": "mine",
   "no_minimap": true,
   "places": [
    {
@@ -4630,6 +4657,18 @@ window.MAPS_CH02_DRAFT = {
     "trigger": "調查大廳南牆有煤灰手印的淺色牆 (22,25)，旁邊 (21,25) 的牆縫可以鑽；U 通道 x21, y25–28",
     "chests": [
      "C_ND2_H"
+    ],
+    "covers": [
+     "obj_hd_cover_ND2_0",
+     "obj_hd_cover_ND2_1",
+     "obj_hd_cover_ND2_2",
+     "obj_hd_cover_ND2_3"
+    ],
+    "covers_lit": [
+     "obj_hd_cover_ND2_lit_0",
+     "obj_hd_cover_ND2_lit_1",
+     "obj_hd_cover_ND2_lit_2",
+     "obj_hd_cover_ND2_lit_3"
     ]
    }
   ],
@@ -4957,6 +4996,7 @@ window.MAPS_CH02_DRAFT = {
      "flag": "PZ_C02_MAIN"
     },
     "draft_quest": "PZ_C02_MAIN",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND2_INNER"
    },
    {
@@ -4967,6 +5007,7 @@ window.MAPS_CH02_DRAFT = {
      "flag": "PZ_C02_MAIN"
     },
     "draft_quest": "PZ_C02_MAIN",
+    "kind": "mine",
     "dialog": "D_C02_GATE_ND2_INNER"
    }
   ]

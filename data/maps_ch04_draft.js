@@ -237,36 +237,39 @@ window.MAPS_CH04_DRAFT = {
     "y": 43,
     "id": "C_Y01_1",
     "kind": "normal",
-    "level": 1,
+    "level": 2,
     "subject": "國語",
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 68,
     "y": 22,
     "id": "C_Y01_2",
     "kind": "normal",
-    "level": 1,
+    "level": 2,
     "subject": "數學",
     "reward": {
      "gold": 0,
      "item": "c04_halfpotion"
-    }
+    },
+    "star": 2
    },
    {
     "x": 68,
     "y": 44,
     "id": "C_Y01_H",
     "kind": "hidden",
-    "level": 1,
+    "level": 3,
     "subject": "社會",
     "reward": {
      "gold": 0,
-     "item": "c04_halfpotion"
+     "item": "c04_potion"
     },
+    "star": 3,
     "hidden": "HD_C04_Y01_1"
    },
    {
@@ -642,7 +645,8 @@ window.MAPS_CH04_DRAFT = {
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 52,
@@ -654,19 +658,21 @@ window.MAPS_CH04_DRAFT = {
     "reward": {
      "gold": 0,
      "item": "c04_smoke"
-    }
+    },
+    "star": 2
    },
    {
     "x": 36,
     "y": 4,
     "id": "C_Y02_H",
     "kind": "hidden",
-    "level": 2,
+    "level": 3,
     "subject": "數學",
     "reward": {
      "gold": 0,
      "item": "c04_potion"
     },
+    "star": 3,
     "hidden": "HD_C04_Y02_1"
    },
    {
@@ -674,12 +680,13 @@ window.MAPS_CH04_DRAFT = {
     "y": 11,
     "id": "C_Y02_3",
     "kind": "normal",
-    "level": 2,
+    "level": 3,
     "subject": "國語",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c04_potion"
+    },
+    "star": 3
    }
   ],
   "places": [
@@ -1129,36 +1136,39 @@ window.MAPS_CH04_DRAFT = {
     "y": 17,
     "id": "C_Y03_1",
     "kind": "normal",
-    "level": 1,
+    "level": 2,
     "subject": "英語",
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 61,
     "y": 6,
     "id": "C_Y03_2",
     "kind": "normal",
-    "level": 1,
+    "level": 2,
     "subject": "自然",
     "reward": {
      "gold": 0,
      "item": "c04_halfpotion"
-    }
+    },
+    "star": 2
    },
    {
     "x": 56,
     "y": 38,
     "id": "C_Y03_H",
     "kind": "hidden",
-    "level": 1,
+    "level": 3,
     "subject": "國語",
     "reward": {
      "gold": 18,
      "item": null
     },
+    "star": 3,
     "hidden": "HD_C04_Y03_1"
    },
    {
@@ -1480,31 +1490,34 @@ window.MAPS_CH04_DRAFT = {
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 61,
     "y": 37,
     "id": "C_Y04_2",
     "kind": "normal",
-    "level": 2,
+    "level": 3,
     "subject": "英語",
     "reward": {
      "gold": 0,
-     "item": "c04_smoke"
-    }
+     "item": "c04_potion"
+    },
+    "star": 3
    },
    {
     "x": 60,
     "y": 16,
     "id": "C_Y04_H",
     "kind": "hidden",
-    "level": 2,
+    "level": 3,
     "subject": "自然",
     "reward": {
      "gold": 0,
-     "item": "c04_halfpotion"
+     "item": "c04_potion"
     },
+    "star": 3,
     "hidden": "HD_C04_Y04_1"
    },
    {
@@ -1817,21 +1830,23 @@ window.MAPS_CH04_DRAFT = {
     "level": 3,
     "subject": "社會",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c04_potion"
+    },
+    "star": 3
    },
    {
     "x": 2,
     "y": 12,
     "id": "C_Y05_H",
     "kind": "hidden",
-    "level": 3,
+    "level": 4,
     "subject": "英語",
     "reward": {
-     "gold": 18,
-     "item": null
+     "gold": 0,
+     "item": "eraser"
     },
+    "star": 4,
     "hidden": "HD_C04_Y05_1"
    }
   ],
@@ -2060,31 +2075,34 @@ window.MAPS_CH04_DRAFT = {
     "reward": {
      "gold": 8,
      "item": null
-    }
+    },
+    "star": 2
    },
    {
     "x": 49,
     "y": 35,
     "id": "C_Y06_2",
     "kind": "normal",
-    "level": 2,
+    "level": 3,
     "subject": "社會",
     "reward": {
      "gold": 0,
-     "item": "c04_halfpotion"
-    }
+     "item": "c04_candy"
+    },
+    "star": 3
    },
    {
     "x": 2,
     "y": 30,
     "id": "C_Y06_H",
     "kind": "hidden",
-    "level": 2,
+    "level": 4,
     "subject": "數學",
     "reward": {
      "gold": 0,
-     "item": "c04_candy"
+     "item": "c04_meibu"
     },
+    "star": 4,
     "hidden": "HD_C04_Y06_1"
    },
    {
@@ -2092,12 +2110,13 @@ window.MAPS_CH04_DRAFT = {
     "y": 35,
     "id": "C_Y06_3",
     "kind": "normal",
-    "level": 2,
+    "level": 3,
     "subject": "自然",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c04_potion"
+    },
+    "star": 3
    }
   ],
   "places": [
@@ -2256,12 +2275,13 @@ window.MAPS_CH04_DRAFT = {
     "y": 15,
     "id": "C_YI1_1",
     "kind": "normal",
-    "level": 1,
+    "level": 2,
     "subject": "自然",
     "reward": {
      "gold": 0,
      "item": "c04_halfpotion"
-    }
+    },
+    "star": 2
    }
   ],
   "places": [],
@@ -2416,12 +2436,13 @@ window.MAPS_CH04_DRAFT = {
     "y": 15,
     "id": "C_YI2_1",
     "kind": "normal",
-    "level": 1,
+    "level": 2,
     "subject": "社會",
     "reward": {
      "gold": 0,
      "item": "c04_smoke"
-    }
+    },
+    "star": 2
    }
   ],
   "places": [],
@@ -2564,12 +2585,13 @@ window.MAPS_CH04_DRAFT = {
     "y": 15,
     "id": "C_YI3_1",
     "kind": "normal",
-    "level": 1,
+    "level": 2,
     "subject": "英語",
     "reward": {
      "gold": 0,
      "item": "c04_smoke"
-    }
+    },
+    "star": 2
    }
   ],
   "places": [],
@@ -2792,9 +2814,10 @@ window.MAPS_CH04_DRAFT = {
     "level": 3,
     "subject": "國語",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c04_candy"
+    },
+    "star": 3
    },
    {
     "x": 17,
@@ -2827,12 +2850,14 @@ window.MAPS_CH04_DRAFT = {
     "y": 30,
     "id": "C_YD1_H",
     "kind": "hidden",
-    "level": 3,
+    "level": 4,
     "subject": "數學",
     "reward": {
-     "gold": 18,
-     "item": null
+     "gold": 0,
+     "item": "c04_potion",
+     "n": 2
     },
+    "star": 4,
     "hidden": "HD_C04_YD1_1"
    }
   ],
@@ -2898,16 +2923,23 @@ window.MAPS_CH04_DRAFT = {
   "puzzles": [
    {
     "id": "PZ_C04_RA",
-    "type": "lamps",
-    "lamps": [
-     {
-      "x": 15,
-      "y": 2,
-      "dir": "播放台",
-      "order": 1
-     }
+    "type": "rhythm",
+    "x": 15,
+    "y": 2,
+    "label": "小咚鏘",
+    "title": "節奏地板 A",
+    "floor": "YD1 節奏地板 A",
+    "seq": [
+     "紅",
+     "紅",
+     "黃"
     ],
+    "lights": {
+     "x": 3,
+     "y": 2
+    },
     "dialog_intro": "D_C04_KD_A",
+    "dialog_reset": "D_C04_KD_RETRY",
     "dialog_done": "D_C04_KD_A_OK",
     "reward": {
      "chest": "C_YD1_K1"
@@ -3516,9 +3548,10 @@ window.MAPS_CH04_DRAFT = {
     "level": 3,
     "subject": "自然",
     "reward": {
-     "gold": 8,
-     "item": null
-    }
+     "gold": 0,
+     "item": "c04_potion"
+    },
+    "star": 3
    },
    {
     "x": 15,
@@ -3564,12 +3597,13 @@ window.MAPS_CH04_DRAFT = {
     "y": 34,
     "id": "C_YD2_H",
     "kind": "hidden",
-    "level": 3,
+    "level": 4,
     "subject": "英語",
     "reward": {
      "gold": 0,
-     "item": "c04_potion"
+     "item": "guide"
     },
+    "star": 4,
     "hidden": "HD_C04_YD2_1"
    }
   ],
@@ -3642,16 +3676,25 @@ window.MAPS_CH04_DRAFT = {
   "puzzles": [
    {
     "id": "PZ_C04_RB",
-    "type": "lamps",
-    "lamps": [
-     {
-      "x": 30,
-      "y": 12,
-      "dir": "播放台",
-      "order": 1
-     }
+    "type": "rhythm",
+    "x": 30,
+    "y": 12,
+    "label": "小咚鏘",
+    "title": "節奏地板 B",
+    "floor": "YD2 節奏地板 B",
+    "seq": [
+     "紅",
+     "黃",
+     "藍",
+     "黃",
+     "紅"
     ],
+    "lights": {
+     "x": 16,
+     "y": 11
+    },
     "dialog_intro": "D_C04_KD_B",
+    "dialog_reset": "D_C04_KD_RETRY",
     "dialog_done": "D_C04_KD_B_OK",
     "reward": {
      "chest": "C_YD2_K1"
@@ -3688,20 +3731,35 @@ window.MAPS_CH04_DRAFT = {
    },
    {
     "id": "PZ_C04_C",
-    "type": "lamps",
+    "type": "rhythm",
+    "x": 32,
+    "y": 1,
+    "label": "小咚鏘",
+    "title": "節奏地板 C",
     "requires": {
      "boss": "c04_tick"
     },
-    "lamps": [
-     {
-      "x": 32,
-      "y": 1,
-      "dir": "播放台",
-      "order": 1
-     }
+    "floor": "YD2 節奏地板 C",
+    "seq": [
+     "綠",
+     "綠",
+     "紅",
+     "藍",
+     "黃",
+     "藍",
+     "黃"
     ],
+    "segments": [
+     3,
+     4
+    ],
+    "lights": {
+     "x": 16,
+     "y": 1
+    },
     "dialog_locked": "D_C04_KD_C_LOCKED",
     "dialog_intro": "D_C04_KD_C",
+    "dialog_reset": "D_C04_KD_RETRY",
     "dialog_done": "D_C04_KD_C_OK",
     "reward": {
      "chest": "C_YD2_K3"
@@ -4216,20 +4274,22 @@ window.MAPS_CH04_DRAFT = {
     "subject": "社會",
     "reward": {
      "gold": 0,
-     "item": "c04_halfpotion"
-    }
+     "item": "c04_potion"
+    },
+    "star": 3
    },
    {
     "x": 3,
     "y": 15,
     "id": "C_YK1_H",
     "kind": "hidden",
-    "level": 3,
+    "level": 4,
     "subject": "自然",
     "reward": {
-     "gold": 17,
-     "item": null
+     "gold": 0,
+     "item": "c04_meibu"
     },
+    "star": 4,
     "hidden": "HD_C04_YK1_1"
    }
   ],
@@ -4400,31 +4460,63 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y01_6_9": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）宜蘭車站"
+   "text": "宜蘭車站到了，招牌上大大的寫著「宜蘭」。"
+  },
+  {
+   "who": "narrator",
+   "text": "想坐火車回基隆或更遠的站，去找站務員。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y01_50_28": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）宜蘭設治紀念館"
+   "text": "竹籬笆裡，有一棟黑瓦白牆的老房子。"
+  },
+  {
+   "who": "narrator",
+   "text": "它以前是管理宜蘭的長官住的家。"
+  },
+  {
+   "who": "narrator",
+   "text": "現在變成紀念館，老木窗只看不要摸。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y01_60_25": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）百年老樟樹"
+   "text": "好大的一棵樟樹，樹冠像一把綠色大傘。"
+  },
+  {
+   "who": "narrator",
+   "text": "大家都叫它「百年老樟樹」。"
+  },
+  {
+   "who": "narrator",
+   "text": "樹下涼涼的，聞得到淡淡的樟樹香。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y01_30_18": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）宜蘭縣史館"
+   "text": "灰白色的大樓，門口掛著「宜蘭縣史館」的牌子。"
+  },
+  {
+   "who": "narrator",
+   "text": "這裡收集宜蘭的老資料，記下宜蘭的歷史。"
+  },
+  {
+   "who": "narrator",
+   "text": "李姊姊就在裡面的展示室。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y01_43_8": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）名產攤騎樓街"
+   "text": "騎樓下一攤接一攤，飄來好香的味道。"
+  },
+  {
+   "who": "narrator",
+   "text": "名產攤阿伯在賣宜蘭名產，去看看吧！"
   }
  ],
  "D_C04_DRAFT_NPC_c04_tunnel_staff": [
@@ -4466,37 +4558,77 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y02_18_11": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）舊草嶺隧道南口"
+   "text": "紅磚和石頭砌的拱門上，寫著「白雲飛處」。"
+  },
+  {
+   "who": "narrator",
+   "text": "這條舊隧道以前給火車走，現在給腳踏車和人走。"
+  },
+  {
+   "who": "narrator",
+   "text": "想進隧道，先找隧道口的管理阿姨。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y02_34_30": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）蘭陽博物館"
+   "text": "博物館像一塊斜斜的大石頭，從地面翹起來。"
+  },
+  {
+   "who": "narrator",
+   "text": "它最高的尖角，正對著海上的龜山島。"
+  },
+  {
+   "who": "narrator",
+   "text": "外牆的石板排法，是從音樂〈四季〉的音符變來的。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y02_6_28": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）烏石港濕地"
+   "text": "木棧道旁是一大片濕地，草叢被風吹得沙沙響。"
+  },
+  {
+   "who": "narrator",
+   "text": "這裡以前是烏石港的舊港口，現在留成濕地。"
+  },
+  {
+   "who": "narrator",
+   "text": "走在木棧道上，不要走進泥巴裡。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y02_47_20": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）頭城搶孤知識告示牌"
+   "text": "告示牌：頭城搶孤，是中元節的傳統比賽。"
+  },
+  {
+   "who": "narrator",
+   "text": "選手爬上抹了牛油的高柱，搶最上面的順風旗。"
+  },
+  {
+   "who": "narrator",
+   "text": "因為很危險，現在是不定期舉辦，不是每年都有。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y02_52_12": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）海上的龜山島"
+   "text": "海上遠遠的那座島，像一隻烏龜浮在水面。"
+  },
+  {
+   "who": "narrator",
+   "text": "它叫龜山島，從博物館前也看得到。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y02_28_10": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）維修小門"
+   "text": "山腳有一扇小鐵門，從裡面鎖住了。"
+  },
+  {
+   "who": "narrator",
+   "text": "看起來要從隧道裡面，才打得開。"
   }
  ],
  "D_C04_DRAFT_NPC_c04_log_grandpa": [
@@ -4526,67 +4658,115 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y03_11_22": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）貯木池"
+   "text": "好大的池子，深綠色的水面上漂著大木頭。"
+  },
+  {
+   "who": "narrator",
+   "text": "以前好木頭要泡在水裡，表皮才不會被太陽曬裂。"
+  },
+  {
+   "who": "narrator",
+   "text": "池邊很滑，不要靠得太近。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_24_11": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）卸木平台"
+   "text": "一座木頭平台，斜斜的伸進池子裡。"
+  },
+  {
+   "who": "narrator",
+   "text": "以前火車把木頭運來，木頭就從這裡滾進池子。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_55_5": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）竹林車站"
+   "text": "竹林車站的站房，裡面都是用檜木蓋的。"
+  },
+  {
+   "who": "narrator",
+   "text": "票口的小木門，以前用來量小朋友買全票還是半票。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_53_9": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）蒸汽火車頭"
+   "text": "鐵軌上停著一台黑色的蒸汽火車頭。"
+  },
+  {
+   "who": "narrator",
+   "text": "以前森林鐵路的火車，把山上的木頭載到羅東。"
+  },
+  {
+   "who": "narrator",
+   "text": "火車頭只看，不要爬上去喔。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_10_37": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）日式宿舍群"
+   "text": "三棟黑瓦木屋，招牌寫著「森活」「森產」「森動」。"
+  },
+  {
+   "who": "narrator",
+   "text": "以前是林場工作人員住的宿舍，現在改成展覽館。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_60_31": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）機槍堡"
+   "text": "草地上有一座圓圓的水泥小堡。"
+  },
+  {
+   "who": "narrator",
+   "text": "這是園區留下來的老建築，只看不要爬。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_11_14": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）老照片（山上的檜木）"
+   "text": "從池邊的步道，看得到遠方綠綠的山。"
+  },
+  {
+   "who": "narrator",
+   "text": "以前的大木頭，就是從那些山上運來的。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_25_5": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）老照片（運材火車）"
+   "text": "北邊的步道，風從池面吹過來，涼涼的。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_23_12": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）老照片（貯木池放木頭）"
+   "text": "從平台邊往下看，水裡泡著好多大木頭。"
+  },
+  {
+   "who": "narrator",
+   "text": "木頭靜靜的泡著，一動也不動。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_48_14": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）老照片（竹林車站）"
+   "text": "從這裡望過去，就是竹林車站的木頭站房。"
+  },
+  {
+   "who": "narrator",
+   "text": "月台旁的鐵軌，一路往遠方延伸。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y03_30_30": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）老照片（宿舍前的全家福）"
+   "text": "南邊的步道，看得到一排黑瓦木屋。"
+  },
+  {
+   "who": "narrator",
+   "text": "以前在林場工作的人，很多就住在這附近。"
   }
  ],
  "D_C04_DRAFT_NPC_c04_arts_staff": [
@@ -4628,43 +4808,79 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y04_25_17": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）利澤簡橋"
+   "text": "紅紅的圓拱橋，叫做利澤簡橋。"
+  },
+  {
+   "who": "narrator",
+   "text": "想到對岸的傳藝園區，就從這座橋過河。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y04_9_13": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）龍坡"
+   "text": "大大小小的卵石，砌成一條彎彎的龍坡。"
+  },
+  {
+   "who": "narrator",
+   "text": "上面的碎陶片，是宜蘭小朋友一起拼貼的。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y04_12_35": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）卵石丘"
+   "text": "五座尖尖的卵石丘，排得整整齊齊。"
+  },
+  {
+   "who": "narrator",
+   "text": "它們都朝著海上的龜山島。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y04_22_12": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）划船區"
+   "text": "河邊停著幾艘小船，隨著水輕輕搖。"
+  },
+  {
+   "who": "narrator",
+   "text": "每年端午節，這裡會舉行龍舟比賽。"
+  },
+  {
+   "who": "narrator",
+   "text": "靠近水邊要小心，要跟著大人。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y04_36_5": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）文昌街"
+   "text": "紅磚老房子中間，夾著一條老街，叫文昌街。"
+  },
+  {
+   "who": "narrator",
+   "text": "傳藝園區有三條老街，這是其中一條。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y04_44_32": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）傳藝園區河岸廣場入口"
+   "text": "劇場外面，是一整片灰色的格子牆。"
+  },
+  {
+   "who": "narrator",
+   "text": "旁邊的小路，通往河邊的廣場。"
+  },
+  {
+   "who": "narrator",
+   "text": "圍欄寫著「整理中」時，就還不能過去。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y04_17_8": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）蘆葦水道接駁處"
+   "text": "河邊有一座小碼頭，往下游通到蘆葦水道。"
+  },
+  {
+   "who": "narrator",
+   "text": "要去水道，得請噶瑪蘭族伯伯帶路。"
   }
  ],
  "D_C04_DRAFT_NPC_c04_night_staff": [
@@ -4676,31 +4892,51 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y05_20_27": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）表演場外牆"
+   "text": "灰色的格子牆裡，透出暖暖的燈光。"
+  },
+  {
+   "who": "narrator",
+   "text": "晚上的劇場靜悄悄的，只聽得到風聲。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y05_30_11": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）冬山河夜景"
+   "text": "晚上的冬山河黑黑的，水面映著燈籠的光。"
+  },
+  {
+   "who": "narrator",
+   "text": "河邊很暗，不要靠近水邊。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y05_12_12": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）河岸廣場"
+   "text": "廣場地上，畫著紅、黃、藍、綠四色圓圈。"
+  },
+  {
+   "who": "narrator",
+   "text": "咦？好像在哪裡看過一樣的顏色……"
   }
  ],
  "D_C04_DRAFT_NOTE_Y05_50_15": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）文昌街口"
+   "text": "文昌街口立著一排紅燈籠，把路照得亮亮的。"
+  },
+  {
+   "who": "narrator",
+   "text": "園區的房子，是照以前台灣老村子的樣子蓋的。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y05_43_11": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）冬山河船旅碼頭"
+   "text": "遊河的船都停好了，靜靜的靠在碼頭邊。"
+  },
+  {
+   "who": "narrator",
+   "text": "晚上不開船，白天再來看看吧。"
   }
  ],
  "D_C04_DRAFT_NPC_c04_egg_aunt": [
@@ -4730,25 +4966,45 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y06_31_16": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）煮食池（煮蛋）"
+   "text": "石頭池子裡的熱水，咕嘟咕嘟冒著泡。"
+  },
+  {
+   "who": "narrator",
+   "text": "大家用竹籃吊著蛋，在這裡煮蛋、煮玉米。"
+  },
+  {
+   "who": "narrator",
+   "text": "水很燙，手不要伸進去。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y06_21_12": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）河床熱水池"
+   "text": "河床中間的熱水池，一整天都在滾。"
+  },
+  {
+   "who": "narrator",
+   "text": "水溫快要 100 度，只能在欄杆外面看。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y06_10_10": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）地熱電廠"
+   "text": "遠處那些管子和機器，是地熱電廠。"
+  },
+  {
+   "who": "narrator",
+   "text": "1981 年，這裡裝了機器，試著用地底的熱來發電。"
   }
  ],
  "D_C04_DRAFT_NOTE_Y06_30_10": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）飄到山腰的白色蒸汽"
+   "text": "白白的蒸汽一直往上飄，飄到了山腰。"
+  },
+  {
+   "who": "narrator",
+   "text": "站得遠遠的也看得到，好像山在冒煙。"
   }
  ],
  "D_C04_DRAFT_NPC_c04_inn": [
@@ -4760,19 +5016,31 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_YI1_13_5": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）櫃台"
+   "text": "木頭櫃台後面，掛著蘭陽平原的水田照片。"
+  },
+  {
+   "who": "narrator",
+   "text": "想好好休息，就找旅店阿姨住一晚。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI1_18_2": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）看得到龜山島方向的窗"
+   "text": "從窗戶往外看，遠遠的地方是海。"
+  },
+  {
+   "who": "narrator",
+   "text": "天氣好的時候，好像看得到龜山島。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI1_3_3": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）腳踏車架"
+   "text": "門邊的車架上，停著好幾台腳踏車。"
+  },
+  {
+   "who": "narrator",
+   "text": "騎腳踏車逛宜蘭，風吹起來好舒服。"
   }
  ],
  "D_C04_DRAFT_NPC_c04_hist_staff": [
@@ -4790,19 +5058,35 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_YI2_16_9": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）空的展示櫃"
+   "text": "玻璃櫃前的小牌子，寫著「寄存品」。"
+  },
+  {
+   "who": "narrator",
+   "text": "寄存，就是主人把東西放在這裡，請館方保管。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI2_6_4": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）宜蘭老地圖"
+   "text": "牆上掛著一張很大的宜蘭老地圖。"
+  },
+  {
+   "who": "narrator",
+   "text": "看地圖時，先看角落的圖例，才知道符號的意思。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI2_26_4": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）「噶瑪蘭」地名解說板"
+   "text": "解說板：噶瑪蘭族自稱 kavalan，意思是「平原的人類」。"
+  },
+  {
+   "who": "narrator",
+   "text": "清朝時，宜蘭這一帶叫做「噶瑪蘭」。"
+  },
+  {
+   "who": "narrator",
+   "text": "後來，有很多噶瑪蘭族人搬到花蓮、台東的海邊。"
   }
  ],
  "D_C04_DRAFT_NPC_c04_shop": [
@@ -4820,217 +5104,341 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_YI3_10_3": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）道具櫃"
+   "text": "櫃子上擺著藥瓶、乾糧和雨衣。"
+  },
+  {
+   "who": "narrator",
+   "text": "想買道具，找道具店大哥說話。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI3_21_3": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）腳踏車修理工具牆"
+   "text": "牆上掛著木槌、檜木盾，還有修腳踏車的工具。"
+  },
+  {
+   "who": "narrator",
+   "text": "舊草嶺隧道現在是腳踏車道，騎單程大約 20 分鐘。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI3_16_3": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）檜木招牌"
+   "text": "店的正中間，掛著一塊檜木招牌。"
+  },
+  {
+   "who": "narrator",
+   "text": "左邊賣道具，右邊賣武器和防具。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD1_3_2": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）節奏地板 A 的進度燈＋說明板"
+   "text": "說明板：先到小咚鏘旁邊按 Ⓐ，聽一次題目。"
+  },
+  {
+   "who": "narrator",
+   "text": "照聽到的順序踩踏板，踩對一步，亮一顆燈。"
+  },
+  {
+   "who": "narrator",
+   "text": "不計時，聽幾次都可以；踩錯從頭來，不扣血。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD1_43_3": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）水草閘的說明板"
+   "text": "說明板：水生植物有四種長法。"
+  },
+  {
+   "who": "narrator",
+   "text": "把每盆水草，放進一樣長法的水草槽。"
+  },
+  {
+   "who": "narrator",
+   "text": "放錯了，水草會飄回架上，可以再試。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD1_57_12": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）水草架"
+   "text": "架上放著三盆水草，都沒有寫名字。"
+  },
+  {
+   "who": "narrator",
+   "text": "仔細看根和葉子，長在水的哪裡。"
+  },
+  {
+   "who": "narrator",
+   "text": "咦？架上還空著一個位子。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD1_3_30": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）舊工具間的水草盆"
+   "text": "舊工具間的角落，放著一盆水草。"
+  },
+  {
+   "who": "narrator",
+   "text": "看起來，和水草架上的是同一組。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD1_26_30": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）解說牌：舊草嶺隧道全長 2,167 公尺"
+   "text": "解說牌：舊草嶺隧道全長 2,167 公尺。"
+  },
+  {
+   "who": "narrator",
+   "text": "以前是火車走的山洞，現在給腳踏車和人走。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD1_20_15": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）里程牌「南口 500 公尺」"
+   "text": "里程牌：離南口 500 公尺。"
+  },
+  {
+   "who": "narrator",
+   "text": "累了就往回走，可以回到石城的出口。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD2_16_11": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）節奏地板 B 的進度燈"
+   "text": "牆上有 5 顆進度燈，踩對一步亮一顆。"
+  },
+  {
+   "who": "narrator",
+   "text": "忘了順序，就回小咚鏘那裡再聽一次。"
+  },
+  {
+   "who": "narrator",
+   "text": "播放時，木板上亮過的圖案也是提示。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD2_2_21": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）軌道說明板"
+   "text": "說明板：4 個四分之一箱，合起來就是 1 整箱。"
+  },
+  {
+   "who": "narrator",
+   "text": "把台車推到箱數一樣的終點。"
+  },
+  {
+   "who": "narrator",
+   "text": "推錯了，台車會自己滑回來，可以再推。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD2_4_8": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）軌道 1 終點牌「1又3/4」"
+   "text": "軌道 1 的終點牌：1 又 3/4 箱。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD2_7_8": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）軌道 2 終點牌「2又3/4」"
+   "text": "軌道 2 的終點牌：2 又 3/4 箱。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD2_10_8": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）軌道 3 終點牌「2又1/4」"
+   "text": "軌道 3 的終點牌：2 又 1/4 箱。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD2_16_1": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）節奏地板 C 的進度燈"
+   "text": "牆上有 7 顆進度燈，前 3 顆和後 4 顆隔開。"
+  },
+  {
+   "who": "narrator",
+   "text": "可以一段一段聽，練熟了再聽下一段。"
+  },
+  {
+   "who": "narrator",
+   "text": "踩的時候，要從第一步一路踩到最後一步。"
   }
  ],
  "D_C04_DRAFT_NOTE_YD2_40_2": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）怪盜的藍圖與紙條「今晚，戲棚外見」"
+   "text": "工作檯上攤著一張大藍圖，還壓著一張紙條。"
+  },
+  {
+   "who": "narrator",
+   "text": "紙條上寫著：「今晚，戲棚外見。」"
+  },
+  {
+   "who": "narrator",
+   "text": "工作檯旁邊的牆上，有一根拉桿。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_26_31": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）沿木棧道步行。觀星選路待接，踩碼頭的傳送格可回冬山河。"
+   "text": "告示：到觀星台抬頭看，找最亮的三顆星。"
+  },
+  {
+   "who": "narrator",
+   "text": "再找刻著一樣形狀的木樁，從那裡進去。"
+  },
+  {
+   "who": "narrator",
+   "text": "走錯會被送回路口；想回碼頭，就朝黃燈走。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_29_31": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）黃色馬燈"
+   "text": "碼頭的黃色馬燈，是這裡最亮的燈。"
+  },
+  {
+   "who": "narrator",
+   "text": "迷路的時候，朝著這盞燈走，就能回到碼頭。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_20_29": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J1 觀星台，觀星與回碼頭選單待接。"
+   "text": "觀星台：抬頭看，最亮的三顆星排成一條直線。"
+  },
+  {
+   "who": "narrator",
+   "text": "這裡只有兩個水道口，找一樣形狀的木樁吧。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_31_18": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J2 觀星台，觀星與回碼頭選單待接。"
+   "text": "觀星台：抬頭看，最亮的三顆星排成一個三角形。"
+  },
+  {
+   "who": "narrator",
+   "text": "找刻著一樣形狀的木樁吧。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_4_18": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J3 觀星台，觀星與回碼頭選單待接。"
+   "text": "觀星台：抬頭看，最亮的三顆星排成一個勾勾。"
+  },
+  {
+   "who": "narrator",
+   "text": "找刻著一樣形狀的木樁吧。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_23_9": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J4 觀星台，觀星與回碼頭選單待接。"
+   "text": "觀星台：抬頭看，最亮的三顆星排成一條直線。"
+  },
+  {
+   "who": "narrator",
+   "text": "再走一段，就快到老社的小島了。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_31_16": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）陶片 1（J2 平台）"
+   "text": "木板縫裡卡著一片舊陶片，摸起來粗粗的。"
+  },
+  {
+   "who": "narrator",
+   "text": "伯伯在找的，會不會就是它？"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_6_16": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）陶片 2（J3 平台）"
+   "text": "平台角落有一片小小的陶片。"
+  },
+  {
+   "who": "narrator",
+   "text": "小心收好，帶回去給伯伯看。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_21_7": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）陶片 3（J4 平台）"
+   "text": "水邊的木板上，躺著一片彎彎的陶片。"
+  },
+  {
+   "who": "narrator",
+   "text": "它好像是從一個大陶罐上掉下來的。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_24_1": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）陶片 4（老社的小島）"
+   "text": "小島的草叢裡，又找到一片陶片。"
+  },
+  {
+   "who": "narrator",
+   "text": "月光下，好像看得到一個大陶罐的影子。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_21_24": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J1 北口木樁：直線"
+   "text": "木樁頂上刻著三顆星，排成一條直線。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_29_26": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J1 東口木樁：三角形"
+   "text": "木樁頂上刻著三顆星，排成一個三角形。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_21_11": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J2 西北口木樁：三角形"
+   "text": "木樁頂上刻著三顆星，排成一個三角形。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_28_12": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J2 北口木樁：直線"
+   "text": "木樁頂上刻著三顆星，排成一條直線。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_32_13": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J2 東口木樁：勾勾"
+   "text": "木樁頂上刻著三顆星，排成一個勾勾。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_8_10": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J3 北口木樁：勾勾"
+   "text": "木樁頂上刻著三顆星，排成一個勾勾。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_10_19": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J3 南口木樁：三角形"
+   "text": "木樁頂上刻著三顆星，排成一個三角形。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_21_3": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J4 北口木樁：直線"
+   "text": "木樁頂上刻著三顆星，排成一條直線。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_14_6": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J4 西口木樁：勾勾"
+   "text": "木樁頂上刻著三顆星，排成一個勾勾。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_24_3": [
   {
    "who": "narrator",
-   "text": "（第 4 章白模）J4 東口木樁：三角形"
+   "text": "木樁頂上刻著三顆星，排成一個三角形。"
   }
  ]
 };

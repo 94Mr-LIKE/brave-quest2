@@ -100,6 +100,61 @@
   /** 數字盤 ＋／－：0–9 循環 */
   function dialStep(v, d) { return ((Number(v) || 0) + d + 10) % 10; }
 
+  // ---------------------------------------------------------------- 第 4 章：節奏地板（puzzles[].type:'rhythm'）
+  // 資料：{ id, type:'rhythm', x, y（播放台「小咚鏘」）, floor（對到 map.pads[].floor）, seq:['紅','紅','黃']（踏板顏色）,
+  //        segments:[3,4]（選填，分段重聽）, lights:{x,y}（進度燈）, requires, dialog_* , reward }
+  // 踏板（map.pads[]）每塊 2×2 格，左上角是 (x,y)。只看順序、不計時；踩錯從頭來，不扣血。
+  // 進度不存檔（run 物件放在記憶體）：存讀檔、換圖後都從「還沒開始」重來，不會卡住。
+  var RHYTHM_SOUND = { '紅': 'don', '黃': 'chan', '藍': 'ta', '綠': 'ding' };
+  function rhythmPads(map, pz) {
+    return ((map && map.pads) || []).filter(function (p) { return p.floor === pz.floor; });
+  }
+  /** (x,y) 在哪一塊踏板上（沒有＝null） */
+  function rhythmPadAt(map, pz, x, y) {
+    return rhythmPads(map, pz).filter(function (p) { return x >= p.x && x < p.x + 2 && y >= p.y && y < p.y + 2; })[0] || null;
+  }
+  /** 地圖上所有節奏地板的踏板（不管是哪一座），回傳 { pz, pad } 或 null */
+  function rhythmAt(map, x, y) {
+    var list = ((map && map.puzzles) || []).filter(function (p) { return p.type === 'rhythm'; });
+    for (var i = 0; i < list.length; i++) { var pad = rhythmPadAt(map, list[i], x, y); if (pad) return { pz: list[i], pad: pad }; }
+    return null;
+  }
+  /** 題目：每一步是哪一塊踏板（找不到對應顏色的踏板就是資料錯） */
+  function rhythmSteps(map, pz) {
+    var pads = rhythmPads(map, pz);
+    return (pz.seq || []).map(function (c) { return pads.filter(function (p) { return p.color === c; })[0] || null; });
+  }
+  /** 分段：[[0,3],[3,7]]；沒寫 segments 或加總不對＝整首一段 */
+  function rhythmSegments(pz) {
+    var n = (pz.seq || []).length, s = pz.segments;
+    if (!Array.isArray(s) || s.reduce(function (a, b) { return a + b; }, 0) !== n) return [[0, n]];
+    var out = [], at = 0;
+    s.forEach(function (k) { out.push([at, at + k]); at += k; });
+    return out;
+  }
+  function rhythmSound(pad) { return RHYTHM_SOUND[pad && pad.color] || 'don'; }
+  /** 字幕：「咚（紅○）」 */
+  function rhythmCaption(pad) {
+    if (!pad) return '';
+    var name = String(pad.sound || '').replace(/（.*$/, '');
+    return name + '（' + pad.color + pad.shape + '）';
+  }
+  /**
+   * 踩上一塊踏板。run＝{ lit }（記憶體裡的進度）。
+   * 回傳 { result: 'ok'｜'wrong'｜'solved'｜'free'（已解開，自由踩）, lit }
+   */
+  function rhythmStep(state, map, pz, run, pad) {
+    var steps = rhythmSteps(map, pz), n = steps.length;
+    if (solved(state, pz.id)) return { result: 'free', lit: n };
+    var want = steps[run.lit] || null;
+    if (!want || !pad || want.x !== pad.x || want.y !== pad.y) { run.lit = 0; return { result: 'wrong', lit: 0 }; }
+    run.lit++;
+    if (run.lit >= n) { run.lit = n; flags(state)[pz.id] = true; return { result: 'solved', lit: n }; }
+    return { result: 'ok', lit: run.lit };
+  }
+  /** 按播放台重聽：進度歸零（從第一步重新踩） */
+  function rhythmReplay(run) { run.lit = 0; return run; }
+
   /** 拉桿：第一次拉＝立旗標。回傳 true＝這次才拉開 */
   function leverPull(state, pz) { if (solved(state, pz.id)) return false; flags(state)[pz.id] = true; return true; }
 
@@ -507,6 +562,8 @@
     flags: flags, qstatus: qstatus, cond: cond, mapKind: mapKind, noMinimap: noMinimap, v06: v06,
     puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset,
     codeDigits: codeDigits, codeLabels: codeLabels, codeSegments: codeSegments, puzzleReady: puzzleReady, codeTry: codeTry, codeWrongDialog: codeWrongDialog, dialStep: dialStep, leverPull: leverPull, reward: reward,
+    RHYTHM_SOUND: RHYTHM_SOUND, rhythmPads: rhythmPads, rhythmPadAt: rhythmPadAt, rhythmAt: rhythmAt, rhythmSteps: rhythmSteps, rhythmSegments: rhythmSegments,
+    rhythmSound: rhythmSound, rhythmCaption: rhythmCaption, rhythmStep: rhythmStep, rhythmReplay: rhythmReplay,
     hiddenAt: hiddenAt, hiddenOpen: hiddenOpen, investigate: investigate, hiddenBlocked: hiddenBlocked, hiddenCells: hiddenCells, hiddenObstacle: hiddenObstacle,
     chestKind: chestKind, chestVisible: chestVisible, chestNeedsQuestion: chestNeedsQuestion, jokeGet: jokeGet, jokeList: jokeList,
     gateOpen: gateOpen, exitOpen: exitOpen, restOpts: restOpts, restAt: restAt, warpEvents: warpEvents, warpAt: warpAt, talkEvents: talkEvents, lockedRegions: lockedRegions, needsQuest: needsQuest, rescueRegion: rescueRegion,

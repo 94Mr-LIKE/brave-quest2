@@ -378,6 +378,14 @@
     win: function (c, o, t) { chord(c, o, t, [659, 784, 880, 1047, 1319], 0.09, 0.2, 'triangle', 0.12); },
     encounter: function (c, o, t) { chord(c, o, t, [880, 660, 880, 660], 0.06, 0.06, 'square', 0.06); },
     firework: function (c, o, t) { burst(c, o, t, 0.4, 'lowpass', 2500, 0.8, 0.12); chord(c, o, t + 0.05, [2093, 2637, 3136], 0.03, 0.15, 'sine', 0.03); },
+    // 第 4 章節奏地板：咚（鼓）、鏘（鑼）、嗒（木板）、叮（鈴）、踩錯「噗」（arg＝don／chan／ta／ding／pu）
+    rhythm: function (c, o, t, kind) {
+      if (kind === 'chan') { burst(c, o, t, 0.35, 'bandpass', 3200, 1.2, 0.08); tone(c, o, 620, t, 0.45, 'square', 0.05, 560); tone(c, o, 933, t, 0.4, 'triangle', 0.05); }
+      else if (kind === 'ta') { burst(c, o, t, 0.05, 'bandpass', 1400, 4, 0.2); tone(c, o, 700, t, 0.06, 'sine', 0.08, 500); }
+      else if (kind === 'ding') { tone(c, o, 1760, t, 0.5, 'sine', 0.1); tone(c, o, 3520, t, 0.3, 'sine', 0.03); }
+      else if (kind === 'pu') { tone(c, o, 200, t, 0.22, 'sawtooth', 0.06, 90); burst(c, o, t, 0.12, 'lowpass', 400, 1, 0.08); }
+      else { tone(c, o, 110, t, 0.3, 'sine', 0.2, 60); burst(c, o, t, 0.06, 'lowpass', 300, 1, 0.12); }   // 咚
+    },
     taigi: function (c, o, t) { chord(c, o, t, [587, 784], 0.08, 0.14, 'sine', 0.07); },   // 台語句提示音（沒有台語音檔時）
     footstep: function (c, o, t, terrain) {
       if (terrain === 'stone') { burst(c, o, t, 0.035, 'bandpass', 2600, 2.5, 0.07); tone(c, o, 900, t, 0.03, 'sine', 0.02); }

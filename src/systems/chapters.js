@@ -37,7 +37,7 @@
   function storage(env) { return env && 'storage' in env ? env.storage : win.localStorage; }
   /**
    * 第 3 章起每章各自一個開關（本機儲存鍵＝previewKey＋「_ch」＋章號，值 'on'；例：第 3 章）：還沒公開的章，除了第 2 章那道試玩開關，還要這一章自己的開關也開著才算開放。
-   * 只開第 2 章開關的裝置（線上 v0.7.0 的狀態）看不到、也不會下載第 3 章以後的檔案。這一輪沒有介面：測試直接寫儲存，或 ?debug=1 的 JQ.Game.debug.chapterSwitch(n, true/false)。
+   * 只開第 2 章開關的裝置（線上 v0.7.0 的狀態）看不到、也不會下載第 3 章以後的檔案。介面在設定 → 測試模式（setPreview，開後面的章會帶前面的章）；測試也可以直接寫儲存，或 ?debug=1 的 JQ.Game.debug.chapterSwitch(n, true/false)。
    */
   function switchKey(n) { return n >= 3 ? previewKey + '_ch' + n : null; }
   function switchOn(n, env) {
@@ -50,6 +50,102 @@
     if (!k) return false;
     try { if (on) storage(env).setItem(k, 'on'); else storage(env).removeItem(k); } catch (e) { return false; }
     return switchOn(n, env);
+  }
+  /**
+   * 設定 → 測試模式裡的「試玩第 n 章」開關（第 3 章起）：照 isOpen 的規則連動——
+   * 開第 n 章時第 3 章到第 n 章一起開；關第 n 章時第 n 章以後一起關。不動第 2 章那道開關（previewKey）。回傳各章現在開著沒有。
+   */
+  function setPreview(n, on, env) {
+    var max = 3;
+    Object.keys(POLICY).forEach(function (k) { if (switchKey(Number(k))) max = Math.max(max, Number(k)); });
+    for (var k = 3; k <= max; k++) {
+      if (POLICY[k] === 'public') continue;
+      if (on && k <= n) setSwitch(k, true, env);
+      if (!on && k >= n) setSwitch(k, false, env);
+    }
+    var res = {};
+    for (k = 3; k <= max; k++) res[k] = switchOn(k, env);
+    return res;
+  }
+  /** 測試模式關掉：第 3 章起的開關全部關掉（回到和一般玩家一樣）；第 2 章那道開關（previewKey）照舊不動（線上 v0.7.0 的行為） */
+  function previewOff(env) { return setPreview(3, false, env); }
+
+  /**
+   * 「從第 3 章開頭開始試玩」的存檔：第 2 章打完（M5 回報過）、人在菁桐 NI1、第 2 章末轉職。
+   * 數值照《第3章_數值稽核》開頭「一般孩子主線」：見習 Lv12 → 轉職初級 Lv1（劍士）、鐵道大扳手 +5、列車長外套 +4、498 金、大藥草 2 個。
+   * base＝目前的存檔（留名字、性別、家長設定）；data＝G.data（第 2 章資料要已載入，委託才找得到）。回傳新的存檔物件（不動 base）。
+   */
+  var TRIAL_START = { 3: { novice: 12, totalExp: 2600, job: 'swordsman', coins: 498, weapon: 'c02_wrench', armor: 'c02_coat', items: { c02_herb: 2 },
+    bosses: ['dudu', 'b01_appraiser', 'b01_bengbeng', 'c02_mb_blower', 'b02_lanternmaster', 'b02_piaopiao'] } };
+  function trialState(n, base, data, now) {
+    var P = TRIAL_START[n], S = J.State, Ch = J.Character;
+    if (!P || !S || !Ch || !data || !data.quests || !data.maps) return null;
+    var p0 = (base && base.player) || {};
+    var st = S.createNewState(p0.name || '勇者', p0.gender, now);
+    if (base && base.settings && typeof base.settings === 'object') st.settings = JSON.parse(JSON.stringify(base.settings));
+    var prev = CH[n].from.quest, ch = Number(/^Q4_C(\d\d)_/.exec(prev)[1]);
+    // 前面各章的委託全部完成（和真的玩到那裡一樣記進 story、稱號、印章；經驗金幣不另外加，數值照上面那組）
+    Object.keys(data.quests).sort().forEach(function (id) {
+      var m = /^Q4_C(\d\d)_/.exec(id);
+      if (!m || Number(m[1]) > ch) return;
+      var rw = data.quests[id].reward || {};
+      st.quests[id] = { status: 'done', progress: 0 };
+      if (st.story.indexOf(id) < 0) st.story.push(id);
+      if (rw.title && st.titles.indexOf(rw.title) < 0) { st.titles.push(rw.title); if (!st.player.title) st.player.title = rw.title; }
+      if (rw.stamp && !st.stamps[rw.stamp]) st.stamps[rw.stamp] = now || 0;
+    });
+    if (!st.quests[prev]) return null;   // 上一章的資料沒載入：不做半套的存檔
+    P.bosses.forEach(function (id) { st.bosses[id] = true; st.bestiary[id] = { seen: 1, defeated: 1 }; });
+    Object.keys(data.maps).forEach(function (id) { if ((data.maps[id].chapter || 1) <= ch) st.visited[id] = true; });
+    var pl = st.player;
+    pl.level = P.novice; pl.exp = 0; pl.totalExp = P.totalExp; pl.coins = P.coins;
+    pl.jobs = { novice: { lv: P.novice, exp: 0 } };
+    st.inventory = Object.assign({}, P.items);
+    st.inventory[P.weapon] = 1; st.inventory[P.armor] = 1;
+    st.equipment = { weapon: P.weapon, armor: P.armor };
+    st.trial[P.job] = { lastFailDate: '', tries: 1, lastQ: [], inProgress: null, passedAt: now || 1 };
+    var r = Ch.changeJob(st, P.job, data);
+    if (!r || !r.ok) return null;
+    st.equipment = { weapon: P.weapon, armor: P.armor };   // 大家都能用的那兩件，轉職後照樣穿著
+    pl.hp = -1; pl.mp = -1;
+    Ch.clampVitals(st, data);   // -1＝補滿
+    var start = CH[ch].start;
+    st.chapter = ch;
+    st.location = { map: start.map, x: start.x, y: start.y };
+    st.lastInn = { map: start.map, x: start.x, y: start.y };
+    st.mapDims = J.MapInfo ? J.MapInfo.currentDims(data.maps) : {};
+    st.flags['_chIn' + ch] = true;
+    st.flags['_chEnd' + ch] = true;
+    return st;
+  }
+  /**
+   * 設定 → 測試模式「從第 n 章開頭開始試玩」：開好開關 → 載入上一章資料 → 換成 trialState 的存檔並存檔 → 進世界（上一章終點）→ 坐火車進第 n 章（和第 2 章結尾按「好」同一條路）。
+   * 呼叫前要先問過玩家（會蓋掉存檔）。回傳 Promise<boolean>
+   */
+  function trialStart(G, n) {
+    if (!TRIAL_START[n] || !(J.TestMode && J.TestMode.on())) return Promise.resolve(false);
+    setPreview(n, true);
+    var prev = n - 1;
+    return (prev >= 2 ? load(G, prev) : Promise.resolve({ ok: true })).then(function (r) {
+      if (!(r && r.ok)) return false;
+      var st = trialState(n, G.state, G.data, Date.now());
+      if (!st) return false;
+      G.state = st;
+      G.save(true);
+      var ready0 = G.mapReadyCount || 0;
+      G.startWorld(false);
+      return new Promise(function (resolve) {
+        var tries = 0;
+        (function wait() {
+          var sc = G.mapScene;
+          if (!((G.mapReadyCount || 0) > ready0 && sc && sc.mapId === st.location.map && !G.mapChanging)) {
+            if (tries++ < 300) { setTimeout(wait, 100); return; }
+            resolve(false); return;
+          }
+          setTimeout(function () { resolve(G.enterChapter(n)); }, 300);
+        })();
+      });
+    });
   }
   function isOpen(n, env) {
     if (POLICY[n] === 'public') return true;
@@ -114,6 +210,11 @@
           return ok;
         });
       };
+      // 測試模式關掉（「關掉，回到開啟前的存檔」或「關掉，保留現在的位置」）→ 第 3 章起的試玩開關一起關
+      if (mode.disable) {
+        var disable = mode.disable;
+        mode.disable = function () { var r = disable.apply(this, arguments); previewOff(); return r; };
+      }
       G._chWatchingMode = true;
     }
   }
@@ -266,6 +367,6 @@
     });
   }
   J.Chapters = { POLICY: POLICY, CH: CH, isOpen: isOpen, isPreview: isPreview, previewSave: previewSave, counterParse: counterParse, chapterDialogFlag: chapterDialogFlag, lock: lock,
-    switchKey: switchKey, switchOn: switchOn, setSwitch: setSwitch, boot: boot, prepareWorld: prepareWorld, addStation: addStation, offer: offer, offerChapter: offerChapter, backMenu: backMenu, enter: enter, finish: finish };
+    switchKey: switchKey, switchOn: switchOn, setSwitch: setSwitch, setPreview: setPreview, previewOff: previewOff, TRIAL_START: TRIAL_START, trialState: trialState, trialStart: trialStart, boot: boot, prepareWorld: prepareWorld, addStation: addStation, offer: offer, offerChapter: offerChapter, backMenu: backMenu, enter: enter, finish: finish };
   if (typeof module !== 'undefined') module.exports = J.Chapters;
 })();
