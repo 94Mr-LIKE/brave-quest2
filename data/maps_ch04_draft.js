@@ -457,7 +457,7 @@ window.MAPS_CH04_DRAFT = {
   ]
  },
  "Y02": {
-  "name": "頭城・烏石港・石城（壓縮）",
+  "name": "頭城・烏石港・石城",
   "type": "field",
   "view": "俯視",
   "light": "v1",
@@ -689,6 +689,7 @@ window.MAPS_CH04_DRAFT = {
     "star": 3
    }
   ],
+  "draft_name": "頭城・烏石港・石城（壓縮）",
   "places": [
    {
     "name": "舊草嶺隧道南口",
@@ -1093,41 +1094,51 @@ window.MAPS_CH04_DRAFT = {
     "x": 11,
     "y": 14,
     "kind": "investigate",
-    "label": "老照片（山上的檜木）",
+    "label": "老照片：山上的檜木",
     "dialog": "D_C04_DRAFT_NOTE_Y03_11_14",
-    "block": false
+    "draft_label": "老照片（山上的檜木）",
+    "block": false,
+    "sign": false
    },
    {
     "x": 25,
     "y": 5,
     "kind": "investigate",
-    "label": "老照片（運材火車）",
+    "label": "老照片：運材火車",
     "dialog": "D_C04_DRAFT_NOTE_Y03_25_5",
-    "block": false
+    "draft_label": "老照片（運材火車）",
+    "block": false,
+    "sign": false
    },
    {
     "x": 23,
     "y": 12,
     "kind": "investigate",
-    "label": "老照片（貯木池放木頭）",
+    "label": "老照片：貯木池放木頭",
     "dialog": "D_C04_DRAFT_NOTE_Y03_23_12",
-    "block": false
+    "draft_label": "老照片（貯木池放木頭）",
+    "block": false,
+    "sign": false
    },
    {
     "x": 48,
     "y": 14,
     "kind": "investigate",
-    "label": "老照片（竹林車站）",
+    "label": "老照片：竹林車站",
     "dialog": "D_C04_DRAFT_NOTE_Y03_48_14",
-    "block": false
+    "draft_label": "老照片（竹林車站）",
+    "block": false,
+    "sign": false
    },
    {
     "x": 30,
     "y": 30,
     "kind": "investigate",
-    "label": "老照片（宿舍前的全家福）",
+    "label": "老照片：宿舍前的全家福",
     "dialog": "D_C04_DRAFT_NOTE_Y03_30_30",
-    "block": false
+    "draft_label": "老照片（宿舍前的全家福）",
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -1695,7 +1706,7 @@ window.MAPS_CH04_DRAFT = {
     "id": "EV_C04_REED_DOCK",
     "type": "talk",
     "npc": "c04_kavalan_elder_d",
-    "menu_label": "前往蘆葦水道（白模）",
+    "menu_label": "坐竹筏去蘆葦水道",
     "to": "YK1",
     "tx": 24,
     "ty": 33
@@ -1703,7 +1714,7 @@ window.MAPS_CH04_DRAFT = {
   ]
  },
  "Y05": {
-  "name": "傳藝園區河岸廣場（夜・頭目）",
+  "name": "傳藝園區河岸廣場（夜）",
   "type": "field",
   "view": "俯視",
   "light": "v3",
@@ -1850,6 +1861,7 @@ window.MAPS_CH04_DRAFT = {
     "hidden": "HD_C04_Y05_1"
    }
   ],
+  "draft_name": "傳藝園區河岸廣場（夜・頭目）",
   "places": [
    {
     "name": "冬山河",
@@ -2033,8 +2045,9 @@ window.MAPS_CH04_DRAFT = {
     "x": 31,
     "y": 16,
     "kind": "landmark",
-    "label": "煮食池（煮蛋）",
+    "label": "煮食池",
     "dialog": "D_C04_DRAFT_NOTE_Y06_31_16",
+    "draft_label": "煮食池（煮蛋）",
     "block": false
    },
    {
@@ -2655,7 +2668,7 @@ window.MAPS_CH04_DRAFT = {
   "events": []
  },
  "YD1": {
-  "name": "舊草嶺隧道 第 1 層（虛構放大）",
+  "name": "舊草嶺隧道 第 1 層",
   "type": "dungeon",
   "view": "俯視",
   "light": "v3",
@@ -2861,6 +2874,8 @@ window.MAPS_CH04_DRAFT = {
     "hidden": "HD_C04_YD1_1"
    }
   ],
+  "light_baked": true,
+  "draft_name": "舊草嶺隧道 第 1 層（虛構放大）",
   "no_minimap": true,
   "places": [
    {
@@ -2947,38 +2962,96 @@ window.MAPS_CH04_DRAFT = {
    },
    {
     "id": "PZ_C04_PLANT",
-    "type": "lamps",
+    "type": "plant",
+    "title": "水草閘",
     "requires": {
      "boss": "c04_e_trolley"
     },
-    "lamps": [
+    "slots": [
      {
       "x": 48,
       "y": 8,
-      "dir": "水草槽 1",
-      "order": 1
+      "n": 1,
+      "look": "float",
+      "label": "水草槽 ①",
+      "text": "① 整株漂在水面（漂浮）。"
      },
      {
       "x": 50,
       "y": 8,
-      "dir": "水草槽 2",
-      "order": 2
+      "n": 2,
+      "look": "leaf",
+      "label": "水草槽 ②",
+      "text": "② 根在水底、葉子平貼水面（浮葉）。"
      },
      {
       "x": 52,
       "y": 8,
-      "dir": "水草槽 3",
-      "order": 3
+      "n": 3,
+      "look": "sink",
+      "label": "水草槽 ③",
+      "text": "③ 整株沉在水裡（沉水）。"
      },
      {
       "x": 54,
       "y": 8,
-      "dir": "水草槽 4",
-      "order": 4
+      "n": 4,
+      "look": "emerge",
+      "label": "水草槽 ④",
+      "text": "④ 莖和葉伸出水面（挺水）。"
+     }
+    ],
+    "pots": [
+     {
+      "id": "A",
+      "label": "水草 A",
+      "plant": "睡蓮",
+      "look": "leaf",
+      "from": "shelf"
+     },
+     {
+      "id": "B",
+      "label": "水草 B",
+      "plant": "金魚藻",
+      "look": "sink",
+      "from": "shelf"
+     },
+     {
+      "id": "C",
+      "label": "水草 C",
+      "plant": "布袋蓮",
+      "look": "float",
+      "from": "shelf"
+     },
+     {
+      "id": "D",
+      "label": "水草 D",
+      "plant": "荷花",
+      "look": "emerge",
+      "from": "shed"
+     }
+    ],
+    "sources": [
+     {
+      "id": "shelf",
+      "x": 57,
+      "y": 12,
+      "label": "水草架"
+     },
+     {
+      "id": "shed",
+      "x": 3,
+      "y": 30,
+      "label": "水草盆"
      }
     ],
     "dialog_reset": "D_C04_KD_WEED_WRONG",
     "dialog_done": "D_C04_KD_WEED_OK",
+    "dialog_locked": "D_C04_KD_WEED_LOCKED",
+    "dialog_pick": "D_C04_KD_WEED_PICK",
+    "dialog_one": "D_C04_KD_WEED_RIGHT",
+    "dialog_empty": "D_C04_KD_WEED_EMPTY",
+    "dialog_panel": "D_C04_KD_WEED_PANEL",
     "reward": {
      "chest": "C_YD1_K2"
     }
@@ -3346,7 +3419,7 @@ window.MAPS_CH04_DRAFT = {
   "events": []
  },
  "YD2": {
-  "name": "舊草嶺隧道 第 2 層（最深處，虛構放大）",
+  "name": "舊草嶺隧道 第 2 層（最深處）",
   "type": "dungeon",
   "view": "俯視",
   "light": "v3",
@@ -3536,7 +3609,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "怪盜的藍圖與紙條「今晚，戲棚外見」",
     "dialog": "D_C04_DRAFT_NOTE_YD2_40_2",
     "flag": "_note:YD2:WORKBENCH",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -3607,6 +3681,7 @@ window.MAPS_CH04_DRAFT = {
     "hidden": "HD_C04_YD2_1"
    }
   ],
+  "draft_name": "舊草嶺隧道 第 2 層（最深處，虛構放大）",
   "no_minimap": true,
   "places": [
    {
@@ -3702,29 +3777,70 @@ window.MAPS_CH04_DRAFT = {
    },
    {
     "id": "PZ_C04_FRAC",
-    "type": "lamps",
-    "lamps": [
+    "type": "cart",
+    "title": "台車軌道門",
+    "unit": "箱",
+    "tracks": [
      {
+      "n": 1,
       "x": 4,
       "y": 19,
-      "dir": "台車甲",
-      "order": 1
+      "top": {
+       "x": 4,
+       "y": 9
+      },
+      "whole": 1,
+      "num": 3,
+      "den": 4
      },
      {
+      "n": 2,
       "x": 7,
       "y": 19,
-      "dir": "台車乙",
-      "order": 3
+      "top": {
+       "x": 7,
+       "y": 9
+      },
+      "whole": 2,
+      "num": 3,
+      "den": 4
      },
      {
+      "n": 3,
       "x": 10,
       "y": 19,
-      "dir": "台車丙",
-      "order": 2
+      "top": {
+       "x": 10,
+       "y": 9
+      },
+      "whole": 2,
+      "num": 1,
+      "den": 4
+     }
+    ],
+    "carts": [
+     {
+      "id": "甲",
+      "num": 7,
+      "den": 4,
+      "home": 1
+     },
+     {
+      "id": "乙",
+      "num": 9,
+      "den": 4,
+      "home": 2
+     },
+     {
+      "id": "丙",
+      "num": 11,
+      "den": 4,
+      "home": 3
      }
     ],
     "dialog_reset": "D_C04_KD_TRACK_WRONG",
     "dialog_done": "D_C04_KD_TRACK_OK",
+    "dialog_one": "D_C04_KD_TRACK_RIGHT",
     "reward": {
      "chest": "C_YD2_K2"
     }
@@ -4114,7 +4230,7 @@ window.MAPS_CH04_DRAFT = {
     "x": 20,
     "y": 29,
     "kind": "sign",
-    "label": "J1 觀星台",
+    "label": "觀星台",
     "dialog": "D_C04_DRAFT_NOTE_YK1_20_29",
     "draft_label": "J1 觀星台（看星星／划回碼頭）",
     "block": false
@@ -4123,67 +4239,78 @@ window.MAPS_CH04_DRAFT = {
     "x": 31,
     "y": 18,
     "kind": "sign",
-    "label": "J2 觀星台",
+    "label": "觀星台",
     "dialog": "D_C04_DRAFT_NOTE_YK1_31_18",
+    "draft_label": "J2 觀星台",
     "block": false
    },
    {
     "x": 4,
     "y": 18,
     "kind": "sign",
-    "label": "J3 觀星台",
+    "label": "觀星台",
     "dialog": "D_C04_DRAFT_NOTE_YK1_4_18",
+    "draft_label": "J3 觀星台",
     "block": false
    },
    {
     "x": 23,
     "y": 9,
     "kind": "sign",
-    "label": "J4 觀星台",
+    "label": "觀星台",
     "dialog": "D_C04_DRAFT_NOTE_YK1_23_9",
+    "draft_label": "J4 觀星台",
     "block": false
    },
    {
     "x": 31,
     "y": 16,
     "kind": "investigate",
-    "label": "陶片 1（J2 平台）",
+    "label": "陶片",
     "dialog": "D_C04_DRAFT_NOTE_YK1_31_16",
+    "draft_label": "陶片 1（J2 平台）",
     "flag": "IT_C04_SHARD_1",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 6,
     "y": 16,
     "kind": "investigate",
-    "label": "陶片 2（J3 平台）",
+    "label": "陶片",
     "dialog": "D_C04_DRAFT_NOTE_YK1_6_16",
+    "draft_label": "陶片 2（J3 平台）",
     "flag": "IT_C04_SHARD_2",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 21,
     "y": 7,
     "kind": "investigate",
-    "label": "陶片 3（J4 平台）",
+    "label": "陶片",
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_7",
+    "draft_label": "陶片 3（J4 平台）",
     "flag": "IT_C04_SHARD_3",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 24,
     "y": 1,
     "kind": "investigate",
-    "label": "陶片 4（老社的小島）",
+    "label": "陶片",
     "dialog": "D_C04_DRAFT_NOTE_YK1_24_1",
+    "draft_label": "陶片 4（老社的小島）",
     "flag": "IT_C04_SHARD_4",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 21,
     "y": 24,
     "kind": "landmark",
-    "label": "J1 北口木樁：直線",
+    "label": "北口木樁：直線",
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_24",
     "draft_label": "J1 北口木樁：直線（對）",
     "block": false
@@ -4192,15 +4319,16 @@ window.MAPS_CH04_DRAFT = {
     "x": 29,
     "y": 26,
     "kind": "landmark",
-    "label": "J1 東口木樁：三角形",
+    "label": "東口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_29_26",
+    "draft_label": "J1 東口木樁：三角形",
     "block": false
    },
    {
     "x": 21,
     "y": 11,
     "kind": "landmark",
-    "label": "J2 西北口木樁：三角形",
+    "label": "西北口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_11",
     "draft_label": "J2 西北口木樁：三角形（對）",
     "block": false
@@ -4209,23 +4337,25 @@ window.MAPS_CH04_DRAFT = {
     "x": 28,
     "y": 12,
     "kind": "landmark",
-    "label": "J2 北口木樁：直線",
+    "label": "北口木樁：直線",
     "dialog": "D_C04_DRAFT_NOTE_YK1_28_12",
+    "draft_label": "J2 北口木樁：直線",
     "block": false
    },
    {
     "x": 32,
     "y": 13,
     "kind": "landmark",
-    "label": "J2 東口木樁：勾勾",
+    "label": "東口木樁：勾勾",
     "dialog": "D_C04_DRAFT_NOTE_YK1_32_13",
+    "draft_label": "J2 東口木樁：勾勾",
     "block": false
    },
    {
     "x": 8,
     "y": 10,
     "kind": "landmark",
-    "label": "J3 北口木樁：勾勾",
+    "label": "北口木樁：勾勾",
     "dialog": "D_C04_DRAFT_NOTE_YK1_8_10",
     "draft_label": "J3 北口木樁：勾勾（對）",
     "block": false
@@ -4234,15 +4364,16 @@ window.MAPS_CH04_DRAFT = {
     "x": 10,
     "y": 19,
     "kind": "landmark",
-    "label": "J3 南口木樁：三角形",
+    "label": "南口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_10_19",
+    "draft_label": "J3 南口木樁：三角形",
     "block": false
    },
    {
     "x": 21,
     "y": 3,
     "kind": "landmark",
-    "label": "J4 北口木樁：直線",
+    "label": "北口木樁：直線",
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_3",
     "draft_label": "J4 北口木樁：直線（對）",
     "block": false
@@ -4251,16 +4382,18 @@ window.MAPS_CH04_DRAFT = {
     "x": 14,
     "y": 6,
     "kind": "landmark",
-    "label": "J4 西口木樁：勾勾",
+    "label": "西口木樁：勾勾",
     "dialog": "D_C04_DRAFT_NOTE_YK1_14_6",
+    "draft_label": "J4 西口木樁：勾勾",
     "block": false
    },
    {
     "x": 24,
     "y": 3,
     "kind": "landmark",
-    "label": "J4 東口木樁：三角形",
+    "label": "東口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_24_3",
+    "draft_label": "J4 東口木樁：三角形",
     "block": false
    }
   ],

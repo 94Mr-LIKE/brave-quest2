@@ -3927,7 +3927,7 @@ window.QUESTS_C02_CONTENT = {
   "draft_spec_steps": "① 聽站務員阿伯說（同時取得證人 1 線索）② 到板橋的蒸汽機車展示館，跟列車長伯伯說話、看借條"
  },
  "Q4_C02_M2": {
-  "title": "歪掉的拉坯碗（在地小故事）",
+  "title": "歪掉的拉坯碗",
   "giver": "c02_apprentice",
   "map": "NI2",
   "kind": "talk",

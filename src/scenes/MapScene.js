@@ -28,6 +28,50 @@
   var RESPAWN_MS = C.MONSTER_RESPAWN_MS;
   var FG_CELL_DEPTH = 40000;   // 上層格（'U'：從背景切出來、畫在角色上方的那一格）
   var LABEL_DEPTH = 45000;     // v0.9.6 站名小牌：一定在上層格之上（不然會被背景蓋掉一部分字）；在前景大圖（50000）、剪影（60000）之下
+
+  /**
+   * 第 4 章水草配對的水草盆圖（程式畫的佔位圖，正式圖還沒畫）：上面空氣、中間水、下面泥巴，
+   * 只畫「長在水的哪裡」，不寫名字。look：float 整株浮在水面、根垂在水裡碰不到底；leaf 根在泥裡、圓葉平貼水面；
+   * sink 整株在水裡；emerge 根在泥裡、莖和大葉子伸出水面。
+   */
+  function drawPlantPic(ctx, look, w, h) {
+    var wl = h * 0.36, mud = h * 0.84;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#e8f1ff'; ctx.fillRect(0, 0, w, wl);
+    ctx.fillStyle = '#5aa0d8'; ctx.fillRect(0, wl, w, mud - wl);
+    ctx.fillStyle = '#7a5532'; ctx.fillRect(0, mud, w, h - mud);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1, h / 48); ctx.beginPath(); ctx.moveTo(0, wl); ctx.lineTo(w, wl); ctx.stroke();
+    var cx = w / 2, green = '#2f9a3a', dark = '#1d6b27';
+    ctx.lineCap = 'round';
+    if (look === 'float') {
+      ctx.strokeStyle = '#c9b08a'; ctx.lineWidth = Math.max(1, w / 64);
+      for (var i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(cx + i * w * 0.03, wl + 2); ctx.lineTo(cx + i * w * 0.05, wl + (mud - wl) * 0.55); ctx.stroke(); }
+      ctx.fillStyle = green;
+      [[-0.16, -0.06], [0.16, -0.06], [-0.07, -0.13], [0.07, -0.13], [0, -0.05]].forEach(function (o) { ctx.beginPath(); ctx.ellipse(cx + o[0] * w, wl + o[1] * h, w * 0.09, h * 0.08, 0, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#b48ee8'; ctx.beginPath(); ctx.arc(cx, wl - h * 0.2, w * 0.05, 0, Math.PI * 2); ctx.fill();
+    } else if (look === 'leaf') {
+      ctx.strokeStyle = dark; ctx.lineWidth = Math.max(1, w / 48);
+      [-0.2, 0.18].forEach(function (dx) { ctx.beginPath(); ctx.moveTo(cx + dx * w, wl); ctx.quadraticCurveTo(cx + dx * w * 0.3, (wl + mud) / 2, cx, mud + 2); ctx.stroke(); });
+      ctx.fillStyle = '#6b4a2b'; ctx.beginPath(); ctx.ellipse(cx, mud + h * 0.05, w * 0.12, h * 0.04, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = green;
+      [-0.2, 0.18].forEach(function (dx) { ctx.beginPath(); ctx.ellipse(cx + dx * w, wl - 1, w * 0.17, h * 0.035, 0, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#ff9ec7'; ctx.beginPath(); ctx.arc(cx + 0.18 * w, wl - h * 0.05, w * 0.05, 0, Math.PI * 2); ctx.fill();
+    } else if (look === 'sink') {
+      ctx.strokeStyle = green; ctx.lineWidth = Math.max(1, w / 64);
+      [-0.18, 0, 0.18].forEach(function (dx) {
+        var x0 = cx + dx * w, top = wl + (mud - wl) * 0.2;
+        ctx.beginPath(); ctx.moveTo(x0, mud); ctx.lineTo(x0, top); ctx.stroke();
+        for (var k = 0; k < 6; k++) { var y = top + k * (mud - top) / 6; ctx.beginPath(); ctx.moveTo(x0 - w * 0.06, y - 3); ctx.lineTo(x0, y); ctx.lineTo(x0 + w * 0.06, y - 3); ctx.stroke(); }
+      });
+    } else if (look === 'emerge') {
+      ctx.fillStyle = '#6b4a2b'; ctx.beginPath(); ctx.ellipse(cx, mud + h * 0.05, w * 0.14, h * 0.04, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = dark; ctx.lineWidth = Math.max(2, w / 32);
+      ctx.beginPath(); ctx.moveTo(cx, mud + 2); ctx.lineTo(cx - w * 0.06, h * 0.12); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, mud + 2); ctx.lineTo(cx + w * 0.14, h * 0.2); ctx.stroke();
+      ctx.fillStyle = green; ctx.beginPath(); ctx.ellipse(cx - w * 0.12, h * 0.1, w * 0.22, h * 0.07, -0.15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff7fb0'; ctx.beginPath(); ctx.ellipse(cx + w * 0.14, h * 0.15, w * 0.06, h * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }
   // 整合5：機關物件、門、寶箱、光圈的正式圖鍵名（美術\物件\ 交件；48×72 物件底部中央對齊格子底部，門與寶箱 48×48）
   var OBJ_ART = ['obj_rest_lamp_bench', 'obj_lamp_base_off', 'obj_lamp_base_on', 'obj_lamp_base_empty', 'obj_lever_up', 'obj_lever_down', 'obj_crack_wall', 'obj_crack_bush',
     'fx_warp_ring_0', 'fx_warp_ring_1', 'fx_warp_ring_2', 'fx_warp_ring_3',
@@ -38,6 +82,9 @@
   // v0.7.2 第 2 章礦坑物件（地圖寫 obj_art: 'mine' 才載入、才用；美術 ND\物件\物件_交工程規格.md 第五節：全部預設錨點、不位移、不縮放）
   var MINE_ART = ['obj_minecart_a', 'obj_minecart_b', 'obj_mine_lever_up', 'obj_mine_lever_down', 'obj_switch3_left', 'obj_switch3_mid', 'obj_switch3_right',
     'fx_plate_glow', 'gate_mine_bars_closed', 'gate_mine_bars_open'];
+  // v0.7.3 WL2 推石物件（地圖寫 obj_art: 'wl2' 才載入、才用；美術 WL2\物件\，錨點＝畫布底邊中央對格子底邊中央、不縮放）
+  var WL2_ART = ['obj_wl2_stone_push_a', 'obj_wl2_stone_push_b', 'obj_wl2_boulder_2x2', 'obj_wl2_boulder_gone'];
+  var WL2_STONES = ['obj_wl2_stone_push_a', 'obj_wl2_stone_push_b'];                     // 依 blocks 順序輪用
   var MINE_CARTS = ['obj_minecart_a', 'obj_minecart_b'];                                  // 依 blocks 順序輪用
   var SWITCH3_ART = ['obj_switch3_mid', 'obj_switch3_left', 'obj_switch3_mid', 'obj_switch3_right'];   // 段 0（沒拉過）用 mid；1 左、2 中、3 右
   var GLOW_DEPTH = 1;       // 燈光光暈：背景（0）與傳送光圈（0.5）之上、所有角色（深度＝腳底 y ≥ 32）之下
@@ -112,7 +159,7 @@
       if (map.kind) OBJ_ART.forEach(function (k) { if (A.has(k) && (k.indexOf('obj_hd_') !== 0 || hdArt[k])) A.queue(self, k); });
       // v0.7.2 礦坑物件、暗門蓋板（hidden[].covers／covers_lit）、上鎖出口擋門圖（exits[].locked_art）：資料有寫才載入
       if (map.kind) {
-        var more = map.obj_art === 'mine' ? MINE_ART.slice() : [];
+        var more = map.obj_art === 'mine' ? MINE_ART.slice() : map.obj_art === 'wl2' ? WL2_ART.slice() : [];
         (map.hidden || []).forEach(function (hd) { more = more.concat(hd.covers || [], hd.covers_lit || [], hd.obstacle ? [hd.obstacle] : []); });   // 資料指定、不在 OBJ_ART 的障礙圖（NI1 關著的木門）也要載
         (map.exits || []).forEach(function (ex) { if (ex.locked_art) more.push(ex.locked_art.sprite); });
         more.forEach(function (k) { if (A.has(k)) A.queue(self, k); });
@@ -197,6 +244,8 @@
       if (!this.rhythmPzs.length) { this.rhythmPzs = null; this.rhythmHudRemove(); }
       this.rhythmObjs = null; this.rhythmOn = null; this.rhythmPending = null; this.rhythmCam = null;
       if (g.rhythmResetAll) g.rhythmResetAll();
+      if (g.mechResetAll) g.mechResetAll();   // 第 4 章水草、台車：一樣換圖／讀檔就從頭（只有已解開的旗標存檔）
+      this.mechObjs = null;
       this.pushes = null;   // 第 2 章推物謎題（地圖有 pushPuzzles 才有；沒有＝null，下面所有推物接線都不跑）
       if (J.PushPuzzle && map.pushPuzzles) this.pushSetup();
       this.gates = []; this.notes = []; this.petMark = null;   // 第三批：柵門、告示牌、阿咕頭上的「！」
@@ -772,7 +821,7 @@
       (this.map.notes || []).forEach(function (n) {
         var img = hd ? self.add.image(n.x * T + T / 2, n.y * T + T, 'ui:note48').setOrigin(0.5, 1).setDepth((n.y + 1) * T)
           : self.add.image(n.x * T, n.y * T + T, self.tex, self.frameOf('banner')).setOrigin(0, 1).setScale(S).setDepth((n.y + 1) * T);
-        if (mechAt[n.x + ',' + n.y]) img.setVisible(false);
+        if (J.MapInfo.noteSignHidden(mechAt, n, hd)) img.setVisible(false);   // v0.7.3：同格有拉桿，或 sign:false 的地上東西（有正式背景時）
         self.notes.push({ data: n, img: img });
       });
       (this.map.gates || []).forEach(function (gt) {
@@ -873,13 +922,24 @@
           if (glow) { var gi = self.add.image(c[0] * T + T / 2, c[1] * T + T / 2, glow).setBlendMode(Phaser.BlendModes.ADD).setDepth(GLOW_DEPTH + 0.4).setVisible(false); gi.glowArt = true; return gi; }
           return self.add.rectangle(c[0] * T + T / 2, c[1] * T + T / 2, T - 6, T - 6).setStrokeStyle(4, 0xffd34d, 0.95).setDepth(GLOW_DEPTH + 0.4);
         });
-        e.openImgs = J.PushPuzzle.openCells(e.pz).map(function (c) {
+        // v0.7.3 WL2：opens 剛好是 2×2 時用一張大石頭圖（錨點＝2×2 底邊中央、深度＝下排底邊 -2），過關後換成石圈 boulder_gone（地面圖，同錨點，在角色之下）
+        var oc = J.PushPuzzle.openCells(e.pz), big = oc.length === 4 && self.wl2Key('obj_wl2_boulder_2x2', null);
+        var ox = oc.map(function (c) { return c[0]; }), oy = oc.map(function (c) { return c[1]; });
+        var x0 = Math.min.apply(null, ox), x1 = Math.max.apply(null, ox), y1 = Math.max.apply(null, oy), y0 = Math.min.apply(null, oy);
+        if (big && x1 - x0 === 1 && y1 - y0 === 1) {
+          var bi = self.add.image((x0 + 1) * T, (y1 + 1) * T, big).setOrigin(0.5, 1).setDepth((y1 + 1) * T - 2);
+          bi.boulderArt = true;
+          e.openImgs = [bi];
+          var gone = self.wl2Key('obj_wl2_boulder_gone', null);
+          if (gone) e.goneImg = self.add.image((x0 + 1) * T, (y1 + 1) * T, gone).setOrigin(0.5, 1).setDepth(GLOW_DEPTH + 0.3);
+        } else e.openImgs = oc.map(function (c) {
           return self.add.rectangle(c[0] * T + T / 2, c[1] * T + T / 2, T, T, 0x6e6a64).setStrokeStyle(2, 0x3a3733).setDepth((c[1] + 1) * T - 2);
         });
         e.blockImgs = {};
         var order = (e.pz.blocks || []).map(function (b) { return b.id; });
         Object.keys(e.state.pos).forEach(function (id) {
-          var p = e.state.pos[id], ck = self.mineKey(MINE_CARTS[Math.max(0, order.indexOf(id)) % MINE_CARTS.length], null);
+          var p = e.state.pos[id], oi = Math.max(0, order.indexOf(id));
+          var ck = self.mineKey(MINE_CARTS[oi % MINE_CARTS.length], null) || self.wl2Key(WL2_STONES[oi % WL2_STONES.length], null);   // 墊石和礦車同錨點（格子底邊中央）
           if (ck) { e.blockImgs[id] = self.add.image(p[0] * T + T / 2, (p[1] + 1) * T, ck).setOrigin(0.5, 1).setDepth((p[1] + 1) * T - 1); e.blockImgs[id].cartArt = true; return; }
           e.blockImgs[id] = self.add.rectangle(p[0] * T + T / 2, p[1] * T + T / 2, T - 8, T - 8, 0x8a5a2b).setStrokeStyle(3, 0x3b2410).setDepth((p[1] + 1) * T - 1);
         });
@@ -899,6 +959,7 @@
           if (img.glowArt) img.setVisible(on); else img.setFillStyle(0xffd34d, on ? 0.45 : 0);
         });
         (e.openImgs || []).forEach(function (img) { img.setVisible(!st.done); });
+        if (e.goneImg) e.goneImg.setVisible(!!st.done);
         if (e.resetImg) e.resetImg.setTexture(st.done ? self.mineKey('obj_mine_lever_down', 'ui:lever_down48') : self.mineKey('obj_mine_lever_up', 'ui:lever_up48'));
       });
     }
@@ -1003,6 +1064,8 @@
       var on = function (o) { if (o) b[o.x + ',' + o.y] = true; };
       (map.rests || []).forEach(on);
       (map.puzzles || []).forEach(function (pz) { (pz.lamps || []).forEach(on); (pz.bases || []).forEach(on); on(pz.reset); if (pz.type === 'lever' || pz.type === 'rhythm') on(pz); });
+      // 第 4 章水草槽、台車軌道起點佔格（水草架、舊工具間的水草盆不佔格，和原本的告示一樣）
+      (map.puzzles || []).forEach(function (pz) { if (pz.type === 'plant') (pz.slots || []).forEach(on); if (pz.type === 'cart') (pz.tracks || []).forEach(on); });
       // B4 整合2：調查點只在沒打開時擋（新規則 at 在封鎖格裡，打開後一起解除；以前打開了 at 還是擋 → T04／TD2 隱藏寶箱拿不到）
       (map.hidden || []).forEach(function (hd) { if (!J.Puzzle.hiddenOpen(st, hd)) on(hd.at); });
       (map.notes || []).forEach(function (n) { if (n.block === false) delete b[n.x + ',' + n.y]; });
@@ -1057,6 +1120,7 @@
         }
       });
       if (this.rhythmPzs) this.rhythmBuild();
+      if ((map.puzzles || []).some(function (p) { return p.type === 'plant' || p.type === 'cart'; })) this.mechBuild(add);
       // 可疑的地方（O-1 照 B）：坑道用裂縫牆、戶外與室內用可疑樹叢
       // B4 整合2（隱藏區障礙設計 5-2）：每一格封鎖格都畫障礙（obstacle 圖；沒圖退回裂縫圖，寧可醜不要隱形），點任一格都能調查
       var crack = J.Puzzle.mapKind(map) === 'dungeon' ? 'obj_crack_wall' : 'obj_crack_bush';
@@ -1106,6 +1170,7 @@
         if (o.kind === 'hidden' && o.coverIdx !== undefined) self.refreshCover(o);
         if (o.kind === 'warp') o.img.setVisible(J.Puzzle.cond(st, g.data.quests, o.data.requires));
       });
+      if (this.mechObjs) this.mechRefresh();
       // 隱藏區打開後 U 格可以走
       var now = J.Puzzle.hiddenBlocked(map, st);
       Object.keys(this.hiddenCells || {}).forEach(function (k) { if (!now[k]) delete self.blocked[k]; });
@@ -1335,6 +1400,129 @@
     }
 
     /** 某一格的 v0.6 互動對象 */
+    // ---------------------------------------------------------------- 第 4 章水草配對（type:'plant'）、台車分數配對（type:'cart'）（地圖沒有就不跑）
+    // 佔位圖：水草槽＝木槽＋水；水草架＝木架上放盆子；台車＝木台車＋箱數牌。正式美術到了再換。
+    plantTex(look) {
+      var key = 'ui:plant_' + look;
+      if (!this.textures.exists(key)) { var cv = document.createElement('canvas'); cv.width = 40; cv.height = 40; drawPlantPic(cv.getContext('2d'), look, 40, 40); this.textures.addCanvas(key, cv); }
+      return key;
+    }
+    mechBuild(add) {
+      var self = this;
+      function make(key, draw) { if (self.textures.exists(key)) return; var gr = self.make.graphics({ x: 0, y: 0, add: false }); draw(gr); gr.generateTexture(key, T, T * 1.5); gr.destroy(); }
+      make('ui:trough48', function (gr) { gr.fillStyle(0x6b4a2b).fillRect(4, 44, 40, 26); gr.fillStyle(0x5aa0d8).fillRect(8, 48, 32, 12); gr.fillStyle(0x7a5532).fillRect(8, 60, 32, 6); });
+      make('ui:shelf48', function (gr) { gr.fillStyle(0x8a6238).fillRect(4, 30, 40, 5).fillRect(4, 58, 40, 5).fillRect(4, 26, 4, 44).fillRect(40, 26, 4, 44); });
+      make('ui:railstart48', function (gr) { gr.fillStyle(0x6d6d78).fillRect(6, 60, 36, 8); gr.fillStyle(0xb03a2e).fillRect(10, 62, 28, 4); });
+      make('ui:cart48', function (gr) { gr.fillStyle(0x7a4f2a).fillRect(4, 34, 40, 24); gr.fillStyle(0x9b6b3a).fillRect(8, 26, 32, 10); gr.fillStyle(0x333333).fillCircle(13, 62, 6).fillCircle(35, 62, 6); });
+      this.mechObjs = { pots: [], carts: [] };
+      (this.map.puzzles || []).forEach(function (pz) {
+        if (pz.type === 'plant') {
+          (pz.slots || []).forEach(function (s) {
+            var r = add(s, 'ui:trough48', { kind: 'pzslot', pz: pz });
+            var lab = self.stationLabelTexture(s.label || ('水草槽 ' + s.n), 20);
+            r.label = self.add.image(r.img.x, r.img.y - r.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
+          });
+          (pz.sources || []).forEach(function (s) { if (s.id === 'shelf') add(s, 'ui:shelf48', { kind: 'pzsrc', pz: pz }).img.setDepth((s.y + 1) * T - 1); else add(s, 'ui:base48', { kind: 'pzsrc', pz: pz }).img.setAlpha(0.01); });
+          (pz.pots || []).forEach(function (pot) {
+            var img = self.add.image(0, 0, self.plantTex(pot.look)).setOrigin(0.5, 1);
+            self.mechObjs.pots.push({ pz: pz, pot: pot, img: img });
+          });
+        }
+        if (pz.type === 'cart') {
+          (pz.tracks || []).forEach(function (t) { add(t, 'ui:railstart48', { kind: 'pztrack', pz: pz }); });
+          (pz.carts || []).forEach(function (c) {
+            var img = self.add.image(0, 0, 'ui:cart48').setOrigin(0.5, 1);
+            var lab = self.stationLabelTexture(c.id + ' ' + J.Puzzle.fracText(c.num, c.den) + ' ' + (pz.unit || '箱'), 20);   // 短牌：三條軌道只隔 3 格，長字會疊在一起
+            var tag = self.add.image(0, 0, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
+            self.mechObjs.carts.push({ pz: pz, cart: c, img: img, tag: tag });
+          });
+        }
+      });
+      this.mechRefresh();
+    }
+    /** 水草盆、台車放到現在的位置（記憶體裡的進度；解開後全部在槽裡／終點） */
+    mechRefresh() {
+      var self = this, g = G(), st = g.state, P = J.Puzzle;
+      if (!this.mechObjs) return;
+      var at = function (o, x, y) { o.img.setPosition(x, y).setDepth(y + T); };   // 畫在水草槽、水草架前面
+      var slotCount = {};
+      this.mechObjs.pots.forEach(function (o) {
+        var pz = o.pz, done = P.solved(st, pz.id), run = g.plantRun(pz), loc = run.loc[o.pot.id];
+        var slot = done ? (pz.slots || []).filter(function (s) { return s.look === o.pot.look; })[0] : (/^slot:/.test(loc) ? (pz.slots || []).filter(function (s) { return 'slot:' + s.n === loc; })[0] : null);
+        o.img.setVisible(true).setScale(1);
+        if (slot) { at(o, slot.x * T + T / 2, slot.y * T + T * 0.62); return; }
+        if (loc === 'hand') { o.img.setVisible(false); return; }
+        var src = (pz.sources || []).filter(function (s) { return s.id === loc; })[0];
+        if (!src) { o.img.setVisible(false); return; }
+        var i = slotCount[src.id] = (slotCount[src.id] || 0) + 1;
+        o.img.setScale(0.7);   // 水草架兩層、每層兩盆（木板在格子上緣下 6px、34px）；舊工具間的盆放在地上
+        if (src.id === 'shelf') at(o, src.x * T + T / 2 + ((i - 1) % 2 - 0.5) * 22, src.y * T + (i <= 2 ? 6 : 34));
+        else at(o, src.x * T + T / 2, (src.y + 1) * T - 4);
+      });
+      this.mechObjs.carts.forEach(function (o) {
+        if (o.moving) return;
+        var pz = o.pz, run = g.cartRun(pz), on = P.solved(st, pz.id) ? ((pz.tracks || []).filter(function (t) { return P.cartFits(o.cart, t); })[0] || {}).n : P.cartPlacedOn(run, o.cart.id);
+        var t = on ? P.cartTrack(pz, on) : P.cartTrack(pz, o.cart.home);
+        var p = on ? { x: (t.top.x + 1) * T, y: (t.top.y + 2) * T } : { x: t.x * T + T / 2, y: (t.y + 1) * T - 4 };   // 停在終點下一格：箱數牌不蓋住終點牌
+        self.cartPlace(o, p.x, p.y);
+      });
+    }
+    cartPlace(o, x, y) { o.img.setPosition(x, y).setDepth(y + 1); o.tag.setPosition(x, y - o.img.displayHeight + 6); }
+    plantRefresh() { this.mechRefresh(); }
+    cartRefresh() { this.mechRefresh(); }
+    /** 推台車：從停的地方到軌道起點、往上推到終點；推錯再滑回原來的地方。回傳 Promise */
+    cartFx(pz, cart, track, ok) {
+      var self = this, o = this.mechObjs && this.mechObjs.carts.filter(function (c) { return c.cart.id === cart.id; })[0];
+      if (!o) return Promise.resolve();
+      var home = { x: o.img.x, y: o.img.y }, start = { x: (track.x + 1) * T, y: (track.y + 1) * T - 4 }, top = { x: (track.top.x + 1) * T, y: (track.top.y + 2) * T + (ok ? 0 : T * 3) };
+      var cam = this.cameras.main;
+      o.moving = true;
+      var alive = function () { return self.sys && self.sys.isActive() && o.img.active; };
+      var leg = function (to, ms) {
+        return new Promise(function (done) {
+          if (!alive()) { done(); return; }
+          var p = { x: o.img.x, y: o.img.y };
+          self.tweens.add({ targets: p, x: to.x, y: to.y, duration: ms, ease: 'Sine.inOut', onUpdate: function () { if (o.img.active) self.cartPlace(o, p.x, p.y); }, onComplete: done });
+        });
+      };
+      // 推的時候鏡頭跟著台車（站在起點看不到終點；電腦左上角狀態卡會蓋住地圖上緣，台車放在畫面中間偏下），推完回到跟著主角
+      var lerp = this.bigMap ? 0.12 : 0.2, camOn = !this.map.statue && this.player;
+      if (camOn) { cam.startFollow(o.img, true, lerp, lerp); cam.setFollowOffset(0, (this.viewMid || 0) + T * 2); }   // 正的偏移＝鏡頭中心在台車上方 2 格（台車在畫面中間偏下）
+      J.Audio.play('select');
+      return leg(start, 300).then(function () { return leg(top, 1100); }).then(function () {
+        if (ok) return null;
+        return new Promise(function (d) { self.time.delayedCall(300, d); }).then(function () { return leg(start, 700); }).then(function () { return leg(home, 300); });
+      }).then(function () {
+        o.moving = false;
+        if (alive() && camOn) { cam.startFollow(self.player, true, lerp, lerp); cam.setFollowOffset(0, self.viewMid || 0); }
+      });
+    }
+    /** 水草槽的選單：槽的長法說明＋手上每一盆的樣子（圖），選一盆放進去。回傳 Promise（盆的 id 或 null） */
+    plantAsk(pz, slot, hand) {
+      var h = J.UI.h;
+      return new Promise(function (resolve) {
+        var done = false, handle;
+        var pick = function (v) { done = true; handle.close(); resolve(v); };
+        var pots = hand.map(function (p) {
+          var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; drawPlantPic(cv.getContext('2d'), p.look, 96, 96);
+          cv.setAttribute('aria-hidden', 'true');
+          return h('button.plant-pot', { onclick: function () { pick(p.id); }, 'aria-label': p.label }, [cv, h('span', { text: p.label })]);
+        });
+        var cancel = h('button.ghost', { onclick: function () { pick(null); } }, ['等一下']);
+        // v0.7.3：面板下方說明用定稿 dialog_panel 的第一句（D_C04_KD_WEED_PANEL）；水草盆還是程式畫的佔位圖
+        var pl = pz.dialog_panel && (G().data.dialogs || {})[pz.dialog_panel];
+        var note = (pl && pl[0] && pl[0].text) || '看根和葉子，長在水的哪裡。';
+        var box = h('div.win.panel.plant-panel', {}, [
+          h('p.plant-title', { text: (slot.label || '水草槽') + '：要放哪一盆？' }),
+          h('p.plant-text', { text: slot.text || '' }),
+          h('div.plant-pots', {}, pots),
+          h('p.plant-note', { text: note }),   // v0.7.3：說明後面不再加「水草盆是暫用的圖」那句（稽核／smoke_c04 C2）
+          h('div.row.end', {}, [cancel])
+        ]);
+        handle = J.UI.open(box, { label: (slot.label || '水草槽') + '：要放哪一盆？', onClose: function () { if (!done) resolve(null); }, focus: pots[0] || cancel });
+      });
+    }
+
     v06At(x, y) {
       var st = G().state;
       var o = (this.v06Objs || []).filter(function (r) { return r.data.x === x && r.data.y === y; })[0];
@@ -1344,6 +1532,9 @@
       if (o.kind === 'reset') return { kind: 'pzreset', pz: o.pz };
       if (o.kind === 'lever') return { kind: 'pzlever', pz: o.pz };
       if (o.kind === 'rhythm') return { kind: 'pzrhythm', pz: o.pz };
+      if (o.kind === 'pzslot') return { kind: 'pzslot', pz: o.pz, slot: o.data };
+      if (o.kind === 'pzsrc') return { kind: 'pzsrc', pz: o.pz, src: o.data };
+      if (o.kind === 'pztrack') return { kind: 'pztrack', pz: o.pz, track: o.data };
       // B4 整合3（審查 S-1）：隱藏區打開後障礙格就是一般可走格，不再攔截成「再調查」（以前點那格會播 dialog_again、走不過去）
       if (o.kind === 'hidden' && !J.Puzzle.hiddenOpen(st, o.hidden)) return { kind: 'hidden', hidden: o.hidden };
       if (o.kind === 'base' && o.data.dialog) return { kind: 'note', note: { x: o.data.x, y: o.data.y, label: '燈座的底座', dialog: o.data.dialog } };   // 01b：空燈座
@@ -1484,6 +1675,8 @@
     mineArt() { return !!(this.map && this.map.kind && this.map.obj_art === 'mine'); }
     /** v0.7.2 礦坑地圖而且有這張圖 → 它的材質鍵；不然回傳 fallback（其他地圖照舊） */
     mineKey(key, fallback) { return this.mineArt() && this.hasArt(key) ? J.Assets.texKey(key) : fallback; }
+    /** v0.7.3 WL2 推石物件（maps 的 obj_art: 'wl2'）：這張地圖用 wl2 版、圖也載到了才回圖鍵，否則回 fallback（照舊色塊） */
+    wl2Key(key, fallback) { return this.map && this.map.kind && this.map.obj_art === 'wl2' && this.hasArt(key) ? J.Assets.texKey(key) : fallback; }
     /** 拉桿（puzzles 的 reset／lever）：礦坑用 obj_mine_lever_*，其他照舊 obj_lever_*（沒有圖用 ui:lever_*48） */
     leverKey(down) {
       return down ? this.mineKey('obj_mine_lever_down', this.artOr('obj_lever_down', 'ui:lever_down48'))
@@ -2566,6 +2759,9 @@
       else if (t.kind === 'pzreset') g.lampReset(t.pz, this);
       else if (t.kind === 'pzlever') g.leverPull(t.pz, this);
       else if (t.kind === 'pzrhythm') g.rhythmStand(t.pz, this);
+      else if (t.kind === 'pzslot') g.plantSlot(t.pz, t.slot, this);
+      else if (t.kind === 'pzsrc') g.plantSource(t.pz, t.src, this);
+      else if (t.kind === 'pztrack') g.cartStart(t.pz, t.track, this);
       else if (t.kind === 'hidden') g.investigate(t.hidden, this);
       else if (t.kind === 'lamp') g.inspectLamp(t.lamp, this);
       else if (t.kind === 'station') g.useStation(t.station, this);
@@ -2590,6 +2786,9 @@
       if (t.kind === 'pzreset') return '拉重來拉桿';
       if (t.kind === 'pzlever') return '拉' + (t.pz.label || '拉桿');
       if (t.kind === 'pzrhythm') return '聽' + (t.pz.label || '小咚鏘') + '的題目';
+      if (t.kind === 'pzslot') return '把水草放進' + (t.slot.label || '水草槽');
+      if (t.kind === 'pzsrc') return '拿' + (t.src.label || '水草') + '的水草';
+      if (t.kind === 'pztrack') return '推台車上軌道 ' + t.track.n;
       if (t.kind === 'hidden') return '調查';
       if (t.kind === 'pushblock') return '推推看';
       if (t.kind === 'pushreset') return '拉重來的機關';

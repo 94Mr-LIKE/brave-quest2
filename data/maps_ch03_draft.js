@@ -602,7 +602,8 @@ window.MAPS_CH03_DRAFT = {
     "label": "隧道口（捷徑①：穿過劉銘傳隧道到獅球嶺）",
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
-    }
+    },
+    "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41"
    },
    {
     "x": 0,
@@ -614,7 +615,8 @@ window.MAPS_CH03_DRAFT = {
     "label": "隧道口（捷徑①）",
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
-    }
+    },
+    "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41"
    }
   ],
   "events": []
@@ -1229,7 +1231,7 @@ window.MAPS_CH03_DRAFT = {
   "events": []
  },
  "K04": {
-  "name": "白米甕砲台・基隆燈塔（頭目）",
+  "name": "白米甕砲台・基隆燈塔",
   "type": "field",
   "view": "俯視",
   "light": "v3",
@@ -1375,6 +1377,8 @@ window.MAPS_CH03_DRAFT = {
     "hidden": "HD_C03_K04_1"
    }
   ],
+  "light_baked": true,
+  "draft_name": "白米甕砲台・基隆燈塔（頭目）",
   "places": [
    {
     "name": "燈塔園區",
@@ -1561,8 +1565,9 @@ window.MAPS_CH03_DRAFT = {
     "x": 30,
     "y": 27,
     "kind": "landmark",
-    "label": "劉銘傳隧道（南口）",
-    "dialog": "D_C03_DRAFT_NOTE_K05_30_27"
+    "label": "劉銘傳隧道南口",
+    "dialog": "D_C03_DRAFT_NOTE_K05_30_27",
+    "draft_label": "劉銘傳隧道（南口）"
    },
    {
     "x": 25,
@@ -1844,7 +1849,7 @@ window.MAPS_CH03_DRAFT = {
   "events": []
  },
  "K06": {
-  "name": "放水燈的海邊（望海巷，壓縮）",
+  "name": "放水燈的海邊（望海巷）",
   "type": "field",
   "view": "俯視",
   "light": "v2",
@@ -2009,6 +2014,8 @@ window.MAPS_CH03_DRAFT = {
     "hidden": "HD_C03_K06_1"
    }
   ],
+  "light_baked": true,
+  "draft_name": "放水燈的海邊（望海巷，壓縮）",
   "places": [
    {
     "name": "觀看區",
@@ -2538,7 +2545,7 @@ window.MAPS_CH03_DRAFT = {
   "events": []
  },
  "KD1": {
-  "name": "劉銘傳隧道 第 1 層（虛構放大）",
+  "name": "劉銘傳隧道 第 1 層",
   "type": "dungeon",
   "view": "俯視",
   "light": "v3",
@@ -2712,6 +2719,8 @@ window.MAPS_CH03_DRAFT = {
     "hidden": "HD_C03_KD1_1"
    }
   ],
+  "light_baked": true,
+  "draft_name": "劉銘傳隧道 第 1 層（虛構放大）",
   "no_minimap": true,
   "places": [
    {
@@ -2982,7 +2991,7 @@ window.MAPS_CH03_DRAFT = {
   "events": []
  },
  "KD2": {
-  "name": "劉銘傳隧道 第 2 層（最深處，虛構放大）",
+  "name": "劉銘傳隧道 第 2 層（最深處）",
   "type": "dungeon",
   "view": "俯視",
   "light": "v3",
@@ -3140,6 +3149,8 @@ window.MAPS_CH03_DRAFT = {
     "hidden": "HD_C03_KD2_1"
    }
   ],
+  "light_baked": true,
+  "draft_name": "劉銘傳隧道 第 2 層（最深處，虛構放大）",
   "no_minimap": true,
   "places": [
    {

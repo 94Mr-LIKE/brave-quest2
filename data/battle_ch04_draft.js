@@ -423,6 +423,7 @@ window.MONSTERS_C04_DRAFT = {
   "elem": "金",
   "phase_q": 2,
   "next_stage": "b04_dongqiang",
+  "heal_before": true,
   "dialog_before": "D_C04_BOSS_1A",
   "dialog_after": "D_C04_BOSS_1B",
   "level": 17,

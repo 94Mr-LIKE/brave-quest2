@@ -2062,7 +2062,7 @@ window.QUESTS_C03_CONTENT = {
   ]
  },
  "Q4_C03_M2": {
-  "title": "卡住的水燈（在地小故事）",
+  "title": "卡住的水燈",
   "giver": "c03_lantern_uncle",
   "map": "K01",
   "kind": "talk",

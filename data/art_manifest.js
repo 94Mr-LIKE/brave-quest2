@@ -1,9 +1,64 @@
 /* 由 tools/pack_assets.py 自動產生：已放好的 GPT 美術清單（地圖背景 bg_/fg_、戰鬥背景 bb_、介面圖）。請勿手動修改。 */
 window.ART = {
  "maps": {
+  "K01": {
+   "bg": "bg_K01.webp",
+   "fg": "fg_K01.webp"
+  },
+  "K02": {
+   "bg": "bg_K02.webp",
+   "fg": "fg_K02.webp"
+  },
+  "K03": {
+   "bg": "bg_K03.webp"
+  },
+  "K04": {
+   "bg": "bg_K04.webp"
+  },
+  "K05": {
+   "bg": "bg_K05.webp"
+  },
+  "K06": {
+   "bg": "bg_K06.webp"
+  },
+  "KD1": {
+   "bg": "bg_KD1.webp"
+  },
+  "KD2": {
+   "bg": "bg_KD2.webp"
+  },
+  "KI1": {
+   "bg": "bg_KI1.webp"
+  },
+  "KI2": {
+   "bg": "bg_KI2.webp"
+  },
+  "KI3": {
+   "bg": "bg_KI3.webp"
+  },
+  "N01": {
+   "bg": "bg_N01.webp",
+   "fg": "fg_N01.webp"
+  },
+  "N02": {
+   "bg": "bg_N02.webp",
+   "fg": "fg_N02.webp"
+  },
+  "N03": {
+   "bg": "bg_N03.webp",
+   "fg": "fg_N03.webp"
+  },
   "N04": {
    "bg": "bg_N04.webp",
    "fg": "fg_N04.webp"
+  },
+  "N05": {
+   "bg": "bg_N05.webp",
+   "fg": "fg_N05.webp"
+  },
+  "N06": {
+   "bg": "bg_N06.webp",
+   "fg": "fg_N06.webp"
   },
   "ND1": {
    "bg": "bg_ND1.webp",
@@ -20,6 +75,18 @@ window.ART = {
   "NI1": {
    "bg": "bg_NI1.webp",
    "fg": "fg_NI1.webp"
+  },
+  "NI2": {
+   "bg": "bg_NI2.webp",
+   "fg": "fg_NI2.webp"
+  },
+  "NI3": {
+   "bg": "bg_NI3.webp",
+   "fg": "fg_NI3.webp"
+  },
+  "NI4": {
+   "bg": "bg_NI4.webp",
+   "fg": "fg_NI4.webp"
   },
   "T01": {
    "bg": "bg_T01.webp",
@@ -71,6 +138,30 @@ window.ART = {
   "TI4": {
    "bg": "bg_TI4.webp",
    "fg": "fg_TI4.webp"
+  },
+  "WL1": {
+   "bg": "bg_WL1.webp",
+   "fg": "fg_WL1.webp"
+  },
+  "WL2": {
+   "bg": "bg_WL2.webp",
+   "fg": "fg_WL2.webp"
+  },
+  "Y01": {
+   "bg": "bg_Y01.webp",
+   "fg": "fg_Y01.webp"
+  },
+  "YD1": {
+   "bg": "bg_YD1.webp"
+  },
+  "YI1": {
+   "bg": "bg_YI1.webp"
+  },
+  "YI2": {
+   "bg": "bg_YI2.webp"
+  },
+  "YI3": {
+   "bg": "bg_YI3.webp"
   }
  },
  "battle": {
@@ -156,6 +247,10 @@ window.ART = {
   "obj_switch3_left": "assets/ui/obj_switch3_left.png",
   "obj_switch3_mid": "assets/ui/obj_switch3_mid.png",
   "obj_switch3_right": "assets/ui/obj_switch3_right.png",
+  "obj_wl2_boulder_2x2": "assets/ui/obj_wl2_boulder_2x2.png",
+  "obj_wl2_boulder_gone": "assets/ui/obj_wl2_boulder_gone.png",
+  "obj_wl2_stone_push_a": "assets/ui/obj_wl2_stone_push_a.png",
+  "obj_wl2_stone_push_b": "assets/ui/obj_wl2_stone_push_b.png",
   "sign_armor": "assets/ui/sign_armor.png",
   "sign_general": "assets/ui/sign_general.png",
   "sign_inn": "assets/ui/sign_inn.png",

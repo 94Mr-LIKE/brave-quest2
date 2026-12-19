@@ -181,6 +181,16 @@
   /** 整合3（審查 L-9）：捷運到站台詞——台北章新稿 D_C01_MRT_ARRIVE_<地圖>（劇本 4.2）優先，沒有再用舊的 D_MRT_ARRIVE_<地圖> */
   G.mrtArriveId = function (mapId) { var c = 'D_C01_MRT_ARRIVE_' + mapId; return G.data.dialogs && G.data.dialogs[c] ? c : 'D_MRT_ARRIVE_' + mapId; };
 
+  /**
+   * v0.7.3 A1：打輸（或讀檔時體力 0）前呼叫。旅店（lastInn）是 null 或在別章 → 換成目前這一章的起點（chapters.js homePlace），
+   * 不會退回 start_map 被送回台北；這一章住過旅店就照舊回那間旅店。回傳要回去的地方（測試用）
+   */
+  G.koHome = function () {
+    var home = J.Chapters && J.Chapters.homePlace ? J.Chapters.homePlace(G) : null;
+    if (home) G.state.lastInn = home;
+    return home;
+  };
+
   G.startWorld = function (isNew, preparedState) {
     var st = G.state;
     var loading = J.Chapters && J.Content && preparedState !== st && J.Chapters.prepareWorld(G, isNew);
@@ -195,6 +205,7 @@
     if (reloc) { G.relocLog = reloc; console.info('[存檔] 站的格子現在不能走，移到最近的可站格：', reloc); }
     var badPlaces = J.Character.fixPlaces(st, G.data.maps, function (m, x, y) { return J.World.isWalkable(G.data.tilesets, m, x, y); });
     if (badPlaces.length) console.info('[存檔] 位置無效，改回起點：', badPlaces);
+    if (st.player && st.player.hp === 0) G.koHome();   // v0.7.3 A1：讀檔時體力 0 也照打輸，回這一章的旅店或起點
     J.Character.reviveIfDown(st, G.data, { map: G.data.startMap, x: undefined, y: undefined });
     // 整合6 D-27：新遊戲、v0.5 舊檔搬移後兩格都沒裝備 → 裝上家人給的練習木棒、布衣（只給一次）
     if (isNew || st.migratedV05) { var gear = J.Character.giveStarterGear(st, G.data); if (gear.length) console.info('[裝備] 起始裝備：', gear); }
@@ -417,9 +428,13 @@
   G.preloadCue = function (mon) { var c = mon && mon.dialog_after && G.DIALOG_JINGLE[mon.dialog_after]; if (c) G.preloadJingles([c.jingle]); };
 
   /** 播放 dialogs.js 的一段對話；找不到時用 fallback 句子 */
-  G.say = function (id, fallback) {
+  G.say = function (id, fallback, vars) {
     var D = G.data.dialogs || {};
     var lines = (id && D[id]) || fallback || [];
+    // v0.7.3：台詞裡的 {n}、{n2} 等數字由呼叫端代入（vars＝{ n: 3, n2: 4 }；例：第 4 章 D_C04_KD_WEED_PICK）
+    if (vars) lines = lines.map(function (l) {
+      return l && typeof l.text === 'string' ? Object.assign({}, l, { text: l.text.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m; }) }) : l;
+    });
     G.busy = true;
     var s = G.state.settings;
     var cue = id && D[id] && G.DIALOG_JINGLE[id], cued = false;
@@ -1396,6 +1411,107 @@
     var fx = scene && scene.rhythmWin ? scene.rhythmWin(pz) : Promise.resolve();
     return fx.catch(function () {}).then(function () { G.busy = false; return G.puzzleSolved(pz, scene); }).then(function () { return 'solved'; });
   };
+  /**
+   * 第 4 章水草配對（type:'plant'）、台車分數配對（type:'cart'）。和節奏地板一樣，進度只放記憶體（G._mech），
+   * 換圖、讀檔（MapScene.create 呼叫 G.mechResetAll）就回到「還沒開始」；解開的旗標存檔，門不會關回去。
+   */
+  G.mechResetAll = function () { G._mech = { plant: {}, cart: {} }; };
+  G.plantRun = function (pz) {
+    if (!G._mech) G.mechResetAll();
+    return G._mech.plant[pz.id] || (G._mech.plant[pz.id] = J.Puzzle.plantRunNew(pz));
+  };
+  G.cartRun = function (pz) {
+    if (!G._mech) G.mechResetAll();
+    return G._mech.cart[pz.id] || (G._mech.cart[pz.id] = J.Puzzle.cartRunNew(pz));
+  };
+  /** 水草架、舊工具間：第一次看播告示原句（同一格的告示），然後把那裡的水草全部拿起來 */
+  G.plantSource = function (pz, src, scene) {
+    if (G.blocked()) return Promise.resolve();
+    var run = G.plantRun(pz);
+    if (J.Puzzle.solved(G.state, pz.id)) { J.UI.toast('水草閘已經打開了，水草都在槽裡。', 2500); return Promise.resolve('done'); }
+    run.told = run.told || {};
+    var map = scene && scene.map, note = map && (map.notes || []).filter(function (n) { return n.x === src.x && n.y === src.y; })[0];
+    var first = !run.told[src.id] && note && note.dialog;
+    run.told[src.id] = true;
+    return (first ? G.say(note.dialog, []) : Promise.resolve()).then(function () {
+      var got = J.Puzzle.plantPick(pz, run, src.id);
+      G.plantLog = (G.plantLog || []).concat(['pick:' + src.id + ':' + got.length]);   // 測試用
+      if (scene && scene.plantRefresh) scene.plantRefresh(pz);
+      if (!got.length) { J.UI.toast('這裡沒有水草了。', 2200); return 'empty'; }
+      J.Audio.play('select');
+      var hand = J.Puzzle.plantPotsAt(pz, run, 'hand').length;
+      // v0.7.3：定稿台詞 dialog_pick（{n}＝這次拿幾盆、{n2}＝手上共幾盆）；資料沒有時用原本的提示字
+      if (!pz.dialog_pick) { J.UI.toast('拿起 ' + got.length + ' 盆水草（手上有 ' + hand + ' 盆）。走到水草槽旁按 Ⓐ 放進去。', 3500); return 'picked'; }
+      return G.say(pz.dialog_pick, [{ who: 'narrator', text: '拿起了 {n} 盆水草，手上一共有 {n2} 盆。' }], { n: got.length, n2: hand }).then(function () { return 'picked'; });
+    });
+  };
+  /** 水草槽：選手上的一盆放進去（打倒軋軋號以前鎖住） */
+  G.plantSlot = function (pz, slot, scene) {
+    if (G.blocked()) return Promise.resolve();
+    var st = G.state, run = G.plantRun(pz);
+    if (J.Puzzle.solved(st, pz.id)) { J.UI.toast('水草閘已經打開了。', 2200); return Promise.resolve('done'); }
+    var pg = G.puzzleGate(pz);
+    if (pg.locked) return pg.locked.then(function () { return 'locked'; });
+    if (pg.intro) return pg.intro.then(function () { return G.plantSlot(pz, slot, scene); });
+    var inSlot = J.Puzzle.plantInSlot(pz, run, slot);
+    var hand = J.Puzzle.plantPotsAt(pz, run, 'hand');
+    if (inSlot) { J.UI.toast((slot.label || '這個槽') + '已經放好水草了。', 2500); return Promise.resolve('taken'); }
+    if (!hand.length) {
+      if (!pz.dialog_empty) { J.UI.toast('手上沒有水草。先去拿水草盆吧！', 3000); return Promise.resolve('empty'); }
+      return G.say(pz.dialog_empty, [{ who: 'agu', text: '咕，手上沒有水草喔，先去拿水草盆吧。' }]).then(function () { return 'empty'; });
+    }
+    var ask = scene && scene.plantAsk ? scene.plantAsk(pz, slot, hand)
+      : J.UI.choose((slot.label || '水草槽') + '：' + (slot.text || '') + '　要放哪一盆？', hand.map(function (p) { return { value: p.id, text: p.label }; }));
+    return ask.then(function (potId) {
+      if (!potId) return 'cancel';
+      var r = J.Puzzle.plantPlace(st, pz, run, slot, potId);
+      G.plantLog = (G.plantLog || []).concat([slot.n + ':' + potId + ':' + r]);   // 測試用
+      if (scene && scene.plantRefresh) scene.plantRefresh(pz);
+      if (r === 'wrong') { J.Audio.play('wrong'); return G.say(pz.dialog_reset, [{ who: 'narrator', text: '水草輕輕浮起來，飄回水草架上。' }]).then(function () { return 'wrong'; }); }
+      if (r === 'ok') {
+        J.Audio.play('select');
+        var left = (pz.slots || []).filter(function (s) { return !J.Puzzle.plantInSlot(pz, run, s); }).length;
+        // v0.7.3：定稿台詞 dialog_one（{n}＝還有幾個空槽）。放完最後一盆走 'solved'，只播 dialog_done，不會播「還有 0 個」
+        if (!pz.dialog_one) { J.UI.toast('水草穩穩地站在槽裡了。還有 ' + left + ' 個槽是空的。', 3000); return 'ok'; }
+        return G.say(pz.dialog_one, [{ who: 'narrator', text: '放對了！還有 {n} 個槽是空的。' }], { n: left }).then(function () { return 'ok'; });
+      }
+      if (r === 'solved') return G.puzzleSolved(pz, scene).then(function () { return 'solved'; });
+      return r;
+    });
+  };
+  /** 台車軌道起點：選一台還沒推上去的台車推上這條軌道 */
+  G.cartStart = function (pz, track, scene) {
+    if (G.blocked()) return Promise.resolve();
+    var st = G.state, run = G.cartRun(pz), P = J.Puzzle, unit = pz.unit || '箱';
+    if (P.solved(st, pz.id)) { J.UI.toast('三台台車都停好了，軌道門開著。', 2500); return Promise.resolve('done'); }
+    var pg = G.puzzleGate(pz);
+    if (pg.locked) return pg.locked.then(function () { return 'locked'; });
+    if (pg.intro) return pg.intro.then(function () { return G.cartStart(pz, track, scene); });
+    if (run.on[track.n]) { J.UI.toast('軌道 ' + track.n + ' 已經停好台車了。', 2500); return Promise.resolve('taken'); }
+    var left = P.cartsLeft(pz, run);
+    var msg = '軌道 ' + track.n + ' 的終點牌寫「' + P.mixedText(track.whole, track.num, track.den) + ' ' + unit + '」。要把哪一台台車推上去？';
+    return J.UI.choose(msg, left.map(function (c) { return { value: c.id, text: '台車' + c.id + '：' + P.fracText(c.num, c.den) + ' ' + unit }; })).then(function (cid) {
+      if (!cid) return 'cancel';
+      var cart = (pz.carts || []).filter(function (c) { return c.id === cid; })[0];
+      var r = P.cartPush(st, pz, run, track.n, cid);
+      G.cartLog = (G.cartLog || []).concat([track.n + ':' + cid + ':' + r]);   // 測試用
+      if (r !== 'ok' && r !== 'wrong' && r !== 'solved') return r;
+      G.busy = true;
+      var fx = scene && scene.cartFx ? scene.cartFx(pz, cart, track, r !== 'wrong') : Promise.resolve();
+      return fx.catch(function () {}).then(function () {
+        G.busy = false;
+        if (scene && scene.cartRefresh) scene.cartRefresh(pz);
+        if (r === 'wrong') { J.Audio.play('wrong'); return G.say(pz.dialog_reset, [{ who: 'narrator', text: '台車「咕嚕咕嚕」滑回起點了。' }]).then(function () { return 'wrong'; }); }
+        if (r === 'ok') {
+          J.Audio.play('select');
+          // v0.7.3：定稿台詞 dialog_one（{n}＝還剩幾台）。推完最後一台走 'solved'，只播 dialog_done
+          if (!pz.dialog_one) { J.UI.toast('台車' + cid + '停在軌道 ' + track.n + ' 的終點了！', 3000); return 'ok'; }
+          return G.say(pz.dialog_one, [{ who: 'narrator', text: '台車停在終點了！還剩 {n} 台台車要推。' }], { n: P.cartsLeft(pz, run).length }).then(function () { return 'ok'; });
+        }
+        return G.puzzleSolved(pz, scene).then(function () { return 'solved'; });
+      });
+    });
+  };
   /** 拉桿：拉開捷徑（雙向）並存檔 */
   G.leverPull = function (pz, scene) {
     if (G.blocked()) return Promise.resolve();
@@ -1799,6 +1915,8 @@
     var grp = mob.debugGroup || BF.buildGroup(mon, mob.spawn, BF.spawnTable(map.spawns, G.data.monsters), map.chapter || 1, Math.random, G.data.monsters);
     var foes = grp.ids.map(G.bmon).filter(Boolean), stages = (grp.stages || []).map(G.bmon).filter(Boolean);
     if (!foes.length) foes = [mon];
+    // v0.7.3：頭目第一段開打前補滿體力、魔力（怪物資料 heal_before；第 3、4 章 03_數值.md 2.3「開打前補滿（劇情進場）」）。第二段接著打、不補
+    if (foes[0] && foes[0].boss && foes[0].heal_before) { J.Character.restoreFull(G.state, G.data); G.refreshHud(); }
     var nameOf = function (id) { var m = G.bmon(id) || {}; return m.short_name || m.name || id; };
     var b = BV.create(foes, { stages: stages, nameOf: nameOf });
     G.battleCtx = { mob: mob, mon: foes[0], mapId: scene.mapId, over: false, b: null, b6: b, round: null };
@@ -2533,6 +2651,7 @@
     var mob = ctx.mob && ctx.mob.sprite ? ctx.mob : null;   // 除錯入口開的戰鬥沒有地圖上的怪物
     if (result === 'ko') {
       G.state.bossLosses = J.BattleV06.recordBossResult(G.state.bossLosses, ctx.b, 'ko');
+      G.koHome();   // v0.7.3 A1：旅店是 null 或在別章 → 換成這一章的起點（不會被送回台北）
       var to = J.Character.knockout(G.state, G.data, { map: G.data.startMap, x: undefined, y: undefined });
       G.save();
       G.phaser.scene.wake('Map', { result: 'ko', mob: mob });
@@ -2798,6 +2917,7 @@
           lay(maps[mid].pushPuzzles, (ov.pushPuzzles || {})[mid], function (o) { return o.id; });   // 卡住／推太多次提示換劇本台詞
           if ((ov.triggers || {})[mid]) maps[mid].triggers = (maps[mid].triggers || []).filter(function (t) { return !ov.triggers[mid].some(function (n) { return n.id === t.id; }); }).concat(ov.triggers[mid]);   // 劇本觸發區（ND2 火車頭）
           G.data.maps[mid] = maps[mid];
+          (G.mapChapter = G.mapChapter || {})[mid] = 2;   // v0.7.3 A1：第 2 章的圖沒寫 chapter（Content 當第 1 章），打輸回去的地方另外記是第 2 章
           (maps[mid].npcs || []).forEach(function (n) { G.npcIndex[n.id] = { npc: n, map: mid }; });
         });
         Object.assign(G.data.dialogs, win.DIALOGS_CH02_DRAFT || {}, win.DIALOGS_C02_CONTENT || {});
@@ -2834,6 +2954,7 @@
         var tr = (ov.triggers || {})[mid];
         if (tr) maps[mid].triggers = (maps[mid].triggers || []).filter(function (t) { return !tr.some(function (x) { return x.id === t.id; }); }).concat(tr);
         G.data.maps[mid] = maps[mid];
+        (G.mapChapter = G.mapChapter || {})[mid] = n;   // v0.7.3 A1：這張圖屬於第 n 章（打輸回去的地方不跨章，chapters.js homePlace）
         (maps[mid].npcs || []).forEach(function (o) { G.npcIndex[o.id] = { npc: o, map: mid }; });
       });
       Object.assign(G.data.dialogs, win['DIALOGS_' + CHK + '_DRAFT'] || {}, win['DIALOGS_' + C + '_CONTENT'] || {});

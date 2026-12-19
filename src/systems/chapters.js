@@ -324,6 +324,29 @@
       return true;
     });
   }
+  /** 這張圖屬於第幾章：第 2 章起登記時記在 G.mapChapter（第 2 章的圖沒寫 chapter），其次看地圖的 chapter，沒寫＝第 1 章；圖不在＝0 */
+  function mapChapter(G, id) {
+    var maps = G.data && G.data.maps, m = maps && id && Object.prototype.hasOwnProperty.call(maps, id) ? maps[id] : null;
+    if (!m) return 0;
+    if (G.mapChapter && G.mapChapter[id]) return G.mapChapter[id];
+    return J.Content && J.Content.chapterOf ? J.Content.chapterOf(m) : (m.chapter >= 1 ? Math.floor(m.chapter) : 1);
+  }
+  /** 第 n 章的起點（第 1 章＝start_map 的起點）；那張圖不在 → null */
+  function startOf(G, n) {
+    var s = n >= 2 ? CH[n] && CH[n].start : { map: G.data && G.data.startMap, x: undefined, y: undefined };
+    return s && mapChapter(G, s.map) ? { map: s.map, x: s.x, y: s.y } : null;
+  }
+  /**
+   * v0.7.3 A1：打輸要回去的地方，不跨章。人現在所在那一章住過旅店（lastInn 在同一章）→ 那間旅店；
+   * lastInn 是 null（換章讀檔時 fixPlaces 清掉）或在別章 → 這一章的起點。不知道人在哪 → null（照舊）
+   */
+  function homePlace(G) {
+    var st = G.state, loc = st && st.location, here = loc ? mapChapter(G, loc.map) : 0;
+    if (!here) return null;
+    var inn = st.lastInn;
+    if (inn && mapChapter(G, inn.map) === here) return inn;
+    return startOf(G, here);
+  }
   function enter(G, n) {
     var ch = CH[n];
     if (!ch || !isOpen(n)) return Promise.resolve(false);
@@ -344,6 +367,9 @@
           G.state.lastInn = resume.lastInn;
           delete flags._chResume;
         }
+        // v0.7.3 A1：還沒住過這一章的旅店（lastInn 是 null 或在別章）→ 打輸回去的地方先記成這一章的起點，不會被送回台北
+        var inn = G.state.lastInn;
+        if (!inn || mapChapter(G, inn.map) !== n) G.state.lastInn = { map: ch.start.map, x: ch.start.x, y: ch.start.y };
         G.changeMap(dest.map, dest.x, dest.y, 'down');
         return true;
       });
@@ -366,7 +392,7 @@
       J.UI.toast('第 ' + ch.next + ' 章還在製作中，可以繼續在' + (ch.stay || '這裡') + '練習、解委託。', 6000);
     });
   }
-  J.Chapters = { POLICY: POLICY, CH: CH, isOpen: isOpen, isPreview: isPreview, previewSave: previewSave, counterParse: counterParse, chapterDialogFlag: chapterDialogFlag, lock: lock,
+  J.Chapters = { POLICY: POLICY, CH: CH, homePlace: homePlace, mapChapter: mapChapter,isOpen: isOpen, isPreview: isPreview, previewSave: previewSave, counterParse: counterParse, chapterDialogFlag: chapterDialogFlag, lock: lock,
     switchKey: switchKey, switchOn: switchOn, setSwitch: setSwitch, setPreview: setPreview, previewOff: previewOff, TRIAL_START: TRIAL_START, trialState: trialState, trialStart: trialStart, boot: boot, prepareWorld: prepareWorld, addStation: addStation, offer: offer, offerChapter: offerChapter, backMenu: backMenu, enter: enter, finish: finish };
   if (typeof module !== 'undefined') module.exports = J.Chapters;
 })();

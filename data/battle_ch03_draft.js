@@ -410,6 +410,7 @@ window.MONSTERS_C03_DRAFT = {
   "elem": "土",
   "phase_q": 2,
   "next_stage": "b03_shanshan",
+  "heal_before": true,
   "level": 14,
   "hp": 215,
   "atk": 19,

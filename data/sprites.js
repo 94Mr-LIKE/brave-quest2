@@ -1800,6 +1800,30 @@ window.SPRITES = {
   "frameW": 160,
   "frameH": 165
  },
+ "obj_wl2_stone_push_a": {
+  "file": "assets/ui/obj_wl2_stone_push_a.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 64
+ },
+ "obj_wl2_stone_push_b": {
+  "file": "assets/ui/obj_wl2_stone_push_b.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 64
+ },
+ "obj_wl2_boulder_2x2": {
+  "file": "assets/ui/obj_wl2_boulder_2x2.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 112
+ },
+ "obj_wl2_boulder_gone": {
+  "file": "assets/ui/obj_wl2_boulder_gone.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 48
+ },
  "obj_hd_cover_ND1_0": {
   "file": "assets/ui/obj_hd_cover_ND1_0.png",
   "type": "single",
@@ -2356,7 +2380,33 @@ window.SPRITES = {
   "frameW": 64,
   "frameH": 80,
   "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
- }
+ },
+ // v0.7.3 第 2 章 NPC 第 1 批（美術 第2章_正式美術\NPC\第1批，192×640、3 欄×8 列、每格 64×80，和台北章 NPC 同格式）
+ "npc_c02_bq_teacher": { "file": "assets/npcs/npc_c02_bq_teacher.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_jt_inn": { "file": "assets/npcs/npc_c02_jt_inn.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_jt_staff": { "file": "assets/npcs/npc_c02_jt_staff.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_miner": { "file": "assets/npcs/npc_c02_miner.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_mob_n04a": { "file": "assets/npcs/npc_c02_mob_n04a.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_mob_n04d": { "file": "assets/npcs/npc_c02_mob_n04d.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_moon_kid": { "file": "assets/npcs/npc_c02_moon_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_rail_kid": { "file": "assets/npcs/npc_c02_rail_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ // v0.7.3 第 2 章 NPC 第 2 批 16 位（美術 第2章_正式美術\NPC\第2批\v2，技術長 2026-12-19 驗收；格式同第 1 批）
+ "npc_c02_bq_inn": { "file": "assets/npcs/npc_c02_bq_inn.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_bq_mob1": { "file": "assets/npcs/npc_c02_bq_mob1.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_bq_mob2": { "file": "assets/npcs/npc_c02_bq_mob2.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_bq_shop": { "file": "assets/npcs/npc_c02_bq_shop.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_bq_smith": { "file": "assets/npcs/npc_c02_bq_smith.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_bq_snack": { "file": "assets/npcs/npc_c02_bq_snack.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_bq_station": { "file": "assets/npcs/npc_c02_bq_station.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_ferryman": { "file": "assets/npcs/npc_c02_ferryman.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_fort_guide": { "file": "assets/npcs/npc_c02_fort_guide.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_guild": { "file": "assets/npcs/npc_c02_guild.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_loco_guide": { "file": "assets/npcs/npc_c02_loco_guide.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_mob_n03f": { "file": "assets/npcs/npc_c02_mob_n03f.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_ts_mob": { "file": "assets/npcs/npc_c02_ts_mob.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_ts_tourist": { "file": "assets/npcs/npc_c02_ts_tourist.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_yg_mob": { "file": "assets/npcs/npc_c02_yg_mob.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_yg_owner": { "file": "assets/npcs/npc_c02_yg_owner.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] }
  // B4 整合3：NPC 第二批（美術\NPC_v2比例統一）——npc_grandpa／npc_sage／npc_traveler 和切片舊檔同名，file 改指 <鍵>_c01.png
  // B4 整合1：NPC 比例統一重畫（美術\NPC_v2比例統一）——npc_desk／npc_mrt_staff／npc_shop／npc_inn 和切片舊檔同名，file 改指 <鍵>_c01.png（比照館長），切片舊檔不覆蓋
  // BQ2 v0.6 整合：台北章怪物美術（美術\怪物\ M1、M2 交件）。battle_sheet＝戰鬥 2 列（待機 4、攻擊 8，格寬＝圖寬÷8）；

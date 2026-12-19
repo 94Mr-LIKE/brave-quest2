@@ -155,6 +155,83 @@
   /** 按播放台重聽：進度歸零（從第一步重新踩） */
   function rhythmReplay(run) { run.lit = 0; return run; }
 
+  // ---------------------------------------------------------------- 第 4 章：水草配對（puzzles[].type:'plant'，YD1 水草閘）
+  // 資料：{ id, type:'plant', slots:[{x,y,n,look,label,text}]（水草槽，佔格）, pots:[{id,label,look,from}]（水草盆，from＝sources[].id）,
+  //        sources:[{id,x,y,label}]（水草架、舊工具間；不佔格）, requires, dialog_reset, dialog_done, reward }
+  // 盆子的 look 和槽的 look 一樣才算放對。放錯：盆子回到水草架（shelf）；不扣血、不扣錢、可以再放。
+  // 進度只放記憶體（run＝{ loc:{盆:'shelf'|'shed'|'hand'|'slot:n'} }）：換圖、讀檔都回到「還沒開始」，不會卡住。
+  var PLANT_HOME = 'shelf';
+  function plantRunNew(pz) { var loc = {}; (pz.pots || []).forEach(function (p) { loc[p.id] = p.from; }); return { loc: loc }; }
+  function plantPot(pz, id) { return (pz.pots || []).filter(function (p) { return p.id === id; })[0] || null; }
+  /** 某個地方（水草架／舊工具間／手上）現在有哪些盆 */
+  function plantPotsAt(pz, run, where) { return (pz.pots || []).filter(function (p) { return run.loc[p.id] === where; }); }
+  /** 這個槽裡放的盆（沒有＝null） */
+  function plantInSlot(pz, run, slot) { return (pz.pots || []).filter(function (p) { return run.loc[p.id] === 'slot:' + slot.n; })[0] || null; }
+  /** 拿起某個地方的全部盆子，回傳拿到的盆 */
+  function plantPick(pz, run, srcId) {
+    var got = plantPotsAt(pz, run, srcId);
+    got.forEach(function (p) { run.loc[p.id] = 'hand'; });
+    return got;
+  }
+  /** 把手上的一盆放進槽。回傳 'ok'｜'wrong'｜'solved'｜'done'（已解開）｜'taken'（槽裡已經有）｜'nopot'（不在手上） */
+  function plantPlace(state, pz, run, slot, potId) {
+    if (solved(state, pz.id)) return 'done';
+    if (plantInSlot(pz, run, slot)) return 'taken';
+    var pot = plantPot(pz, potId);
+    if (!pot || run.loc[pot.id] !== 'hand') return 'nopot';
+    if (pot.look !== slot.look) { run.loc[pot.id] = PLANT_HOME; return 'wrong'; }
+    run.loc[pot.id] = 'slot:' + slot.n;
+    if ((pz.slots || []).every(function (s) { return plantInSlot(pz, run, s); })) { flags(state)[pz.id] = true; return 'solved'; }
+    return 'ok';
+  }
+  /** (x,y) 是哪一個水草槽或拿水草的地方：{ pz, slot } 或 { pz, source } 或 null */
+  function plantAt(map, x, y) {
+    var list = ((map && map.puzzles) || []).filter(function (p) { return p.type === 'plant'; });
+    for (var i = 0; i < list.length; i++) {
+      var s = (list[i].slots || []).filter(function (o) { return o.x === x && o.y === y; })[0];
+      if (s) return { pz: list[i], slot: s };
+      var src = (list[i].sources || []).filter(function (o) { return o.x === x && o.y === y; })[0];
+      if (src) return { pz: list[i], source: src };
+    }
+    return null;
+  }
+
+  // ---------------------------------------------------------------- 第 4 章：台車分數配對（puzzles[].type:'cart'，YD2 台車軌道廳）
+  // 資料：{ id, type:'cart', tracks:[{n,x,y（起點，佔格）,top:{x,y}（終點）,whole,num,den}]（終點牌＝帶分數）,
+  //        carts:[{id,num,den,home}]（台車＝假分數箱數，home＝停在第幾條軌道的起點）, unit:'箱', requires, dialog_reset, dialog_done, reward }
+  // 台車的箱數和終點牌一樣（數值相等）才推得上去；推錯：台車滑回起點，可以再推。進度只放記憶體（run＝{ on:{軌道:台車} }）。
+  function fracText(num, den) { return num + '/' + den; }
+  /** 帶分數的寫法「1 又 3/4」（沒有分數部分就只寫整數） */
+  function mixedText(whole, num, den) { return num ? whole + ' 又 ' + num + '/' + den : String(whole); }
+  function cartFits(cart, track) { return cart.num * track.den === (track.whole * track.den + track.num) * cart.den; }
+  function cartRunNew() { return { on: {} }; }
+  function cartTrack(pz, n) { return (pz.tracks || []).filter(function (t) { return t.n === n; })[0] || null; }
+  /** 這台台車停在哪條軌道的終點（沒推上去＝0） */
+  function cartPlacedOn(run, cartId) { var k = Object.keys(run.on).filter(function (t) { return run.on[t] === cartId; })[0]; return k ? Number(k) : 0; }
+  /** 還沒推上軌道的台車 */
+  function cartsLeft(pz, run) { return (pz.carts || []).filter(function (c) { return !cartPlacedOn(run, c.id); }); }
+  /** 把一台台車推上第 n 條軌道。回傳 'ok'｜'wrong'｜'solved'｜'done'｜'taken'（這條已經停好台車）｜'placed'（這台已經停好） */
+  function cartPush(state, pz, run, n, cartId) {
+    if (solved(state, pz.id)) return 'done';
+    var track = cartTrack(pz, n), cart = (pz.carts || []).filter(function (c) { return c.id === cartId; })[0];
+    if (!track || !cart) return 'wrong';
+    if (run.on[n]) return 'taken';
+    if (cartPlacedOn(run, cart.id)) return 'placed';
+    if (!cartFits(cart, track)) return 'wrong';
+    run.on[n] = cart.id;
+    if ((pz.tracks || []).every(function (t) { return run.on[t.n]; })) { flags(state)[pz.id] = true; return 'solved'; }
+    return 'ok';
+  }
+  /** (x,y) 是哪一條軌道的起點：{ pz, track } 或 null */
+  function cartAt(map, x, y) {
+    var list = ((map && map.puzzles) || []).filter(function (p) { return p.type === 'cart'; });
+    for (var i = 0; i < list.length; i++) {
+      var t = (list[i].tracks || []).filter(function (o) { return o.x === x && o.y === y; })[0];
+      if (t) return { pz: list[i], track: t };
+    }
+    return null;
+  }
+
   /** 拉桿：第一次拉＝立旗標。回傳 true＝這次才拉開 */
   function leverPull(state, pz) { if (solved(state, pz.id)) return false; flags(state)[pz.id] = true; return true; }
 
@@ -564,6 +641,8 @@
     codeDigits: codeDigits, codeLabels: codeLabels, codeSegments: codeSegments, puzzleReady: puzzleReady, codeTry: codeTry, codeWrongDialog: codeWrongDialog, dialStep: dialStep, leverPull: leverPull, reward: reward,
     RHYTHM_SOUND: RHYTHM_SOUND, rhythmPads: rhythmPads, rhythmPadAt: rhythmPadAt, rhythmAt: rhythmAt, rhythmSteps: rhythmSteps, rhythmSegments: rhythmSegments,
     rhythmSound: rhythmSound, rhythmCaption: rhythmCaption, rhythmStep: rhythmStep, rhythmReplay: rhythmReplay,
+    plantRunNew: plantRunNew, plantPot: plantPot, plantPotsAt: plantPotsAt, plantInSlot: plantInSlot, plantPick: plantPick, plantPlace: plantPlace, plantAt: plantAt,
+    fracText: fracText, mixedText: mixedText, cartFits: cartFits, cartRunNew: cartRunNew, cartTrack: cartTrack, cartPlacedOn: cartPlacedOn, cartsLeft: cartsLeft, cartPush: cartPush, cartAt: cartAt,
     hiddenAt: hiddenAt, hiddenOpen: hiddenOpen, investigate: investigate, hiddenBlocked: hiddenBlocked, hiddenCells: hiddenCells, hiddenObstacle: hiddenObstacle,
     chestKind: chestKind, chestVisible: chestVisible, chestNeedsQuestion: chestNeedsQuestion, jokeGet: jokeGet, jokeList: jokeList,
     gateOpen: gateOpen, exitOpen: exitOpen, restOpts: restOpts, restAt: restAt, warpEvents: warpEvents, warpAt: warpAt, talkEvents: talkEvents, lockedRegions: lockedRegions, needsQuest: needsQuest, rescueRegion: rescueRegion,

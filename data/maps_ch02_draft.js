@@ -436,9 +436,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 24,
     "y": 18,
-    "label": "林本源園邸（只看外觀）",
+    "label": "林本源園邸",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N01_24_18"
+    "dialog": "D_C02_DRAFT_NOTE_N01_24_18",
+    "draft_label": "林本源園邸（只看外觀）"
    },
    {
     "x": 46,
@@ -450,9 +451,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 57,
     "y": 33,
-    "label": "蒸汽機車展示館（新北市藝文中心；D51 原本的位置，空軌道）",
+    "label": "蒸汽機車展示館",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N01_57_33"
+    "dialog": "D_C02_DRAFT_NOTE_N01_57_33",
+    "draft_label": "蒸汽機車展示館（新北市藝文中心；D51 原本的位置，空軌道）"
    },
    {
     "x": 15,
@@ -1029,9 +1031,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 36,
     "y": 24,
-    "label": "淡水河與觀音山（遠景）",
+    "label": "淡水河與觀音山",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N02_36_24"
+    "dialog": "D_C02_DRAFT_NOTE_N02_36_24",
+    "draft_label": "淡水河與觀音山（遠景）"
    },
    {
     "x": 39,
@@ -1569,9 +1572,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 61,
     "y": 20,
-    "label": "鶯歌石（遠景：從老街東端往北看）",
+    "label": "鶯歌石",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N03_61_20"
+    "dialog": "D_C02_DRAFT_NOTE_N03_61_20",
+    "draft_label": "鶯歌石（遠景：從老街東端往北看）"
    },
    {
     "x": 12,
@@ -2140,9 +2144,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 57,
     "y": 22,
-    "label": "菁桐車站（平溪線終點）",
+    "label": "菁桐車站",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N04_57_22"
+    "dialog": "D_C02_DRAFT_NOTE_N04_57_22",
+    "draft_label": "菁桐車站（平溪線終點）"
    },
    {
     "x": 30,
@@ -2161,9 +2166,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 12,
     "y": 12,
-    "label": "石底煤礦（礦坑口）",
+    "label": "石底煤礦",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N04_12_12"
+    "dialog": "D_C02_DRAFT_NOTE_N04_12_12",
+    "draft_label": "石底煤礦（礦坑口）"
    },
    {
     "x": 66,
@@ -2278,6 +2284,7 @@ window.MAPS_CH02_DRAFT = {
    "x": 3,
    "y": 13
   },
+  "light_baked": true,
   "places": [
    {
     "name": "輕便路",
@@ -2683,9 +2690,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 47,
     "y": 8,
-    "label": "基隆山（遠景）",
+    "label": "基隆山",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N05_47_8"
+    "dialog": "D_C02_DRAFT_NOTE_N05_47_8",
+    "draft_label": "基隆山（遠景）"
    },
    {
     "x": 55,
@@ -2953,9 +2961,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 37,
     "y": 19,
-    "label": "女王頭（只能看）",
+    "label": "女王頭",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N06_37_19"
+    "dialog": "D_C02_DRAFT_NOTE_N06_37_19",
+    "draft_label": "女王頭（只能看）"
    },
    {
     "x": 45,
@@ -3336,9 +3345,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 8,
     "y": 4,
-    "label": "柴窯口（不點火）",
+    "label": "柴窯口",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI2_8_4"
+    "dialog": "D_C02_DRAFT_NOTE_NI2_8_4",
+    "draft_label": "柴窯口（不點火）"
    }
   ],
   "hidden": [
@@ -3412,6 +3422,7 @@ window.MAPS_CH02_DRAFT = {
    "x": 15,
    "y": 18
   },
+  "light_baked": true,
   "places": [
    {
     "name": "銀幕",
@@ -3613,9 +3624,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 13,
     "y": 8,
-    "label": "人面陶罐展櫃（看板）",
+    "label": "人面陶罐展櫃",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI4_13_8"
+    "dialog": "D_C02_DRAFT_NOTE_NI4_13_8",
+    "draft_label": "人面陶罐展櫃（看板）"
    },
    {
     "x": 10,
@@ -3894,51 +3906,58 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 26,
     "y": 28,
-    "label": "推車規則看板（教學室 A 入口左側牆上）",
+    "label": "推車規則看板",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND1_26_28"
+    "dialog": "D_C02_DRAFT_NOTE_ND1_26_28",
+    "draft_label": "推車規則看板（教學室 A 入口左側牆上）"
    },
    {
     "x": 26,
     "y": 9,
-    "label": "老礦工的筆記（地形看板）",
+    "label": "老礦工的筆記",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND1_26_9"
+    "dialog": "D_C02_DRAFT_NOTE_ND1_26_9",
+    "draft_label": "老礦工的筆記（地形看板）"
    },
    {
     "x": 27,
     "y": 13,
-    "label": "轉轍拉桿（平原／丘陵／山地）",
+    "label": "轉轍拉桿",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND1_27_13"
+    "dialog": "D_C02_DRAFT_NOTE_ND1_27_13",
+    "draft_label": "轉轍拉桿（平原／丘陵／山地）"
    },
    {
     "x": 29,
     "y": 29,
-    "label": "重來拉桿 A（入口右側牆上）",
+    "label": "重來拉桿",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND1_29_29"
+    "dialog": "D_C02_DRAFT_NOTE_ND1_29_29",
+    "draft_label": "重來拉桿 A（入口右側牆上）"
    },
    {
     "x": 43,
     "y": 14,
-    "label": "重來拉桿 B（坑道口牆上）",
+    "label": "重來拉桿",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND1_43_14"
+    "dialog": "D_C02_DRAFT_NOTE_ND1_43_14",
+    "draft_label": "重來拉桿 B（坑道口牆上）"
    },
    {
     "x": 26,
     "y": 33,
-    "label": "環境記號：往北坑道口掛綠色礦燈＋白色粉筆箭頭（主線）",
+    "label": "掛綠色礦燈的坑道口",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND1_26_33"
+    "dialog": "D_C02_DRAFT_NOTE_ND1_26_33",
+    "draft_label": "環境記號：往北坑道口掛綠色礦燈＋白色粉筆箭頭（主線）"
    },
    {
     "x": 34,
     "y": 35,
-    "label": "環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）",
+    "label": "掛紅色礦燈的坑道口",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND1_34_35"
+    "dialog": "D_C02_DRAFT_NOTE_ND1_34_35",
+    "draft_label": "環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）"
    }
   ],
   "hidden": [
@@ -4244,13 +4263,14 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 27,
     "y": 20,
-    "label": "教學室 A 北門（壓力板亮＝開）",
+    "label": "教學室 A 北門",
     "open": {
      "flag": "PZ_C02_A"
     },
     "draft_quest": "PZ_C02_A",
     "kind": "mine",
-    "dialog": "D_C02_GATE_ND1_CART"
+    "dialog": "D_C02_GATE_ND1_CART",
+    "draft_label": "教學室 A 北門（壓力板亮＝開）"
    },
    {
     "x": 28,
@@ -4266,14 +4286,15 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 18,
     "y": 8,
-    "label": "丘陵坑道柵（轉轍拉桿在「丘陵」時開）",
+    "label": "丘陵坑道柵",
     "open": {
      "var": "sw_c02_terrain",
      "eq": 2
     },
     "draft_quest": "SW_C02_HILL",
     "kind": "mine",
-    "dialog": "D_C02_GATE_ND1_SWITCH"
+    "dialog": "D_C02_GATE_ND1_SWITCH",
+    "draft_label": "丘陵坑道柵（轉轍拉桿在「丘陵」時開）"
    },
    {
     "x": 19,
@@ -4290,14 +4311,15 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 13,
     "y": 12,
-    "label": "平原坑道柵（拉桿在「平原」時開）",
+    "label": "平原坑道柵",
     "open": {
      "var": "sw_c02_terrain",
      "eq": 1
     },
     "draft_quest": "SW_C02_PLAIN",
     "kind": "mine",
-    "dialog": "D_C02_GATE_ND1_SWITCH"
+    "dialog": "D_C02_GATE_ND1_SWITCH",
+    "draft_label": "平原坑道柵（拉桿在「平原」時開）"
    },
    {
     "x": 13,
@@ -4314,14 +4336,15 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 40,
     "y": 12,
-    "label": "山地坑道柵（拉桿在「山地」時開；正解）",
+    "label": "山地坑道柵",
     "open": {
      "var": "sw_c02_terrain",
      "eq": 3
     },
     "draft_quest": "SW_C02_MOUNTAIN",
     "kind": "mine",
-    "dialog": "D_C02_GATE_ND1_SWITCH"
+    "dialog": "D_C02_GATE_ND1_SWITCH",
+    "draft_label": "山地坑道柵（拉桿在「山地」時開；正解）"
    },
    {
     "x": 40,
@@ -4338,13 +4361,14 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 48,
     "y": 5,
-    "label": "教學室 B 北門（壓力板亮＝開）",
+    "label": "教學室 B 北門",
     "open": {
      "flag": "PZ_C02_B"
     },
     "draft_quest": "PZ_C02_B",
     "kind": "mine",
-    "dialog": "D_C02_GATE_ND1_CART"
+    "dialog": "D_C02_GATE_ND1_CART",
+    "draft_label": "教學室 B 北門（壓力板亮＝開）"
    },
    {
     "x": 49,
@@ -4582,44 +4606,50 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 31,
     "y": 16,
-    "label": "重來拉桿（三台礦車回原位）",
+    "label": "重來拉桿",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND2_31_16"
+    "dialog": "D_C02_DRAFT_NOTE_ND2_31_16",
+    "draft_label": "重來拉桿（三台礦車回原位）"
    },
    {
     "x": 8,
     "y": 17,
-    "label": "出口鐵門拉桿（捷徑）",
+    "label": "出口鐵門拉桿",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND2_8_17"
+    "dialog": "D_C02_DRAFT_NOTE_ND2_8_17",
+    "draft_label": "出口鐵門拉桿（捷徑）"
    },
    {
     "x": 22,
     "y": 25,
-    "label": "有煤灰手印的淺色牆（暗門）",
+    "label": "有煤灰手印的淺色牆",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND2_22_25"
+    "dialog": "D_C02_DRAFT_NOTE_ND2_22_25",
+    "draft_label": "有煤灰手印的淺色牆（暗門）"
    },
    {
     "x": 38,
     "y": 8,
-    "label": "環境記號：往南坑道地上是黃色礦車軌、牆上刻三道刻痕（主線，往大廳）",
+    "label": "地上有黃色軌道的坑道",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND2_38_8"
+    "dialog": "D_C02_DRAFT_NOTE_ND2_38_8",
+    "draft_label": "環境記號：往南坑道地上是黃色礦車軌、牆上刻三道刻痕（主線，往大廳）"
    },
    {
     "x": 33,
     "y": 3,
-    "label": "環境記號：往西坑道地上是藍色礦車軌、牆上刻一個圓圈（工具間）",
+    "label": "地上有藍色軌道的坑道",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND2_33_3"
+    "dialog": "D_C02_DRAFT_NOTE_ND2_33_3",
+    "draft_label": "環境記號：往西坑道地上是藍色礦車軌、牆上刻一個圓圈（工具間）"
    },
    {
     "x": 39,
     "y": 28,
-    "label": "環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）",
+    "label": "滴水的小坑道口",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_ND2_39_28"
+    "dialog": "D_C02_DRAFT_NOTE_ND2_39_28",
+    "draft_label": "環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）"
    }
   ],
   "hidden": [
@@ -4991,13 +5021,14 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 9,
     "y": 18,
-    "label": "出口鐵門內柵（三板全亮後可拉拉桿打開）",
+    "label": "出口鐵門內柵",
     "open": {
      "flag": "PZ_C02_MAIN"
     },
     "draft_quest": "PZ_C02_MAIN",
     "kind": "mine",
-    "dialog": "D_C02_GATE_ND2_INNER"
+    "dialog": "D_C02_GATE_ND2_INNER",
+    "draft_label": "出口鐵門內柵（三板全亮後可拉拉桿打開）"
    },
    {
     "x": 9,
@@ -5384,51 +5415,60 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 27,
     "y": 28,
-    "label": "規則告示「跟著希利克走」（畫希利克）",
+    "label": "規則告示",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL1_27_28"
+    "dialog": "D_C02_DRAFT_NOTE_WL1_27_28",
+    "draft_label": "規則告示「跟著希利克走」（畫希利克）"
    },
    {
     "x": 21,
     "y": 28,
-    "label": "獵寮（地標，門口）",
+    "label": "獵寮",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_WL1_21_28"
+    "dialog": "D_C02_DRAFT_NOTE_WL1_21_28",
+    "draft_label": "獵寮（地標，門口）"
    },
    {
     "x": 40,
     "y": 22,
-    "label": "F1 錯路：倒樹上的回程箭頭",
+    "label": "倒樹上的箭頭",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL1_40_22"
+    "dialog": "D_C02_DRAFT_NOTE_WL1_40_22",
+    "draft_label": "F1 錯路：倒樹上的回程箭頭"
    },
    {
     "x": 5,
     "y": 14,
-    "label": "F2 錯路：倒樹上的回程箭頭",
+    "label": "倒樹上的箭頭",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL1_5_14"
+    "dialog": "D_C02_DRAFT_NOTE_WL1_5_14",
+    "draft_label": "F2 錯路：倒樹上的回程箭頭"
    },
    {
     "x": 30,
     "y": 4,
-    "label": "F3 錯路：倒樹上的回程箭頭",
+    "label": "倒樹上的箭頭",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL1_30_4"
+    "dialog": "D_C02_DRAFT_NOTE_WL1_30_4",
+    "draft_label": "F3 錯路：倒樹上的回程箭頭"
    },
    {
     "x": 44,
     "y": 17,
-    "label": "天燈殘骸 1（S10）",
+    "label": "天燈殘骸",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL1_44_17"
+    "dialog": "D_C02_DRAFT_NOTE_WL1_44_17",
+    "sign": false,
+    "draft_label": "天燈殘骸 1（S10）"
    },
    {
     "x": 1,
     "y": 6,
-    "label": "天燈殘骸 2（S10）",
+    "label": "天燈殘骸",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL1_1_6"
+    "dialog": "D_C02_DRAFT_NOTE_WL1_1_6",
+    "sign": false,
+    "draft_label": "天燈殘骸 2（S10）"
    }
   ],
   "safe": [],
@@ -5489,6 +5529,7 @@ window.MAPS_CH02_DRAFT = {
    "x": 3,
    "y": 34
   },
+  "obj_art": "wl2",
   "no_minimap": true,
   "places": [
    {
@@ -5622,9 +5663,11 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 24,
     "y": 14,
-    "label": "長木頭尾端（按 A＝往下壓）",
+    "label": "長木頭的尾端",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL2_24_14"
+    "dialog": "D_C02_DRAFT_NOTE_WL2_24_14",
+    "sign": false,
+    "draft_label": "長木頭尾端（按 A＝往下壓）"
    },
    {
     "x": 18,
@@ -5636,9 +5679,10 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 24,
     "y": 3,
-    "label": "怪天燈（大石頭移開後）",
+    "label": "怪天燈",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL2_24_3"
+    "dialog": "D_C02_DRAFT_NOTE_WL2_24_3",
+    "draft_label": "怪天燈（大石頭移開後）"
    },
    {
     "x": 46,
@@ -5650,9 +5694,11 @@ window.MAPS_CH02_DRAFT = {
    {
     "x": 6,
     "y": 6,
-    "label": "天燈殘骸 3（S10）",
+    "label": "天燈殘骸",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL2_6_6"
+    "dialog": "D_C02_DRAFT_NOTE_WL2_6_6",
+    "sign": false,
+    "draft_label": "天燈殘骸 3（S10）"
    }
   ],
   "hidden": [
@@ -5837,7 +5883,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N01_24_18": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）林本源園邸（只看外觀）"
+   "text": "（第 2 章白模）林本源園邸"
   }
  ],
  "D_C02_DRAFT_NOTE_N01_46_33": [
@@ -5849,7 +5895,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N01_57_33": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）蒸汽機車展示館（新北市藝文中心；D51 原本的位置，空軌道）"
+   "text": "（第 2 章白模）蒸汽機車展示館"
   }
  ],
  "D_C02_DRAFT_NOTE_N01_15_33": [
@@ -5933,7 +5979,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N02_36_24": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）淡水河與觀音山（遠景）"
+   "text": "（第 2 章白模）淡水河與觀音山"
   }
  ],
  "D_C02_DRAFT_NOTE_N02_39_41": [
@@ -6011,7 +6057,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N03_61_20": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）鶯歌石（遠景：從老街東端往北看）"
+   "text": "（第 2 章白模）鶯歌石"
   }
  ],
  "D_C02_DRAFT_NOTE_N03_12_9": [
@@ -6071,7 +6117,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N04_57_22": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）菁桐車站（平溪線終點）"
+   "text": "（第 2 章白模）菁桐車站"
   }
  ],
  "D_C02_DRAFT_NOTE_N04_30_27": [
@@ -6089,7 +6135,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N04_12_12": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）石底煤礦（礦坑口）"
+   "text": "（第 2 章白模）石底煤礦"
   }
  ],
  "D_C02_DRAFT_NOTE_N04_66_24": [
@@ -6179,7 +6225,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N05_47_8": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）基隆山（遠景）"
+   "text": "（第 2 章白模）基隆山"
   }
  ],
  "D_C02_DRAFT_NOTE_N05_55_25": [
@@ -6209,7 +6255,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_N06_37_19": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）女王頭（只能看）"
+   "text": "（第 2 章白模）女王頭"
   }
  ],
  "D_C02_DRAFT_NOTE_N06_45_19": [
@@ -6287,7 +6333,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_NI2_8_4": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）柴窯口（不點火）"
+   "text": "（第 2 章白模）柴窯口"
   }
  ],
  "D_C02_CARD_HID_THROWING": [
@@ -6335,7 +6381,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_NI4_13_8": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）人面陶罐展櫃（看板）"
+   "text": "（第 2 章白模）人面陶罐展櫃"
   }
  ],
  "D_C02_DRAFT_NOTE_NI4_10_4": [
@@ -6359,55 +6405,55 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_ND1_26_28": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）推車規則看板（教學室 A 入口左側牆上）"
+   "text": "（第 2 章白模）推車規則看板"
   }
  ],
  "D_C02_DRAFT_NOTE_ND1_26_9": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）老礦工的筆記（地形看板）"
+   "text": "（第 2 章白模）老礦工的筆記"
   }
  ],
  "D_C02_DRAFT_NOTE_ND1_27_13": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）轉轍拉桿（平原／丘陵／山地）"
+   "text": "（第 2 章白模）轉轍拉桿"
   }
  ],
  "D_C02_DRAFT_NOTE_ND1_29_29": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）重來拉桿 A（入口右側牆上）"
+   "text": "（第 2 章白模）重來拉桿"
   }
  ],
  "D_C02_DRAFT_NOTE_ND1_43_14": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）重來拉桿 B（坑道口牆上）"
+   "text": "（第 2 章白模）重來拉桿"
   }
  ],
  "D_C02_DRAFT_NOTE_ND1_26_33": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）環境記號：往北坑道口掛綠色礦燈＋白色粉筆箭頭（主線）"
+   "text": "（第 2 章白模）掛綠色礦燈的坑道口"
   }
  ],
  "D_C02_DRAFT_NOTE_ND1_34_35": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）"
+   "text": "（第 2 章白模）掛紅色礦燈的坑道口"
   }
  ],
  "D_C02_GATE_ND1_CART": [
   {
    "who": "agu",
-   "text": "（第 2 章白模）教學室 A 北門（壓力板亮＝開）"
+   "text": "（第 2 章白模）教學室 A 北門"
   }
  ],
  "D_C02_GATE_ND1_SWITCH": [
   {
    "who": "agu",
-   "text": "（第 2 章白模）丘陵坑道柵（轉轍拉桿在「丘陵」時開）"
+   "text": "（第 2 章白模）丘陵坑道柵"
   }
  ],
  "D_C02_DRAFT_NOTE_ND2_31_21": [
@@ -6419,37 +6465,37 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_ND2_31_16": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）重來拉桿（三台礦車回原位）"
+   "text": "（第 2 章白模）重來拉桿"
   }
  ],
  "D_C02_DRAFT_NOTE_ND2_8_17": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）出口鐵門拉桿（捷徑）"
+   "text": "（第 2 章白模）出口鐵門拉桿"
   }
  ],
  "D_C02_DRAFT_NOTE_ND2_22_25": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）有煤灰手印的淺色牆（暗門）"
+   "text": "（第 2 章白模）有煤灰手印的淺色牆"
   }
  ],
  "D_C02_DRAFT_NOTE_ND2_38_8": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）環境記號：往南坑道地上是黃色礦車軌、牆上刻三道刻痕（主線，往大廳）"
+   "text": "（第 2 章白模）地上有黃色軌道的坑道"
   }
  ],
  "D_C02_DRAFT_NOTE_ND2_33_3": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）環境記號：往西坑道地上是藍色礦車軌、牆上刻一個圓圈（工具間）"
+   "text": "（第 2 章白模）地上有藍色軌道的坑道"
   }
  ],
  "D_C02_DRAFT_NOTE_ND2_39_28": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）"
+   "text": "（第 2 章白模）滴水的小坑道口"
   }
  ],
  "D_C02_LOCK_ND2_EXIT": [
@@ -6461,7 +6507,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_GATE_ND2_INNER": [
   {
    "who": "agu",
-   "text": "（第 2 章白模）出口鐵門內柵（三板全亮後可拉拉桿打開）"
+   "text": "（第 2 章白模）出口鐵門內柵"
   }
  ],
  "D_C02_DRAFT_NPC_c02_wl_uncle": [
@@ -6479,43 +6525,43 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_WL1_27_28": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）規則告示「跟著希利克走」（畫希利克）"
+   "text": "（第 2 章白模）規則告示"
   }
  ],
  "D_C02_DRAFT_NOTE_WL1_21_28": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）獵寮（地標，門口）"
+   "text": "（第 2 章白模）獵寮"
   }
  ],
  "D_C02_DRAFT_NOTE_WL1_40_22": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）F1 錯路：倒樹上的回程箭頭"
+   "text": "（第 2 章白模）倒樹上的箭頭"
   }
  ],
  "D_C02_DRAFT_NOTE_WL1_5_14": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）F2 錯路：倒樹上的回程箭頭"
+   "text": "（第 2 章白模）倒樹上的箭頭"
   }
  ],
  "D_C02_DRAFT_NOTE_WL1_30_4": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）F3 錯路：倒樹上的回程箭頭"
+   "text": "（第 2 章白模）倒樹上的箭頭"
   }
  ],
  "D_C02_DRAFT_NOTE_WL1_44_17": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）天燈殘骸 1（S10）"
+   "text": "（第 2 章白模）天燈殘骸"
   }
  ],
  "D_C02_DRAFT_NOTE_WL1_1_6": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）天燈殘骸 2（S10）"
+   "text": "（第 2 章白模）天燈殘骸"
   }
  ],
  "D_C02_WL_GATE_LOCKED": [
@@ -6533,7 +6579,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_WL2_24_14": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）長木頭尾端（按 A＝往下壓）"
+   "text": "（第 2 章白模）長木頭的尾端"
   }
  ],
  "D_C02_DRAFT_NOTE_WL2_18_15": [
@@ -6545,7 +6591,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_WL2_24_3": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）怪天燈（大石頭移開後）"
+   "text": "（第 2 章白模）怪天燈"
   }
  ],
  "D_C02_DRAFT_NOTE_WL2_46_29": [
@@ -6557,7 +6603,7 @@ window.DIALOGS_CH02_DRAFT = {
  "D_C02_DRAFT_NOTE_WL2_6_6": [
   {
    "who": "narrator",
-   "text": "（第 2 章白模）天燈殘骸 3（S10）"
+   "text": "（第 2 章白模）天燈殘骸"
   }
  ],
  "D_C02_LOCK_WL2_GATE": [

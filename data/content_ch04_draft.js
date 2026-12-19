@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 4 章內容草稿：劇本對話 171 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 4 章內容草稿：劇本對話 180 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 4 第二遍，讀 content/ch04/*.json；那些檔由 node tools/build_chapter_content.js --ch 4 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1145,14 +1145,19 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_snack",
    "emotion": "開心",
-   "text": "來喔！宜蘭的名產，看看喔！"
+   "text": "來喔！用甘蔗煙燻的鴨賞，宜蘭名產喔！"
+  },
+  {
+   "who": "c04_snack",
+   "emotion": "開心",
+   "text": "吃了身體有力，打怪比較不怕痛！"
   }
  ],
  "D_C04_MEMO_IDLE": [
   {
    "who": "c04_memorial_vol",
    "emotion": "平靜",
-   "text": "這棟房子，以前是官員住的官邸。"
+   "text": "這棟房子，以前是宜蘭的長官住的家。"
   },
   {
    "who": "c04_memorial_vol",
@@ -1252,7 +1257,12 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_mob_vendor",
    "emotion": "開心",
-   "text": "水果新鮮喔，吃水果才有力氣。"
+   "text": "水果新鮮喔！你們是來宜蘭玩的嗎？"
+  },
+  {
+   "who": "c04_mob_vendor",
+   "emotion": "平靜",
+   "text": "聽說縣史館出事了，大家都在說呢。"
   }
  ],
  "D_C04_LYM_IDLE": [
@@ -1443,7 +1453,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_mob_tourist",
    "emotion": "平靜",
-   "text": "龍坡上的磁磚，是小朋友貼的喔。"
+   "text": "龍坡階梯上的拼貼畫，是小朋友做的喔。"
   }
  ],
  "D_C04_MOB_FAMILY_END": [
@@ -1541,7 +1551,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_inn",
    "emotion": "平靜",
-   "text": "從窗戶看得到龜山島的方向。"
+   "text": "天氣好的時候，窗外好像看得到龜山島。"
   }
  ],
  "D_C04_INN_IDLE_END": [
@@ -1581,7 +1591,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_hist_vol",
    "emotion": "開心",
-   "text": "後來有噶瑪蘭族人搬到花蓮、臺東海邊。"
+   "text": "後來有噶瑪蘭族人搬到花蓮、台東海邊。"
   }
  ],
  "D_C04_SHOP_IDLE": [
@@ -2146,6 +2156,104 @@ window.DIALOGS_C04_CONTENT = {
    "emotion": "平靜",
    "text": "咕，再問問委託人要找什麼。"
   }
+ ],
+ "D_C04_KD_WEED_PICK": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "拿起了 {n} 盆水草，手上一共有 {n2} 盆。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "走到水草槽旁邊按 Ⓐ，把水草放進去。"
+  }
+ ],
+ "D_C04_KD_WEED_RIGHT": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "放對了！水草穩穩的站在槽裡。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "還有 {n} 個槽是空的。"
+  }
+ ],
+ "D_C04_KD_TRACK_RIGHT": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "喀啦喀啦……台車穩穩的停在終點了！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "還剩 {n} 台台車要推。"
+  }
+ ],
+ "D_C04_KD_WEED_EMPTY": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，手上沒有水草喔，先去拿水草盆吧。"
+  }
+ ],
+ "D_C04_KD_WEED_LOCKED": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "水草槽喀喀喀的晃個不停，水草放不進去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "擔心",
+   "text": "咕，是守在水閘旁的機關怪軋軋號！先打倒它吧。"
+  }
+ ],
+ "D_C04_KD_WEED_PANEL": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "看根和葉子，長在水的哪裡。"
+  }
+ ],
+ "D_C04_DRAFT_NPC_c04_kavalan_elder": [
+  {
+   "who": "c04_kavalan_elder",
+   "emotion": "開心",
+   "text": "nengi isu！這是噶瑪蘭語的「你好」。"
+  },
+  {
+   "who": "c04_kavalan_elder",
+   "emotion": "平靜",
+   "text": "我在博物館當志工老師，教小朋友老故事。"
+  }
+ ],
+ "D_C04_DRAFT_NPC_c04_kavalan_elder_d": [
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "開心",
+   "text": "nengi isu！碼頭邊的繩子，我幫你們扶好了。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "要去蘆葦水道，跟我說一聲就好。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "在水道裡迷路，就朝碼頭的黃燈回來。"
+  }
+ ],
+ "D_C04_MOB_VENDOR_END": [
+  {
+   "who": "c04_mob_vendor",
+   "emotion": "開心",
+   "text": "萬民衣找回來了？來，請你吃一片水果！"
+  }
  ]
 };
 window.SPEAKERS_C04_CONTENT = {
@@ -2228,7 +2336,7 @@ window.QUESTS_C04_CONTENT = {
   ]
  },
  "Q4_C04_M2": {
-  "title": "阿公的五張老照片（在地小故事）",
+  "title": "阿公的五張老照片",
   "giver": "c04_log_grandpa",
   "map": "Y03",
   "kind": "talk",
@@ -3032,7 +3140,11 @@ window.CH04_CONTENT_OVERLAY = {
    },
    "c04_mob_vendor": {
     "dialog": "D_C04_MOB_VENDOR",
-    "name": "水果攤阿姨"
+    "name": "水果攤阿姨",
+    "dialog_done": {
+     "quest": "Q4_C04_M6",
+     "dialog": "D_C04_MOB_VENDOR_END"
+    }
    }
   },
   "Y02": {
@@ -3268,6 +3380,11 @@ window.CH04_CONTENT_OVERLAY = {
    "c04_smith": {
     "dialog": "D_C04_SMITH_IDLE",
     "name": "武器防具店阿姨"
+   }
+  },
+  "YK1": {
+   "c04_kavalan_elder_d": {
+    "name": "噶瑪蘭族伯伯"
    }
   }
  },
