@@ -69,7 +69,11 @@
       var stages = [], seen = {}, cur = mon;
       seen[mon.id] = true;
       while (cur && cur.next_stage && monsters && monsters[cur.next_stage] && !seen[cur.next_stage]) {
-        seen[cur.next_stage] = true; stages.push(cur.next_stage); cur = monsters[cur.next_stage];
+        seen[cur.next_stage] = true;
+        var nx = monsters[cur.next_stage];
+        // v0.7.4：下一段的怪物資料有 stage_group（例 ['b05_jiujiu' ×3]）→ 這一段是一組多隻
+        stages.push(Array.isArray(nx.stage_group) && nx.stage_group.length > 1 ? nx.stage_group.slice(0, BV.SPEC.MAX_FOES) : cur.next_stage);
+        cur = nx;
       }
       return { ids: [mon.id], stages: stages };
     }

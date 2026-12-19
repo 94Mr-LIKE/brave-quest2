@@ -138,6 +138,7 @@
       var s = Math.min(1, Math.min((this.safe.bottom - this.safe.top) * 0.6, this.W * 0.45) / img.height) * 0.8;
       img.setScale(s).setAlpha(0.95);
       this.decorImg = img;
+      this.decorFit();
     }
 
     /** 敵人：slot 由左到右；每隻有名稱、體力條、可點的區域（≥64 遊戲 px，畫面上 ≥44px）。位置由 placeFoes 決定 */
@@ -210,7 +211,9 @@
         v.shadow.setPosition(x, footY - 2).setSize(img.displayWidth * 0.7, 12);
         if (!v.anim && v.alive && !self.calm()) v.idle = self.tweens.add({ targets: img, y: footY - 5, duration: 650 + i * 70, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         var f2 = fs;
-        while (v.name.width > pos.w - 6 && f2 > fsMin) { f2 -= 1; v.name.setFontSize(f2 + 'px'); }
+        // v0.7.4：3 隻以上時名字之間至少留 16px（直放 390 寬時「發條小麻雀碎碎浪花A」連在一起）；1～2 隻照舊
+        var gap = n >= 3 ? 16 : 6;
+        while (v.name.width > pos.w - gap && f2 > fsMin) { f2 -= 1; v.name.setFontSize(f2 + 'px'); }
         var barW = Math.min(140, Math.max(70, pos.w - 20));
         v.name.setPosition(x, footY + 4);
         v.barBg.setPosition(x - barW / 2, footY + nameH + 6).setSize(barW, 8);
@@ -224,7 +227,26 @@
       });
       if (this.cursor) this.cursor.setFontSize(Math.max(20, Math.ceil(20.5 / k)) + 'px');   // v0.8 「▼ 目標」畫面上至少 20px（以前 14px）
       if (this.cursor && this.cursor.visible && this.targetSlot) this.setTarget(this.targetSlot, true);
-      if (this.decorImg) this.decorImg.setPosition(this.W - 90, this.safe.bottom - 40);
+      if (this.decorImg) { this.decorImg.setPosition(this.W - 90, this.safe.bottom - 40); this.decorFit(); }
+    }
+
+    /**
+     * v0.7.4：背景裝飾（怪盜）不可以蓋到任何一隻敵人或牠的名字、體力條。2 隻以上時，和誰重疊就這一種版面不顯示
+     * （第 5 章啾啾三兄弟直放 390×844：最右邊的小啾被怪盜蓋住）。單隻頭目照舊（setDecor 已限制大小）。
+     */
+    decorFit() {
+      var d = this.decorImg, self = this, list = this.foeList || [];
+      if (!d) return;
+      if (list.length < 2) { d.setVisible(true); return; }
+      var db = d.getBounds();
+      var hit = list.some(function (f) {
+        var v = self.views[f.slot]; if (!v || !v.img) return false;
+        var ib = v.img.getBounds(), nb = v.name.getBounds();
+        var x0 = Math.min(ib.x, nb.x, v.barBg.x), x1 = Math.max(ib.right, nb.right, v.barBg.x + v.barBg.width);
+        var y0 = ib.y, y1 = v.barBg.y + v.barBg.height;
+        return db.x < x1 && db.right > x0 && db.y < y1 && db.bottom > y0;
+      });
+      d.setVisible(!hit);
     }
 
     destroyView(v) {
@@ -326,7 +348,7 @@
       if (v.hit) { v.hit.disableInteractive(); v.hit.setVisible(false); }
       if (this.targetSlot === slot) {
         var foes = Object.keys(this.views).map(function (k) { var o = this.views[k]; return { slot: o.slot, hp: o.alive ? 1 : 0 }; }, this);
-        this.setTarget(J.BattleV06.nextTargetAfterKill(foes, slot), J.BattleV06.showCursor(foes) && !v.mon.boss);
+        this.setTarget(J.BattleV06.nextTargetAfterKill(foes, slot), J.BattleV06.showCursor(foes) && (!v.mon.boss || foes.length > 1));   // v0.7.4 頭目多隻段落也能選目標
       }
     }
 

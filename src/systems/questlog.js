@@ -48,6 +48,27 @@
   function bossTarget(q) { return q.boss || q.target || q.monster || null; }
   function chestTarget(q) { return q.chest || q.target || null; }
   function huntInfo(q) { return q.hunt || null; }
+  /** v0.7.4 第 5 章：hunt.kill＝true → 數「打倒幾隻」（hunt.monster，hunt.map／maps 限定地圖），不數背包 */
+  function huntKill(q) { var h = huntInfo(q); return !!(h && h.kill); }
+
+  /**
+   * v0.7.4 第 5 章：打贏一場後，每隻被打倒的怪各算一次。只算「進行中」的打倒計數委託（沒接不算、完成後不算），
+   * 地圖要對（hunt.map 或 hunt.maps；都沒寫＝哪裡都算），滿 n 隻就停。回傳這次有加的 [{id, have, need}]
+   */
+  function onMonsterDefeated(state, quests, monsterId, mapId) {
+    var out = [];
+    Object.keys(quests || {}).forEach(function (id) {
+      var q = quests[id], h = huntInfo(q), r = rec(state, id);
+      if ((q.kind || 'help') !== 'hunt' || !huntKill(q) || h.monster !== monsterId || !r || r.status !== 'active') return;
+      var maps = Array.isArray(h.maps) && h.maps.length ? h.maps : (h.map ? [h.map] : null);
+      if (maps && maps.indexOf(mapId) < 0) return;
+      var have = r.progress || 0;
+      if (have >= h.n) return;
+      r.progress = have + 1;
+      out.push({ id: id, have: r.progress, need: h.n });
+    });
+    return out;
+  }
   function helpCount(q) { return Math.max(1, q.count || 3); }
 
   /** help 委託第 n 題（0 起算）的科目：subject=混合 時依 subjects 輪流 */
@@ -62,10 +83,16 @@
     return null;
   }
 
+  /** v0.7.4 第 5 章 S3：help 委託的答題前置（q.help_requires，例：先撿完 5 件海灘垃圾）；沒寫＝隨時可答 */
+  function helpReady(state, quests, id) {
+    var q = quests[id];
+    return !(q && q.help_requires && Puzzle && Puzzle.cond && !Puzzle.cond(state, quests, q.help_requires));
+  }
   /** help 委託答對一題 */
   function recordHelp(state, quests, id) {
     var r = rec(state, id), q = quests[id];
     if (!r || r.status !== 'active' || !q) return { ready: false };
+    if (!helpReady(state, quests, id)) return { ready: false, blocked: true };   // v0.7.4：答題前置還沒做完不算
     r.progress = Math.min(helpCount(q), (r.progress || 0) + 1);
     return { ready: r.progress >= helpCount(q), progress: r.progress, count: helpCount(q) };
   }
@@ -77,6 +104,11 @@
     var np = Puzzle && Puzzle.questProgress ? Puzzle.questProgress(state, quests, id) : null;
     if (np) return np;
     var kind = q.kind || 'help';
+    if (kind === 'hunt' && huntKill(q)) {   // v0.7.4 第 5 章：打倒計數（進度存在委託紀錄 progress）
+      var hk = huntInfo(q), mon = data && data.monsters && data.monsters[hk.monster];
+      var kn = Math.min(hk.n, r.progress || 0);
+      return { have: kn, need: hk.n, text: '打倒「' + (mon ? mon.short_name || mon.name : hk.monster) + '」' + kn + '/' + hk.n };
+    }
     if (kind === 'hunt') {
       var h = huntInfo(q) || { item: '', n: 1 };
       var item = String(h.item || '').replace(/^item_/, '');
@@ -116,7 +148,7 @@
   function complete(state, quests, id, data) {
     if (!canComplete(state, quests, id, data)) return { ok: false };
     var q = quests[id];
-    if ((q.kind || 'help') === 'hunt') {
+    if ((q.kind || 'help') === 'hunt' && !huntKill(q)) {
       var h = huntInfo(q);
       Character.removeItem(state, String(h.item).replace(/^item_/, ''), h.n);
     }
@@ -234,7 +266,7 @@
     return r;
   }
 
-  var QuestLog = { itemGot: itemGot, questDrops: questDrops, autoNext: autoNext, serviceChoice: serviceChoice, status: status, forNpc: forNpc, accept: accept, recordHelp: recordHelp, progress: progress, canComplete: canComplete, complete: complete, onBossDefeated: onBossDefeated, onChestOpened: onChestOpened, journal: journal, bossTarget: bossTarget, chestTarget: chestTarget, helpCount: helpCount, helpSubject: helpSubject, firstLocked: firstLocked };
+  var QuestLog = { helpReady: helpReady, onMonsterDefeated: onMonsterDefeated, huntKill: huntKill, itemGot: itemGot, questDrops: questDrops, autoNext: autoNext, serviceChoice: serviceChoice, status: status, forNpc: forNpc, accept: accept, recordHelp: recordHelp, progress: progress, canComplete: canComplete, complete: complete, onBossDefeated: onBossDefeated, onChestOpened: onChestOpened, journal: journal, bossTarget: bossTarget, chestTarget: chestTarget, helpCount: helpCount, helpSubject: helpSubject, firstLocked: firstLocked };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.QuestLog = QuestLog; }
   if (typeof module !== 'undefined') module.exports = QuestLog;
 })();

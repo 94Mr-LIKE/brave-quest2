@@ -325,7 +325,7 @@ body:has(#pad:not([hidden])) .rhythm-hud .rh-snd { display: none; }   /* 手機�
 .rhythm-hud .rh-dot.on { background: #ffe066; border-color: #fff; }
 .rhythm-hud .rh-cap { font-size: 20px; }
 /* 第 4 章水草閘：選要放哪一盆（圖＋代號，字 ≥ 20px、按鈕 ≥ 44px）；矮畫面（手機橫放）圖縮小 */
-.plant-panel { width: min(620px, 96vw); }
+.plant-panel { width: min(620px, 96vw); max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); overflow-y: auto; }
 .plant-panel .plant-title { font-size: 22px; font-weight: bold; margin: 4px 0; }
 .plant-panel .plant-text { font-size: 22px; margin: 4px 0 10px; }
 .plant-panel .plant-pots { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
@@ -337,6 +337,10 @@ body:has(#pad:not([hidden])) .rhythm-hud .rh-snd { display: none; }   /* 手機�
   .plant-panel .plant-pot { min-width: 96px; padding: 4px; }
   .plant-panel .plant-pot canvas { width: 72px; height: 72px; }
   .plant-panel .plant-note { margin: 4px 0 2px; }
+  /* v0.7.4 第 5 章工具牆：比水草面板多一排「影子」，手機橫放（844×390）時「等一下」被切掉 → 影子縮小、標籤收掉 */
+  .plant-panel .hang-shadow .plant-pot { min-width: 0; padding: 2px; }
+  .plant-panel .hang-shadow .plant-pot canvas { width: 48px; height: 48px; }
+  .plant-panel .hang-shadow .plant-pot span { display: none; }
 }
 @keyframes toastin { from { transform: translateX(30px); opacity: 0; } }
 .big-banner { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); font-size: 34px; padding: 16px 32px; text-align: center; pointer-events: none; animation: fadeout 2.4s forwards; }
@@ -921,6 +925,13 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
 .voice-select { min-height: 44px; font-size: 20px; }
 .win.panel .badge { font-size: 20px; line-height: 26px; }
 @media (max-height: 460px) { .quiz .stem { font-size: 20px; } .quiz-head .chip, .quiz-head { font-size: 20px; } }
+/* v0.7.4 實機（844×390）：阿咕提示框上下各被切掉半行。原因：框高 18vh（70px）不是行高的整數倍，裡面每一行是 <p> 還帶瀏覽器預設的上下 margin（1em），
+   新提示 scrollIntoView 後捲到一半 → 第一行露下半、最後一行露上半。矮畫面時：<p> 不留 margin、行高固定 27px、框高剛好兩行（上下不留 padding，
+   不然捲動的字會從 padding 露出一條），捲動時對齊每一行的開頭（scroll-snap） */
+@media (max-height: 460px) {
+  .quiz .hintbox { box-sizing: content-box; line-height: 27px; max-height: 54px; padding-top: 0; padding-bottom: 0; scroll-snap-type: y mandatory; }
+  .quiz .hintbox p { margin: 0; line-height: 27px; scroll-snap-align: start; }
+}
 /* 橫放手機（矮）：上方五顆按鈕的圖示和字分兩行（按鈕變窄），狀態列有空間排成三行；
    提示泡泡放在「Ⓐ 說話」提示的正上方、搖桿和 A／B 鍵中間（以前在右側壓到 A 鍵） */
 @media (orientation: landscape) and (max-height: 460px) {

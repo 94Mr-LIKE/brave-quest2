@@ -45,31 +45,83 @@
   /** 點燈座：目前亮了幾座（解開＝全部） */
   function lampsLit(state, pz) {
     if (solved(state, pz.id)) return (pz.lamps || []).length;
+    if (anyOrder(pz)) { var m = lampMask(state, pz), c = 0; for (; m; m >>= 1) c += m & 1; return c; }
     return Math.max(0, Math.min((pz.lamps || []).length, Number(flags(state)['_pzp:' + pz.id]) || 0));
   }
   function lampSorted(pz) { return (pz.lamps || []).slice().sort(function (a, b) { return a.order - b.order; }); }
   /** 這座燈亮著嗎 */
-  function lampOn(state, pz, lamp) { return lamp.order <= lampsLit(state, pz); }
+  function lampOn(state, pz, lamp) {
+    if (anyOrder(pz) && !solved(state, pz.id)) return !!(lampMask(state, pz) & lampBit(lamp));
+    return lamp.order <= lampsLit(state, pz);
+  }
+  // v0.7.4 第 5 章 lamps 擴充（只在資料有寫時生效）：
+  //  pz.order==='any'：順序不限，進度是位元遮罩 _pzm:<id>；pz.cards：每座燈要選對卡片（card.lamp＝燈的 order）
+  //  pz.wrong==='keep'：按錯不歸零，_pzw:<id> 記這一段按錯幾次（走對一段、解開、重來時清掉）
+  //  lamps[i].requires：這座燈的前置（沒過回 'locked'，不前進也不算錯）；pz.count_var：亮幾座記到 vars（只增不減）
+  function anyOrder(pz) { return pz.order === 'any'; }
+  function lampBit(lamp) { return 1 << (Math.max(1, lamp.order) - 1); }
+  function lampMask(state, pz) { return Number(flags(state)['_pzm:' + pz.id]) || 0; }
+  function lampCardsLeft(state, pz) { return (pz.cards || []).filter(function (c) { return !(lampMask(state, pz) & (1 << (c.lamp - 1))); }); }
+  function lampCountVar(state, pz, n) {
+    if (!pz.count_var) return;
+    if (!state.vars || typeof state.vars !== 'object') state.vars = {};
+    if (!(Number(state.vars[pz.count_var]) >= n)) state.vars[pz.count_var] = n;
+  }
+  function lampWrongKeep(F, pz, lit) {
+    var n = (Number(F['_pzw:' + pz.id]) || 0) + 1;
+    F['_pzw:' + pz.id] = n;
+    return { result: 'wrong', lit: lit, wasLit: lit, keep: true, wrongN: n };
+  }
   /**
    * 點一座燈。回傳 { result: 'lit'｜'wrong'｜'solved'｜'already'｜'done', lit, wasLit }
    * 點錯：進度歸零（畫面讓已亮的燈慢慢熄掉）；全亮：解開（旗標）
    */
-  function lampPress(state, pz, lamp) {
+  function lampPress(state, pz, lamp, o) {
     var F = flags(state);
+    o = o || {};
     if (solved(state, pz.id)) return { result: 'done', lit: (pz.lamps || []).length, wasLit: (pz.lamps || []).length };
-    var lit = lampsLit(state, pz);
+    var lit = lampsLit(state, pz), n = (pz.lamps || []).length;
+    if (anyOrder(pz)) {
+      if (lampOn(state, pz, lamp)) return { result: 'already', lit: lit, wasLit: lit };
+      if (lamp.requires && !cond(state, o.quests || {}, lamp.requires)) return { result: 'locked', lit: lit, wasLit: lit };
+      if (pz.cards) {
+        var card = (pz.cards || []).filter(function (c) { return c.id === o.card; })[0];
+        if (!card) return { result: 'pick', lit: lit, wasLit: lit };
+        if (card.lamp !== lamp.order) return pz.wrong === 'keep' ? lampWrongKeep(F, pz, lit) : { result: 'wrong', lit: lit, wasLit: lit, keep: true };
+      }
+      F['_pzm:' + pz.id] = lampMask(state, pz) | lampBit(lamp);
+      lit++;
+      lampCountVar(state, pz, lit);
+      if (lit >= n) { delete F['_pzm:' + pz.id]; delete F['_pzw:' + pz.id]; F[pz.id] = true; return { result: 'solved', lit: lit, wasLit: lit - 1 }; }
+      return { result: 'lit', lit: lit, wasLit: lit - 1 };
+    }
     if (lamp.order <= lit) return { result: 'already', lit: lit, wasLit: lit };
-    if (lamp.order !== lit + 1) { F['_pzp:' + pz.id] = 0; return { result: 'wrong', lit: 0, wasLit: lit }; }
+    if (lamp.order !== lit + 1) {
+      if (pz.wrong === 'keep') return lampWrongKeep(F, pz, lit);
+      F['_pzp:' + pz.id] = 0; return { result: 'wrong', lit: 0, wasLit: lit };
+    }
+    if (lamp.requires && !cond(state, o.quests || {}, lamp.requires)) return { result: 'locked', lit: lit, wasLit: lit };
     lit++;
-    if (lit >= (pz.lamps || []).length) { delete F['_pzp:' + pz.id]; F[pz.id] = true; return { result: 'solved', lit: lit, wasLit: lit - 1 }; }
+    delete F['_pzw:' + pz.id];
+    lampCountVar(state, pz, lit);
+    if (lit >= n) { delete F['_pzp:' + pz.id]; F[pz.id] = true; return { result: 'solved', lit: lit, wasLit: lit - 1 }; }
     F['_pzp:' + pz.id] = lit;
     return { result: 'lit', lit: lit, wasLit: lit - 1 };
+  }
+  /** v0.7.4：按錯不歸零時，這次要播的台詞與代入值（dialog_wrong[]：第 1、2、3 次起；下一座燈有 hint 才往後，hint 沒有 meters 就停在第 2 句） */
+  function lampWrongLine(pz, r) {
+    var ids = pz.dialog_wrong || [], next = lampSorted(pz)[r.lit] || null, h = next && next.hint;
+    if (!ids.length) return { id: pz.dialog_reset || null, vars: null };
+    var max = !h ? 1 : (h.meters === undefined ? 2 : 3);
+    var i = Math.min(r.wrongN || 1, max, ids.length) - 1;
+    return { id: ids[i], vars: i > 0 && h ? { dir: h.dir, meters: h.meters } : null };
   }
   /** 重來拉桿：全部熄掉（解開以後不能重來） */
   function lampReset(state, pz) {
     if (solved(state, pz.id)) return { result: 'done', wasLit: (pz.lamps || []).length };
     var was = lampsLit(state, pz);
     flags(state)['_pzp:' + pz.id] = 0;
+    delete flags(state)['_pzm:' + pz.id]; delete flags(state)['_pzw:' + pz.id];
     return { result: 'reset', wasLit: was };
   }
 
@@ -247,11 +299,12 @@
   function hiddenAt(map, x, y) { return ((map && map.hidden) || []).filter(function (h) { return h.at && h.at.x === x && h.at.y === y; })[0] || null; }
   /** B4 整合2：隱藏區的封鎖格 [{x,y}]（maps.js 的 cells 是 [x,y] 陣列） */
   function hiddenCells(h) { return ((h && h.cells) || []).map(function (c) { return { x: c[0], y: c[1] }; }); }
-  /** B4 整合2（隱藏區障礙設計 5-1）：障礙圖鍵；沒寫依地圖種類 dungeon→落石、interior→屏風、town→木箱、其他→樹叢 */
+  /** B4 整合2（隱藏區障礙設計 5-1）：障礙圖鍵；沒寫依地圖種類 dungeon→落石、interior／town→木箱、其他→樹叢
+   *  v0.7.4：interior 原本是 obj_hd_screen（屏風），但一直沒有這張圖 → MapScene 退回樹叢，室內木地板上疊樹叢。改用現成的木箱 */
   function hiddenObstacle(map, h) {
     if (h && h.obstacle) return h.obstacle;
     var k = mapKind(map);
-    return k === 'dungeon' ? 'obj_hd_rocks' : k === 'interior' ? 'obj_hd_screen' : k === 'town' ? 'obj_hd_crates' : 'obj_hd_bush';
+    return k === 'dungeon' ? 'obj_hd_rocks' : (k === 'interior' || k === 'town') ? 'obj_hd_crates' : 'obj_hd_bush';
   }
   function hiddenOpen(state, h) { return !!flags(state)[h.id]; }
   /** 調查：條件成立就打開（永遠開著）。回傳 'opened'｜'already'｜'locked' */
@@ -637,7 +690,7 @@
 
   var Puzzle = {
     flags: flags, qstatus: qstatus, cond: cond, mapKind: mapKind, noMinimap: noMinimap, v06: v06,
-    puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset,
+    puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset, lampWrongLine: lampWrongLine, lampCardsLeft: lampCardsLeft,
     codeDigits: codeDigits, codeLabels: codeLabels, codeSegments: codeSegments, puzzleReady: puzzleReady, codeTry: codeTry, codeWrongDialog: codeWrongDialog, dialStep: dialStep, leverPull: leverPull, reward: reward,
     RHYTHM_SOUND: RHYTHM_SOUND, rhythmPads: rhythmPads, rhythmPadAt: rhythmPadAt, rhythmAt: rhythmAt, rhythmSteps: rhythmSteps, rhythmSegments: rhythmSegments,
     rhythmSound: rhythmSound, rhythmCaption: rhythmCaption, rhythmStep: rhythmStep, rhythmReplay: rhythmReplay,

@@ -542,7 +542,17 @@
   function plaqueSpots(map) {
     var out = [];
     landmarks(map).forEach(function (l) { if (l.plaque) out.push({ x: l.plaque.x, y: l.plaque.y, w: l.plaque.w || 0, h: l.plaque.h || 0, text: l.plaque.text || l.name }); });
-    ((map && map.plaques) || []).forEach(function (p) { if (p && p.text) out.push({ x: p.x, y: p.y, w: p.w || 0, h: p.h || 0, text: p.text }); });
+    ((map && map.plaques) || []).forEach(function (p) {
+      if (!p || !p.text) return;
+      // v0.7.4 K02 城門門額：可用背景像素寫（px、py＝中心，pw、ph＝內框大小）；style 'stone'＝刻在石框裡的字（不畫紅底金框）；
+      // rtl＝右到左（舊式橫匾，最右邊是第一個字）；layer 'fg'＝畫在前景圖之上；requires＝條件（成立才顯示，例 Q4_C03_M6 完成）
+      var px = typeof p.px === 'number', o = {
+        x: px ? p.px / 48 : p.x, y: px ? p.py / 48 : p.y,
+        w: px ? (p.pw || 0) / 48 : (p.w || 0), h: px ? (p.ph || 0) / 48 : (p.h || 0), text: p.text
+      };
+      ['style', 'rtl', 'layer', 'requires', 'id'].forEach(function (k) { if (p[k] !== undefined) o[k] = p[k]; });
+      out.push(o);
+    });
     return out;
   }
 

@@ -1,7 +1,7 @@
 /*
  * 勇者大冒險II — 第 2 章（新北市）戰鬥草稿資料：怪物 9 隻、野怪配置 9 張圖、題目 110 題
  * 由工具產生（tools/build_battle_ch02_draft.js），請勿手動修改。來源：第 2 章劇本、關卡、數值，數值總表 v1.2，及審查後題庫。
- * 除錯專用：不在 index.html 的 script 清單裡；只有本機 ?debug=1 載入第 2 章白模時才合併。怪物的圖借台北章現成的（draft_art）。
+ * 除錯專用：不在 index.html 的 script 清單裡；只有本機 ?debug=1 載入第 2 章白模時才合併。怪物用第 2 章正式戰鬥圖。
  */
 window.MONSTERS_C02_DRAFT = {
  "c02_seabreeze": {
@@ -12,7 +12,7 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "boss": false,
   "name": "捲捲海風",
-  "sprite": "mon_strap",
+  "sprite": "mon_c02_seabreeze",
   "level": 5,
   "hp": 14,
   "atk": 7,
@@ -104,8 +104,6 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "desc": "淡水河口的海風捲成一團，帶著鹹鹹的鹽粒到處轉。",
   "wake": "捲捲海風散成一陣微風，飄走了。",
-  "draft_art": true,
-  "draft_art_from": "mon_strap",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -122,7 +120,7 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "boss": false,
   "name": "陶土指北針",
-  "sprite": "mon_compass",
+  "sprite": "mon_c02_clay_compass",
   "level": 6,
   "hp": 24,
   "atk": 7,
@@ -161,8 +159,6 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "desc": "轉轉指北針的親戚，外殼是素燒陶土，有拉坯的紋路。",
   "wake": "陶土指北針指著北方，滾走了。",
-  "draft_art": true,
-  "draft_art_from": "mon_compass",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -179,7 +175,7 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "boss": false,
   "name": "發條小天燈",
-  "sprite": "mon_bookworm",
+  "sprite": "mon_c02_lantern_bug",
   "level": 7,
   "hp": 25,
   "atk": 9,
@@ -224,8 +220,6 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "desc": "怪盜做的發條機關，裡面是燈泡、不是火，飄來飄去叼東西。",
   "wake": "發條小天燈停機了，燈泡熄掉，掉出小發條。",
-  "draft_art": true,
-  "draft_art_from": "mon_bookworm",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -242,7 +236,7 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "boss": false,
   "name": "山城霧團",
-  "sprite": "mon_steam",
+  "sprite": "mon_c02_fog_steam",
   "level": 8,
   "hp": 21,
   "atk": 10,
@@ -275,8 +269,6 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "desc": "九份山城的霧聚成的怪物，是噗噗蒸氣團的親戚。",
   "wake": "山城霧團散開了，看得到遠方。",
-  "draft_art": true,
-  "draft_art_from": "mon_steam",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -293,7 +285,7 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "boss": false,
   "name": "發條煤灰蟲",
-  "sprite": "mon_clockbug",
+  "sprite": "mon_c02_coal_bug",
   "level": 9,
   "hp": 30,
   "atk": 12,
@@ -326,8 +318,6 @@ window.MONSTERS_C02_DRAFT = {
   ],
   "desc": "發條小蟲的親戚，在礦坑裡滾了一身煤灰。",
   "wake": "發條煤灰蟲停機了，掉出小齒輪。",
-  "draft_art": true,
-  "draft_art_from": "mon_clockbug",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -339,7 +329,7 @@ window.MONSTERS_C02_DRAFT = {
  "c02_e_drill": {
   "name": "發條鑽岩機咚咚號",
   "short_name": "咚咚號",
-  "sprite": "mon_e_minecart",
+  "sprite": "mon_c02_e_drill",
   "level": 10,
   "hp": 105,
   "atk": 16,
@@ -383,8 +373,6 @@ window.MONSTERS_C02_DRAFT = {
   "escort": "c02_coal_bug",
   "desc": "礦坑裡的鑽岩機裝上了發條鑰匙，鈍圓的鑽頭咚咚咚敲個不停。",
   "wake": "咚咚號停機了，鑽頭掉了下來。",
-  "draft_art": true,
-  "draft_art_from": "mon_e_minecart",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -396,7 +384,7 @@ window.MONSTERS_C02_DRAFT = {
  "c02_mb_blower": {
   "name": "發條吹燈機呼呼號",
   "short_name": "呼呼號",
-  "sprite": "boss_dudu",
+  "sprite": "boss_c02_mb_blower",
   "level": 10,
   "hp": 205,
   "atk": 15,
@@ -450,8 +438,6 @@ window.MONSTERS_C02_DRAFT = {
   "dialog_again": "D_BOSS_C02_BLOWER_AGAIN",
   "desc": "怪盜做的發條吹燈機，風箱一壓，就把坑道的燈全吹暗。",
   "wake": "呼呼號的發條轉完了，洩了氣，坑道燈重新亮起。",
-  "draft_art": true,
-  "draft_art_from": "boss_dudu",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -462,7 +448,7 @@ window.MONSTERS_C02_DRAFT = {
  },
  "b02_lanternmaster": {
   "name": "天燈師傅",
-  "sprite": "boss_b01_appraiser",
+  "sprite": "boss_b02_lanternmaster",
   "level": 10,
   "hp": 164,
   "atk": 14,
@@ -517,8 +503,6 @@ window.MONSTERS_C02_DRAFT = {
   "dialog_again": "D_BOSS_C02_LANTERN_AGAIN",
   "desc": "在鐵道盡頭幫人寫願望的天燈師傅，好像在打什麼主意。",
   "wake": "師傅手上的天燈掉在鐵軌上——被識破了！",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_appraiser",
   "q_nodes": [
    "國語-1021",
    "數學-1020",
@@ -530,7 +514,7 @@ window.MONSTERS_C02_DRAFT = {
  "b02_piaopiao": {
   "name": "發條天燈飄飄號",
   "short_name": "飄飄號",
-  "sprite": "boss_b01_bengbeng",
+  "sprite": "boss_b02_piaopiao",
   "level": 11,
   "hp": 218,
   "atk": 16,
@@ -585,8 +569,6 @@ window.MONSTERS_C02_DRAFT = {
   "dialog_again": "D_BOSS_C02_PIAO_AGAIN",
   "desc": "怪盜做的發條大天燈，竹圈骨架、紙燈罩，裡面只有燈泡。",
   "wake": "飄飄號停機了；怪盜被吊著飛走了。",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [
    "國語-1021",
    "數學-1020",

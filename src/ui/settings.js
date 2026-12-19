@@ -291,12 +291,12 @@
           var CHS = J.Chapters;
           if (CHS && CHS.setPreview) {
             body.appendChild(h('p.small.testmode-ch-note', { text: '還沒公開的章節：打開開關以後，到車站找站務員就能坐火車去。' }));
-            [[3, '試玩第 3 章 基隆'], [4, '試玩第 4 章 宜蘭']].forEach(function (c) {
+            [[3, '試玩第 3 章 基隆'], [4, '試玩第 4 章 宜蘭'], [5, '試玩第 5 章 花蓮']].forEach(function (c) {
               var on = CHS.isOpen(c[0]);
               body.appendChild(h('div.row', {}, [h('button.testmode-ch.testmode-ch' + c[0] + (on ? '.primary' : ''), { role: 'switch', 'aria-checked': String(on), 'aria-pressed': String(on),
                 style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
                   var now = CHS.setPreview(c[0], !on);
-                  J.UI.toast(c[1] + (now[c[0]] ? '：開了' : '：關了') + (c[0] === 4 && now[4] ? '（第 3 章也一起開）' : c[0] === 3 && !now[3] ? '（第 4 章也一起關）' : ''));
+                  J.UI.toast(c[1] + (now[c[0]] ? '：開了' : '：關了') + (c[0] >= 4 && now[c[0]] ? '（前面的章也一起開）' : c[0] < 5 && !now[c[0]] ? '（後面的章也一起關）' : ''));
                   render();
                 } }, [(on ? '✅ ' : '⬜ ') + c[1] + (on ? '（開著）' : '（關著）')])]));
             });

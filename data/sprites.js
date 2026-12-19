@@ -1479,6 +1479,20 @@ window.SPRITES = {
    "shadow": false
   }
  },
+ // v0.7.4 第 3 批：第 2 章 9 隻怪物戰鬥圖（沒有 map_sheet：地圖上用單張待機圖縮到 mapH）
+ "mon_c02_lantern_bug": {"file": "assets/monsters/mon_c02_lantern_bug.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_lantern_bug_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c02_seabreeze": {"file": "assets/monsters/mon_c02_seabreeze.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_seabreeze_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c02_clay_compass": {"file": "assets/monsters/mon_c02_clay_compass.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_clay_compass_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c02_fog_steam": {"file": "assets/monsters/mon_c02_fog_steam.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_fog_steam_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c02_coal_bug": {"file": "assets/monsters/mon_c02_coal_bug.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_coal_bug_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c02_e_drill": {"file": "assets/monsters/mon_c02_e_drill.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c02_e_drill_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_c02_mb_blower": {"file": "assets/monsters/boss_c02_mb_blower.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c02_mb_blower_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b02_lanternmaster": {"file": "assets/monsters/boss_b02_lanternmaster.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 80, "battle_sheet": {"file": "assets/monsters/boss_b02_lanternmaster_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b02_piaopiao": {"file": "assets/monsters/boss_b02_piaopiao.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b02_piaopiao_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c03_buoy": {"file": "assets/monsters/mon_c03_buoy.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_buoy_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c03_umbrella": {"file": "assets/monsters/mon_c03_umbrella.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_umbrella_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c03_e_pump": {"file": "assets/monsters/mon_c03_e_pump.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c03_e_pump_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_c03_kala": {"file": "assets/monsters/boss_c03_kala.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c03_kala_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_e_minecart": {
   "file": "assets/monsters/mon_e_minecart.png",
   "type": "single",
@@ -1822,6 +1836,420 @@ window.SPRITES = {
   "file": "assets/ui/obj_wl2_boulder_gone.png",
   "type": "single",
   "frameW": 96,
+  "frameH": 48
+ },
+ "gate_water_kd1_0_closed": {
+  "file": "assets/ui/gate_water_kd1_0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_1_closed": {
+  "file": "assets/ui/gate_water_kd1_1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_2_closed": {
+  "file": "assets/ui/gate_water_kd1_2_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_3_closed": {
+  "file": "assets/ui/gate_water_kd1_3_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_4_closed": {
+  "file": "assets/ui/gate_water_kd1_4_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_5_closed": {
+  "file": "assets/ui/gate_water_kd1_5_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_0_open": {
+  "file": "assets/ui/gate_water_kd1_0_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_1_open": {
+  "file": "assets/ui/gate_water_kd1_1_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_2_open": {
+  "file": "assets/ui/gate_water_kd1_2_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_3_open": {
+  "file": "assets/ui/gate_water_kd1_3_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_4_open": {
+  "file": "assets/ui/gate_water_kd1_4_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_kd1_5_open": {
+  "file": "assets/ui/gate_water_kd1_5_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_kd2_north_gate_locked": {
+  "file": "assets/ui/obj_kd2_north_gate_locked.png",
+  "type": "single",
+  "frameW": 52,
+  "frameH": 166
+ },
+ "obj_wl1_gate_locked": {
+  "file": "assets/ui/obj_wl1_gate_locked.png",
+  "type": "single",
+  "frameW": 70,
+  "frameH": 188
+ },
+ "bgpatch_KD2_open": {
+  "file": "assets/ui/bgpatch_KD2_open.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 288
+ },
+ "obj_rhythm_drum_0": {
+  "file": "assets/ui/obj_rhythm_drum_0.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_rhythm_drum_1": {
+  "file": "assets/ui/obj_rhythm_drum_1.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_rhythm_drum_2": {
+  "file": "assets/ui/obj_rhythm_drum_2.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_rhythm_drum_3": {
+  "file": "assets/ui/obj_rhythm_drum_3.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "gate_water_yd1_0_closed": {
+  "file": "assets/ui/gate_water_yd1_0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_0_open": {
+  "file": "assets/ui/gate_water_yd1_0_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_1_closed": {
+  "file": "assets/ui/gate_water_yd1_1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_1_open": {
+  "file": "assets/ui/gate_water_yd1_1_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_2_closed": {
+  "file": "assets/ui/gate_water_yd1_2_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_2_open": {
+  "file": "assets/ui/gate_water_yd1_2_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_3_closed": {
+  "file": "assets/ui/gate_water_yd1_3_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_3_open": {
+  "file": "assets/ui/gate_water_yd1_3_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_4_closed": {
+  "file": "assets/ui/gate_water_yd1_4_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_4_open": {
+  "file": "assets/ui/gate_water_yd1_4_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_5_closed": {
+  "file": "assets/ui/gate_water_yd1_5_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_5_open": {
+  "file": "assets/ui/gate_water_yd1_5_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_6_closed": {
+  "file": "assets/ui/gate_water_yd1_6_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_6_open": {
+  "file": "assets/ui/gate_water_yd1_6_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_7_closed": {
+  "file": "assets/ui/gate_water_yd1_7_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_7_open": {
+  "file": "assets/ui/gate_water_yd1_7_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_8_closed": {
+  "file": "assets/ui/gate_water_yd1_8_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_8_open": {
+  "file": "assets/ui/gate_water_yd1_8_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_9_closed": {
+  "file": "assets/ui/gate_water_yd1_9_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_9_open": {
+  "file": "assets/ui/gate_water_yd1_9_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_10_closed": {
+  "file": "assets/ui/gate_water_yd1_10_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_10_open": {
+  "file": "assets/ui/gate_water_yd1_10_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_11_closed": {
+  "file": "assets/ui/gate_water_yd1_11_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_11_open": {
+  "file": "assets/ui/gate_water_yd1_11_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_12_closed": {
+  "file": "assets/ui/gate_water_yd1_12_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_12_open": {
+  "file": "assets/ui/gate_water_yd1_12_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_13_closed": {
+  "file": "assets/ui/gate_water_yd1_13_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_13_open": {
+  "file": "assets/ui/gate_water_yd1_13_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_14_closed": {
+  "file": "assets/ui/gate_water_yd1_14_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_14_open": {
+  "file": "assets/ui/gate_water_yd1_14_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_15_closed": {
+  "file": "assets/ui/gate_water_yd1_15_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_15_open": {
+  "file": "assets/ui/gate_water_yd1_15_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_16_closed": {
+  "file": "assets/ui/gate_water_yd1_16_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_16_open": {
+  "file": "assets/ui/gate_water_yd1_16_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_17_closed": {
+  "file": "assets/ui/gate_water_yd1_17_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1_17_open": {
+  "file": "assets/ui/gate_water_yd1_17_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_valve_off": {
+  "file": "assets/ui/obj_valve_off.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_valve_on": {
+  "file": "assets/ui/obj_valve_on.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_k05_sidehole_locked": {
+  "file": "assets/ui/obj_k05_sidehole_locked.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 70
+ },
+ "obj_k01_tunnel_gate_locked": {
+  "file": "assets/ui/obj_k01_tunnel_gate_locked.png",
+  "type": "single",
+  "frameW": 38,
+  "frameH": 80
+ },
+ "obj_k01_tunnel_open_patch": {
+  "file": "assets/ui/obj_k01_tunnel_open_patch.png",
+  "type": "single",
+  "frameW": 38,
+  "frameH": 80
+ },
+ "obj_c03_crab_machine_on": {
+  "file": "assets/ui/obj_c03_crab_machine_on.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 108
+ },
+ "obj_c03_crab_machine_off": {
+  "file": "assets/ui/obj_c03_crab_machine_off.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 108
+ },
+ "obj_hd_cover_KD2_0": {
+  "file": "assets/ui/obj_hd_cover_KD2_0.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_KD2_1": {
+  "file": "assets/ui/obj_hd_cover_KD2_1.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_KD2_2": {
+  "file": "assets/ui/obj_hd_cover_KD2_2.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_KD2_3": {
+  "file": "assets/ui/obj_hd_cover_KD2_3.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_KD2_4": {
+  "file": "assets/ui/obj_hd_cover_KD2_4.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_KD2_5": {
+  "file": "assets/ui/obj_hd_cover_KD2_5.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_KD2_6": {
+  "file": "assets/ui/obj_hd_cover_KD2_6.png",
+  "type": "single",
+  "frameW": 48,
   "frameH": 48
  },
  "obj_hd_cover_ND1_0": {
@@ -2406,7 +2834,16 @@ window.SPRITES = {
  "npc_c02_ts_mob": { "file": "assets/npcs/npc_c02_ts_mob.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
  "npc_c02_ts_tourist": { "file": "assets/npcs/npc_c02_ts_tourist.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
  "npc_c02_yg_mob": { "file": "assets/npcs/npc_c02_yg_mob.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
- "npc_c02_yg_owner": { "file": "assets/npcs/npc_c02_yg_owner.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] }
+ "npc_c02_yg_owner": { "file": "assets/npcs/npc_c02_yg_owner.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_theater_aunt": { "file": "assets/npcs/npc_c02_theater_aunt.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_apprentice": { "file": "assets/npcs/npc_c02_apprentice.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_potter": { "file": "assets/npcs/npc_c02_potter.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_shl_guide": { "file": "assets/npcs/npc_c02_shl_guide.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c02_yl_ranger": { "file": "assets/npcs/npc_c02_yl_ranger.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c03_guide_sis": { "file": "assets/npcs/npc_c03_guide_sis.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c03_lantern_uncle": { "file": "assets/npcs/npc_c03_lantern_uncle.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c03_port_kid": { "file": "assets/npcs/npc_c03_port_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+ "npc_c03_lantern_uncle_in": { "file": "assets/npcs/npc_c03_lantern_uncle.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] }
  // B4 整合3：NPC 第二批（美術\NPC_v2比例統一）——npc_grandpa／npc_sage／npc_traveler 和切片舊檔同名，file 改指 <鍵>_c01.png
  // B4 整合1：NPC 比例統一重畫（美術\NPC_v2比例統一）——npc_desk／npc_mrt_staff／npc_shop／npc_inn 和切片舊檔同名，file 改指 <鍵>_c01.png（比照館長），切片舊檔不覆蓋
  // BQ2 v0.6 整合：台北章怪物美術（美術\怪物\ M1、M2 交件）。battle_sheet＝戰鬥 2 列（待機 4、攻擊 8，格寬＝圖寬÷8）；

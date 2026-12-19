@@ -1064,6 +1064,12 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c02_apprentice": {
+  "file": "assets/npcs/npc_c02_apprentice.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c02_bq_inn": {
   "file": "assets/npcs/npc_c02_bq_inn.png",
   "type": "single",
@@ -1178,8 +1184,26 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c02_potter": {
+  "file": "assets/npcs/npc_c02_potter.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c02_rail_kid": {
   "file": "assets/npcs/npc_c02_rail_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_shl_guide": {
+  "file": "assets/npcs/npc_c02_shl_guide.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_theater_aunt": {
+  "file": "assets/npcs/npc_c02_theater_aunt.png",
   "type": "single",
   "frameW": 192,
   "frameH": 640
@@ -1204,6 +1228,30 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  },
  "npc_c02_yg_owner": {
   "file": "assets/npcs/npc_c02_yg_owner.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_yl_ranger": {
+  "file": "assets/npcs/npc_c02_yl_ranger.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c03_guide_sis": {
+  "file": "assets/npcs/npc_c03_guide_sis.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c03_lantern_uncle": {
+  "file": "assets/npcs/npc_c03_lantern_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c03_port_kid": {
+  "file": "assets/npcs/npc_c03_port_kid.png",
   "type": "single",
   "frameW": 192,
   "frameH": 640
@@ -1406,6 +1454,54 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 512,
   "frameH": 512
  },
+ "boss_b02_lanternmaster": {
+  "file": "assets/monsters/boss_b02_lanternmaster.png",
+  "type": "single",
+  "frameW": 448,
+  "frameH": 448
+ },
+ "boss_b02_lanternmaster_battle": {
+  "file": "assets/monsters/boss_b02_lanternmaster_battle.png",
+  "type": "single",
+  "frameW": 3584,
+  "frameH": 896
+ },
+ "boss_b02_piaopiao": {
+  "file": "assets/monsters/boss_b02_piaopiao.png",
+  "type": "single",
+  "frameW": 512,
+  "frameH": 512
+ },
+ "boss_b02_piaopiao_battle": {
+  "file": "assets/monsters/boss_b02_piaopiao_battle.png",
+  "type": "single",
+  "frameW": 4096,
+  "frameH": 1024
+ },
+ "boss_c02_mb_blower": {
+  "file": "assets/monsters/boss_c02_mb_blower.png",
+  "type": "single",
+  "frameW": 448,
+  "frameH": 448
+ },
+ "boss_c02_mb_blower_battle": {
+  "file": "assets/monsters/boss_c02_mb_blower_battle.png",
+  "type": "single",
+  "frameW": 3584,
+  "frameH": 896
+ },
+ "boss_c03_kala": {
+  "file": "assets/monsters/boss_c03_kala.png",
+  "type": "single",
+  "frameW": 448,
+  "frameH": 448
+ },
+ "boss_c03_kala_battle": {
+  "file": "assets/monsters/boss_c03_kala_battle.png",
+  "type": "single",
+  "frameW": 3584,
+  "frameH": 896
+ },
  "boss_dudu": {
   "file": "assets/monsters/boss_dudu.png",
   "type": "single",
@@ -1441,6 +1537,114 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "type": "single",
   "frameW": 320,
   "frameH": 320
+ },
+ "mon_c02_clay_compass": {
+  "file": "assets/monsters/mon_c02_clay_compass.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c02_clay_compass_battle": {
+  "file": "assets/monsters/mon_c02_clay_compass_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c02_coal_bug": {
+  "file": "assets/monsters/mon_c02_coal_bug.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c02_coal_bug_battle": {
+  "file": "assets/monsters/mon_c02_coal_bug_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c02_e_drill": {
+  "file": "assets/monsters/mon_c02_e_drill.png",
+  "type": "single",
+  "frameW": 320,
+  "frameH": 320
+ },
+ "mon_c02_e_drill_battle": {
+  "file": "assets/monsters/mon_c02_e_drill_battle.png",
+  "type": "single",
+  "frameW": 2560,
+  "frameH": 640
+ },
+ "mon_c02_fog_steam": {
+  "file": "assets/monsters/mon_c02_fog_steam.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c02_fog_steam_battle": {
+  "file": "assets/monsters/mon_c02_fog_steam_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c02_lantern_bug": {
+  "file": "assets/monsters/mon_c02_lantern_bug.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c02_lantern_bug_battle": {
+  "file": "assets/monsters/mon_c02_lantern_bug_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c02_seabreeze": {
+  "file": "assets/monsters/mon_c02_seabreeze.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c02_seabreeze_battle": {
+  "file": "assets/monsters/mon_c02_seabreeze_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c03_buoy": {
+  "file": "assets/monsters/mon_c03_buoy.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c03_buoy_battle": {
+  "file": "assets/monsters/mon_c03_buoy_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c03_e_pump": {
+  "file": "assets/monsters/mon_c03_e_pump.png",
+  "type": "single",
+  "frameW": 320,
+  "frameH": 320
+ },
+ "mon_c03_e_pump_battle": {
+  "file": "assets/monsters/mon_c03_e_pump_battle.png",
+  "type": "single",
+  "frameW": 2560,
+  "frameH": 640
+ },
+ "mon_c03_umbrella": {
+  "file": "assets/monsters/mon_c03_umbrella.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c03_umbrella_battle": {
+  "file": "assets/monsters/mon_c03_umbrella_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
  },
  "mon_clockbug": {
   "file": "assets/monsters/mon_clockbug.png",

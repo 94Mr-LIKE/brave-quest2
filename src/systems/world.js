@@ -107,6 +107,13 @@
     return out;
   }
 
+  /** 名字最後的全形括號說明（（怪盜變裝）（迷宮小頭目）（精英）…）拿掉；名字只有括號時原樣 */
+  function displayName(name) {
+    if (!name) return name;
+    var s = String(name).replace(/\s*（[^（）]*）\s*$/, '');
+    return s || String(name);
+  }
+
   function normalizeMonsters(raw) {
     var out = {};
     var src = raw || {};
@@ -115,7 +122,9 @@
       // 整合3（測試缺陷 D-19）：BQ2 v0.6 的欄位（kind、elem、stars、six、skill、next_stage、escort、cat…）原本在這裡被丟掉，
       // 造成正常遇敵時頭目沒有第二段、精英不帶隨從、屬性與星數失效 → 先複製原資料，下面列出的舊欄位照舊正規化
       out[id] = Object.assign({}, m, {
-        id: id, name: m.name || id, short_name: m.short_name || null, sprite: m.sprite || ('mon_' + id), level: Number(m.level || 1),
+        // v0.7.4：玩家看到的名字（戰鬥訊息、頭目血條、圖鑑）不帶企劃用的括號說明（「燈塔看守人（怪盜變裝）」會說破變裝）。
+        // 資料原名留在 full_name；資料可另寫 display_name 指定
+        id: id, name: m.display_name || displayName(m.name) || id, full_name: m.name || id, short_name: m.short_name || null, sprite: m.sprite || ('mon_' + id), level: Number(m.level || 1),
         hp: Math.max(1, Number(m.hp || 10)), atk: Number(m.atk || 2), subject: m.subject || null,   // 整合6（審查第 2 輪）：沒寫科目＝不綁科目，照地圖開放節點輪流出題（03b R9「不綁屬性、不綁怪物」）；以前硬補數學
         exp: Number(m.exp || 5), gold: Number(m.gold || 3), drops: Array.isArray(m.drops) ? m.drops : [],
         boss: !!m.boss, final: !!m.final, battle_bg: m.battle_bg || null,
@@ -125,7 +134,7 @@
         dialog_before: m.dialog_before || null, dialog_after: m.dialog_after || null,
         // 勇者大冒險II 第三批：第一次遇到的阿咕提醒、頭目換階段、輸了再來的台詞（劇本 dialogs_taipei.js）
         dialog_first: m.dialog_first || null, dialog_phase: m.dialog_phase || null, dialog_again: m.dialog_again || null,
-        desc: m.desc || '', wake: m.wake || ((m.name || id) + '清醒了，開心地跑走了。')
+        desc: m.desc || '', wake: m.wake || ((m.display_name || displayName(m.name) || id) + '清醒了，開心地跑走了。')
       });
     });
     return out;

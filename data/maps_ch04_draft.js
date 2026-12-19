@@ -588,7 +588,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "舊草嶺隧道南口",
     "dialog": "D_C04_DRAFT_NOTE_Y02_18_11",
     "draft_label": "舊草嶺隧道南口（門額「白雲飛處」）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 34,
@@ -597,7 +598,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "蘭陽博物館",
     "dialog": "D_C04_DRAFT_NOTE_Y02_34_30",
     "draft_label": "蘭陽博物館（單面山外觀）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 6,
@@ -605,7 +607,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "烏石港濕地",
     "dialog": "D_C04_DRAFT_NOTE_Y02_6_28",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 47,
@@ -631,7 +634,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "維修小門",
     "dialog": "D_C04_DRAFT_NOTE_Y02_28_10",
     "draft_label": "維修小門（裡面打開才能走）",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -828,6 +832,18 @@ window.MAPS_CH04_DRAFT = {
     "chests": [
      "C_Y02_H"
     ]
+   }
+  ],
+  "plaques": [
+   {
+    "id": "Y02_TUNNEL",
+    "text": "白雲飛處",
+    "px": 1008,
+    "py": 402,
+    "pw": 84,
+    "ph": 28,
+    "style": "stone",
+    "rtl": true
    }
   ],
   "exits": [
@@ -1046,7 +1062,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "貯木池",
     "dialog": "D_C04_DRAFT_NOTE_Y03_11_22",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 24,
@@ -1054,7 +1071,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "卸木平台",
     "dialog": "D_C04_DRAFT_NOTE_Y03_24_11",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 55,
@@ -1063,7 +1081,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "竹林車站",
     "dialog": "D_C04_DRAFT_NOTE_Y03_55_5",
     "draft_label": "竹林車站（檜木站房）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 53,
@@ -1071,7 +1090,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "蒸汽火車頭",
     "dialog": "D_C04_DRAFT_NOTE_Y03_53_9",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 10,
@@ -1079,7 +1099,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "日式宿舍群",
     "dialog": "D_C04_DRAFT_NOTE_Y03_10_37",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 60,
@@ -1088,7 +1109,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "機槍堡",
     "dialog": "D_C04_DRAFT_NOTE_Y03_60_31",
     "draft_label": "機槍堡（只當背景）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 11,
@@ -1795,7 +1817,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "表演場外牆",
     "dialog": "D_C04_DRAFT_NOTE_Y05_20_27",
     "draft_label": "河岸廣場邊的表演場外牆（金屬格柵）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 30,
@@ -1861,6 +1884,7 @@ window.MAPS_CH04_DRAFT = {
     "hidden": "HD_C04_Y05_1"
    }
   ],
+  "light_baked": true,
   "draft_name": "傳藝園區河岸廣場（夜・頭目）",
   "places": [
    {
@@ -2048,7 +2072,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "煮食池",
     "dialog": "D_C04_DRAFT_NOTE_Y06_31_16",
     "draft_label": "煮食池（煮蛋）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 21,
@@ -2263,7 +2288,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "櫃台",
     "dialog": "D_C04_DRAFT_NOTE_YI1_13_5",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 18,
@@ -2279,7 +2305,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "腳踏車架",
     "dialog": "D_C04_DRAFT_NOTE_YI1_3_3",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -2327,7 +2354,8 @@ window.MAPS_CH04_DRAFT = {
       13
      ]
     ],
-    "chests": []
+    "chests": [],
+    "obstacle": "obj_hd_cloth"
    }
   ],
   "exits": [
@@ -2424,7 +2452,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "空的展示櫃",
     "dialog": "D_C04_DRAFT_NOTE_YI2_16_9",
     "draft_label": "空的寄存展示櫃（萬民衣被借走的地方）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 6,
@@ -2481,7 +2510,8 @@ window.MAPS_CH04_DRAFT = {
       14
      ]
     ],
-    "chests": []
+    "chests": [],
+    "obstacle": "obj_hd_panel"
    }
   ],
   "exits": [
@@ -2573,7 +2603,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "道具櫃",
     "dialog": "D_C04_DRAFT_NOTE_YI3_10_3",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 21,
@@ -2581,7 +2612,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "腳踏車修理工具牆",
     "dialog": "D_C04_DRAFT_NOTE_YI3_21_3",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 16,
@@ -2589,7 +2621,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "檜木招牌",
     "dialog": "D_C04_DRAFT_NOTE_YI3_16_3",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -2646,7 +2679,8 @@ window.MAPS_CH04_DRAFT = {
       14
      ]
     ],
-    "chests": []
+    "chests": [],
+    "obstacle": "obj_hd_crates"
    }
   ],
   "exits": [
@@ -2815,7 +2849,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "里程牌「南口 500 公尺」",
     "dialog": "D_C04_DRAFT_NOTE_YD1_20_15",
     "draft_label": "里程牌「南口 500 公尺」（虛構放大的里程）",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -3144,9 +3179,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_0"
    },
    {
     "x": 48,
@@ -3154,9 +3190,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_1"
    },
    {
     "x": 49,
@@ -3164,9 +3201,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_2"
    },
    {
     "x": 50,
@@ -3174,9 +3212,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_3"
    },
    {
     "x": 51,
@@ -3184,9 +3223,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_4"
    },
    {
     "x": 52,
@@ -3194,9 +3234,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_5"
    },
    {
     "x": 47,
@@ -3204,9 +3245,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_6"
    },
    {
     "x": 48,
@@ -3214,9 +3256,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_7"
    },
    {
     "x": 49,
@@ -3224,9 +3267,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_8"
    },
    {
     "x": 50,
@@ -3234,9 +3278,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_9"
    },
    {
     "x": 51,
@@ -3244,9 +3289,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_10"
    },
    {
     "x": 52,
@@ -3254,9 +3300,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_11"
    },
    {
     "x": 47,
@@ -3264,9 +3311,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_12"
    },
    {
     "x": 48,
@@ -3274,9 +3322,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_13"
    },
    {
     "x": 49,
@@ -3284,9 +3333,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_14"
    },
    {
     "x": 50,
@@ -3294,9 +3344,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_15"
    },
    {
     "x": 51,
@@ -3304,9 +3355,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_16"
    },
    {
     "x": 52,
@@ -3314,9 +3366,10 @@ window.MAPS_CH04_DRAFT = {
     "open": {
      "flag": "PZ_C04_PLANT"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_17"
    }
   ],
   "hidden": [
@@ -3681,6 +3734,7 @@ window.MAPS_CH04_DRAFT = {
     "hidden": "HD_C04_YD2_1"
    }
   ],
+  "light_baked": true,
   "draft_name": "舊草嶺隧道 第 2 層（最深處，虛構放大）",
   "no_minimap": true,
   "places": [
@@ -4224,7 +4278,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "黃色馬燈",
     "dialog": "D_C04_DRAFT_NOTE_YK1_29_31",
     "draft_label": "黃色馬燈（全圖最亮）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 20,
@@ -4313,7 +4368,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "北口木樁：直線",
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_24",
     "draft_label": "J1 北口木樁：直線（對）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 29,
@@ -4322,7 +4378,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "東口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_29_26",
     "draft_label": "J1 東口木樁：三角形",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 21,
@@ -4331,7 +4388,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "西北口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_11",
     "draft_label": "J2 西北口木樁：三角形（對）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 28,
@@ -4340,7 +4398,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "北口木樁：直線",
     "dialog": "D_C04_DRAFT_NOTE_YK1_28_12",
     "draft_label": "J2 北口木樁：直線",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 32,
@@ -4349,7 +4408,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "東口木樁：勾勾",
     "dialog": "D_C04_DRAFT_NOTE_YK1_32_13",
     "draft_label": "J2 東口木樁：勾勾",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 8,
@@ -4358,7 +4418,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "北口木樁：勾勾",
     "dialog": "D_C04_DRAFT_NOTE_YK1_8_10",
     "draft_label": "J3 北口木樁：勾勾（對）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 10,
@@ -4367,7 +4428,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "南口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_10_19",
     "draft_label": "J3 南口木樁：三角形",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 21,
@@ -4376,7 +4438,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "北口木樁：直線",
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_3",
     "draft_label": "J4 北口木樁：直線（對）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 14,
@@ -4385,7 +4448,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "西口木樁：勾勾",
     "dialog": "D_C04_DRAFT_NOTE_YK1_14_6",
     "draft_label": "J4 西口木樁：勾勾",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 24,
@@ -4394,7 +4458,8 @@ window.MAPS_CH04_DRAFT = {
     "label": "東口木樁：三角形",
     "dialog": "D_C04_DRAFT_NOTE_YK1_24_3",
     "draft_label": "J4 東口木樁：三角形",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -4426,6 +4491,7 @@ window.MAPS_CH04_DRAFT = {
     "hidden": "HD_C04_YK1_1"
    }
   ],
+  "light_baked": true,
   "no_minimap": true,
   "places": [
    {

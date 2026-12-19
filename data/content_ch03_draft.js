@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 3 章內容草稿：劇本對話 159 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 3 章內容草稿：劇本對話 163 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 3 第二遍，讀 content/ch03/*.json；那些檔由 node tools/build_chapter_content.js --ch 3 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1947,6 +1947,42 @@ window.DIALOGS_C03_CONTENT = {
    "who": "classmate",
    "emotion": "開心",
    "text": "附註說不痛，一定很痛啦！"
+  }
+ ],
+ "D_C03_CARD_GATE_EMPTY": [
+  {
+   "who": "narrator",
+   "text": "這是石頭城門。門上原本有「海門天險」四個字。"
+  },
+  {
+   "who": "narrator",
+   "text": "真的古蹟不能敲、不能刻、不能拿。"
+  }
+ ],
+ "D_C03_K02_PLAQUE_BACK": [
+  {
+   "who": "narrator",
+   "text": "城門上的四個字回來了：「海門天險」。"
+  },
+  {
+   "who": "narrator",
+   "text": "這是中國式的石頭城門，門的上方刻著「海門天險」四個字。"
+  },
+  {
+   "who": "narrator",
+   "text": "真的古蹟不能敲、不能刻、不能拿。"
+  }
+ ],
+ "D_C03_K06_CRAB_GATE": [
+  {
+   "who": "narrator",
+   "text": "大螃蟹機關擋在路中間，喀啦喀啦響。"
+  }
+ ],
+ "D_C03_K05_SIDEHOLE_LOCKED": [
+  {
+   "who": "narrator",
+   "text": "鐵柵鎖著，現在還過不去。"
   }
  ],
  "D_C03_KD_DOOR_C_LOCKED": [

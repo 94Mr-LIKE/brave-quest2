@@ -403,7 +403,7 @@
   function create(mons, opts) {
     opts = opts || {};
     var kind = (mons[0] && mons[0].kind) || (mons[0] && mons[0].boss ? 'mboss' : 'wild');
-    var b = { kind: kind, stage: 0, stages: [mons].concat((opts.stages || []).map(function (m) { return [m]; })),
+    var b = { kind: kind, stage: 0, stages: [mons].concat((opts.stages || []).map(function (m) { return Array.isArray(m) ? m : [m]; })),   // v0.7.4：一段可以是一組（第 5 章啾啾三兄弟）
       chain: null, target: null, over: false, result: null, turn: 0, questions: 0, nameOf: opts.nameOf || null };
     setFoes(b, mons);
     b.bossId = b.boss ? b.foes[0].id : null;   // 多階段頭目整場都用第一階段的 ID
@@ -414,15 +414,20 @@
       return { slot: i + 1, id: m.id, mon: m, hp: num(m.hp, 1), maxHp: num(m.hp, 1), stun: 0, weak: 0, weakM: 1 };
     });
     var labels = labelFoes(foes, function (id) { var f = foes.filter(function (x) { return x.id === id; })[0]; return (b.nameOf && b.nameOf(id)) || (f.mon.short_name || f.mon.name || id); });
+    // v0.7.4：同一種怪排成一組、資料有 group_names（大啾、二啾、小啾）→ 照名字
+    var gn = mons[0] && mons[0].group_names;
+    if (Array.isArray(gn) && gn.length >= foes.length && foes.every(function (f) { return f.id === foes[0].id; })) labels = gn.slice(0, foes.length);
     foes.forEach(function (f, i) { f.label = labels[i]; });
     b.foes = foes;
     b.kind = (mons[0] && mons[0].kind) || b.kind;
     var bossKind = BOSS_KINDS.indexOf(b.kind) >= 0;
     b.boss = bossKind;
-    b.stageInfo = bossKind ? { hp: foes[0].hp, max: foes[0].maxHp, correct: 0, need: minCorrect(b.kind) } : null;
+    b.bossGroup = bossKind && foes.length > 1;   // v0.7.4 頭目段落多隻：一題打一隻，全部停機＋答夠題數才過段
+    b.stageInfo = bossKind ? { hp: sumHp(foes, 'hp'), max: sumHp(foes, 'maxHp'), correct: 0, need: minCorrect(b.kind) } : null;
     b.lines = {};
     b.target = pickTarget(foes, null);
   }
+  function sumHp(foes, k) { return foes.reduce(function (a, f) { return a + Math.max(0, f[k]); }, 0); }
   function foeAt(b, slot) { return b.foes.filter(function (f) { return f.slot === slot; })[0] || null; }
   function aliveFoes(b) { return aliveSorted(b.foes); }
   /** 玩家點目標；點到停機的改回預設。回傳實際目標 slot */
@@ -442,6 +447,7 @@
     if (b.over) return out;
     var targets = all ? aliveFoes(b) : null;
     var n = all ? targets.length : Math.max(1, hits || 1), slot = pickTarget(b.foes, b.target);
+    if (b.boss && b.bossGroup) return groupBossAttack(b, n, dmgFn, all, targets, slot, out);
     if (b.boss) {
       var f0 = b.foes[0], total = 0;
       for (var i = 0; i < n; i++) total += Math.max(0, num(dmgFn(f0, i), 0));
@@ -472,6 +478,41 @@
     }
     b.target = pickTarget(b.foes, b.target);
     if (!aliveFoes(b).length) { out.cleared = true; b.over = true; b.result = 'win'; }
+    return out;
+  }
+  /**
+   * v0.7.4 頭目段落多隻（第 5 章啾啾三兄弟，03_數值 2.3）：照野怪的打法一題打一隻（全體技能打每隻），這段答對題數照頭目規則累計；
+   * 全部停機但這段還沒答夠 → 最後倒下的那隻撐住（留 HOLD_MARGIN 的體力）；全部停機而且答夠 → 過段或勝利
+   */
+  function groupBossAttack(b, n, dmgFn, all, targets, slot, out) {
+    var si = b.stageInfo, prevSum = sumHp(b.foes, 'hp'), correct = si.correct + 1, last = null;
+    for (var j = 0; j < n && slot !== null; j++) {
+      var f = all ? targets[j] : foeAt(b, slot), d = Math.max(0, num(dmgFn(f, j), 0)), dealt = Math.min(f.hp, d);
+      slot = f.slot;
+      f.hp -= dealt;
+      var part = { slot: slot, damage: d, dealt: dealt, killed: f.hp <= 0 };
+      out.parts.push(part);
+      if (part.killed) { out.killed.push(slot); last = { f: f, part: part, before: f.hp + dealt }; if (!all) slot = nextTargetAfterKill(b.foes, slot); }
+    }
+    var held = false;
+    if (!aliveFoes(b).length && correct < si.need && last) {
+      var keep = Math.min(last.before, Math.max(1, rnd(last.f.maxHp * SPEC.HOLD_MARGIN)));
+      last.f.hp = keep; last.part.dealt -= keep; last.part.killed = false;
+      out.killed = out.killed.filter(function (s) { return s !== last.f.slot; });
+      held = true;
+    }
+    var sum = sumHp(b.foes, 'hp');
+    b.stageInfo = { hp: sum, max: si.max, correct: correct, need: si.need };
+    out.need = Math.max(0, si.need - correct);
+    out.lines = phaseLines(prevSum, sum, si.max, b.lines);
+    out.lines.forEach(function (k) { b.lines[k] = true; });
+    b.target = pickTarget(b.foes, b.target);
+    if (held) out.stage = 'held';
+    else if (!aliveFoes(b).length) {
+      out.stage = 'cleared';
+      if (b.stage + 1 < b.stages.length) out.nextStage = true;
+      else { out.cleared = true; b.over = true; b.result = 'win'; }
+    } else out.stage = 'hit';
     return out;
   }
   /** 頭目換段（R13）：主角 HP/MP、增益、相生紀錄都不動；敵人減益、停止、停止次數重算 */

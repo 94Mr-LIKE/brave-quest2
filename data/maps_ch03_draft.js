@@ -603,7 +603,17 @@ window.MAPS_CH03_DRAFT = {
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
     },
-    "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41"
+    "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41",
+    "locked_art": {
+     "sprite": "obj_k01_tunnel_gate_locked",
+     "px": 4,
+     "py": 2034
+    },
+    "open_art": {
+     "sprite": "obj_k01_tunnel_open_patch",
+     "px": 4,
+     "py": 2034
+    }
    },
    {
     "x": 0,
@@ -616,7 +626,17 @@ window.MAPS_CH03_DRAFT = {
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
     },
-    "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41"
+    "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41",
+    "locked_art": {
+     "sprite": "obj_k01_tunnel_gate_locked",
+     "px": 4,
+     "py": 2034
+    },
+    "open_art": {
+     "sprite": "obj_k01_tunnel_open_patch",
+     "px": 4,
+     "py": 2034
+    }
    }
   ],
   "events": []
@@ -723,7 +743,15 @@ window.MAPS_CH03_DRAFT = {
     "label": "海門天險城門",
     "dialog": "D_C03_DRAFT_NOTE_K02_13_21",
     "draft_label": "海門天險城門（門額空了）",
-    "block": false
+    "card": "D_C03_CARD_GATE_EMPTY",
+    "dialog_after": {
+     "when": {
+      "quest": "Q4_C03_M6"
+     },
+     "dialog": "D_C03_K02_PLAQUE_BACK"
+    },
+    "block": false,
+    "sign": false
    },
    {
     "x": 30,
@@ -922,6 +950,20 @@ window.MAPS_CH03_DRAFT = {
     "chests": [
      "C_K02_H"
     ]
+   }
+  ],
+  "plaques": [
+   {
+    "id": "K02_GATE",
+    "text": "海門天險",
+    "px": 717,
+    "py": 886,
+    "pw": 40,
+    "ph": 16,
+    "style": "stone",
+    "rtl": true,
+    "layer": "fg",
+    "requires": "Q4_C03_M6"
    }
   ],
   "exits": [
@@ -1831,6 +1873,12 @@ window.MAPS_CH03_DRAFT = {
     "label": "穿過隧道回市區（捷徑①）",
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
+    },
+    "locked_dialog": "D_C03_K05_SIDEHOLE_LOCKED",
+    "locked_art": {
+     "sprite": "obj_k05_sidehole_locked",
+     "px": 1878,
+     "py": 1092
     }
    },
    {
@@ -1843,6 +1891,12 @@ window.MAPS_CH03_DRAFT = {
     "label": "穿過隧道回市區（捷徑①）",
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
+    },
+    "locked_dialog": "D_C03_K05_SIDEHOLE_LOCKED",
+    "locked_art": {
+     "sprite": "obj_k05_sidehole_locked",
+     "px": 1878,
+     "py": 1092
     }
    }
   ],
@@ -2042,7 +2096,28 @@ window.MAPS_CH03_DRAFT = {
   "safe": [],
   "rests": [],
   "puzzles": [],
-  "gates": [],
+  "gates": [
+   {
+    "x": 49,
+    "y": 25,
+    "label": "大螃蟹機關",
+    "kind": "iron",
+    "open": {
+     "any": [
+      {
+       "flag": "_dlg:D_C03_M2_MACHINE"
+      },
+      {
+       "quest": "Q4_C03_M2"
+      }
+     ]
+    },
+    "art_closed": "obj_c03_crab_machine_on",
+    "art_open": "obj_c03_crab_machine_off",
+    "solid_open": true,
+    "dialog": "D_C03_K06_CRAB_GATE"
+   }
+  ],
   "hidden": [
    {
     "id": "HD_C03_K06_1",
@@ -2215,7 +2290,8 @@ window.MAPS_CH03_DRAFT = {
      ]
     ],
     "chests": [],
-    "dialog": "D_C03_CARD_KI1_RAIN"
+    "dialog": "D_C03_CARD_KI1_RAIN",
+    "obstacle": "obj_hd_cloth"
    }
   ],
   "exits": [
@@ -2361,7 +2437,8 @@ window.MAPS_CH03_DRAFT = {
      ]
     ],
     "chests": [],
-    "dialog": "D_C03_CARD_KI2_LANTERN"
+    "dialog": "D_C03_CARD_KI2_LANTERN",
+    "obstacle": "obj_hd_crates"
    }
   ],
   "exits": [
@@ -2523,7 +2600,8 @@ window.MAPS_CH03_DRAFT = {
      ]
     ],
     "chests": [],
-    "dialog": "D_C03_CARD_KI3_PORT"
+    "dialog": "D_C03_CARD_KI3_PORT",
+    "obstacle": "obj_hd_crates"
    }
   ],
   "exits": [
@@ -2810,10 +2888,15 @@ window.MAPS_CH03_DRAFT = {
     "dialog_intro": "D_C03_KD_PUMP_DOWN",
     "dialog_reset": "D_C03_KD_DRAIN_NG",
     "dialog_done": "D_C03_KD_DRAIN_OK",
+    "lamp_art": "obj_valve",
     "lamps": [
      {
       "x": 53,
       "y": 28,
+      "art_off": [
+       -45,
+       -20
+      ],
       "dir": "甲",
       "label": "閘門甲",
       "order": 1
@@ -2862,9 +2945,10 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "flag": "PZ_C03_DRAIN"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "積水",
-    "draft_label": "積水（排水閘門照順序打開後退水）"
+    "draft_label": "積水（排水閘門照順序打開後退水）",
+    "art": "gate_water_kd1_0"
    },
    {
     "x": 47,
@@ -2872,9 +2956,10 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "flag": "PZ_C03_DRAIN"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "積水",
-    "draft_label": "積水（排水閘門照順序打開後退水）"
+    "draft_label": "積水（排水閘門照順序打開後退水）",
+    "art": "gate_water_kd1_1"
    },
    {
     "x": 46,
@@ -2882,9 +2967,10 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "flag": "PZ_C03_DRAIN"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "積水",
-    "draft_label": "積水（排水閘門照順序打開後退水）"
+    "draft_label": "積水（排水閘門照順序打開後退水）",
+    "art": "gate_water_kd1_2"
    },
    {
     "x": 47,
@@ -2892,9 +2978,10 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "flag": "PZ_C03_DRAIN"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "積水",
-    "draft_label": "積水（排水閘門照順序打開後退水）"
+    "draft_label": "積水（排水閘門照順序打開後退水）",
+    "art": "gate_water_kd1_3"
    },
    {
     "x": 46,
@@ -2902,9 +2989,10 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "flag": "PZ_C03_DRAIN"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "積水",
-    "draft_label": "積水（排水閘門照順序打開後退水）"
+    "draft_label": "積水（排水閘門照順序打開後退水）",
+    "art": "gate_water_kd1_4"
    },
    {
     "x": 47,
@@ -2912,9 +3000,10 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "flag": "PZ_C03_DRAIN"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "積水",
-    "draft_label": "積水（排水閘門照順序打開後退水）"
+    "draft_label": "積水（排水閘門照順序打開後退水）",
+    "art": "gate_water_kd1_5"
    }
   ],
   "hidden": [
@@ -3333,7 +3422,21 @@ window.MAPS_CH03_DRAFT = {
     ],
     "chests": [
      "C_KD2_H"
-    ]
+    ],
+    "covers": [
+     "obj_hd_cover_KD2_0",
+     "obj_hd_cover_KD2_1",
+     "obj_hd_cover_KD2_2",
+     "obj_hd_cover_KD2_3",
+     "obj_hd_cover_KD2_4",
+     "obj_hd_cover_KD2_5",
+     "obj_hd_cover_KD2_6"
+    ],
+    "open_art": {
+     "sprite": "bgpatch_KD2_open",
+     "px": 1920,
+     "py": 1056
+    }
    }
   ],
   "exits": [
@@ -3355,7 +3458,12 @@ window.MAPS_CH03_DRAFT = {
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
     },
-    "teleport": true
+    "teleport": true,
+    "locked_art": {
+     "sprite": "obj_kd2_north_gate_locked",
+     "px": -2,
+     "py": 76
+    }
    },
    {
     "x": 0,
@@ -3367,7 +3475,12 @@ window.MAPS_CH03_DRAFT = {
     "requires": {
      "flag": "PZ_C03_NORTH_LEVER"
     },
-    "teleport": true
+    "teleport": true,
+    "locked_art": {
+     "sprite": "obj_kd2_north_gate_locked",
+     "px": -2,
+     "py": 76
+    }
    },
    {
     "x": 23,

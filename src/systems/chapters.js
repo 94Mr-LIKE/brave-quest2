@@ -3,7 +3,7 @@
   'use strict';
   var win = typeof window !== 'undefined' ? window : {};
   var J = win.JQ = win.JQ || {};
-  var POLICY = { 2: 'testmode', 3: 'testmode', 4: 'testmode' };
+  var POLICY = { 2: 'testmode', 3: 'testmode', 4: 'testmode', 5: 'testmode' };
   var CH = { 2: {
     arrive: 'D_C02_ARRIVE', start: { map: 'NI1', x: 11, y: 18 },
     // 到站過場（老闆 2026-12-16 選定）：第一次到站的對話就播老街曲 c02_jingtong（從 0 秒），落在 NI1 時是同一首，接著播不重來
@@ -29,6 +29,15 @@
     station: { name: '宜蘭（第 4 章）', on: 3 }, ask: '要搭火車去宜蘭嗎？（第 4 章試玩版）', stay: '宜蘭',
     // 怎麼回去：Y01 宜蘭車站站務員（劇本：要回基隆，在這裡坐火車）；他原本的「坐區間車到頭城」選項併進同一個選單
     backNpc: 'c04_station_staff', back: [{ name: '基隆（回第 3 章）', chapter: 3 }, { name: '菁桐（回第 2 章）', chapter: 2 }, { name: '台北（回第 1 章）', chapter: 1 }]
+  }, 5: {
+    // 第 5 章花蓮（色塊版）：和第 3、4 章同一套（第 2 章試玩開關＋第 3、4、5 章開關都開才開放；進去才下載）
+    scripts: ['data/maps_ch05_draft.js', 'data/content_ch05_draft.js', 'data/battle_ch05_draft.js'],
+    arrive: 'D_C05_ARRIVE', start: { map: 'H01', x: 12, y: 14 },
+    finalQuest: 'Q4_C05_M6', card: null, from: { quest: 'Q4_C04_M6' }, next: 6,   // 預告卡 D_C05_CARD_NEXT 由 M6 的 after 播，這裡不重播
+    // 怎麼進來：第 4 章 M6 打完後問一次要不要出發；之後在宜蘭車站站務員（第 4 章的回程選單）多一站「花蓮」
+    station: { name: '花蓮（第 5 章）', on: 4 }, ask: '要搭火車去花蓮嗎？（第 5 章試玩版）', stay: '花蓮',
+    // 怎麼回去：H01 花蓮車站站務員
+    backNpc: 'c05_station_staff', back: [{ name: '宜蘭（回第 4 章）', chapter: 4 }, { name: '基隆（回第 3 章）', chapter: 3 }, { name: '菁桐（回第 2 章）', chapter: 2 }, { name: '台北（回第 1 章）', chapter: 1 }]
   } };
   // 各章對話旗標的命名（D_C02_…、D_BOSS_C02_…）：讀檔清理對話紀錄時，第 2 章以後的一律保留，不必等那一章的資料載入
   var CH_DLG = /^_dlg:D_(?:BOSS_)?C(\d\d)_/;

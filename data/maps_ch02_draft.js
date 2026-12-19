@@ -5308,7 +5308,12 @@ window.MAPS_CH02_DRAFT = {
     "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
     },
-    "locked_dialog": "D_C02_WL_GATE_LOCKED"
+    "locked_dialog": "D_C02_WL_GATE_LOCKED",
+    "locked_art": {
+     "sprite": "obj_wl1_gate_locked",
+     "px": 2236,
+     "py": 1362
+    }
    },
    {
     "x": 47,
@@ -5323,7 +5328,12 @@ window.MAPS_CH02_DRAFT = {
     "requires": {
      "flag": "GT_C02_WL_SHORTCUT"
     },
-    "locked_dialog": "D_C02_WL_GATE_LOCKED"
+    "locked_dialog": "D_C02_WL_GATE_LOCKED",
+    "locked_art": {
+     "sprite": "obj_wl1_gate_locked",
+     "px": 2236,
+     "py": 1362
+    }
    }
   ],
   "npcs": [

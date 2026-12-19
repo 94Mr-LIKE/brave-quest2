@@ -893,6 +893,7 @@
     if (f && f.status === 'active') {
       var q = Q[f.id];
       if (J.QuestLog.canComplete(st, Q, f.id, G.data)) { G.completeQuest(f.id, scene); return; }
+      if ((q.kind || 'help') === 'help' && J.QuestLog.helpReady && !J.QuestLog.helpReady(st, Q, f.id)) { G.runHelp(f.id, npc, scene); return; }   // v0.7.4 答題前置沒做完：不問要不要繼續
       if ((q.kind || 'help') === 'help') {
         var p = J.QuestLog.progress(st, Q, f.id, G.data);
         J.UI.confirm('「' + q.title + '」：' + p.text + '。要繼續幫忙嗎？', '繼續幫忙', '等一下').then(function (y) { if (y) G.runHelp(f.id, npc, scene); });
@@ -1106,6 +1107,19 @@
   G.readNote = function (note) {
     if (G.blocked()) return Promise.resolve();
     J.Audio.play('select');
+    if (note.hang) return G.hangWall(note);   // v0.7.4 第 5 章 M2 工具牆
+    // v0.7.4：flag_when＝條件成立才撿得起來（接了委託才撿）；pick＝撿到時播的台詞（{tool}＝名字、{n}＝pick.of 裡撿到第幾件）
+    if (note.flag && note.flag_when && !G.flags()[note.flag]) {
+      if (!(J.Puzzle && J.Puzzle.cond(G.state, G.data.quests, note.flag_when))) note = Object.assign({}, note, { flag: null });
+      else if (note.pick) {
+        G.flags()[note.flag] = 1;
+        if (G.mapScene && G.mapScene.refreshMarkers) G.mapScene.refreshMarkers();
+        G.save();
+        var got = (note.pick.of || [note.flag]).filter(function (f) { return G.flags()[f]; }).length;
+        G.noteLog = (G.noteLog || []).concat([note.pick.dialog]);
+        return G.say(note.pick.dialog, [{ who: 'narrator', text: '撿起了{tool}！' }], { tool: note.pick.name || note.label, n: got });
+      }
+    }
     var id = note.card || note.dialog;
     // 整合：dialog_after＝條件成立後換一段（T08 旗桿：M6 完成後 D_C01_FLAGPOLE_END）
     if (note.dialog_after && J.Puzzle && J.Puzzle.cond(G.state, G.data.quests, note.dialog_after.when)) id = note.dialog_after.dialog;
@@ -1114,6 +1128,67 @@
     if (note.flag && !G.flags()[note.flag]) { G.flags()[note.flag] = 1; if (G.mapScene && G.mapScene.refreshMarkers) G.mapScene.refreshMarkers(); }
     return G.say(id, []);
   };   // v0.6：card＝地標知識卡
+
+  /**
+   * v0.7.4 第 5 章 M2 掛工具選單（調查點 note.hang）：委託進行中才開；工具（hang.tools[].flag）還沒撿齊 → dialog_notyet；
+   * 撿齊 → 選掛鉤（編號＋影子）→ 選工具：對了掛上（_hang:<id> 位元、hang.var 只增不減），錯了 dialog_wrong、工具留在背包；
+   * 5 個都對 → 立 hang.id、播 dialog_done。關掉再開、存讀檔都不倒退
+   */
+  G.hangHung = function (hw) { return Number(G.flags()['_hang:' + hw.id]) || 0; };
+  G.hangWall = function (note) {
+    var hw = note.hang, st = G.state, Q = G.data.quests, F = G.flags(), P = J.Puzzle;
+    if (F[hw.id] || !P.cond(st, Q, { active: hw.quest })) {
+      var id = note.dialog;
+      if (note.dialog_after && P.cond(st, Q, note.dialog_after.when)) id = note.dialog_after.dialog;
+      return G.say(id, []);
+    }
+    var intro = hw.dialog_intro && !F['_dlg:' + hw.dialog_intro] ? G.say(hw.dialog_intro, []) : Promise.resolve();
+    return intro.then(function () {
+      if (!hw.tools.every(function (t) { return F[t.flag]; })) return G.say(hw.dialog_notyet, [{ who: 'narrator', text: '掛鉤還空著。工具要先全部找回來。' }]);
+      return G.hangLoop(hw);
+    });
+  };
+  G.hangLoop = function (hw) {
+    var F = G.flags(), scene = G.mapScene, bit = function (k) { return 1 << (k.n - 1); };
+    var toolOf = function (id) { return hw.tools.filter(function (t) { return t.id === id; })[0]; };
+    var hungTools = function () { return hw.hooks.filter(function (k) { return G.hangHung(hw) & bit(k); }).map(function (k) { return k.tool; }); };
+    var opts = hw.hooks.map(function (k) {
+      var on = G.hangHung(hw) & bit(k);
+      return { value: k.n, text: '掛鉤 ' + k.n + '：' + (on ? '已掛好「' + toolOf(k.tool).name + '」' : '影子' + k.shadow) };
+    }).concat([{ value: null, text: '等一下' }]);
+    // v0.7.4 實機：選項自己帶「等一下」，不要 UI.choose 再加一顆（smoke_c05 截圖兩顆「等一下」）
+    return J.UI.choose('竹竿架：要掛在哪一個掛鉤？', opts, { cancel: false }).then(function (n) {
+      var hook = hw.hooks.filter(function (k) { return k.n === n; })[0];
+      if (!hook) return 'cancel';
+      if (G.hangHung(hw) & bit(hook)) { J.UI.toast('掛鉤 ' + hook.n + ' 已經掛好了。', 2200); return G.hangLoop(hw); }
+      var bag = hw.tools.filter(function (t) { return hungTools().indexOf(t.id) < 0; });
+      var ask = scene && scene.hangAsk ? scene.hangAsk(hw, hook, bag)
+        : J.UI.choose('掛鉤 ' + hook.n + '：影子' + hook.shadow + '　要掛哪一件？', bag.map(function (t) { return { value: t.id, text: t.name }; }).concat([{ value: null, text: '等一下' }]), { cancel: false });
+      return ask.then(function (tid) {
+        if (!tid) return G.hangLoop(hw);
+        G.hangLog = (G.hangLog || []).concat([hook.n + ':' + tid]);   // 測試用
+        if (tid !== hook.tool) {
+          J.Audio.play('wrong');
+          return G.say(hw.dialog_wrong, [{ who: 'narrator', text: '再看一次影子的形狀。' }]).then(function () { return G.hangLoop(hw); });
+        }
+        F['_hang:' + hw.id] = G.hangHung(hw) | bit(hook);
+        var cnt = hungTools().length;
+        st0().vars = st0().vars || {};
+        if (hw.var && !(Number(st0().vars[hw.var]) >= cnt)) st0().vars[hw.var] = cnt;
+        J.Audio.play('select');
+        if (cnt >= hw.hooks.length) {
+          F[hw.id] = true;
+          G.save();
+          if (scene && scene.refreshMarkers) scene.refreshMarkers();
+          return G.say(hw.dialog_done, [{ who: 'narrator', text: '工具牆整整齊齊。' }]).then(function () { return 'solved'; });
+        }
+        G.save();
+        J.UI.toast('「' + toolOf(tid).name + '」掛上掛鉤 ' + hook.n + ' 了！（' + cnt + '／' + hw.hooks.length + '）', 2500);
+        return G.hangLoop(hw);
+      });
+    });
+    function st0() { return G.state; }
+  };
 
   /**
    * 搭捷運（暫時傳送點；GDD 7.3 C8 的捷運路線圖、搭乘動畫下一批做，這裡先接台詞與謎題）：
@@ -1334,9 +1409,26 @@
     var pg = J.Puzzle.solved(G.state, pz.id) ? {} : G.puzzleGate(pz);
     if (pg.locked) return pg.locked;
     if (pg.intro) return pg.intro.then(function () { return G.lampTouch(pz, lamp, scene); });
-    var r = J.Puzzle.lampPress(G.state, pz, lamp);
+    // v0.7.4 水生動物池（pz.cards）：先選要放哪張卡（已放好的不列出；「等一下」不動）
+    if (pz.cards && !G._lampCard && !J.Puzzle.lampOn(G.state, pz, lamp) && !(lamp.requires && !J.Puzzle.cond(G.state, G.data.quests, lamp.requires))) {
+      var left = J.Puzzle.lampCardsLeft(G.state, pz);
+      if (!left.length) return Promise.resolve();
+      return J.UI.choose((lamp.label || '') + '：要放哪一張卡？', left.map(function (c) { return { value: c.id, text: c.name + '：' + c.text }; }).concat([{ value: null, text: '等一下' }]), { cancel: false }).then(function (v) {
+        if (!v) return null;
+        G._lampCard = v;
+        return G.lampTouch(pz, lamp, scene);
+      });
+    }
+    var r = J.Puzzle.lampPress(G.state, pz, lamp, { quests: G.data.quests, card: G._lampCard });
+    G._lampCard = null;
     G.lampLog = (G.lampLog || []).concat([lamp.dir + ':' + r.result]);   // 測試用
     G.save();
+    if (r.result === 'locked') return G.say(lamp.dialog_locked || pz.dialog_locked, [{ who: 'agu', text: '咕，這一段現在還走不了。' }]);
+    if (r.result === 'wrong' && r.keep) {   // v0.7.4 按錯不歸零：燈不熄，照次數播提示
+      J.Audio.play('wrong');
+      var wl = J.Puzzle.lampWrongLine(pz, r);
+      return G.say(wl.id, [{ who: 'agu', text: '咕，不是這裡。再看看提示。' }], wl.vars || undefined);
+    }
     if (r.result === 'lit') { J.Audio.play('select'); scene.refreshV06(); return G.say(pz.dialog_one, [{ who: 'narrator', text: '燈座亮起來了。' }]); }
     if (r.result === 'wrong') { J.Audio.play('wrong'); scene.lampsFade(pz); return G.say(pz.dialog_reset, [{ who: 'agu', text: '燈全熄了。沒關係，再試一次！' }]); }
     if (r.result === 'solved') { scene.refreshV06(); return G.puzzleSolved(pz, scene); }
@@ -1767,6 +1859,11 @@
   /** 答題委託（help）：一題一題問，答完 count 題就完成 */
   G.runHelp = function (id, npc, scene) {
     var st = G.state, Q = G.data.quests, q = Q[id];
+    // v0.7.4：答題前置還沒做完（q.help_requires，例 S3 先撿完 5 件垃圾）→ 委託人說要先做什麼，不出題
+    if (J.QuestLog.helpReady && !J.QuestLog.helpReady(st, Q, id)) {
+      G.helpLockedLog = (G.helpLockedLog || []).concat([id]);   // 測試用
+      return G.say(null, [{ who: (npc && npc.id && npc.id !== 'agu') ? npc.id : q.giver, text: q.help_requires_text || q.goal || q.title }]);
+    }
     var lr = q.level_range || [1, 4];
     var units = q.units || [], nodes = q.nodes || [];
     // 勇者大冒險II（GDD 7.3 C1）：只出這張地圖已開放的節點（mapId → Curriculum）；委託的單元、節點（第三批 nodes）、難度範圍只當偏好
@@ -1913,7 +2010,9 @@
     if (mon && !mon.id && mob.id) mon = Object.assign({ id: mob.id }, mon);
     J.UI.closePassMove();
     var grp = mob.debugGroup || BF.buildGroup(mon, mob.spawn, BF.spawnTable(map.spawns, G.data.monsters), map.chapter || 1, Math.random, G.data.monsters);
-    var foes = grp.ids.map(G.bmon).filter(Boolean), stages = (grp.stages || []).map(G.bmon).filter(Boolean);
+    // v0.7.4：一段可以是一組（第 5 章啾啾三兄弟：stages 的那一項是陣列）；曲子、裝飾、預載看每段第一隻（lead）
+    var foes = grp.ids.map(G.bmon).filter(Boolean), stages = (grp.stages || []).map(function (s) { return Array.isArray(s) ? s.map(G.bmon).filter(Boolean) : G.bmon(s); }).filter(function (s) { return Array.isArray(s) ? s.length : s; });
+    var lead = function (s) { return Array.isArray(s) ? s[0] : s; };
     if (!foes.length) foes = [mon];
     // v0.7.3：頭目第一段開打前補滿體力、魔力（怪物資料 heal_before；第 3、4 章 03_數值.md 2.3「開打前補滿（劇情進場）」）。第二段接著打、不補
     if (foes[0] && foes[0].boss && foes[0].heal_before) { J.Character.restoreFull(G.state, G.data); G.refreshHud(); }
@@ -1928,13 +2027,13 @@
     var firstBgm = J.MapInfo.battleBgm(foes[0], map);
     G.bgm(firstBgm);
     // 第 2 章怪盜頭目：第 2 段的曲子（c02_piao）先下載＋解碼，換段時馬上能從 0 秒播
-    G.preloadJingles(stages.map(function (m) { return J.MapInfo.battleBgm(m, map); }).filter(function (id, i, a) { return id !== firstBgm && a.indexOf(id) === i; }));
+    G.preloadJingles(stages.map(function (m) { return J.MapInfo.battleBgm(lead(m), map); }).filter(function (id, i, a) { return id !== firstBgm && a.indexOf(id) === i; }));
     scene.scene.sleep();
     J.HUD.show(false);
     Array.prototype.forEach.call(document.querySelectorAll('.map-banner'), function (n) { n.parentNode.removeChild(n); });
     // 整合5：後面幾段的背景裝飾（第二段的怪盜本人）也先載入，換段時才畫得出來
-    var decorLater = stages.map(function (m) { return m.stage_decor || (m.kind === 'tboss2' ? 'npc_kaito_battle' : null); }).filter(Boolean);
-    G.phaser.scene.start('Battle', { foes: G.bsceneFoes(b), bg: bg, preload: stages, decor: G.bdecor(b), decorLater: decorLater });
+    var decorLater = stages.map(lead).map(function (m) { return m.stage_decor || (m.kind === 'tboss2' ? 'npc_kaito_battle' : null); }).filter(Boolean);
+    G.phaser.scene.start('Battle', { foes: G.bsceneFoes(b), bg: bg, preload: stages.map(lead), decor: G.bdecor(b), decorLater: decorLater });
   };
   G.bsceneFoes = function (b) { return b.foes.map(function (f) { return { slot: f.slot, mon: f.mon, label: f.label, hp: f.hp, maxHp: f.maxHp }; }); };
   /** 第二段怪盜本人（背景裝飾，不能選）：怪物資料 stage_decor 優先；怪盜第二段預設 npc_kaito_battle（沒有圖就不顯示） */
@@ -2016,7 +2115,7 @@
   };
   G.btarget = function () {
     var ctx = G.battleCtx; if (!ctx || !ctx.scene || !ctx.b) return;
-    ctx.scene.setTarget(ctx.b.target, J.BattleV06.showCursor(ctx.b.foes) && !ctx.b.boss);
+    ctx.scene.setTarget(ctx.b.target, J.BattleV06.showCursor(ctx.b.foes) && (!ctx.b.boss || ctx.b.bossGroup));
   };
 
   G.brender = function (healed) {
@@ -2029,7 +2128,8 @@
       // 整合9（QA D-35）：名稱和段數分兩行（直放時不會斷在「第 2／段」中間）；兩行都是整塊，不折行
       ctx.el.top.appendChild(h('div.boss-phase', {}, bs.total > 1 ? [h('div.bp-name', { text: f0.mon.name, style: { whiteSpace: 'nowrap' } }), h('div.bp-stage', { text: ('　第 ' + bs.stage + ' 段／共 ' + bs.total + ' 段').trim(), style: { whiteSpace: 'nowrap' } })]
         : [h('div.bp-name', { text: f0.mon.name, style: { whiteSpace: 'nowrap' } })]));
-      var hpPct = f0.hp > 0 ? Math.max(1, pct(f0.hp, f0.maxHp)) : 0;
+      var hb = b.bossGroup ? { hp: b.stageInfo.hp, maxHp: b.stageInfo.max } : f0;   // v0.7.4：多隻段落顯示合計體力
+      var hpPct = hb.hp > 0 ? Math.max(1, pct(hb.hp, hb.maxHp)) : 0;
       ctx.el.top.appendChild(h('span.bar.boss', { role: 'progressbar', 'aria-label': f0.mon.name + ' 的體力', 'aria-valuenow': String(hpPct), style: { width: '220px' } }, [h('i', { style: { width: hpPct + '%' } })]));
       if (!b.over && bs.held) ctx.el.top.appendChild(h('div.small.boss-need', { text: '撐住了！再答對 ' + bs.need + ' 題' + (bs.stage < bs.total ? '就能識破' : '就能打倒') }));
       ctx.el.top.hidden = false;
@@ -2085,7 +2185,7 @@
     ctx.el.cmds.appendChild(h('button', { disabled: b.boss, onclick: G.bflee }, ['🏃 逃跑']));
     if (!ctx.el.msg.textContent || /出手了|防禦|擋|打中|閃開|Miss|沒打到|動不了/.test(ctx.el.msg.textContent)) {
       var tf = b.foes.filter(function (f) { return f.slot === b.target; })[0];
-      G.bmsg('輪到你了！' + (tf && J.BattleV06.showCursor(b.foes) && !b.boss ? '目標：' + tf.label + '（點敵人可以換）' : ''));
+      G.bmsg('輪到你了！' + (tf && J.BattleV06.showCursor(b.foes) && (!b.boss || b.bossGroup) ? '目標：' + tf.label + '（點敵人可以換）' : ''));
     }
     setTimeout(function () { atk.focus(); }, 30);
   };
@@ -2265,7 +2365,7 @@
         var inf = infos[i] ? infos[i].hs : {};
         sc.hitEffect(p.slot, b.boss ? p.dealt : p.damage, !!inf.crit, { elem: BF.elemFeedback(inf.elemMult || 1), chain: inf.chainMult > 1, lvd: BF.lvDiffText(inf.lvd), enchant: enchant && enchant.elem });
         sc.setHp(p.slot, G.bfoe(p.slot) ? G.bfoe(p.slot).hp : 0, G.bfoe(p.slot) ? G.bfoe(p.slot).maxHp : 1);
-        if (p.killed && !b.boss) sc.downEffect(p.slot);
+        if (p.killed && (!b.boss || b.bossGroup)) sc.downEffect(p.slot);
       }
       if (groupHit) { res.parts.forEach(show); done(); return; }
       var i = 0;
@@ -2500,6 +2600,13 @@
    */
   G.questDrops = function (mon) { return J.QuestLog.questDrops(G.state, G.data.quests, mon, { map: G.battleCtx ? G.battleCtx.mapId : (G.mapScene && G.mapScene.mapId) }); };   // 整合2：帶地圖（drops[].maps）
   /** v0.7 第 2 章：拿到道具時立的旗標／變數（目前只有第 2 章草稿資料 ITEM_ON_GET_C02_DRAFT 有規則；台北章沒有規則，不受影響） */
+  /** v0.7.4 第 5 章：打倒計數 hunt（S1／S2 打倒 3 隻發條小麻雀）。mons＝這場打倒的怪物，mapId＝在哪張圖打。回傳 [{id, have, need}] */
+  G.huntKills = function (mons, mapId) {
+    var out = [];
+    if (!J.QuestLog.onMonsterDefeated) return out;
+    (mons || []).forEach(function (m) { if (m) out = out.concat(J.QuestLog.onMonsterDefeated(G.state, G.data.quests, m.id, mapId)); });
+    return out.filter(function (k, i) { return !out.slice(i + 1).some(function (o) { return o.id === k.id; }); });   // 同一個委託只留最後一筆
+  };
   G.itemGot = function (it) { return J.QuestLog.itemGot ? J.QuestLog.itemGot(G.state, it, G.itemOnGet) : null; };
 
   /**
@@ -2558,6 +2665,7 @@
     drops.forEach(function (it) { J.Character.addItem(st, it, 1); G.itemGot(it); });
     st.stats.battles.won = (st.stats.battles.won || 0) + 1;
     vr.mons.forEach(function (m) { J.Bestiary.defeated(st, m.id); });
+    var kills = G.huntKills(vr.mons, ctx.mapId);   // v0.7.4：打倒計數 hunt（委託進行中才算）
     G.stopBgm(200);
     var boss = b.boss;
     G.jingle(boss && drops.length ? 'rare_item' : 'victory', null, null, 7000);
@@ -2569,6 +2677,7 @@
     if (vt.friend) lines.push('拿到「' + last.name + '」的怪物朋友卡！');
     var levels = st.player.level - lvl;
     if (levels > 0) lines.push('⬆️ 等級提升！（' + lvl + ' → ' + st.player.level + '）');
+    kills.forEach(function (k) { lines.push('委託「' + (G.data.quests[k.id].title || k.id) + '」：打倒 ' + k.have + '/' + k.need + (k.have >= k.need ? '，可以回去回報了！' : '')); });
     var card = h('div.bq2-victory', {}, [h('b', { text: '🏆 勝利！' })].concat(lines.map(function (t) { return h('div', { text: t }); })));
     G.bmsg('', card);
     G.refreshHud();
