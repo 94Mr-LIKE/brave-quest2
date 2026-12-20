@@ -198,6 +198,17 @@
 
   // ---------------------------------------------------------------- 旅店（v0.9.3 B14 各地旅店不一樣）
   /**
+   * v0.7.6 旅店重生點（睡覺、打輸回旅店）：「旅店老闆前一格」(inn.x, inn.y+1)；那格是櫃台（室內縮小後 KI1、YI1 櫃台就在老闆正前方）
+   * 就隔著櫃台往下找，最多再兩格，第一格能站的就是客人那一側。都不能站才回 null（呼叫端照舊找最近能站的格子）。
+   * walkable(x, y) 由呼叫端給（場景用 scene.walkable；讀檔換算用 World.isWalkable＋blockers）。
+   */
+  function innSpot(map, walkable) {
+    var inn = map && map.inn;
+    if (!inn) return null;
+    for (var d = 1; d <= 3; d++) if (walkable(inn.x, inn.y + d)) return { x: inn.x, y: inn.y + d };
+    return null;
+  }
+  /**
    * 旅店老闆說的台詞 ID：maps.js 的 inn.dialog；沒有設定時，站櫃 NPC 用自己的台詞，沒有 NPC 的旅店用 D_INN_IDLE
    */
   function innDialog(map, npc) {
@@ -459,8 +470,10 @@
       var oldDim = validDim(saved[loc.map]) ? saved[loc.map] : LEGACY_DIMS[loc.map], newDim = now[loc.map];
       if (!oldDim || (oldDim[0] === newDim[0] && oldDim[1] === newDim[1])) return;
       var map = maps[loc.map], to;
-      // 旅店重生點：地圖有旅店就用「旅店老闆前一格」（和新遊戲一樣的規則）
-      if (field === 'lastInn' && map.inn && World.isWalkable(tilesets, map, map.inn.x, map.inn.y + 1, World.blockers(map))) to = { x: map.inn.x, y: map.inn.y + 1, how: 'inn' };
+      // 旅店重生點：地圖有旅店就用「旅店老闆前一格」（和新遊戲一樣的規則；v0.7.6 前一格是櫃台就隔著櫃台站客人那一側，見 innSpot）
+      var bl = World.blockers(map);
+      var spot = field === 'lastInn' ? innSpot(map, function (x, y) { return World.isWalkable(tilesets, map, x, y, bl); }) : null;
+      if (spot) to = { x: spot.x, y: spot.y, how: 'inn' };
       else to = remapPoint(map, tilesets, loc.x, loc.y, oldDim, newDim);
       log.push({ field: field, map: loc.map, from: [loc.x, loc.y], to: [to.x, to.y], how: to.how, oldDim: oldDim, newDim: newDim });
       state[field] = { map: loc.map, x: to.x, y: to.y };
@@ -581,7 +594,7 @@
     return { x: view.x + Math.min(view.w - 1, Math.floor(px / cssW * view.w)), y: view.y + Math.min(view.h - 1, Math.floor(py / cssH * view.h)) };
   }
 
-  var MapInfo = { noteSignHidden: noteSignHidden, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
+  var MapInfo = { noteSignHidden: noteSignHidden, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpot: innSpot, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
     wanderTarget: wanderTarget, petSpot: petSpot, glowRgb: glowRgb, lightSpots: lightSpots, scaleMap: scaleMap, scalePoint: scalePoint, snapCell: snapCell,
     LEGACY_DIMS: LEGACY_DIMS, currentDims: currentDims, remapPoint: remapPoint, migrateCoords: migrateCoords };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.MapInfo = MapInfo; }

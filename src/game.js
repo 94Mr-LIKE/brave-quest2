@@ -499,7 +499,8 @@
     J.Curriculum.visit(st, scene.mapId);   // 勇者大冒險II：記下走到路線第幾張（progress.maxRoute）
     if (map.inn) {
       var w = function (x, y) { return scene.walkable(x, y); };
-      var spot = w(map.inn.x, map.inn.y + 1) ? { c: map.inn.x, r: map.inn.y + 1 } : J.Pathfind.nearestWalkable(w, scene.size.w, scene.size.h, { c: map.inn.x, r: map.inn.y }, null);
+      var is = J.MapInfo.innSpot(map, w);   // v0.7.6 前一格是櫃台（KI1、YI1）就隔著櫃台站客人那一側
+      var spot = is ? { c: is.x, r: is.y } : J.Pathfind.nearestWalkable(w, scene.size.w, scene.size.h, { c: map.inn.x, r: map.inn.y }, null);
       if (spot) J.Character.setInn(st, scene.mapId, spot.c, spot.r);
     }
     // v0.9.3 地名＋建議等級「擎天草原 Lv1–4」。v0.9.6（47 號 B06）同一張地圖重新開始（轉職換走路圖）不再跳地名，免得蓋住轉職的光芒
@@ -2472,11 +2473,13 @@
       return;
     }
     ctx.qn++;
+    // v0.7.6 讀秒閃避：倒數條旁顯示的機率用這回合出手者裡最難閃的那一擊（命中加成最大）
+    var dodgeHit = Math.max.apply(null, plan.attackers.map(function (a) { var f = G.bfoe(a.slot); return BV.attackHit(f && f.mon, a.skill); }));
     setTimeout(function () {
       if (G.battleCtx !== ctx || ctx.over || ctx.leaving) return;   // 5-3 D-05：等出題的 0.9 秒裡已經逃開／結束 → 不可在地圖上跳出防禦題
       J.Quiz.ask({
         session: ctx.sess, mode: 'battle', state: G.state, timerMs: plan.question.limitMs,
-        title: '🛡️ 防禦！', subtitle: names.join('、'), defense: true,
+        title: '🛡️ 防禦！', subtitle: names.join('、'), defense: true, dodgeHit: dodgeHit,
         hintText: '答得越快，受到的傷害越少！在前 1/4 答對就是完美防禦。',
         onSave: function () { G.save(); },
         onRewards: function (res) { G.refreshHud(); if (res) G.afterReward(res.levelsGained); },
@@ -2498,14 +2501,16 @@
     var guardM = fx.guard > 0 ? fx.guardM : 1;
     var hurt = BV.enemyResolve(b, plan, { correct: !!r.correct, elapsed: (r.elapsedMs || 0) / 1000, limit: limitSec },
       { pdef: s6.PDEF * (J.SpecialItems ? J.SpecialItems.guardMult(st) : 1), heroAgi: s6.AGI,   // 整合2：艋舺糕餅 防禦 +20%
-        taken: trait.dmgTaken, guardM: guardM, rng: Math.random, varyRng: Math.random });
+        taken: trait.dmgTaken, guardM: guardM, rng: Math.random, varyRng: Math.random, dodgeRng: Math.random });   // v0.7.6 讀秒閃避
     if (fx.guard > 0 && hurt.total > 0) fx.guard -= 1;
     var txt = BF.defenseText(hurt, function (sl) { var f = G.bfoe(sl); return f ? f.label : ''; });
     ctx.lastHurt = { tier: hurt.tier, total: hurt.total, hits: hurt.hits, title: txt.title };   // 測試用
     ctx.tierLog = (ctx.tierLog || []).concat([hurt.tier]);   // 測試用
     var hh = J.Battle.heroHurt(st, hurt.total);
     var revived = hh.ko ? J.Battle.tryRevive(ctx.ob, st, s.maxHp) : 0;
-    ctx.scene.hurtEffect(plan.attackers.map(function (a) { return a.slot; }), hurt.tier);
+    ctx.scene.hurtEffect(plan.attackers.map(function (a) { return a.slot; }), hurt.dodgedAll ? 'miss' : hurt.tier);
+    var dodgedSlots = hurt.hits.filter(function (x) { return x.dodged; }).map(function (x) { return x.slot; });
+    if (dodgedSlots.length && ctx.scene.dodgeEffect) ctx.scene.dodgeEffect(dodgedSlots);   // v0.7.6：閃過的那幾隻頭上跳「閃開了！」
     ctx.scene.tierBanner(txt);
     G.brender(); G.refreshHud();
     var h = J.UI.h;

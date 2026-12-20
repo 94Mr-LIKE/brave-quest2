@@ -396,32 +396,32 @@ window.MAPS_CH04_DRAFT = {
     "x": 40,
     "y": 7,
     "to": "YI1",
-    "tx": 11,
-    "ty": 18,
+    "tx": 9,
+    "ty": 14,
     "label": "蘭陽旅店"
    },
    {
     "x": 41,
     "y": 7,
     "to": "YI1",
-    "tx": 12,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "蘭陽旅店"
    },
    {
     "x": 58,
     "y": 7,
     "to": "YI3",
-    "tx": 15,
-    "ty": 18,
+    "tx": 13,
+    "ty": 14,
     "label": "宜蘭商店"
    },
    {
     "x": 59,
     "y": 7,
     "to": "YI3",
-    "tx": 16,
-    "ty": 18,
+    "tx": 14,
+    "ty": 14,
     "label": "宜蘭商店"
    },
    {
@@ -2235,8 +2235,8 @@ window.MAPS_CH04_DRAFT = {
   "real_ref": "虛構",
   "art_note": "虛構小旅店：木櫃台、牆上掛著蘭陽平原的水田照片（不寫攝影者）、門邊腳踏車架；東北窗戶看得到遠方海上的龜山島。東南儲藏間後面一個小角落（隱藏區）。",
   "start": {
-   "x": 11,
-   "y": 18
+   "x": 9,
+   "y": 14
   },
   "chapter": 4,
   "kind": "interior",
@@ -2247,32 +2247,28 @@ window.MAPS_CH04_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "########################",
-   "########################",
-   "########################",
-   "#KKKcccccccccccccccKKKK#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccKKKKKKKKccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc#cc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccc====ccccccccc#",
-   "###########==###########",
-   "###########==###########"
+   "####################",
+   "####################",
+   "####################",
+   "#KKKcccccccccccKKKK#",
+   "#cccccKKKKKKKKccccc#",
+   "#Kccccccccccccccccc#",
+   "#Kccccccccccccccccc#",
+   "#KccKKKKcccKKcccccc#",
+   "#cccKKKKcccKKccc####",
+   "#cccKKKKccccccccUcK#",
+   "#cccccccccccKKcc#cK#",
+   "#ccccccccccccccc####",
+   "#cccccccccccccccKKK#",
+   "#KKccccc====ccccKKK#",
+   "#########==#########",
+   "#########==#########"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 11,
-    "y": 4,
+    "x": 9,
+    "y": 3,
     "id": "c04_inn",
     "sprite": "npc_c04_inn",
     "name": "旅店老闆（旅店）",
@@ -2283,8 +2279,8 @@ window.MAPS_CH04_DRAFT = {
   ],
   "notes": [
    {
-    "x": 13,
-    "y": 5,
+    "x": 11,
+    "y": 4,
     "kind": "landmark",
     "label": "櫃台",
     "dialog": "D_C04_DRAFT_NOTE_YI1_13_5",
@@ -2292,7 +2288,7 @@ window.MAPS_CH04_DRAFT = {
     "sign": false
    },
    {
-    "x": 18,
+    "x": 14,
     "y": 2,
     "kind": "landmark",
     "label": "看得到龜山島方向的窗",
@@ -2313,7 +2309,7 @@ window.MAPS_CH04_DRAFT = {
   "chests": [
    {
     "x": 2,
-    "y": 15,
+    "y": 11,
     "id": "C_YI1_1",
     "kind": "normal",
     "level": 2,
@@ -2330,8 +2326,8 @@ window.MAPS_CH04_DRAFT = {
   "rests": [],
   "inn": {
    "npc": "c04_inn",
-   "x": 11,
-   "y": 4,
+   "x": 9,
+   "y": 3,
    "name": "蘭陽旅店",
    "price": 7
   },
@@ -2342,17 +2338,17 @@ window.MAPS_CH04_DRAFT = {
     "id": "HD_C04_YI1_1",
     "name": "儲藏間後的角落",
     "at": {
-     "x": 19,
-     "y": 13
+     "x": 15,
+     "y": 9
     },
     "cells": [
      [
-      19,
-      13
+      15,
+      9
      ],
      [
-      20,
-      13
+      16,
+      9
      ]
     ],
     "chests": [],
@@ -2361,15 +2357,15 @@ window.MAPS_CH04_DRAFT = {
   ],
   "exits": [
    {
-    "x": 11,
-    "y": 19,
+    "x": 9,
+    "y": 15,
     "to": "Y01",
     "tx": 40,
     "ty": 8
    },
    {
-    "x": 12,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "Y01",
     "tx": 41,
     "ty": 8
@@ -2543,8 +2539,8 @@ window.MAPS_CH04_DRAFT = {
   "real_ref": "虛構",
   "art_note": "一間店分兩邊：西邊道具店（藥瓶、乾糧、雨衣），東邊武器防具店（老闆以前在林場做木工，牆上掛木槌、檜木盾、腳踏車修理工具）；中間掛一塊檜木招牌。東南倉庫門後一個小角落（隱藏區）。",
   "start": {
-   "x": 15,
-   "y": 18
+   "x": 13,
+   "y": 14
   },
   "chapter": 4,
   "kind": "interior",
@@ -2555,26 +2551,22 @@ window.MAPS_CH04_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "################################",
-   "################################",
-   "################################",
-   "#cccKKKKKKKKccKKKKccKKKKKKKKccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#ccccccccccccccccccccccccccc####",
-   "#cccccccccccccccccccccccccccUcc#",
-   "#ccccccccccccccccccccccccccc#cc#",
-   "#ccccccccccccccccccccccccccc####",
-   "#ccccccccccccc====cccccccccc####",
-   "###############==###############",
-   "###############==###############"
+   "############################",
+   "############################",
+   "############################",
+   "#cccKKKKKKKKKKKKKKKKKKKKccc#",
+   "#cccccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccccc#",
+   "#cccKKKcKKccccccccKKcKKKcKK#",
+   "#cccKKKcKKccccccccKKcKKKcKK#",
+   "#KKcKKKccccKKKKKKccccKKKcKK#",
+   "#KKccccccccKKKKKKcccccccccc#",
+   "#KKccccccccKKKKKKccccccc####",
+   "#cccccccccccccccccccccccUKK#",
+   "#ccccccKKKKccccccKKKKccc####",
+   "#ccccccccccc====cccccccc####",
+   "#############==#############",
+   "#############==#############"
   ],
   "spawns": [],
   "npcs": [
@@ -2589,7 +2581,7 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NPC_c04_shop"
    },
    {
-    "x": 23,
+    "x": 19,
     "y": 4,
     "id": "c04_smith",
     "sprite": "npc_c04_smith",
@@ -2610,7 +2602,7 @@ window.MAPS_CH04_DRAFT = {
     "sign": false
    },
    {
-    "x": 21,
+    "x": 17,
     "y": 3,
     "kind": "landmark",
     "label": "腳踏車修理工具牆",
@@ -2619,7 +2611,7 @@ window.MAPS_CH04_DRAFT = {
     "sign": false
    },
    {
-    "x": 16,
+    "x": 14,
     "y": 3,
     "kind": "landmark",
     "label": "檜木招牌",
@@ -2631,7 +2623,7 @@ window.MAPS_CH04_DRAFT = {
   "chests": [
    {
     "x": 2,
-    "y": 15,
+    "y": 11,
     "id": "C_YI3_1",
     "kind": "normal",
     "level": 2,
@@ -2658,7 +2650,7 @@ window.MAPS_CH04_DRAFT = {
     "shop_id": "c04_gear_yilan",
     "type": "武器防具店",
     "npc": "c04_smith",
-    "x": 23,
+    "x": 19,
     "y": 4
    }
   ],
@@ -2669,17 +2661,17 @@ window.MAPS_CH04_DRAFT = {
     "id": "HD_C04_YI3_1",
     "name": "倉庫門後的角落",
     "at": {
-     "x": 27,
-     "y": 14
+     "x": 23,
+     "y": 11
     },
     "cells": [
      [
-      27,
-      14
+      23,
+      11
      ],
      [
-      28,
-      14
+      24,
+      11
      ]
     ],
     "chests": [],
@@ -2688,15 +2680,15 @@ window.MAPS_CH04_DRAFT = {
   ],
   "exits": [
    {
-    "x": 15,
-    "y": 19,
+    "x": 13,
+    "y": 15,
     "to": "Y01",
     "tx": 58,
     "ty": 8
    },
    {
-    "x": 16,
-    "y": 19,
+    "x": 14,
+    "y": 15,
     "to": "Y01",
     "tx": 59,
     "ty": 8

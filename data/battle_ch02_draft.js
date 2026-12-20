@@ -33,7 +33,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "鹹鹹大旋風",
    "rate": 0.2,
-   "act": "捲起帶鹽粒的旋風，吹得睜不開眼"
+   "act": "捲起帶鹽粒的旋風，吹得睜不開眼",
+   "kind": "magic",
+   "hit": 0.3
   },
   "exp": 5,
   "gold": 4,
@@ -141,7 +143,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "陶土轉轉暈",
    "rate": 0.2,
-   "act": "指針狂轉，甩出一圈軟陶土"
+   "act": "指針狂轉，甩出一圈軟陶土",
+   "kind": "magic",
+   "hit": 0.3
   },
   "exp": 6,
   "gold": 4,
@@ -196,7 +200,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "閃閃強光",
    "rate": 0.2,
-   "act": "燈泡忽然變亮，閃得眼睛花花的"
+   "act": "燈泡忽然變亮，閃得眼睛花花的",
+   "kind": "magic",
+   "hit": 0.3
   },
   "exp": 6,
   "gold": 4,
@@ -257,7 +263,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "濃霧細雨",
    "rate": 0.2,
-   "act": "把四周變成濃霧，飄下細細的雨"
+   "act": "把四周變成濃霧，飄下細細的雨",
+   "kind": "magic",
+   "hit": 0.3
   },
   "exp": 6,
   "gold": 4,
@@ -306,7 +314,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "煤灰噴噴",
    "rate": 0.2,
-   "act": "噴出一小團煤灰，咳咳"
+   "act": "噴出一小團煤灰，咳咳",
+   "kind": "phys",
+   "hit": 0.1
   },
   "exp": 7,
   "gold": 4,
@@ -355,7 +365,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "咚咚連鑽",
    "rate": 0.3,
-   "act": "鈍圓鑽頭咚咚咚敲地面，碎石跳起來"
+   "act": "鈍圓鑽頭咚咚咚敲地面，碎石跳起來",
+   "kind": "phys",
+   "hit": 0.2
   },
   "exp": 29,
   "gold": 19,
@@ -421,7 +433,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "一片漆黑",
    "rate": 0.35,
-   "act": "風箱一壓，把坑道燈全吹暗"
+   "act": "風箱一壓，把坑道燈全吹暗",
+   "kind": "magic",
+   "hit": 0.5
   },
   "exp": 74,
   "gold": 47,
@@ -485,7 +499,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "潑墨惡作劇",
    "rate": 0.35,
-   "act": "毛筆一甩，墨汁和紙片滿天飛"
+   "act": "毛筆一甩，墨汁和紙片滿天飛",
+   "kind": "phys",
+   "hit": 0.3
   },
   "exp": 74,
   "gold": 47,
@@ -551,7 +567,9 @@ window.MONSTERS_C02_DRAFT = {
   "skill": {
    "name": "竹圈旋轉",
    "rate": 0.35,
-   "act": "竹圈骨架轉起來，帶著紙燈罩繞圈撞過來（只發光、不用火）"
+   "act": "竹圈骨架轉起來，帶著紙燈罩繞圈撞過來（只發光、不用火）",
+   "kind": "phys",
+   "hit": 0.3
   },
   "exp": 79,
   "gold": 49,

@@ -42,11 +42,15 @@
       h('strong', { text: o.title || '' }),
       o.subtitle ? h('span.small', { text: o.subtitle }) : null
     ]);
-    var timerBar = null, timerFill = null, timerLabel = null;
+    var timerBar = null, timerFill = null, timerLabel = null, dodgeEl = null, timerRow = null;
     if (battle && timer.limit > 0) {
       timerFill = h('i');
       timerLabel = h('span.label');
-      timerBar = h(o.defense ? 'div.timer.def-zone' : 'div.timer.crit-zone', { role: 'progressbar', 'aria-label': '答題時間', 'aria-valuemin': '0', 'aria-valuemax': '100' }, [timerFill, timerLabel]);
+      // v0.7.6 讀秒閃避：防禦題倒數條左邊顯示「閃避 N%」，跟著倒數往下掉（o.dodgeHit＝這回合最難閃那一擊的命中加成）
+      if (o.defense && typeof o.dodgeHit === 'number' && J.BattleV06 && J.BattleFlow) dodgeEl = h('span.dodge', { 'aria-hidden': 'true' });
+      timerBar = h(o.defense ? 'div.timer.def-zone' : 'div.timer.crit-zone', { role: 'progressbar', 'aria-label': '答題時間', 'aria-valuemin': '0', 'aria-valuemax': '100' }, [timerFill]);
+      // v0.7.6 收尾：條內只有 16px 高，20px 的字放在條裡會被切、看不清 →「閃避 N%」標籤放條的左邊、秒數放條的右邊，同一列（style.css .timer-row）
+      timerRow = h('div.timer-row', {}, [dodgeEl, timerBar, timerLabel]);
     }
     var speakBtn = h('button', { onclick: speak, 'aria-label': '朗讀題目' }, ['🔊 朗讀']);
     var sceneText = q.scene ? (o.speaker ? J.DialogText.questScene(q.scene, o.speaker) : q.scene) : '';
@@ -69,7 +73,7 @@
     var actions = h('div.row', {}, [hintBtn, cardBtn, eraserBtn, clearBtn, h('span.grow'), leaveBtn, submitBtn]);
     var payRow = h('div.row', { hidden: true });
     var footer = h('div.quiz-foot', {}, [feedback, actions]);
-    var panel = h('div.win.quiz', {}, [head, timerBar, h('div.row', {}, [speakBtn, h('span.small.grow', { text: o.hintText || (battle ? '答得越快傷害越高；在虛線前答對是會心一擊！' : '') })]),
+    var panel = h('div.win.quiz', {}, [head, timerRow, h('div.row', {}, [speakBtn, h('span.small.grow', { text: o.hintText || (battle ? '答得越快傷害越高；在虛線前答對是會心一擊！' : '') })]),
       sceneEl, stemEl, tipEl, answerArea, hintBox, payRow, footer]);
     var handle = J.UI.open(panel, { label: '題目：' + q.stem, escClose: false });
 
@@ -94,6 +98,19 @@
         bl.forEach(function (line) { hintBox.appendChild(h('p.companion', { text: '🦉 阿咕：' + line })); });
       }
     }
+    // v0.7.6：第一次遇到有閃避的防禦題，阿咕用兩句話說明（每份存檔一次，記在 flags.dodgeTip）
+    if (dodgeEl && st.flags && !st.flags.dodgeTip) {
+      st.flags.dodgeTip = Date.now();
+      hintBox.hidden = false;
+      // v0.7.6 收尾：以前接在最後面，可是同一題常常也是「阿咕陪看第一題」——那邊的提示 scrollIntoView 把框捲到第 1 層提示，
+      // 閃避兩句落在框的下方看不到 → 這兩句放在框的最上面，框捲回頂端（只有這一次；之後按「需要幫忙」照舊加在下面、捲到新的那層）
+      var top = hintBox.firstChild;
+      J.BattleFlow.DODGE_TIP.forEach(function (line) { hintBox.insertBefore(h('p.companion', { text: '🦉 阿咕：' + line }), top); });
+      hintBox.scrollTop = 0;
+    }
+    // v0.7.6 收尾（技術長 360×640）：阿咕陪看的提示 scrollIntoView 會把整個題目框往下捲，標題、倒數條、「閃避 N%」被捲出畫面 →
+    // 有閃避標籤的防禦題開題時題目框停在最上面（阿咕提示在下面，往下捲看得到）
+    if (dodgeEl) panel.scrollTop = 0;
     if (battle && timer.limit > 0) { lastT = performance.now(); rafId = requestAnimationFrame(loop); }
     else if (battle) { lastT = performance.now(); rafId = requestAnimationFrame(loop); }
 
@@ -222,6 +239,7 @@
         timerBar.classList.toggle('low', frac < 0.25);
         timerBar.setAttribute('aria-valuenow', String(Math.round(frac * 100)));
         timerLabel.textContent = (paused ? '⏸ ' : '') + Math.ceil((timer.limit - timer.elapsed) / 1000) + ' 秒';
+        if (dodgeEl) dodgeEl.textContent = J.BattleFlow.dodgeLabel(J.BattleV06.dodgeChance(true, timer.elapsed, timer.limit, o.dodgeHit));
         if (exp) { timeout(); return; }
       } else J.Battle.tickFree(timer, dt);
       rafId = requestAnimationFrame(loop);

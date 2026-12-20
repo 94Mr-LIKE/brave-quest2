@@ -35,7 +35,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "甩繩圈",
    "rate": 0.2,
-   "act": "繩圈甩一大圈捲起海風"
+   "act": "繩圈甩一大圈捲起海風",
+   "kind": "phys",
+   "hit": 0.1
   },
   "drops": [
    {
@@ -91,7 +93,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "閃光信號",
    "rate": 0.2,
-   "act": "頂上小燈連閃三下，讓人眼花"
+   "act": "頂上小燈連閃三下，讓人眼花",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -145,7 +149,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "海帶纏纏",
    "rate": 0.2,
-   "act": "甩出長長的海帶把腳纏住"
+   "act": "甩出長長的海帶把腳纏住",
+   "kind": "phys",
+   "hit": 0.1
   },
   "drops": [
    {
@@ -195,7 +201,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "雨滴連發",
    "rate": 0.2,
-   "act": "傘骨一抖，雨滴嘩啦啦噴出來"
+   "act": "傘骨一抖，雨滴嘩啦啦噴出來",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -243,7 +251,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "影子罩頂",
    "rate": 0.2,
-   "act": "影子突然變大罩下來，眼前一暗"
+   "act": "影子突然變大罩下來，眼前一暗",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -295,7 +305,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "大水柱",
    "rate": 0.3,
-   "act": "把隧道積水吸起來，噴出一道大水柱"
+   "act": "把隧道積水吸起來，噴出一道大水柱",
+   "kind": "magic",
+   "hit": 0.4
   },
   "drops": [
    {
@@ -365,7 +377,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "火花轉盤",
    "rate": 0.35,
-   "act": "轉盤轉太快，齒輪冒出一串火花（不燒東西）"
+   "act": "轉盤轉太快，齒輪冒出一串火花（不燒東西）",
+   "kind": "magic",
+   "hit": 0.5
   },
   "drops": [],
   "dialog_before": "D_C03_KD_KALA",
@@ -426,7 +440,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "強光照照",
    "rate": 0.35,
-   "act": "大手電筒照過來，讓人睜不開眼"
+   "act": "大手電筒照過來，讓人睜不開眼",
+   "kind": "magic",
+   "hit": 0.5
   },
   "drops": [],
   "dialog_after": "D_C03_BOSS_1A",
@@ -487,7 +503,9 @@ window.MONSTERS_C03_DRAFT = {
   "skill": {
    "name": "燈塔強光",
    "rate": 0.35,
-   "act": "背上的小燈塔轉一圈，強光掃過來"
+   "act": "背上的小燈塔轉一圈，強光掃過來",
+   "kind": "magic",
+   "hit": 0.5
   },
   "drops": [],
   "dialog_before": "D_C03_BOSS_1B",

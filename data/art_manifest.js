@@ -176,13 +176,15 @@ window.ART = {
    "bg": "bg_YD2.webp"
   },
   "YI1": {
-   "bg": "bg_YI1.webp"
+   "bg": "bg_YI1.webp",
+   "fg": "fg_YI1.webp"
   },
   "YI2": {
    "bg": "bg_YI2.webp"
   },
   "YI3": {
-   "bg": "bg_YI3.webp"
+   "bg": "bg_YI3.webp",
+   "fg": "fg_YI3.webp"
   },
   "YK1": {
    "bg": "bg_YK1.webp"

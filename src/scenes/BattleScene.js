@@ -222,7 +222,6 @@
         var hw = Math.max(MIN_TOUCH, Math.min(pos.w, img.displayWidth + 20)), hh = Math.max(MIN_TOUCH, img.displayHeight + 40);
         v.hit.setPosition(x, footY + labelH - 2).setSize(hw, hh);
         if (v.hit.input && v.hit.input.hitArea) v.hit.input.hitArea.setTo(0, 0, hw, hh);
-        if (v.down) v.down.setPosition(x, footY - 40);
         self.setHp(f.slot, v.hp, v.maxHp);
       });
       if (this.cursor) this.cursor.setFontSize(Math.max(20, Math.ceil(20.5 / k)) + 'px');   // v0.8 「▼ 目標」畫面上至少 20px（以前 14px）
@@ -341,10 +340,9 @@
       var fade = { targets: v.img, alpha: 0, duration: duration, onComplete: function () { v.img.setVisible(false); } };
       if (!reduce) { fade.y = v.img.y - 18; fade.scale = v.baseScale * 1.06; }
       this.tweens.add(fade);
-      v.down = this.add.text(v.x, v.footY - 40, '停機', { fontFamily: 'sans-serif', fontSize: '18px', fontStyle: 'bold', color: '#ffffff', backgroundColor: '#3a3a4a', padding: { x: 6, y: 2 } }).setOrigin(0.5).setDepth(45);
+      // v0.7.6（老闆 2026-12-20）：打倒後不再疊「停機」灰底字，只留變灰消散
       var attached = [v.shadow, v.name, v.barBg, v.bar].filter(Boolean);
       this.tweens.add({ targets: attached, alpha: 0, duration: duration, onComplete: function () { attached.forEach(function (o) { o.setVisible(false); }); } });
-      this.tweens.add({ targets: v.down, alpha: 0, delay: reduce ? 0 : 500, duration: reduce ? 300 : 200, onComplete: function () { v.down.setVisible(false); } });
       if (v.hit) { v.hit.disableInteractive(); v.hit.setVisible(false); }
       if (this.targetSlot === slot) {
         var foes = Object.keys(this.views).map(function (k) { var o = this.views[k]; return { slot: o.slot, hp: o.alive ? 1 : 0 }; }, this);
@@ -369,6 +367,22 @@
       var big = tier === 'crit' || tier === 'hit';
       this.shake(big ? 240 : 140, big ? 0.016 : 0.007);
       if (big) this.flash(200, 255, 80, 60);
+    }
+
+    /**
+     * v0.7.6 讀秒閃避：閃過的那幾隻，撲過來後往旁邊落空（滑出 24px 再回來）＋頭上跳「💨 閃開了！」（24px）。
+     * 戰鬥畫面沒有主角圖，所以用「敵人撲空」表現；減少動態時只跳字。
+     */
+    dodgeEffect(slots) {
+      var self = this;
+      (slots || []).forEach(function (s, i) {
+        var v = self.view(s); if (!v || !v.alive) return;
+        self.time.delayedCall(260 + i * 120, function () {
+          if (!v.alive) return;
+          if (!self.calm()) self.tweens.add({ targets: v.img, x: v.x - 24, duration: 140, yoyo: true, ease: 'Sine.out', onComplete: function () { v.img.setX(v.x); } });
+          self.floatText(v.x, v.footY - v.img.displayHeight * 0.6 - 10, '💨 閃開了！', { fontSize: '24px', color: '#bff0ff' }, 30);
+        });
+      });
     }
 
     /**

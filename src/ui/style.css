@@ -871,6 +871,20 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
 .job-card summary { font-size: 20px; min-height: 44px; display: flex; align-items: center; }
 /* 戰鬥倒數秒數 */
 .timer .label { font-size: 20px; }
+/* v0.7.6 讀秒閃避：防禦題倒數條左邊「閃避 N%」，和右邊秒數同一列、同字級，不增加高度 */
+.timer .dodge { position: absolute; left: 8px; top: -2px; font-size: 20px; font-weight: bold; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; white-space: nowrap; }
+/* v0.7.6 實機：倒數條內高只有 16px，20px 字用預設行高會被切掉下半 → 行高對齊條高，字置中（閃避與秒數一起） */
+.timer .label, .timer .dodge { top: 0; line-height: 16px; }
+/* v0.7.6 收尾（技術長：條裡的字太小、看不清）：戰鬥題目框的倒數一列＝左「閃避 N%」標籤（和科目小標籤同配色）＋中間倒數條＋右秒數；
+   字都在條外面、20px 粗體。整列 26px 高，窄畫面上下留白收到 1px，總高和以前的「條＋上下留白」一樣（360×640 不會多捲） */
+.quiz .timer-row { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.quiz .timer-row > .timer { flex: 1 1 auto; min-width: 60px; margin: 0; }
+.quiz .timer-row > .label { position: static; flex: none; font-size: 20px; font-weight: bold; line-height: 26px; color: #fff; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+.quiz .timer-row > .dodge { position: static; flex: none; font-size: 20px; font-weight: bold; line-height: 26px; padding: 0 10px; border-radius: 999px;
+  background: #f2c14e; color: #2a1e22; text-shadow: none; white-space: nowrap; }
+@media (max-height: 620px), (orientation: portrait) and (max-width: 700px) {
+  .quiz .timer-row { margin: 1px 0 0; gap: 6px; }
+}
 .bq2-victory > div { font-size: 20px; }
 .bq2-tier .small { font-size: 20px; }
 @media (max-width: 600px) {

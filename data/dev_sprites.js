@@ -1004,6 +1004,60 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c01_mob_t05c": {
+  "file": "assets/npcs/npc_c01_mob_t05c.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t05d": {
+  "file": "assets/npcs/npc_c01_mob_t05d.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t07a": {
+  "file": "assets/npcs/npc_c01_mob_t07a.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t07b": {
+  "file": "assets/npcs/npc_c01_mob_t07b.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t07c": {
+  "file": "assets/npcs/npc_c01_mob_t07c.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t07d": {
+  "file": "assets/npcs/npc_c01_mob_t07d.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t07e": {
+  "file": "assets/npcs/npc_c01_mob_t07e.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t07f": {
+  "file": "assets/npcs/npc_c01_mob_t07f.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c01_mob_t08a": {
+  "file": "assets/npcs/npc_c01_mob_t08a.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c01_npm_volunteer": {
   "file": "assets/npcs/npc_c01_npm_volunteer.png",
   "type": "single",

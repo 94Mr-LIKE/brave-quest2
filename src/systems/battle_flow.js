@@ -26,6 +26,12 @@
     hit: { text: '被打中了', icon: '💥', spec: '命中', cls: 'tier-hit' },
     crit: { text: '來不及防禦！', icon: '⚡', spec: '被爆擊', cls: 'tier-crit' }
   };
+  /** v0.7.6 讀秒閃避：出手的每一隻都閃過時的大字（文字草稿，待企劃定稿） */
+  var DODGE_TEXT = { text: '閃開了！', icon: '💨', spec: '閃避', cls: 'tier-miss' };
+  /** v0.7.6：第一次遇到敵方攻擊時阿咕的說明（每份存檔一次；文字草稿，待企劃定稿） */
+  var DODGE_TIP = ['越快答對，越容易閃開攻擊！', '敵人用技能的時候，比較難閃喔。'];
+  /** 倒數條旁的「閃避 N%」：無條件捨去，不把機率說得比實際高 */
+  function dodgeLabel(p) { return '閃避 ' + Math.floor(Math.max(0, num(p, 0)) * 100 + 1e-9) + '%'; }
   /** R10：連續超時 3 次，戰鬥結束時給的提示（只提示、不自動改設定） */
   var HINT_TEXT = '題目有點趕嗎？可以請爸媽在「家長設定」把答題時間調成「寬鬆」喔！';
   /** 屬性回饋（R4）：打到弱點／被抵抗，文字＋圖示 */
@@ -146,10 +152,10 @@
    * 回傳 { title（大字：受傷程度）, icon, spec, cls, lines: ['晃晃吊環A：2', …], total }
    */
   function defenseText(hurt, labelOf) {
-    var info = tierInfo(hurt.tier);
+    var info = hurt.dodgedAll ? DODGE_TEXT : tierInfo(hurt.tier);
     var lines = (hurt.hits || []).map(function (h) {
       var name = labelOf ? labelOf(h.slot) : ('#' + h.slot);
-      if (h.evaded) return name + '：閃開了！';
+      if (h.evaded || h.dodged) return name + '：閃開了！';
       if (h.damage === 0) return name + '：沒打到';
       return name + (h.skill ? '（使出技能）' : '') + '：' + h.damage;
     });
@@ -369,7 +375,7 @@
   }
 
   var BattleFlow = {
-    TIER_TEXT: TIER_TEXT, HINT_TEXT: HINT_TEXT, tierInfo: tierInfo, elemFeedback: elemFeedback, lvDiffText: lvDiffText,
+    TIER_TEXT: TIER_TEXT, HINT_TEXT: HINT_TEXT, DODGE_TEXT: DODGE_TEXT, DODGE_TIP: DODGE_TIP, dodgeLabel: dodgeLabel, tierInfo: tierInfo, elemFeedback: elemFeedback, lvDiffText: lvDiffText,
     spawnTable: spawnTable, buildGroup: buildGroup, newRound: newRound, nextStep: nextStep,
     heroStrike: heroStrike, consumeBuffs: consumeBuffs, defenseText: defenseText, showSec: showSec,
     noteAnswer: noteAnswer, endHint: endHint, bossDialogs: bossDialogs, bossStatus: bossStatus, settleVictory: settleVictory,

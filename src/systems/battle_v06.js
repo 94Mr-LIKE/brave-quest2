@@ -47,7 +47,12 @@
     THIEF_STEAL: 0.08,
     PHASE_LINE_AT: { 2: 2 / 3, 3: 1 / 3 },   // 頭目階段台詞：HP 第一次 ≤ 2/3、≤ 1/3 時播（只播台詞，不改數值）
     MAX_FOES: 5,
-    FLOOR_RATIO: 0.7               // 03b 第 2 版：轉職保底 70%（D3 定案）；框架 P.FLOOR_RATIO 0.5 不再使用
+    FLOOR_RATIO: 0.7,              // 03b 第 2 版：轉職保底 70%（D3 定案）；框架 P.FLOOR_RATIO 0.5 不再使用
+    // v0.7.6 讀秒閃避（老闆 2026-12-20；規格 OUT2\v076_戰鬥閃避\規格_閃避機制.md）：
+    //   防禦題答對 → 閃避機率＝剩餘時間比例 − 這一擊的命中加成，夾在 0～CAP。答錯、時間到、不計時＝0。
+    //   CAP 0.99：老闆「即使 99% 閃避也是有可能命中」；NORMAL_HIT：普通攻擊的命中加成（老闆沒說，技術長預設 0）；
+    //   FALLBACK_HIT：技能資料漏填 hit 時用（取物理上限＝法術下限 0.30，不讓漏填變成好閃）；RANGE＝老闆給的範圍（給資料檢查用）
+    DODGE: { CAP: 0.99, NORMAL_HIT: 0, FALLBACK_HIT: 0.30, RANGE: { phys: [0.10, 0.30], magic: [0.30, 0.50] } }
   };
   var STATS = ['STR', 'VIT', 'AGI', 'INT', 'SPI', 'LUK'];
   var ELEMS = ['金', '木', '水', '火', '土', '風', '光', '闇'];
@@ -343,6 +348,26 @@
   }
   function varyRoll(rng) { var v = SPEC.ENEMY_VAR; return v[0] + (v[1] - v[0]) * rngOf(rng)(); }
 
+  // ---------------------------------------------------------------- v0.7.6 讀秒閃避
+  /** 這一擊的命中加成：放技能＝技能資料的 hit（漏填用 FALLBACK_HIT），普通攻擊＝NORMAL_HIT */
+  function attackHit(mon, skill) {
+    var D = SPEC.DODGE;
+    if (!skill) return D.NORMAL_HIT;
+    var h = mon && mon.skill ? Number(mon.skill.hit) : NaN;
+    return isFinite(h) ? h : D.FALLBACK_HIT;
+  }
+  /**
+   * 閃避機率（0～CAP）。correct＝答對？elapsed／limit 秒（limit 0＝不計時）；hit＝命中加成。
+   * 剩餘比例＝1 − elapsed／limit；答錯、時間到、不計時一律 0。取到小數第 4 位，避免 0.8−0.4 這類浮點尾數。
+   */
+  function dodgeChance(correct, elapsed, limit, hit) {
+    if (!correct || !(limit > 0)) return 0;
+    var left = 1 - num(elapsed, 0) / limit;
+    if (!(left > 0)) return 0;
+    var p = Math.min(SPEC.DODGE.CAP, Math.max(0, left - num(hit, 0)));
+    return Math.round(p * 10000) / 10000;
+  }
+
   // ---------------------------------------------------------------- R10 連續超時 → 提示家長
   function createWatch() { return { streak: 0, pending: false, cool: 0 }; }
   /** 每答完一題（攻擊題、防禦題都算）呼叫一次 */
@@ -540,24 +565,33 @@
   }
   /**
    * 敵方回合第二步：防禦題答完。ans＝{ correct, elapsed（秒）, limit（秒；0＝不計時） }；
-   * o＝{ pdef, heroAgi, taken, guardM, rng（閃避）, varyRng（浮動；測試傳 () => 0.5 得 1.0） }
-   * 回傳 { tier, hits: [{slot, damage, tier, skill, evaded}], total }
+   * o＝{ pdef, heroAgi, taken, guardM, rng（敏捷閃避）, varyRng（浮動；測試傳 () => 0.5 得 1.0）,
+   *      dodgeRng（v0.7.6 讀秒閃避；沒傳＝不判定，舊呼叫與舊測試照舊） }
+   * 回傳 { tier, hits: [{slot, damage, tier, skill, evaded, dodged, dodge（機率）, hit（命中加成）}], total, dodgedAll }
+   * 讀秒閃避每隻出手各擲一次；閃過＝這一擊 0 傷害（技能目前沒有附帶狀態，沒有要一起取消的效果），不再擲敏捷閃避
    */
   function enemyResolve(b, plan, ans, o) {
     o = o || {};
     var tier = defenseTier(!!ans.correct, num(ans.elapsed, 0), num(ans.limit, 0));
-    var hits = [], total = 0, rng = rngOf(o.rng);
+    var hits = [], total = 0, rng = rngOf(o.rng), dodgeRng = typeof o.dodgeRng === 'function' ? o.dodgeRng : null;
     (plan.attackers || []).forEach(function (a) {
       var f = foeAt(b, a.slot); if (!f || f.hp <= 0) return;
       var mc = monsterCombat(f.mon);
+      var hitB = attackHit(f.mon, a.skill);
+      var dodgeP = dodgeRng ? dodgeChance(!!ans.correct, num(ans.elapsed, 0), num(ans.limit, 0), hitB) : 0;
+      if (dodgeP > 0 && dodgeRng() < dodgeP) {
+        if (f.weak > 0) f.weak -= 1;   // 和敏捷閃避一樣：減益照樣用掉一次
+        hits.push({ slot: a.slot, damage: 0, tier: 'miss', skill: !!a.skill, evaded: false, dodged: true, dodge: dodgeP, hit: hitB });
+        return;
+      }
       var evaded = tier !== 'crit' && tier !== 'miss' && rng() < evadeRate(o.heroAgi, mc.AGI);
       var weakM = f.weak > 0 ? f.weakM : 1; if (f.weak > 0) f.weak -= 1;
       var vary = o.varyRng ? varyRoll(o.varyRng) : (o.vary === undefined ? 1 : o.vary);
       var r = enemyDamage({ atk: mc.ATK, pdef: o.pdef, tier: tier, skill: a.skill, taken: o.taken, vary: vary, evaded: evaded, weakM: weakM, guardM: o.guardM });
-      hits.push({ slot: a.slot, damage: r.damage, tier: r.tier, skill: !!a.skill, evaded: evaded });
+      hits.push({ slot: a.slot, damage: r.damage, tier: r.tier, skill: !!a.skill, evaded: evaded, dodged: false, dodge: dodgeP, hit: hitB });
       total += r.damage;
     });
-    return { tier: tier, hits: hits, total: total };
+    return { tier: tier, hits: hits, total: total, dodgedAll: hits.length > 0 && hits.every(function (h) { return h.dodged; }) };
   }
   /** 勝利結算：打過的每一段、每一隻加總（頭目兩段＝兩段合計） */
   function settle(b, goldMult) {
@@ -575,7 +609,7 @@
     answerCoef: answerCoef, lvDiffMult: lvDiffMult, isCrit: isCrit, timeLimitSec: timeLimitSec, heroDamage: heroDamage,
     defenseSeconds: defenseSeconds, defenseQuestion: defenseQuestion, rollSkill: rollSkill, rollStar: rollStar, groupStars: groupStars,
     bossCheerMultiplier: bossCheerMultiplier, recordBossResult: recordBossResult, AGU_RELAXED: AGU_RELAXED, relaxedTip: relaxedTip, relaxedTipKey: relaxedTipKey,
-    defenseTier: defenseTier, evadeRate: evadeRate, enemyDamage: enemyDamage,
+    defenseTier: defenseTier, evadeRate: evadeRate, enemyDamage: enemyDamage, attackHit: attackHit, dodgeChance: dodgeChance,
     createWatch: createWatch, watchAnswer: watchAnswer, watchBattleEnd: watchBattleEnd,
     minCorrect: minCorrect, bossHit: bossHit, phaseLines: phaseLines, victoryReward: victoryReward,
     create: create, selectTarget: selectTarget, turnOrder: turnOrder, heroAttack: heroAttack, nextStage: nextStage,

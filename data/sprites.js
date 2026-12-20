@@ -2809,6 +2809,71 @@ window.SPRITES = {
   "frameH": 80,
   "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
  },
+ // v0.7.6 第 1 章 NPC 對圖補畫 3 位（美術 第1章_NPC對圖，192×640、3 欄×8 列、每格 64×80）：送貨大哥、吳老師、糕餅小販
+ "npc_c01_mob_t05c": {
+  "file": "assets/npcs/npc_c01_mob_t05c.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ "npc_c01_mob_t05d": {
+  "file": "assets/npcs/npc_c01_mob_t05d.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ "npc_c01_mob_t07c": {
+  "file": "assets/npcs/npc_c01_mob_t07c.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ // v0.7.6 第 1 章 NPC 對圖第 2 批 6 位：撿茶阿姨、茶行掌櫃、布車大哥、學徒阿文、阿春、撿茶姊姊（T08）
+ "npc_c01_mob_t07a": {
+  "file": "assets/npcs/npc_c01_mob_t07a.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ "npc_c01_mob_t07b": {
+  "file": "assets/npcs/npc_c01_mob_t07b.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ "npc_c01_mob_t07d": {
+  "file": "assets/npcs/npc_c01_mob_t07d.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ "npc_c01_mob_t07e": {
+  "file": "assets/npcs/npc_c01_mob_t07e.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ "npc_c01_mob_t07f": {
+  "file": "assets/npcs/npc_c01_mob_t07f.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
+ "npc_c01_mob_t08a": {
+  "file": "assets/npcs/npc_c01_mob_t08a.png",
+  "type": "walk",
+  "frameW": 64,
+  "frameH": 80,
+  "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"]
+ },
  // v0.7.3 第 2 章 NPC 第 1 批（美術 第2章_正式美術\NPC\第1批，192×640、3 欄×8 列、每格 64×80，和台北章 NPC 同格式）
  "npc_c02_bq_teacher": { "file": "assets/npcs/npc_c02_bq_teacher.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
  "npc_c02_jt_inn": { "file": "assets/npcs/npc_c02_jt_inn.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
@@ -2850,42 +2915,5 @@ window.SPRITES = {
  // map_sheet＝地圖 4×4（列序 down、left、right、up，不含影子）——引擎還沒讀 map_sheet，地圖暫用 file 單張（見整合1_變更說明）
 };
 // ── BQ2 v0.6 台北章：要新畫的圖鍵名（由 tools/build_content.js 產生；圖還沒畫前地圖用 fallback）──
-window.SPRITES_C01_TODO = {
- "npc_c01_mob_t05c": {
-  "fallback": "npc_desk",
-  "npc": "c01_mob_t05c"
- },
- "npc_c01_mob_t05d": {
-  "fallback": "npc_desk",
-  "npc": "c01_mob_t05d"
- },
- "npc_c01_mob_t07a": {
-  "fallback": "npc_c01_cloth_aunt",
-  "npc": "c01_mob_t07a"
- },
- "npc_c01_mob_t07b": {
-  "fallback": "npc_c01_porter",
-  "npc": "c01_mob_t07b"
- },
- "npc_c01_mob_t07c": {
-  "fallback": "npc_c01_boatman",
-  "npc": "c01_mob_t07c"
- },
- "npc_c01_mob_t07d": {
-  "fallback": "npc_c01_porter",
-  "npc": "c01_mob_t07d"
- },
- "npc_c01_mob_t07e": {
-  "fallback": "npc_c01_boatman",
-  "npc": "c01_mob_t07e"
- },
- "npc_c01_mob_t07f": {
-  "fallback": "npc_c01_old_kid",
-  "npc": "c01_mob_t07f"
- },
- "npc_c01_mob_t08a": {
-  "fallback": "npc_c01_cloth_aunt",
-  "npc": "c01_mob_t08a"
- }
-};
+window.SPRITES_C01_TODO = {};
 // ── 台北章鍵名結束 ──

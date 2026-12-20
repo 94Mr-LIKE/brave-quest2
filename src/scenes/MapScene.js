@@ -103,6 +103,20 @@
   var WL2_STONES = ['obj_wl2_stone_push_a', 'obj_wl2_stone_push_b'];                     // 依 blocks 順序輪用
   var MINE_CARTS = ['obj_minecart_a', 'obj_minecart_b'];                                  // 依 blocks 順序輪用
   var SWITCH3_ART = ['obj_switch3_mid', 'obj_switch3_left', 'obj_switch3_mid', 'obj_switch3_right'];   // 段 0（沒拉過）用 mid；1 左、2 中、3 右
+  // v0.7.6 出口光圈的像素偏移 [dx, dy]（只影響畫面，不動碰撞與出口格）：背景圖的門畫在牆那一列、門底比出口格低約 1.3 格，
+  // 光圈畫在格子中央就會落在門板／玻璃上（老闆 12/20 退回天文館）。這裡把光圈移到門正下方的地面、左右對準門洞。
+  // 逐個出口量的值見成品匣 v076_傳送陣檢查\逐個清單.md；出口資料也可以直接寫 exits[].ring_off（優先）。
+  var EXIT_RING_OFF = {
+    T04: { '57,38': [2, 58], '58,38': [2, 58], '18,8': [-3, 48], '19,8': [-3, 48], '20,8': [-3, 48] },   // 士林補景 v4：天文館整棟右移 30px（門洞 x2739–2831）；故宮門洞暗部 x866–998
+    T05: { '12,31': [-12, 52], '13,31': [-12, 52] },
+    T07: { '55,15': [-36, 24], '56,15': [-36, 24] },
+    N02: { '47,41': [0, 48], '48,41': [0, 48] },
+    N05: { '22,20': [0, 40], '23,20': [0, 40] },
+    K01: { '20,19': [0, 48], '21,19': [0, 48], '38,19': [0, 48], '39,19': [0, 48], '48,19': [0, 48], '49,19': [0, 48] },
+    Y01: { '40,7': [0, 48], '41,7': [0, 48], '58,7': [0, 48], '59,7': [0, 48], '27,17': [0, 48], '28,17': [0, 48] },
+    Y02: { '20,9': [0, 90], '21,9': [0, 90], '26,9': [0, 90], '27,9': [0, 90] }
+  };
+  function exitRingOff(mapId, e) { return e.ring_off || (EXIT_RING_OFF[mapId] || {})[e.x + ',' + e.y] || [0, 0]; }
   var GLOW_DEPTH = 1;       // 燈光光暈：背景（0）與傳送光圈（0.5）之上、所有角色（深度＝腳底 y ≥ 32）之下
   var BUCKET = 8;          // 大地圖備援圖塊的分區大小（格）：鏡頭外的分區隱藏
   // v0.7 白模模式（buildBlockout）的顏色：可走＝淺色、不可走＝深色、出口＝黃、安全區＝淺藍
@@ -599,10 +613,20 @@
     /** 出口的傳送光圈 */
     buildExits() {
       var self = this;
+      this.exitRings = [];
       (this.map.exits || []).forEach(function (e) {
-        var img = self.add.image(e.x * T, e.y * T, self.tex, self.frameOf('warp_a')).setOrigin(0, 0).setScale(S).setDepth(0.5).setAlpha(0.9);
+        var ro = exitRingOff(self.mapId, e);
+        var img = self.add.image(e.x * T + ro[0], e.y * T + ro[1], self.tex, self.frameOf('warp_a')).setOrigin(0, 0).setScale(S).setDepth(0.5).setAlpha(0.9);
         self.anims_.push({ img: img, a: self.frameOf('warp_a'), b: self.frameOf('warp_b') });
+        self.exitRings.push({ exit: e, img: img });
       });
+      this.refreshExitRings();
+    }
+
+    /** v0.7.6 上鎖的出口不畫光圈（例 K01 隧道口上鎖時光圈會疊在鐵柵上）：和擋門圖同一個判斷 G.exitOpen（含測試模式全開），refreshLockArts 每次都會呼叫 */
+    refreshExitRings() {
+      var g = G();
+      (this.exitRings || []).forEach(function (r) { r.img.setVisible(!g.exitOpen || !!g.exitOpen(r.exit)); });
     }
 
     /** ?debug=1：碰撞格子疊圖＋滑鼠所在格的座標與字元 */
@@ -898,6 +922,7 @@
         var open = o.hidden ? !!J.Puzzle.hiddenOpen(st, o.hidden) : !!g.exitOpen(o.exit);
         o.img.setVisible(o.whenOpen ? open : !open);
       });
+      this.refreshExitRings();
     }
 
     // ---------------------------------------------------------------- v0.7 第 2 章：多段轉轍拉桿（規則在 systems/puzzle.js switch*；色塊佔位，不接美術）
@@ -2770,6 +2795,14 @@
       var w = function (cx, cy) { return self.walkable(cx, cy); };
       var path = J.Move8.planWalk(w, this.size.w, this.size.h, { c: p.tx, r: p.ty }, x, y, !!target, J.Pathfind);
       if (!path) return false;
+      // v0.7.6 終點照原本的規則（點門外、點牆都和以前停在同一格），只把「到終點的路」改成中途不踩別的出口格：
+      // N02 淡水站前走到 716 公車站時，最短路會穿過捷運光圈 (61,9) 跳出選站選單。繞不開就照原本的路
+      var end = path.length ? path[path.length - 1] : null;
+      if (end && path.length > 1) {
+        var wx = function (cx, cy) { return w(cx, cy) && ((cx === end.c && cy === end.r) || !J.World.exitAt(self.map, cx, cy)); };
+        var alt = J.Pathfind.findPath(wx, this.size.w, this.size.h, { c: p.tx, r: p.ty }, end, undefined, { diag: true });
+        if (alt && alt.length) path = alt;
+      }
       p.path = path;
       p.pending = target ? { x: x, y: y, target: target } : null;
       if (!p.path.length && p.pending) this.arrive();

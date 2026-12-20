@@ -36,7 +36,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "木屑噴噴",
    "rate": 0.2,
-   "act": "背上的小鋸齒轉一圈，木屑像雪花噴出來"
+   "act": "背上的小鋸齒轉一圈，木屑像雪花噴出來",
+   "kind": "phys",
+   "hit": 0.1
   },
   "drops": [
    {
@@ -87,7 +89,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "冷風颼颼",
    "rate": 0.2,
-   "act": "捲起一陣夾著雨絲的冷風"
+   "act": "捲起一陣夾著雨絲的冷風",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -138,7 +142,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "毛毛雨下不停",
    "rate": 0.2,
-   "act": "頭上的小烏雲變大，雨一直下"
+   "act": "頭上的小烏雲變大，雨一直下",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -198,7 +204,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "熱氣噗噗",
    "rate": 0.2,
-   "act": "蛋殼裂一條小縫，噴出一團白白的熱氣"
+   "act": "蛋殼裂一條小縫，噴出一團白白的熱氣",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -258,7 +266,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "燈籠晃晃",
    "rate": 0.2,
-   "act": "燈籠前後晃，光一明一暗讓人看不清"
+   "act": "燈籠前後晃，光一明一暗讓人看不清",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -311,7 +321,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "全速衝刺",
    "rate": 0.3,
-   "act": "台車往後退三格，再軋軋軋衝過來"
+   "act": "台車往後退三格，再軋軋軋衝過來",
+   "kind": "phys",
+   "hit": 0.2
   },
   "drops": [
    {
@@ -385,7 +397,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "熄燈拍子",
    "rate": 0.35,
-   "act": "擺錘一擺，旁邊的燈籠一盞一盞暗下來"
+   "act": "擺錘一擺，旁邊的燈籠一盞一盞暗下來",
+   "kind": "magic",
+   "hit": 0.5
   },
   "desc": "三角形大節拍器，擺錘每擺一下就把一盞燈籠撥暗",
   "wake": "擺錘停下，燈籠重新亮起，節奏地板 C 的拍子顯示出來",
@@ -449,7 +463,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "水袖一甩",
    "rate": 0.35,
-   "act": "長長的水袖甩出去，像一陣風"
+   "act": "長長的水袖甩出去，像一陣風",
+   "kind": "phys",
+   "hit": 0.3
   },
   "desc": "歌仔戲小生是怪盜的變裝。",
   "wake": "水袖被咚鏘號捲進去，露出斗篷藍邊。",
@@ -511,7 +527,9 @@ window.MONSTERS_C04_DRAFT = {
   "skill": {
    "name": "咚鏘大合奏",
    "rate": 0.35,
-   "act": "鑼和鼓一起敲，聲音震得地板跳起來"
+   "act": "鑼和鼓一起敲，聲音震得地板跳起來",
+   "kind": "magic",
+   "hit": 0.5
   },
   "desc": "怪盜在旁指揮的發條鑼鼓。",
   "wake": "停機，鼓棒掉下來；怪盜被自己的機關絆倒後逃走。",
@@ -1147,8 +1165,8 @@ window.MAP_PATCH_C04_DRAFT = {
   "chapter": 4,
   "battle_bg": "town",
   "inn": {
-   "x": 11,
-   "y": 4,
+   "x": 9,
+   "y": 3,
    "npc": "c04_inn",
    "name": "蘭陽旅店",
    "price": 7,
@@ -1170,7 +1188,7 @@ window.MAP_PATCH_C04_DRAFT = {
   },
   "extra_shops": [
    {
-    "x": 23,
+    "x": 19,
     "y": 4,
     "npc": "c04_smith",
     "shop_id": "c04_gear_yilan"

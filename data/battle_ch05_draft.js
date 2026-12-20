@@ -36,7 +36,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "石頭滾滾",
    "rate": 0.2,
-   "act": "縮成一顆圓石頭，沿著礫石灘一路滾過來"
+   "act": "縮成一顆圓石頭，沿著礫石灘一路滾過來",
+   "kind": "phys",
+   "hit": 0.1
   },
   "drops": [
    {
@@ -87,7 +89,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "浪花拍拍",
    "rate": 0.2,
-   "act": "捲起一道小浪往岸上一拍，濺起白白的水花"
+   "act": "捲起一道小浪往岸上一拍，濺起白白的水花",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -138,7 +142,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "霧裡看不清",
    "rate": 0.2,
-   "act": "霧帶繞一大圈，把四周變得白茫茫"
+   "act": "霧帶繞一大圈，把四周變得白茫茫",
+   "kind": "magic",
+   "hit": 0.3
   },
   "drops": [
    {
@@ -189,7 +195,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "啾啾俯衝",
    "rate": 0.2,
-   "act": "發條轉緊，啾一聲從上面俯衝下來"
+   "act": "發條轉緊，啾一聲從上面俯衝下來",
+   "kind": "phys",
+   "hit": 0.1
   },
   "drops": [
    {
@@ -240,7 +248,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "稻穗搖搖",
    "rate": 0.2,
-   "act": "身體一節一節左右搖，稻穗沙沙響讓人分心"
+   "act": "身體一節一節左右搖，稻穗沙沙響讓人分心",
+   "kind": "phys",
+   "hit": 0.1
   },
   "drops": [
    {
@@ -293,7 +303,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "鏡片反光",
    "rate": 0.3,
-   "act": "望遠鏡筒一轉，鏡片反光一閃，讓人看不清方向"
+   "act": "望遠鏡筒一轉，鏡片反光一閃，讓人看不清方向",
+   "kind": "magic",
+   "hit": 0.4
   },
   "drops": [
    {
@@ -364,7 +376,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "捲起來藏路",
    "rate": 0.35,
-   "act": "卷軸嘩一聲捲回去，把牆上的路線圖遮住"
+   "act": "卷軸嘩一聲捲回去，把牆上的路線圖遮住",
+   "kind": "phys",
+   "hit": 0.3
   },
   "desc": "會自己捲起來的發條古地圖卷軸",
   "wake": "卷軸攤平，露出古地圖謎缺的那一塊",
@@ -428,7 +442,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "斗笠轉轉",
    "rate": 0.35,
-   "act": "斗笠轉一圈，稻草手臂跟著揮一揮"
+   "act": "斗笠轉一圈，稻草手臂跟著揮一揮",
+   "kind": "phys",
+   "hit": 0.3
   },
   "desc": "稻草人農夫是怪盜的變裝。",
   "wake": "被識破，轉場第二段。",
@@ -500,7 +516,9 @@ window.MONSTERS_C05_DRAFT = {
   "skill": {
    "name": "啾啾三重奏",
    "rate": 0.14,
-   "act": "三隻一起拍翅膀，齒輪摩擦冒出小火花"
+   "act": "三隻一起拍翅膀，齒輪摩擦冒出小火花",
+   "kind": "magic",
+   "hit": 0.5
   },
   "desc": "怪盜在後面指揮的三隻發條麻雀（大啾、二啾、小啾）。",
   "wake": "一隻一隻停機掉齒輪；怪盜被稻草害得打噴嚏、逃走。",
