@@ -19,6 +19,12 @@
   function qstatus(state, quests, id) { return Cond.qstatus(state, quests, id); }
   /** 條件：字串＝委託完成；{quest}、{active}、{flag}、{boss}（頭目打倒紀錄）、{var, gte/lte/eq}、{all}、{any}、{not}；沒寫＝成立（見 cond.js 檔頭） */
   function cond(state, quests, c) { return Cond.test(state, c, quests); }
+  // 只供移動、傳送和暗門使用。不可改 cond 或 solved，委託、解謎和獎勵都要看真實進度。
+  function testing() {
+    var mode = typeof window !== 'undefined' && window.JQ && window.JQ.TestMode;
+    return !!(mode && mode.on());
+  }
+  function passageOpen(state, quests, e) { return e.requires === undefined || testing() || cond(state, quests, e.requires); }
 
   // ---------------------------------------------------------------- 地圖種類
   function mapKind(map) {
@@ -306,7 +312,8 @@
     var k = mapKind(map);
     return k === 'dungeon' ? 'obj_hd_rocks' : (k === 'interior' || k === 'town') ? 'obj_hd_crates' : 'obj_hd_bush';
   }
-  function hiddenOpen(state, h) { return !!flags(state)[h.id]; }
+  function hiddenFound(state, h) { return !!flags(state)[h.id]; }
+  function hiddenOpen(state, h) { return testing() || hiddenFound(state, h); }
   /** 調查：條件成立就打開（永遠開著）。回傳 'opened'｜'already'｜'locked' */
   function investigate(state, quests, h) {
     if (hiddenOpen(state, h)) return 'already';
@@ -332,7 +339,7 @@
     var k = chestKind(c);
     if (k === 'hidden') {
       var h = ((map && map.hidden) || []).filter(function (x) { return x.id === c.hidden || (x.chests || []).indexOf(c.id) >= 0; })[0];
-      return h ? hiddenOpen(state, h) : true;
+      return h ? hiddenFound(state, h) : true;   // 測試通行不算已調查，寶箱仍看實際進度
     }
     if (k === 'puzzle') {
       var pid = c.puzzle || (((map && map.puzzles) || []).filter(function (p) { return p.reward && p.reward.chest === c.id; })[0] || {}).id;
@@ -361,7 +368,7 @@
   function restAt(map, x, y) { return ((map && map.rests) || []).filter(function (r) { return r.x === x && r.y === y; })[0] || null; }
   /** 這張圖現在出現的傳送事件（warp） */
   function warpEvents(map, state, quests) {
-    return ((map && map.events) || []).filter(function (e) { return (e.type || 'warp') === 'warp' && cond(state, quests, e.requires); });
+    return ((map && map.events) || []).filter(function (e) { return (e.type || 'warp') === 'warp' && passageOpen(state, quests, e); });
   }
   function warpAt(map, state, quests, x, y) { return warpEvents(map, state, quests).filter(function (e) { return e.x === x && e.y === y; })[0] || null; }
   /**
@@ -436,6 +443,7 @@
    */
   function rescueRegion(state, quests, maps, mapId) {
     var fixed = [];
+    if (testing()) return fixed;   // 回程光圈已可用，不必補完成入口委託
     lockedRegions(maps, quests).forEach(function (rg) {
       if (rg.maps.indexOf(mapId) < 0 || qstatus(state, quests, rg.quest) === 'done' || !quests[rg.quest]) return;
       state.quests = state.quests || {};
@@ -448,7 +456,7 @@
   function talkEvents(maps, state, quests, npcId) {
     var out = [];
     Object.keys(maps || {}).forEach(function (mid) {
-      ((maps[mid].events) || []).forEach(function (e) { if (e.type === 'talk' && e.npc === npcId && cond(state, quests, e.requires)) out.push(e); });
+      ((maps[mid].events) || []).forEach(function (e) { if (e.type === 'talk' && e.npc === npcId && passageOpen(state, quests, e)) out.push(e); });
     });
     return out;
   }
@@ -623,12 +631,12 @@
   }
   /**
    * 整合6（審查第 2 輪）：傳送（時光機關、回程光圈、NPC 選單事件）前的檢查。
-   * 條件（ev.requires）不成立 → { ok:false, reason:'locked' }（除錯入口 debug:true 才略過）；
+   * 條件（ev.requires）不成立 → { ok:false, reason:'locked' }（測試模式或除錯入口 debug:true 略過）；
    * 目的地圖不存在或落點不能站（valid(loc) 為 false，例如被改過的存檔碼）→ 改去 startMap 的起點（reason:'fallback'）。
    */
   function warpTarget(ev, state, quests, valid, startMap, debug) {
     if (!ev) return { ok: false, reason: 'none' };
-    if (!debug && ev.requires !== undefined && !cond(state, quests, ev.requires)) return { ok: false, reason: 'locked' };
+    if (!debug && !passageOpen(state, quests, ev)) return { ok: false, reason: 'locked' };
     var loc = { map: ev.to, x: ev.tx, y: ev.ty };
     if (valid && !valid(loc)) return { ok: true, reason: 'fallback', to: { map: startMap, x: undefined, y: undefined } };
     return { ok: true, reason: null, to: loc };
@@ -681,15 +689,15 @@
    * 踩到 at 那一格 → 問要不要搭 → 轉場 → 到同一張圖的 to。條件不成立的不算（回 null）。
    */
   function mapWarpAt(map, state, quests, x, y) {
-    return ((map && map.warps) || []).filter(function (w) { return w.at && w.at[0] === x && w.at[1] === y && (w.requires === undefined || cond(state, quests, w.requires)); })[0] || null;
+    return ((map && map.warps) || []).filter(function (w) { return w.at && w.at[0] === x && w.at[1] === y && passageOpen(state, quests, w); })[0] || null;
   }
   /** 選站選單（有條件版）：去掉自己這一站，再去掉 requires 不成立的站（烏來要 Q4_C02_S9 接下） */
   function mrtStationsFor(state, quests, mapId, src) {
-    return mrtStations(mapId, src).filter(function (s) { return s.requires === undefined || cond(state, quests, s.requires); });
+    return mrtStations(mapId, src).filter(function (s) { return passageOpen(state, quests, s); });
   }
 
   var Puzzle = {
-    flags: flags, qstatus: qstatus, cond: cond, mapKind: mapKind, noMinimap: noMinimap, v06: v06,
+    flags: flags, qstatus: qstatus, cond: cond, passageOpen: passageOpen, mapKind: mapKind, noMinimap: noMinimap, v06: v06,
     puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset, lampWrongLine: lampWrongLine, lampCardsLeft: lampCardsLeft,
     codeDigits: codeDigits, codeLabels: codeLabels, codeSegments: codeSegments, puzzleReady: puzzleReady, codeTry: codeTry, codeWrongDialog: codeWrongDialog, dialStep: dialStep, leverPull: leverPull, reward: reward,
     RHYTHM_SOUND: RHYTHM_SOUND, rhythmPads: rhythmPads, rhythmPadAt: rhythmPadAt, rhythmAt: rhythmAt, rhythmSteps: rhythmSteps, rhythmSegments: rhythmSegments,

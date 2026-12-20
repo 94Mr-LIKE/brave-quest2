@@ -26,7 +26,9 @@
 
   // B4 整合3（QA D-44）：剪影改看前景遮罩實際蓋到身體框的比例。mask＝{ w, h, k（每格取樣數）, data（0／1，一維）}
   var FG_MASK_K = 8;
-  var GHOST_MIN_COVER = 0.12;   // 實測定（見 B4整合3_變更說明）：樹冠蓋腳、屋簷蓋頭多在 15% 以上；前景殘塊、格子角落的樹冠多半 < 10%
+  // v0.7.5（技術長決定，老闆 12-20「像站在盤子上」）：0.12 → 0.35。桌子、矮櫃後面只擋到腳（約 3 成）→ 不出剪影，乾淨地被擋住；
+  // 整個人走進樹冠、屋簷後面 → 出剪影，而且只畫在被擋住的那部分（MapScene.ghostPartial）
+  var GHOST_MIN_COVER = 0.35;
   /** 身體框 rect（世界座標 px）被遮罩蓋到的比例 0–1（只數框內的取樣點；純函式） */
   function fgCover(mask, rect, tile) {
     if (!mask || !mask.data) return 0;
@@ -38,6 +40,20 @@
     return tot ? n / tot : 0;
   }
   function ghostHit(mask, rect, tile, min) { return fgCover(mask, rect, tile) >= (min === undefined ? GHOST_MIN_COVER : min); }
+  /** v0.7.5：角色圖框 spr（世界座標 {x,y,w,h}）裡，被「上層格」set（'x,y'→true）蓋住的部分，換成圖框內的局部矩形（剪影裁切用；純函式） */
+  function ghostCellRects(spr, set, tile) {
+    var out = [];
+    if (!set) return out;
+    var cx0 = Math.floor(spr.x / tile), cx1 = Math.floor((spr.x + spr.w - 1e-6) / tile);
+    var cy0 = Math.floor(spr.y / tile), cy1 = Math.floor((spr.y + spr.h - 1e-6) / tile);
+    for (var cy = cy0; cy <= cy1; cy++) for (var cx = cx0; cx <= cx1; cx++) {
+      if (!set[cx + ',' + cy]) continue;
+      var ax = Math.max(cx * tile, spr.x), ay = Math.max(cy * tile, spr.y);
+      var bx = Math.min((cx + 1) * tile, spr.x + spr.w), by = Math.min((cy + 1) * tile, spr.y + spr.h);
+      if (bx > ax && by > ay) out.push({ x: ax - spr.x, y: ay - spr.y, w: bx - ax, h: by - ay });
+    }
+    return out;
+  }
 
   // B4 整合3（審查 S-2）：舊存檔站在現在擋路的格子上 → 同一張地圖最近的可站格（純函式）
   /** (x,y) 在還沒打開的隱藏區 area 裡嗎？isOpen(h) 回傳那個隱藏區開了沒 */
@@ -565,7 +581,7 @@
     return { x: view.x + Math.min(view.w - 1, Math.floor(px / cssW * view.w)), y: view.y + Math.min(view.h - 1, Math.floor(py / cssH * view.h)) };
   }
 
-  var MapInfo = { noteSignHidden: noteSignHidden, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
+  var MapInfo = { noteSignHidden: noteSignHidden, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
     wanderTarget: wanderTarget, petSpot: petSpot, glowRgb: glowRgb, lightSpots: lightSpots, scaleMap: scaleMap, scalePoint: scalePoint, snapCell: snapCell,
     LEGACY_DIMS: LEGACY_DIMS, currentDims: currentDims, remapPoint: remapPoint, migrateCoords: migrateCoords };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.MapInfo = MapInfo; }

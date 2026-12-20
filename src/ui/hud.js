@@ -135,6 +135,17 @@
     if (!hudEl.hidden) padEl.hidden = !padEl.dataset.touch;
   }
 
+  /** 現在有沒有顯示觸控搖桿與 A／B 鍵（沿用 setTouchMode 的判斷：設定「自動」＝觸控裝置） */
+  function touchOn() { return !!(padEl && padEl.dataset.touch); }
+  /**
+   * v0.7.5 給玩家看的「按 Ⓐ／Ⓑ」：有觸控 A／B 鍵時照舊；用鍵盤玩時換成實際的鍵（Ⓐ＝空白鍵，Ⓑ＝Esc 鍵）。
+   * 鍵盤的 A 鍵是往左走（bindKeys），不改它的功能。
+   */
+  function keyText(s) {
+    if (s == null || touchOn()) return s;
+    return String(s).replace(/\s*Ⓐ\s*/g, '空白鍵').replace(/\s*Ⓑ\s*/g, ' Esc 鍵 ');
+  }
+
   function show(on) {
     hudEl.hidden = !on;
     padEl.hidden = !(on && padEl.dataset.touch);
@@ -172,10 +183,13 @@
   /** 靠近可以互動的東西時顯示提示按鈕；text = null 隱藏 */
   function prompt(text, onClick) {
     if (!text) { promptEl.hidden = true; promptEl.innerHTML = ''; return; }
-    if (promptEl.dataset.text === text && !promptEl.hidden) return;
-    promptEl.dataset.text = text;
+    var touch = touchOn();
+    var key = text + (touch ? '|t' : '|k');
+    if (promptEl.dataset.text === key && !promptEl.hidden) return;
+    promptEl.dataset.text = key;
     promptEl.innerHTML = '';
-    promptEl.appendChild(J.UI.h('button.primary', { onclick: onClick }, ['Ⓐ ' + text]));
+    // v0.7.5（老闆：「這個按 A 也沒用，是空白鍵」）：有觸控 A 鍵時寫 Ⓐ；用鍵盤時寫實際的鍵「空白鍵」（Enter、Z 也可以）。按鈕本身用滑鼠／手指點也會觸發
+    promptEl.appendChild(J.UI.h('button.primary', { onclick: onClick }, touch ? ['Ⓐ ' + text] : [J.UI.h('span.keycap', { text: '空白鍵' }), ' ' + keyText(text)]));
     promptEl.hidden = false;
   }
 
@@ -196,5 +210,5 @@
   }
 
   window.JQ = window.JQ || {};
-  window.JQ.HUD = { init: init, show: show, setTouchMode: setTouchMode, update: update, prompt: prompt, mapBanner: mapBanner };
+  window.JQ.HUD = { init: init, show: show, setTouchMode: setTouchMode, update: update, prompt: prompt, mapBanner: mapBanner, touchOn: touchOn, keyText: keyText };
 })();

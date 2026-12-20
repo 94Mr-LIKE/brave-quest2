@@ -132,12 +132,33 @@
         var opts = h('div.options', { role: 'group', 'aria-label': '可以選的卡片' });
         q.options.forEach(function (opt, i) {
           var used = answer.order.indexOf(i) >= 0;
-          opts.appendChild(h('button', { disabled: used, onclick: function () { answer.order.push(i); J.Audio.play('select'); buildAnswer(); } }, [opt]));
+          opts.appendChild(h('button', { disabled: used, onclick: function () { answer.order.push(i); J.Audio.play('select'); buildAnswer(); orderShowNext(); } }, [opt]));
         });
         answerArea.appendChild(picked);
         answerArea.appendChild(opts);
+        if (!answer.order.length) setTimeout(orderCue, 0);
       }
     }
+
+    /**
+     * v0.7.5（v0.7.4 候選版 360×640 量到：排句子 4 張卡，第 3 張被按鈕列蓋住、第 4 張看不到）
+     * 面板本來就能捲（.quiz overflow:auto＋scroll-padding-bottom 留出按鈕列高度），但四年級不知道要往下滑：
+     * 開題時有卡片被按鈕列蓋住 → 按鈕列上方寫「往下滑，還有卡片」；每點一張卡，把下一張還沒排的卡捲到按鈕列上方。卡片都看得到就不寫、不捲。
+     */
+    function orderHidden() {
+      var foot = footer.getBoundingClientRect().top, lim = Math.min(foot, window.innerHeight) - 2;
+      return Array.prototype.filter.call(answerArea.querySelectorAll('.options button:not([disabled])'), function (b) { return b.getBoundingClientRect().bottom > lim; });
+    }
+    function orderCue() {
+      if (!panel.isConnected || answer.order.length || feedback.textContent) return;
+      if (orderHidden().length) { feedback.textContent = '往下滑，還有卡片 ↓'; feedback.className = 'feedback'; feedback.dataset.cue = '1'; }
+    }
+    function orderShowNext() {
+      if (feedback.dataset.cue) { feedback.textContent = ''; delete feedback.dataset.cue; }
+      var next = answerArea.querySelector('.options button:not([disabled])');
+      if (next && orderHidden().indexOf(next) >= 0 && next.scrollIntoView) next.scrollIntoView({ block: 'nearest' });
+    }
+    panel.addEventListener('scroll', function () { if (feedback.dataset.cue && !orderHidden().length) { feedback.textContent = ''; delete feedback.dataset.cue; } });
 
     function pick(i) {
       J.Audio.play('select');

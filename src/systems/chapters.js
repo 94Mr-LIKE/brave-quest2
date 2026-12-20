@@ -45,8 +45,8 @@
 
   function storage(env) { return env && 'storage' in env ? env.storage : win.localStorage; }
   /**
-   * 第 3 章起每章各自一個開關（本機儲存鍵＝previewKey＋「_ch」＋章號，值 'on'；例：第 3 章）：還沒公開的章，除了第 2 章那道試玩開關，還要這一章自己的開關也開著才算開放。
-   * 只開第 2 章開關的裝置（線上 v0.7.0 的狀態）看不到、也不會下載第 3 章以後的檔案。介面在設定 → 測試模式（setPreview，開後面的章會帶前面的章）；測試也可以直接寫儲存，或 ?debug=1 的 JQ.Game.debug.chapterSwitch(n, true/false)。
+   * 一般模式沿用原有試玩開關。第 3 章起每章各一個（previewKey＋「_ch」＋章號，值 'on'）。
+   * 測試模式由 isOpen 直接放行。switchOn 仍只讀實際設定，供舊存檔和 debug.chapterSwitch 使用。
    */
   function switchKey(n) { return n >= 3 ? previewKey + '_ch' + n : null; }
   function switchOn(n, env) {
@@ -61,7 +61,7 @@
     return switchOn(n, env);
   }
   /**
-   * 設定 → 測試模式裡的「試玩第 n 章」開關（第 3 章起）：照 isOpen 的規則連動——
+   * 舊版「試玩第 n 章」開關（第 3 章起），供 trialStart 和除錯使用。
    * 開第 n 章時第 3 章到第 n 章一起開；關第 n 章時第 n 章以後一起關。不動第 2 章那道開關（previewKey）。回傳各章現在開著沒有。
    */
   function setPreview(n, on, env) {
@@ -156,19 +156,22 @@
       });
     });
   }
+  function testing(env) { return env && 'testmode' in env ? env.testmode : J.TestMode && J.TestMode.on(); }
   function isOpen(n, env) {
     if (POLICY[n] === 'public') return true;
-    if (!baseOpen(n, env)) return false;
+    var on = POLICY[n] === 'testmode' && testing(env);
+    if (!baseOpen(n, env, on)) return false;
+    // 保留原本第 2 章的裝置記錄。測試時略過後續開關，不寫入各章的試玩設定。
+    if (on) return true;
     // 第 n 章要第 3 章到第 n 章的開關全部開著（第 4 章＝第 2 章開關＋第 3 章＋第 4 章）：中間那一章關著，後面的章也不開
     for (var k = 3; k <= n; k++) if (POLICY[k] !== 'public' && !switchOn(k, env)) return false;
     return true;
   }
-  function baseOpen(n, env) {
+  function baseOpen(n, env, on) {
     var policy = POLICY[n];
     if (policy === 'public') return true;
     if (policy === 'local') return /^(127\.0\.0\.1|localhost)$/.test(env && 'host' in env ? env.host : win.location && win.location.hostname);
     if (policy !== 'testmode') return false;
-    var on = env && 'testmode' in env ? env.testmode : J.TestMode && J.TestMode.on();
     try {
       if (on) storage(env).setItem(previewKey, 'on');
       else return storage(env).getItem(previewKey) === 'on';
@@ -234,6 +237,18 @@
     else if (n >= 3 && CH[n] && CH[n].scripts && G.registerChapter) G.registerChapter(n, CH[n].scripts);
     return J.Content.ensureChapter(n);
   }
+  /**
+   * v0.7.5 測試模式「前往地圖」清單：把開著、還沒載入的章節全部載入（只在測試模式開著時呼叫，一般玩家不會下載）。
+   * 都已載入（或測試模式關著）回傳 null；否則回傳 Promise<[{ok,chapter}]>，一章一章照順序載。
+   */
+  function loadForTest(G) {
+    if (!testing() || !J.Content) return null;
+    var todo = Object.keys(CH).map(Number).filter(function (n) { return isOpen(n) && !J.Content.isLoaded(n); });
+    if (!todo.length) return null;
+    return todo.reduce(function (p, n) {
+      return p.then(function (acc) { return load(G, n).then(function (r) { acc.push(r); return acc; }); });
+    }, Promise.resolve([]));
+  }
   /** 第 n 章的入口條件：上一章指定的委託完成了 */
   function fromDone(G, n) { var f = CH[n] && CH[n].from; return !!f && J.QuestLog.status(G.state, G.data.quests, f.quest) === 'done'; }
   function resumePlace(st) {
@@ -288,11 +303,11 @@
     return pending.promise;
   }
 
-  /** 選站選單多一站：這張圖所在的章是 CH[n].station.on、第 n 章開著、入口委託完成 */
+  /** 選站選單多一站：測試模式可以直接搭車，不替玩家完成入口委託。 */
   function addStation(G, map, list) {
     Object.keys(CH).forEach(function (k) {
       var n = Number(k), s = CH[n].station;
-      if (s && (map.chapter || 1) === s.on && isOpen(n) && fromDone(G, n)) list.push({ name: s.name, chapter: n });
+      if (s && (map.chapter || 1) === s.on && isOpen(n) && (testing() || fromDone(G, n))) list.push({ name: s.name, chapter: n });
     });
     return list;
   }
@@ -315,7 +330,7 @@
     var ch = CH[G.state && G.state.chapter];
     if (!ch || !ch.backNpc || ch.backNpc !== npc.id) return null;
     var list = (ch.back || []).filter(function (b) { return b.chapter === 1 || isOpen(b.chapter); });
-    // 往下一章：和一般選站同一套條件（那一章開著、入口委託完成）。只開到這一章時不多站
+    // 往下一章和一般選站共用通行條件。
     addStation(G, { chapter: G.state.chapter }, list);
     // 這位站務員原本的章內選項（例：宜蘭站務員 M5 後「坐區間車到頭城」，地圖 events type:talk）一起列出，不會被回程選單蓋掉
     var P = J.Puzzle, evs = P && P.talkEvents && G.data ? P.talkEvents(G.data.maps, G.state, G.data.quests, npc.id) : [];
@@ -402,6 +417,6 @@
     });
   }
   J.Chapters = { POLICY: POLICY, CH: CH, homePlace: homePlace, mapChapter: mapChapter,isOpen: isOpen, isPreview: isPreview, previewSave: previewSave, counterParse: counterParse, chapterDialogFlag: chapterDialogFlag, lock: lock,
-    switchKey: switchKey, switchOn: switchOn, setSwitch: setSwitch, setPreview: setPreview, previewOff: previewOff, TRIAL_START: TRIAL_START, trialState: trialState, trialStart: trialStart, boot: boot, prepareWorld: prepareWorld, addStation: addStation, offer: offer, offerChapter: offerChapter, backMenu: backMenu, enter: enter, finish: finish };
+    switchKey: switchKey, switchOn: switchOn, setSwitch: setSwitch, setPreview: setPreview, previewOff: previewOff, TRIAL_START: TRIAL_START, trialState: trialState, trialStart: trialStart, boot: boot, prepareWorld: prepareWorld, loadForTest: loadForTest, addStation: addStation, offer: offer, offerChapter: offerChapter, backMenu: backMenu, enter: enter, finish: finish };
   if (typeof module !== 'undefined') module.exports = J.Chapters;
 })();

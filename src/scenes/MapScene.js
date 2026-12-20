@@ -958,7 +958,7 @@
     }
     /** 重算推物謎題擋的格子（推完、重來、解開後） */
     pushBlockers() {
-      var self = this, now = J.PushPuzzle.blockerKeys(this.pushes);
+      var self = this, now = J.PushPuzzle.blockerKeys(this.pushes, G().testModeOn && G().testModeOn());
       Object.keys(this.pushKeys || {}).forEach(function (k) { if (!now[k]) delete self.blocked[k]; });
       Object.keys(now).forEach(function (k) { self.blocked[k] = true; });
       this.pushKeys = now;
@@ -1013,8 +1013,9 @@
           var c = e.pz.targets[i], on = !!J.PushPuzzle.blockAt(st, c[0], c[1]);
           if (img.glowArt) img.setVisible(on); else img.setFillStyle(0xffd34d, on ? 0.45 : 0);
         });
-        (e.openImgs || []).forEach(function (img) { img.setVisible(!st.done); });
-        if (e.goneImg) e.goneImg.setVisible(!!st.done);
+        var open = st.done || (G().testModeOn && G().testModeOn());
+        (e.openImgs || []).forEach(function (img) { img.setVisible(!open); });
+        if (e.goneImg) e.goneImg.setVisible(!!open);
         if (e.resetImg) e.resetImg.setTexture(st.done ? self.mineKey('obj_mine_lever_down', 'ui:lever_down48') : self.mineKey('obj_mine_lever_up', 'ui:lever_up48'));
       });
     }
@@ -1225,13 +1226,14 @@
         if (o.kind === 'reset' || o.kind === 'lever') o.img.setTexture(self.leverKey(J.Puzzle.solved(st, o.pz.id)));
         if (o.kind === 'hidden' && !o.fading) o.img.setVisible(!J.Puzzle.hiddenOpen(st, o.hidden)).setAlpha(1);
         if (o.kind === 'hidden' && o.coverIdx !== undefined) self.refreshCover(o);
-        if (o.kind === 'warp') o.img.setVisible(J.Puzzle.cond(st, g.data.quests, o.data.requires));
+        if (o.kind === 'warp') o.img.setVisible(J.Puzzle.passageOpen(st, g.data.quests, o.data));
       });
       if (this.mechObjs) this.mechRefresh();
       this.refreshLockArts();   // v0.7.4 第 4 批：隱藏區打開後的補片
       // 隱藏區打開後 U 格可以走
       var now = J.Puzzle.hiddenBlocked(map, st);
       Object.keys(this.hiddenCells || {}).forEach(function (k) { if (!now[k]) delete self.blocked[k]; });
+      Object.keys(now).forEach(function (k) { self.blocked[k] = true; });
       this.hiddenCells = now;
       // 隱藏、機關寶箱：還沒出現時不畫、不擋路、不能互動
       (this.chests || []).forEach(function (c) {
@@ -1380,7 +1382,7 @@
       var title = pz.title || '節奏地板';   // 狀態寫在下面的字幕（標題加字在手機上會太寬）
       while (el.firstChild) el.removeChild(el.firstChild);
       [h('div.rh-row', {}, [h('span.rh-title', { text: title })].concat(dots)), h('div.rh-row', {}, slots),
-        h('div.rh-cap', { text: run.caption || (done ? '解開了！可以自由踩' : locked ? '卡住了：先去停下滴答號' : '到小咚鏘旁按 Ⓐ 聽題目') })].forEach(function (c) { el.appendChild(c); });
+        h('div.rh-cap', { text: J.HUD.keyText(run.caption || (done ? '解開了！可以自由踩' : locked ? '卡住了：先去停下滴答號' : '到小咚鏘旁按 Ⓐ 聽題目')) })].forEach(function (c) { el.appendChild(c); });
       this.rhythmHudPlace();
     }
     rhythmCaption(text) { this.rhythmHud(text); }
@@ -1689,6 +1691,13 @@
       });
       // v0.7.2 上鎖出口擋門圖：出口條件（requires）不成立時顯示，成立後拿掉（接下委託時 game.js 也會呼叫 refreshGates）
       this.refreshLockArts();
+    }
+
+    /** 原地切換測試模式：同步門圖、光圈和碰撞，不重開場景或寫入機關進度。 */
+    refreshPassages() {
+      this.refreshGates();
+      this.refreshV06();
+      if (this.pushes) { this.pushBlockers(); this.refreshPush(); }
     }
 
     /** 第三批（GDD 7.3 C15）：NPC 被說話時轉向主角（8 方向；走路圖每列中間那格是站姿） */
@@ -2079,6 +2088,8 @@
       up.cells.forEach(function (c) { up.set[c.x + ',' + c.y] = true; });
       this.fgSet = {};
       Object.keys(up.set).forEach(function (k) { self.fgSet[k] = true; });
+      this.upperSet = up.set;   // v0.7.5 剪影裁切用：只有「上層格」（fg 大圖另外用像素裁）
+      this.ghostSig = null;     // 場景重新開始（換圖、同圖重進）時，剪影小畫布一定重畫
       // 剪影判定用的低解析遮罩（每格 8×8 取樣）：上層格整格算有蓋；fg 圖在 maskFromFg 填
       var MK = J.MapInfo.FG_MASK_K;
       this.fgMask = { w: this.size.w * MK, h: this.size.h * MK, k: MK, data: new Uint8Array(this.size.w * MK * this.size.h * MK) };
@@ -2144,7 +2155,60 @@
       // 以前只要身體框碰到「有前景的格子」就亮，前景殘塊或格子另一角的樹冠也會讓站在空地的主角一直是剪影
       var hit = this.hasFg && (this.fgMask ? J.MapInfo.ghostHit(this.fgMask, body, T) : J.MapInfo.rectHitsCells(body, this.fgSet, T));
       this.ghost.setVisible(!!hit);
-      if (hit) { this.ghost.setPosition(pl.x, pl.y); if (this.ghost.texture.key !== pl.texture.key) this.ghost.setTexture(pl.texture.key); this.ghost.setFrame(pl.frame.name); if (this.ghost.scaleY !== pl.scaleY) this.ghost.setScale(pl.scaleX, pl.scaleY); }
+      if (!hit) return;
+      // v0.7.5：蓋住比例 ≥ GHOST_MIN_COVER（0.35）才出剪影，而且只畫在被前景蓋住的那部分（露在外面的身體照常）
+      if (this.ghostPartial(pl)) return;
+      // 退路（畫布用不了時）：照舊整個人的剪影
+      this.ghostSig = null;
+      if (this.ghost.texture.key !== pl.texture.key) this.ghost.setTexture(pl.texture.key).setOrigin(0.5, 1).setTint(0xdfeeff).setTintMode(Phaser.TintModes.FILL);
+      this.ghost.setPosition(pl.x, pl.y); this.ghost.setFrame(pl.frame.name); if (this.ghost.scaleY !== pl.scaleY) this.ghost.setScale(pl.scaleX, pl.scaleY);
+    }
+
+    /** v0.7.5：剪影只畫在「被前景蓋住」的那部分。共用一張小畫布（貼圖 key 'ghostcv'，整個遊戲只有一張，換圖沿用、不每幀新建）：
+     *  主角這一格的圖 → 填剪影色 → 只留下 fg 大圖同位置有像素的地方＋上層格（沒有 fg 大圖的地圖只用上層格）。
+     *  主角圖格、位置、翻轉、fg 都沒變時不重畫（站著不動不用每幀上傳貼圖）。成功回 true。 */
+    ghostPartial(pl) {
+      try {
+        var fr = pl.frame, dw = Math.ceil(pl.displayWidth), dh = Math.ceil(pl.displayHeight);
+        var x0 = pl.x - pl.originX * pl.displayWidth, y0 = pl.y - pl.originY * pl.displayHeight;
+        var fgKey = this.fgFile && this.textures.exists('map:' + this.fgFile) ? 'map:' + this.fgFile : null;
+        var sig = [fr.texture.key, fr.name, pl.flipX ? 1 : 0, x0, y0, dw, dh, fgKey].join('|');
+        if (sig === this.ghostSig && this.ghost.texture.key === 'ghostcv') { this.ghost.setVisible(true); return true; }
+        var cv = this.textures.exists('ghostcv') ? this.textures.get('ghostcv') : null;
+        if (cv && (cv.width < dw || cv.height < dh)) { this.ghost.setTexture(pl.texture.key); this.textures.remove('ghostcv'); cv = null; }
+        if (!cv) cv = this.textures.createCanvas('ghostcv', Math.max(160, dw), Math.max(160, dh));
+        if (!cv) return false;
+        var ctx = cv.context, CW = cv.width, CH = cv.height;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.save();
+        if (pl.flipX) { ctx.translate(dw, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(fr.source.image, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight, 0, 0, dw, dh);
+        ctx.restore();
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillStyle = '#dfeeff';
+        ctx.fillRect(0, 0, dw, dh);
+        // 裁切範圍＝fg 大圖的像素 ∪ 上層格：先畫進另一張（不進貼圖管理的）遮罩畫布，再用 destination-in 一次裁
+        var mask = this.ghostMaskCanvas || (this.ghostMaskCanvas = document.createElement('canvas'));
+        if (mask.width !== CW || mask.height !== CH) { mask.width = CW; mask.height = CH; }
+        var mctx = mask.getContext('2d');
+        mctx.clearRect(0, 0, CW, CH);
+        if (fgKey) {
+          var src = this.textures.get(fgKey).getSourceImage();
+          var kx = src.width / (this.size.w * T), ky = src.height / (this.size.h * T);
+          mctx.drawImage(src, x0 * kx, y0 * ky, dw * kx, dh * ky, 0, 0, dw, dh);
+        }
+        mctx.fillStyle = '#000';
+        J.MapInfo.ghostCellRects({ x: x0, y: y0, w: dw, h: dh }, this.upperSet, T).forEach(function (r) { mctx.fillRect(r.x, r.y, r.w, r.h); });
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(mask, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        cv.refresh();
+        this.ghostSig = sig;
+        if (this.ghost.texture.key !== 'ghostcv') this.ghost.setTexture('ghostcv');
+        this.ghost.clearTint().setOrigin(0, 0).setScale(1).setPosition(x0, y0).setVisible(true);
+        return true;
+      } catch (e) { return false; }
     }
 
     sparkle(x, y, tint) {

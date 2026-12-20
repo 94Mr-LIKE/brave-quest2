@@ -1063,7 +1063,7 @@
       J.UI.toast('接下委託：「' + q.title + '」', 3500);
       G.save();
       if (scene && scene.refreshMarkers) scene.refreshMarkers();
-      if ((q.kind || 'help') === 'help') { J.UI.toast('中途想休息也可以：之後面對阿咕按 A，就能繼續。', 5000); return G.runHelp(id, { id: 'agu' }, scene); }
+      if ((q.kind || 'help') === 'help') { J.UI.toast('中途想休息也可以：之後面對阿咕按 Ⓐ，就能繼續。', 5000); return G.runHelp(id, { id: 'agu' }, scene); }
       if (J.QuestLog.canComplete(st, Q, id, G.data)) return G.completeQuest(id, scene);
       return null;
     });
@@ -1097,7 +1097,7 @@
   G.exitOpen = function (ex) { if (G.testModeOn()) return true; return J.Puzzle ? J.Puzzle.exitOpen(G.state, G.data.quests, ex) : (!ex.requires || G.isDone(ex.requires)); };   // v0.6：requires 也接受 cond
   G.exitLocked = function (ex) { G.lastExitLocked = ex.to; return G.say(ex.locked_dialog, [{ who: 'agu', text: '還不能過去喔。' }]); };
   /** 柵門（maps.js gates）：委託完成＝打開 */
-  G.gateOpen = function (gt) { return J.Puzzle ? J.Puzzle.gateOpen(G.state, G.data.quests, gt) : (!gt.quest || G.isDone(gt.quest)); };   // v0.6：open（cond）
+  G.gateOpen = function (gt) { if (G.testModeOn()) return true; return J.Puzzle ? J.Puzzle.gateOpen(G.state, G.data.quests, gt) : (!gt.quest || G.isDone(gt.quest)); };
   G.gateTalk = function (gt) {
     if (G.blocked()) return Promise.resolve();
     if (gt.puzzle && G.mapScene) return G.codeDoor(gt);   // v0.6 密碼門
@@ -1201,7 +1201,7 @@
     var F = G.flags(), back = ex.to === G.data.startMap;
     G.riding = true;
     var onExit = scene && scene.p && J.World.exitAt(scene.map, scene.p.tx, scene.p.ty);
-    var chain = (!back && !F.mrtPuzzle) ? G.mrtPuzzle() : Promise.resolve(true);
+    var chain = (!back && !F.mrtPuzzle && !G.testModeOn()) ? G.mrtPuzzle() : Promise.resolve(true);
     return chain.then(function (ok) {
       if (!ok) { G.riding = false; if (onExit) scene.bounceBack(); return false; }
       var ids = back ? ['D_MRT_BACK'] : (F.mrtFirst ? ['D_MRT'] : ['D_MRT_FIRST', 'D_MRT_RIDE']);
@@ -1273,11 +1273,16 @@
     var st = G.state, Q = G.data.quests, P = J.Puzzle;
     // 時光機關等選單事件（type:talk）：先讓孩子選「說話」或事件
     var evs = P.talkEvents(G.data.maps, st, Q, npc.id);
-    if (evs.length && !opts.noEvents) {
+    // 兼派委託的站務員（菁桐）：測試時先選搭車或說話，不必接下或回報委託。
+    var ride = npc.mrt_stations && questIds(npc).length && G.testModeOn();
+    if ((evs.length || ride) && !opts.noEvents) {
       G.lastChoice = { npc: npc.id, events: evs.map(function (e) { return e.id; }) };   // 測試用
-      J.UI.choose(G.speaker(npc.id).name + '：要做什麼呢？', [{ value: '__talk', text: '💬 說話', primary: true }].concat(evs.map(function (e) { return { value: e.id, text: '⏳ ' + (e.menu_label || '出發') }; })))
+      var choices = [{ value: '__talk', text: '💬 說話', primary: true }];
+      if (ride) choices.push({ value: '__ride', text: '🚉 搭車' });
+      J.UI.choose(G.speaker(npc.id).name + '：要做什麼呢？', choices.concat(evs.map(function (e) { return { value: e.id, text: '⏳ ' + (e.menu_label || '出發') }; })))
         .then(function (v) {
           if (v === '__talk') G.talkTo(npc, scene, { noEvents: true });
+          else if (v === '__ride' && ride) G.mrtMenu(npc, scene);
           else { var ev = evs.filter(function (e) { return e.id === v; })[0]; if (ev) G.warp(ev, scene); }
         });
       return true;
@@ -1682,7 +1687,7 @@
   /** 時光機關、回程光圈（events[]）：播對話 → 傳送 */
   /** 整合6：這個地點存在而且能站（Character.validPlace＋地圖格子可走） */
   G.validDest = function (loc) { return J.Character.validPlace(loc, G.data.maps, function (m, x, y) { return J.World.isWalkable(G.data.tilesets, m, x, y); }); };
-  /** opts.debug：除錯入口才略過條件檢查 */
+  /** 測試模式和 opts.debug 略過進度檢查，仍驗證落點。 */
   G.warp = function (ev, scene, opts) {
     scene = scene || G.mapScene;
     if (G.warping || !scene) return Promise.resolve();

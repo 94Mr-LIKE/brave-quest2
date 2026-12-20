@@ -953,35 +953,35 @@ window.MAPS = {
   "grid": [
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TT............................................==..............TT",
-   "TT....................RRRRRRRRRRRRRRRRRRRR....==..............TT",
-   "TT....................RRRRRRRRRRRRRRRRRRRR....==..............TT",
-   "TT....................RRRRRRRRRRRRRRRRRRRR....==..............TT",
-   "TT....................RRRRRRRRRRRRRRRRRRRR....==..............TT",
-   "TT....................HHHHHHHHHHHHHHHHHHHH....==..............TT",
-   "TT....................HHHHHHHHHHHHHHHHHHHH....==..............TT",
-   "TT....................HHHHHHHHHDDHHHHHHHHH....==..............TT",
-   "TT..................========================..==..............TT",
-   "TT..................========================..==..............TT",
-   "TT..................==~~~~============~~~~==..==..............TT",
-   "TT..................==~~~~============~~~~==..==..............TT",
-   "TT..................==~~~~============~~~~==..==..............TT",
-   "TT..................========================..==..............TT",
+   "TT.RRRRRRRRRHRRRRRRRRH........................==.RRRRRRRRRRR..TT",
+   "TT.RRRRRRRRRHRRRRRRRRHRRRRRRRRRRRRRRRRRRRR....==.RRRRRRRRRRR..TT",
+   "TT.RRRRRRRRRHRRRRRRRRHRRRRRRRRRRRRRRRRRRRR....==.RRRRRRRRRRR..TT",
+   "TT.HHHHHHHHHHHHHHHHHHHRRRRRRRRRRRRRRRRRRRR....==.RRRRHHHHRRR..TT",
+   "TT.HHHHHHHHHHHHHHHHHHHRRRRRRRRRRRRRRRRRRRR....==.RRRRHHHHRRR..TT",
+   "TT.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....==.RRRR....RRR..TT",
+   "TT....................HHHHHHHHHHHHHHHHHHHH....==.RRRR....RRR..TT",
+   "TT....................HHHHHHHHHDDHHHHHHHHH....==.HHHH....HHH..TT",
+   "TT.............TTTTTT.======================..==..............TT",
+   "TT..KK..K..KK...TTTTT.======================..==..............TT",
+   "TT..KK..K..KK....TT...~~~~============~~~~==..==.T...KKK...T..TT",
+   "TT...............TT.K.~~~~============~~~~==..==.....KKK......TT",
+   "TT....K...KK...KKK..K.~~~~============~~~~==..==..............TT",
+   "TT....K...KK...KKK....======================..==.KKKK.........TT",
    "TT..T....T....T...KT...KT...KT...KT...KT......==..............TT",
    "TT============================================================TT",
    "TT============================================================TT",
    "TT............................................==..............TT",
-   "TT..RRRRRRRRHHRRRRRRRR........................==.HHHKK==KKHHH.TT",
-   "TT..RRRRRRRRHHRRRRRRRR..KT..KT..KT..KT..KT....==.HHHKK==KKHHH.TT",
-   "TT..HHHHHHHHHHHHHHHHHH........................==.HHH..==..HHH.TT",
-   "TT..HHHHHHHHHHHHHHHHHH........................==.HHHKK==KKHHH.TT",
-   "TT..HHDHHDHHHHHHHDHHHH........................==.HHH..==..HHH.TT",
-   "TT.====================........,,,,...........==.HHHKK==KKHHH.TT",
-   "TT.====================....K...,,,,....K......==.HHH..==..HHH.TT",
+   "TT..RRRRRRRRHHRRRRRRRRT.....................T.==.HHHKK==KKHHH.TT",
+   "TT..RRRRRRRRHHRRRRRRRR..KK..KKK.KKK.KKK.KKK...==.HHHKK==KKHHH.TT",
+   "TT..HHHHHHHHHHHHHHHHHH..KK..KKK.KKK.KKK.KKK...==.HHH..==..HHH.TT",
+   "TT..HHHHHHHHHHHHHHHHHH.......~~~~~~~~.......T.==.HHHKK==KKHHH.TT",
+   "TT..HHDHHDHHHHHHHDHHHH..KKKK.~~~~~~~~.KKKKK...==.HHH..==..HHH.TT",
+   "TT.===================..KKKK..........KKKKK...==.HHHKK==KKHHH.TT",
+   "TT.===================..KKKK..........KKKKK...==.HHH..==..HHH.TT",
+   "TT..RRRRRRRRRRRRRRRRRR......................T.==.HHHKK==KKHHH.TT",
    "TT..RRRRRRRRRRRRRRRRRR........................==.HHHKK==KKHHH.TT",
-   "TT..RRRRRRRRRRRRRRRRRR........................==.HHHKK==KKHHH.TT",
-   "TT..HHHHHHHHHHHHHHHHHH........................==.HHH..==..HHH.TT",
-   "TT..HHHHHHHHHHHHHHHHHH...T...............T....==.HHHKK==KKHHH.TT",
+   "TT..HHHHHHHHHHHHHHHHHH......KK......KK........==.HHH..==..HHH.TT",
+   "TT..HHHHHHHHHHHHHHHHHH..TT..............TT....==.HHHKK==KKHHH.TT",
    "TT..HHHDHHHH==HHHDHHHH........................==.HHH..==..HHH.TT",
    "TT.====================......KRRRRRRRRRR......==.HHH..==..HHH.TT",
    "TT.====================......KRRRRRRRRRR......==.HHH..==..HHH.TT",
@@ -1067,7 +1067,7 @@ window.MAPS = {
     "y": 31,
     "to": "TI3",
     "tx": 11,
-    "ty": 18,
+    "ty": 15,
     "label": "剝皮寮老店"
    },
    {
@@ -1075,7 +1075,7 @@ window.MAPS = {
     "y": 31,
     "to": "TI3",
     "tx": 12,
-    "ty": 18,
+    "ty": 15,
     "label": "剝皮寮老店"
    }
   ],
@@ -1198,8 +1198,8 @@ window.MAPS = {
   ],
   "notes": [
    {
-    "x": 30,
-    "y": 10,
+    "x": 27,
+    "y": 11,
     "label": "艋舺龍山寺（只看外觀）",
     "kind": "landmark",
     "card": "D_C01_CARD_LUNGSHAN",
@@ -1349,10 +1349,10 @@ window.MAPS = {
     "monster": "compass",
     "count": 3,
     "area": [
-     49,
-     2,
-     12,
-     13
+     48,
+     10,
+     14,
+     7
     ]
    }
   ],
@@ -2621,7 +2621,8 @@ window.MAPS = {
     "y": 9,
     "label": "翠玉白菜展櫃（空）",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI1_13_9"
+    "dialog": "D_C01_AUTO_NOTE_TI1_13_9",
+    "sign": false
    },
    {
     "x": 10,
@@ -2793,21 +2794,24 @@ window.MAPS = {
     "y": 8,
     "label": "星象投影機",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI2_14_8"
+    "dialog": "D_C01_AUTO_NOTE_TI2_14_8",
+    "sign": false
    },
    {
     "x": 12,
     "y": 5,
     "label": "行星展示",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI2_12_5"
+    "dialog": "D_C01_AUTO_NOTE_TI2_12_5",
+    "sign": false
    },
    {
     "x": 24,
     "y": 6,
     "label": "天文望遠鏡模型",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI2_24_6"
+    "dialog": "D_C01_AUTO_NOTE_TI2_24_6",
+    "sign": false
    }
   ],
   "gates": [],
@@ -2882,26 +2886,23 @@ window.MAPS = {
    "########################",
    "########################",
    "#ccccccccccccccccccKKKc#",
-   "#cccKKKKKKcccccKKKccccc#",
+   "#cccKKKKKKccccKKKKKKccc#",
    "#cccKKKKKKccccKKKKKKccc#",
    "#cccccccccccccccccccccc#",
    "#cccccccccccccccccccccc#",
    "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
    "#cKKKccccccccccccccKKKc#",
-   "#cKKKccccccccccccccKKKc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccccc#",
+   "#cKKKccccKKKKKcccccKKKc#",
+   "#ccccccccKKKKKcccccc####",
+   "#KKKcccccccccccKKKKcUcc#",
+   "#KKKcccccccccccKKKKc####",
    "#ccccccccc====ccccccccc#",
    "##########====##########",
    "##########====##########"
   ],
   "start": {
    "x": 11,
-   "y": 18
+   "y": 15
   },
   "places": [
    {
@@ -2922,14 +2923,14 @@ window.MAPS = {
   "exits": [
    {
     "x": 11,
-    "y": 19,
+    "y": 16,
     "to": "T05",
     "tx": 12,
     "ty": 32
    },
    {
     "x": 12,
-    "y": 19,
+    "y": 16,
     "to": "T05",
     "tx": 13,
     "ty": 32
@@ -2958,21 +2959,24 @@ window.MAPS = {
     "y": 7,
     "label": "老碗攤",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI3_4_7"
+    "dialog": "D_C01_AUTO_NOTE_TI3_4_7",
+    "sign": false
    },
    {
     "x": 16,
     "y": 7,
     "label": "老藥鋪櫃",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI3_16_7"
+    "dialog": "D_C01_AUTO_NOTE_TI3_16_7",
+    "sign": false
    },
    {
-    "x": 18,
+    "x": 20,
     "y": 4,
     "label": "老照片牆",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI3_18_4"
+    "dialog": "D_C01_AUTO_NOTE_TI3_18_4",
+    "sign": false
    }
   ],
   "gates": [],
@@ -2982,21 +2986,21 @@ window.MAPS = {
     "name": "後頭小倉庫",
     "at": {
      "x": 20,
-     "y": 14
+     "y": 12
     },
     "cells": [
      [
       20,
-      14
+      12
      ]
     ],
     "area": [
      21,
-     14,
+     12,
      2,
      1
     ],
-    "trigger": "調查 (19,14) 的竹簾",
+    "trigger": "調查 (19,12) 的竹簾",
     "obstacle": "obj_hd_blind",
     "content": "隱藏知識卡：TR 紅磚",
     "dialog": "D_C01_CARD_HID_TRBRICK",
@@ -3024,7 +3028,7 @@ window.MAPS = {
   "safe": [
    {
     "x": 11,
-    "y": 18
+    "y": 15
    }
   ],
   "inn": null,
@@ -3127,7 +3131,8 @@ window.MAPS = {
     "y": 8,
     "label": "布攤",
     "kind": "landmark",
-    "dialog": "D_C01_AUTO_NOTE_TI4_4_8"
+    "dialog": "D_C01_AUTO_NOTE_TI4_4_8",
+    "sign": false
    },
    {
     "x": 25,
@@ -3692,11 +3697,12 @@ window.MAPS = {
     "dialog": "D_C01_TD2_MURAL"
    },
    {
-    "x": 22,
+    "x": 24,
     "y": 15,
     "label": "方位盤石柱（刻北的箭頭）",
     "kind": "clue",
-    "dialog": "D_C01_TD2_PILLAR"
+    "dialog": "D_C01_TD2_PILLAR",
+    "sign": false
    },
    {
     "x": 24,
@@ -3704,14 +3710,16 @@ window.MAPS = {
     "label": "地板的字：北",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_24_12"
    },
    {
-    "x": 27,
-    "y": 12,
+    "x": 26,
+    "y": 13,
     "label": "地板的字：東北",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_27_12"
    },
    {
@@ -3720,14 +3728,16 @@ window.MAPS = {
     "label": "地板的字：東",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_27_15"
    },
    {
-    "x": 27,
-    "y": 18,
+    "x": 26,
+    "y": 17,
     "label": "地板的字：東南",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_27_18"
    },
    {
@@ -3736,14 +3746,16 @@ window.MAPS = {
     "label": "地板的字：南",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_24_18"
    },
    {
-    "x": 21,
-    "y": 18,
+    "x": 22,
+    "y": 17,
     "label": "地板的字：西南",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_21_18"
    },
    {
@@ -3752,14 +3764,16 @@ window.MAPS = {
     "label": "地板的字：西",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_21_15"
    },
    {
-    "x": 21,
-    "y": 12,
+    "x": 22,
+    "y": 13,
     "label": "地板的字：西北",
     "kind": "clue",
     "block": false,
+    "sign": false,
     "dialog": "D_C01_AUTO_FLOOR_21_12"
    }
   ],

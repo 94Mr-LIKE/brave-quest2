@@ -509,16 +509,16 @@ window.MAPS_CH03_DRAFT = {
     "x": 20,
     "y": 19,
     "to": "KI1",
-    "tx": 11,
-    "ty": 18,
+    "tx": 9,
+    "ty": 14,
     "label": "港邊旅店"
    },
    {
     "x": 21,
     "y": 19,
     "to": "KI1",
-    "tx": 12,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "港邊旅店"
    },
    {
@@ -541,16 +541,16 @@ window.MAPS_CH03_DRAFT = {
     "x": 48,
     "y": 19,
     "to": "KI3",
-    "tx": 15,
-    "ty": 18,
+    "tx": 13,
+    "ty": 14,
     "label": "港邊商店"
    },
    {
     "x": 49,
     "y": 19,
     "to": "KI3",
-    "tx": 16,
-    "ty": 18,
+    "tx": 14,
+    "ty": 14,
     "label": "港邊商店"
    },
    {
@@ -1358,7 +1358,7 @@ window.MAPS_CH03_DRAFT = {
   ],
   "notes": [
    {
-    "x": 14,
+    "x": 12,
     "y": 11,
     "kind": "landmark",
     "label": "基隆燈塔",
@@ -2176,8 +2176,8 @@ window.MAPS_CH03_DRAFT = {
   "real_ref": "虛構",
   "art_note": "虛構小旅店：木櫃台、牆上掛滿雨衣、門邊一大桶雨傘；東北窗戶看得到港口和船。東南衣帽間後面一個小角落（隱藏區）。",
   "start": {
-   "x": 11,
-   "y": 18
+   "x": 9,
+   "y": 14
   },
   "chapter": 3,
   "kind": "interior",
@@ -2188,31 +2188,27 @@ window.MAPS_CH03_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "########################",
-   "########################",
-   "########################",
-   "#KKKcccccccccccccccKKKK#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccKKKKKKKKccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc#cc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccc====ccccccccc#",
-   "###########==###########",
-   "###########==###########"
+   "####################",
+   "####################",
+   "####################",
+   "#KKKcccccccccccKKKK#",
+   "#cccccccccccccccccc#",
+   "#cccccKKKKKKKKccccc#",
+   "#Kccccccccccccccccc#",
+   "#Kccccccccccccccccc#",
+   "#KcccKKKKccKKKcc####",
+   "#KcccKKKKcccccccUcc#",
+   "#ccccKKKKcccKKcc#cc#",
+   "#ccccccccccccccc####",
+   "#KKccccccccccccKKKc#",
+   "#ccccccc====ccccccc#",
+   "#########==#########",
+   "#########==#########"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 11,
+    "x": 9,
     "y": 4,
     "id": "c03_inn",
     "sprite": "npc_c03_inn",
@@ -2224,20 +2220,22 @@ window.MAPS_CH03_DRAFT = {
   ],
   "notes": [
    {
-    "x": 13,
+    "x": 11,
     "y": 6,
     "kind": "landmark",
     "label": "櫃台",
     "dialog": "D_C03_DRAFT_NOTE_KI1_13_5",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 18,
+    "x": 14,
     "y": 3,
     "kind": "landmark",
     "label": "看得到港口的窗",
     "dialog": "D_C03_DRAFT_NOTE_KI1_18_2",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 3,
@@ -2245,13 +2243,14 @@ window.MAPS_CH03_DRAFT = {
     "kind": "landmark",
     "label": "雨傘架",
     "dialog": "D_C03_DRAFT_NOTE_KI1_3_3",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
    {
     "x": 2,
-    "y": 15,
+    "y": 11,
     "id": "C_KI1_1",
     "kind": "normal",
     "level": 2,
@@ -2268,7 +2267,7 @@ window.MAPS_CH03_DRAFT = {
   "rests": [],
   "inn": {
    "npc": "c03_inn",
-   "x": 11,
+   "x": 9,
    "y": 4,
    "name": "港邊旅店",
    "price": 6
@@ -2280,13 +2279,13 @@ window.MAPS_CH03_DRAFT = {
     "id": "HD_C03_KI1_1",
     "name": "衣帽間後的角落",
     "at": {
-     "x": 20,
-     "y": 13
+     "x": 16,
+     "y": 9
     },
     "cells": [
      [
-      20,
-      13
+      16,
+      9
      ]
     ],
     "chests": [],
@@ -2296,15 +2295,15 @@ window.MAPS_CH03_DRAFT = {
   ],
   "exits": [
    {
-    "x": 11,
-    "y": 19,
+    "x": 9,
+    "y": 15,
     "to": "K01",
     "tx": 20,
     "ty": 20
    },
    {
-    "x": 12,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "K01",
     "tx": 21,
     "ty": 20
@@ -2383,7 +2382,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "landmark",
     "label": "做到一半的水燈頭",
     "dialog": "D_C03_DRAFT_NOTE_KI2_16_8",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 6,
@@ -2391,7 +2391,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "landmark",
     "label": "竹骨材料架",
     "dialog": "D_C03_DRAFT_NOTE_KI2_6_3",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 26,
@@ -2399,7 +2400,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "landmark",
     "label": "彩紙櫃",
     "dialog": "D_C03_DRAFT_NOTE_KI2_26_3",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -2467,8 +2469,8 @@ window.MAPS_CH03_DRAFT = {
   "real_ref": "虛構",
   "art_note": "一間店分兩邊：西邊道具店（雨衣、藥瓶、乾糧罐），東邊武器防具店（老闆以前修漁船，牆上掛扳手、纜繩、救生圈改的盾）；中間掛一個船錨招牌。東南倉庫門後一個小角落（隱藏區）。",
   "start": {
-   "x": 15,
-   "y": 18
+   "x": 13,
+   "y": 14
   },
   "chapter": 3,
   "kind": "interior",
@@ -2479,26 +2481,22 @@ window.MAPS_CH03_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "################################",
-   "################################",
-   "################################",
-   "#cccKKKKKKKKccKKKKccKKKKKKKKccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#ccccccccccccccccccccccccccc####",
-   "#cccccccccccccccccccccccccccUcc#",
-   "#ccccccccccccccccccccccccccc#cc#",
-   "#ccccccccccccccccccccccccccc####",
-   "#ccccccccccccc====cccccccccc####",
-   "###############==###############",
-   "###############==###############"
+   "############################",
+   "############################",
+   "############################",
+   "#cccKKKKKKKKKKKKKKKKKKKKccc#",
+   "#cccccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccccc#",
+   "#cccKKKcKKcccccccKKKcKKKcKK#",
+   "#cccKKKcKKcccccccccccKKKcKK#",
+   "#KKccccccccKKKKKKKccccccccc#",
+   "#KKccccccccKKKKKKKcccccc####",
+   "#KKcccccccccccccccccccccUcc#",
+   "#cccccccKKKccccccKKKcccc#cc#",
+   "#cccccccKKKccccccKKKcccc####",
+   "#ccccccccccc====cccccccc####",
+   "#############==#############",
+   "#############==#############"
   ],
   "spawns": [],
   "npcs": [
@@ -2513,7 +2511,7 @@ window.MAPS_CH03_DRAFT = {
     "dialog": "D_C03_DRAFT_NPC_c03_shop"
    },
    {
-    "x": 23,
+    "x": 19,
     "y": 4,
     "id": "c03_smith",
     "sprite": "npc_c03_smith",
@@ -2530,29 +2528,32 @@ window.MAPS_CH03_DRAFT = {
     "kind": "landmark",
     "label": "道具櫃",
     "dialog": "D_C03_DRAFT_NOTE_KI3_10_3",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 21,
+    "x": 17,
     "y": 4,
     "kind": "landmark",
     "label": "漁船修理工具牆",
     "dialog": "D_C03_DRAFT_NOTE_KI3_21_3",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 16,
+    "x": 14,
     "y": 4,
     "kind": "landmark",
     "label": "船錨招牌",
     "dialog": "D_C03_DRAFT_NOTE_KI3_16_3",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
    {
     "x": 2,
-    "y": 15,
+    "y": 11,
     "id": "C_KI3_1",
     "kind": "normal",
     "level": 2,
@@ -2579,7 +2580,7 @@ window.MAPS_CH03_DRAFT = {
     "shop_id": "c03_gear_port",
     "type": "武器防具店",
     "npc": "c03_smith",
-    "x": 23,
+    "x": 19,
     "y": 4
    }
   ],
@@ -2590,13 +2591,13 @@ window.MAPS_CH03_DRAFT = {
     "id": "HD_C03_KI3_1",
     "name": "倉庫門後的角落",
     "at": {
-     "x": 28,
-     "y": 14
+     "x": 24,
+     "y": 10
     },
     "cells": [
      [
-      28,
-      14
+      24,
+      10
      ]
     ],
     "chests": [],
@@ -2606,15 +2607,15 @@ window.MAPS_CH03_DRAFT = {
   ],
   "exits": [
    {
-    "x": 15,
-    "y": 19,
+    "x": 13,
+    "y": 15,
     "to": "K01",
     "tx": 48,
     "ty": 20
    },
    {
-    "x": 16,
-    "y": 19,
+    "x": 14,
+    "y": 15,
     "to": "K01",
     "tx": 49,
     "ty": 20
@@ -2717,7 +2718,8 @@ window.MAPS_CH03_DRAFT = {
     "y": 14,
     "kind": "clue",
     "label": "密碼門 A 的說明板",
-    "dialog": "D_C03_DRAFT_NOTE_KD1_30_14"
+    "dialog": "D_C03_DRAFT_NOTE_KD1_30_14",
+    "sign": false
    },
    {
     "x": 48,

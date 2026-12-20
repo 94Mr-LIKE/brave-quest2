@@ -28,13 +28,15 @@ window.ART = {
    "bg": "bg_KD2.webp"
   },
   "KI1": {
-   "bg": "bg_KI1.webp"
+   "bg": "bg_KI1.webp",
+   "fg": "fg_KI1.webp"
   },
   "KI2": {
    "bg": "bg_KI2.webp"
   },
   "KI3": {
-   "bg": "bg_KI3.webp"
+   "bg": "bg_KI3.webp",
+   "fg": "fg_KI3.webp"
   },
   "N01": {
    "bg": "bg_N01.webp",

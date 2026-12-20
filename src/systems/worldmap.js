@@ -11,6 +11,8 @@
   function isUnlocked(region, state) {
     var q = region.unlock_quest;
     if (!q) return true;
+    var mode = typeof window !== 'undefined' && window.JQ && window.JQ.TestMode;
+    if (mode && mode.on()) return true;
     var list = Array.isArray(q) ? q : [q];
     return list.every(function (id) { return state.quests[id] && state.quests[id].status === 'done'; });
   }

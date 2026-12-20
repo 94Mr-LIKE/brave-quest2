@@ -206,7 +206,7 @@ window.MAPS_CH04_DRAFT = {
     "block": false
    },
    {
-    "x": 60,
+    "x": 59,
     "y": 25,
     "kind": "landmark",
     "label": "百年老樟樹",
@@ -215,7 +215,7 @@ window.MAPS_CH04_DRAFT = {
    },
    {
     "x": 30,
-    "y": 18,
+    "y": 19,
     "kind": "landmark",
     "label": "宜蘭縣史館",
     "dialog": "D_C04_DRAFT_NOTE_Y01_30_18",
@@ -2297,7 +2297,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "看得到龜山島方向的窗",
     "dialog": "D_C04_DRAFT_NOTE_YI1_18_2",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 3,
@@ -2461,7 +2462,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "宜蘭老地圖",
     "dialog": "D_C04_DRAFT_NOTE_YI2_6_4",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 26,
@@ -2469,7 +2471,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "landmark",
     "label": "「噶瑪蘭」地名解說板",
     "dialog": "D_C04_DRAFT_NOTE_YI2_26_4",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [

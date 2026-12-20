@@ -272,34 +272,38 @@
         body.appendChild(h('h3', { text: '🧪 測試模式（大人試玩用）' }));
         if (J.TestMode.on()) {
           var hasBackup = !!J.TestMode.backupRaw();
-          body.appendChild(h('p.small.testmode-note', { text: '測試模式開著：地圖出口不擋，可以直接前往地圖。' +
+          body.appendChild(h('p.small.testmode-note', { text: '測試模式開著，所有章節、車站和機關門都能通過，下方可以直接選任何一章的地圖。' +
             (hasBackup ? '開啟時已自動備份當時的存檔。' : '這次沒有備份成功，關掉時無法回到開啟前的存檔。') +
             '去過的地方、站的位置與進度會照常存進現在這份存檔。' + (hasBackup ? '試完請按「關掉，回到開啟前的存檔」。' : '') }));
+          // v0.7.5：清單列全部章節的地圖——還沒載入的章先載入（只有測試模式會下載），載好再畫一次
+          var CHL = J.Chapters, loading = !G._tmMapsTried && CHL && CHL.loadForTest ? CHL.loadForTest(G) : null;
+          if (loading) {
+            G._tmMapsTried = true;   // 載入失敗也不重試到當機；重新整理頁面再試
+            body.appendChild(h('p.small.testmode-loading', { text: '正在載入各章的地圖清單……' }));
+            loading.then(function () { if (G.settingsHandle === handle && J.TestMode.on()) render(); });
+          }
           var targets = J.TestMode.mapTargets(G.data.maps);
           if (targets.length) {
-            var mapSel = h('select.testmode-map', { 'aria-label': '測試模式：選擇要前往的地圖', style: { fontSize: '18px', minHeight: '44px', maxWidth: '100%' } });   // 手機也點得到、看得清楚
-            targets.forEach(function (t) { mapSel.appendChild(h('option', { value: t.id, text: t.id + ' ' + t.name })); });
+            var mapSel = h('select.testmode-map', { 'aria-label': '測試模式：選擇要前往的地圖', style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' } });   // 手機也點得到、看得清楚
+            var chOf = function (id) { return CHL && CHL.mapChapter ? CHL.mapChapter(G, id) || 1 : 1; };
+            var CH_NAME = { 1: '台北', 2: '新北', 3: '基隆', 4: '宜蘭', 5: '花蓮' }, groups = {};
+            targets.forEach(function (t) {
+              var n = chOf(t.id);
+              if (!groups[n]) groups[n] = h('optgroup', { label: '第 ' + n + ' 章 ' + (CH_NAME[n] || '') });
+              groups[n].appendChild(h('option', { value: t.id, text: t.id + ' ' + t.name }));
+            });
+            Object.keys(groups).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) { mapSel.appendChild(groups[n]); });
             if (G.state && G.state.location && targets.some(function (t) { return t.id === G.state.location.map; })) mapSel.value = G.state.location.map;
-            body.appendChild(h('div.row', {}, [mapSel, h('button.testmode-go', { style: { fontSize: '18px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
+            body.appendChild(h('div.row', {}, [mapSel, h('button.testmode-go', { style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
               var t = targets.filter(function (x) { return x.id === mapSel.value; })[0];
               if (!t || !G.mapScene || G.blocked() || G.inTrial || G.warping || G.mapChanging || G.mapScene.transitioning || document.querySelector('.quiz, .dialog, .opening')) { J.UI.toast('現在不能換地圖（戰鬥、對話、過場或答題中）。'); return; }
               handle.close();
               G.changeMap(t.id, t.x, t.y, 'down');
             } }, ['前往地圖'])]));
           }
-          // 還沒公開的章：第 3、4 章各一個開關（開 4 會帶 3、關 3 會帶 4；測試模式關掉時一起關）＋從第 3 章開頭開始試玩
+          // 測試模式已開放各章。另保留會更換存檔的試玩功能與確認步驟。
           var CHS = J.Chapters;
-          if (CHS && CHS.setPreview) {
-            body.appendChild(h('p.small.testmode-ch-note', { text: '還沒公開的章節：打開開關以後，到車站找站務員就能坐火車去。' }));
-            [[3, '試玩第 3 章 基隆'], [4, '試玩第 4 章 宜蘭'], [5, '試玩第 5 章 花蓮']].forEach(function (c) {
-              var on = CHS.isOpen(c[0]);
-              body.appendChild(h('div.row', {}, [h('button.testmode-ch.testmode-ch' + c[0] + (on ? '.primary' : ''), { role: 'switch', 'aria-checked': String(on), 'aria-pressed': String(on),
-                style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
-                  var now = CHS.setPreview(c[0], !on);
-                  J.UI.toast(c[1] + (now[c[0]] ? '：開了' : '：關了') + (c[0] >= 4 && now[c[0]] ? '（前面的章也一起開）' : c[0] < 5 && !now[c[0]] ? '（後面的章也一起關）' : ''));
-                  render();
-                } }, [(on ? '✅ ' : '⬜ ') + c[1] + (on ? '（開著）' : '（關著）')])]));
-            });
+          if (CHS) {
             if (CHS.TRIAL_START && CHS.TRIAL_START[3]) body.appendChild(h('div.row', {}, [h('button.testmode-ch3-start', { style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
               if (G.testModeRestoring || G.inTrial || G.warping || G.busy || document.querySelector('.quiz, .dialog, .opening')) { J.UI.toast('現在不能換（戰鬥、對話、過場或答題中）。'); return; }
               return J.UI.choose('會蓋掉這台裝置目前的冒險紀錄，確定嗎？' + (hasBackup ? '（開啟測試模式前的存檔有備份，試完按「關掉，回到開啟前的存檔」就能回去。）' : ''),
@@ -328,7 +332,9 @@
           body.appendChild(h('div.row', {}, [h('button.testmode-off', { onclick: function () {
             return J.UI.confirm('現在的位置與測試期間的進度會留在這份存檔；如果跳到主線還沒到的地圖，可能回不了主線。確定嗎？', '確定保留', '取消').then(function (yes) {
               if (!yes || G.testModeRestoring) return;
-              J.TestMode.clearBackup(); J.TestMode.disable(); J.TestMode.badge(document); J.UI.toast('測試模式已關掉，保留現在的位置與進度'); render();
+              J.TestMode.clearBackup(); J.TestMode.disable(); J.TestMode.badge(document);
+              if (G.mapScene && G.mapScene.refreshPassages) G.mapScene.refreshPassages();
+              J.UI.toast('測試模式已關掉，保留現在的位置與進度'); render();
             });
           } }, ['關掉，保留現在的位置與進度'])]));
         } else {
@@ -349,6 +355,7 @@
                   var backed = false;
                   try { if (saved && saved.ok) backed = J.TestMode.backup(window.localStorage.getItem(J.Save.SAVE_KEY)); } catch (e) { /* 無法讀取也算備份失敗 */ }
                   J.TestMode.badge(document);
+                  if (G.mapScene && G.mapScene.refreshPassages) G.mapScene.refreshPassages();
                   J.UI.toast(backed ? '測試模式已開啟，已備份開啟前的存檔' : '測試模式已開啟。這次沒有備份成功，關掉時無法回到開啟前的存檔', 6000);
                   render();
                 });

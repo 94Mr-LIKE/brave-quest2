@@ -1144,7 +1144,7 @@ window.MAP_PATCH_C03_DRAFT = {
   "chapter": 3,
   "battle_bg": "town",
   "inn": {
-   "x": 11,
+   "x": 9,
    "y": 4,
    "npc": "c03_inn",
    "name": "港邊旅店",
@@ -1167,7 +1167,7 @@ window.MAP_PATCH_C03_DRAFT = {
   },
   "extra_shops": [
    {
-    "x": 23,
+    "x": 19,
     "y": 4,
     "npc": "c03_smith",
     "shop_id": "c03_gear_port"

@@ -196,7 +196,9 @@ textarea { font-size: 20px; min-height: 120px; }
 
 /* 靠近 NPC 時的提示 */
 #prompt { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); }
-#prompt button { font-size: 22px; }
+#prompt button { font-size: 22px; min-height: 48px; }
+/* v0.7.5 用鍵盤玩時提示寫實際的鍵（鍵帽樣式） */
+#prompt .keycap { display: inline-block; padding: 0 8px; margin-right: 4px; border: 2px solid currentColor; border-bottom-width: 4px; border-radius: 6px; font-size: 20px; line-height: 1.4; }
 /* v0.7.0 手機直式＋有觸控搖桿：提示原本貼畫面底、寬度只有半個畫面（長提示擠成 4～5 行）而且被搖桿與 B 鍵蓋住
    → 放到搖桿（底 18＋高 150）與 A 鍵上方、寬度可以用到整個畫面寬。橫式、桌機（沒有搖桿）不變 */
 @media (orientation: portrait) and (max-width: 700px) {

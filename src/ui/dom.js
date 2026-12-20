@@ -129,9 +129,12 @@
    * 提示泡泡。v0.7.2：視窗開著時，「視窗打開前」出現的提示（例如「找頭上有！的人說話吧！」）先隱藏（.bg，見 style.css），
    * 關掉視窗後再顯示，至少再停 2 秒；視窗裡的操作產生的提示（例如「已複製」「金幣不夠」）照常顯示。
    */
+  /** v0.7.5 「按 Ⓐ」依輸入方式換成實際的鍵（hud.js 還沒載入時照原文） */
+  function keyText(s) { var H = window.JQ && window.JQ.HUD; return H && H.keyText ? H.keyText(s) : s; }
+
   function toast(text, ms) {
     var bg = !stack.some(function (e) { return e.modal; });
-    var n = h('div.win.toast' + (bg ? '.bg' : ''), { text: text });
+    var n = h('div.win.toast' + (bg ? '.bg' : ''), { text: keyText(text) });
     toasts.appendChild(n);
     var remove = function () { if (n.parentNode) n.parentNode.removeChild(n); };
     var waited = false;
@@ -214,6 +217,8 @@
         speaker.textContent = sp.name || '';
         speaker.hidden = !sp.name;
         current = window.JQ.DialogText.view(l, ctx.taigiSub, ctx.playerName);
+        // v0.7.5 台詞裡的「按 Ⓐ」：用鍵盤玩時換成「空白鍵」（hud.js keyText）
+        ['main', 'huayu', 'speak'].forEach(function (k) { current[k] = keyText(current[k]); });
         // v1.0.2 罕用字（例：𠢕 U+20895）這台裝置畫不出來時改顯示台羅（rarechars.js 的替代表），不會出現方框
         var RC = window.JQ.RareChars, fam = '';
         try { fam = window.getComputedStyle(text).fontFamily; } catch (e) { fam = ''; }

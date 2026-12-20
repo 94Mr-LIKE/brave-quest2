@@ -1,7 +1,7 @@
 /*
  * 勇者大冒險II — 第 2 章（新北市）色塊可玩版地圖：14 張（N01、N02、N03、N04、N05、N06、NI1、NI2、NI3、NI4、ND1、ND2、WL1、WL2）
  * 由工具產生（tools/build_ch02_draft.py），請勿手動修改：改來源 json 再重跑 python tools/build_ch02_draft.py
- * 來源：企劃/03_第2期/D_第2到9章細規格/ch02_新北市/圖/ch02_maps_draft.json（SHA1 57e0f061b1a6a5feb4457f36b7bbac627bb7e2ea）、WL1.json（定案原檔 SHA1 a633ef5950b8dc33768b170fec4e4729ef152e18）、WL2.json（定案原檔 SHA1 c18969521924834a1968a6d17beea0f82eeaa9bd）
+ * 來源：企劃/03_第2期/D_第2到9章細規格/ch02_新北市/圖/ch02_maps_draft.json（SHA1 320536fc9171e3d617ddc930c9436d60bbb16576）、WL1.json（定案原檔 SHA1 a633ef5950b8dc33768b170fec4e4729ef152e18）、WL2.json（定案原檔 SHA1 c18969521924834a1968a6d17beea0f82eeaa9bd）
  * 除錯專用：不在 index.html 的 script 清單裡；只有本機 ?debug=1 的 JQ.Game.debug.loadCh02Draft() 會載入。白模地圖不寫正式存檔。
  */
 window.CH02_DRAFT_START = {"map": "NI1", "x": 11, "y": 18};
@@ -1347,7 +1347,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "窯場（學徒工作室）",
     "to": "NI2",
     "tx": 11,
-    "ty": 18,
+    "ty": 15,
     "teleport": true
    },
    {
@@ -1356,7 +1356,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "窯場",
     "to": "NI2",
     "tx": 12,
-    "ty": 18,
+    "ty": 15,
     "teleport": true
    }
   ],
@@ -2161,7 +2161,8 @@ window.MAPS_CH02_DRAFT = {
     "y": 13,
     "label": "許願竹筒與天燈",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_N04_50_13"
+    "dialog": "D_C02_DRAFT_NOTE_N04_50_13",
+    "sign": false
    },
    {
     "x": 12,
@@ -3177,21 +3178,24 @@ window.MAPS_CH02_DRAFT = {
     "y": 6,
     "label": "售票口",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI1_4_6"
+    "dialog": "D_C02_DRAFT_NOTE_NI1_4_6",
+    "sign": false
    },
    {
     "x": 17,
     "y": 4,
     "label": "老時刻表",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI1_17_4"
+    "dialog": "D_C02_DRAFT_NOTE_NI1_17_4",
+    "sign": false
    },
    {
     "x": 10,
     "y": 9,
     "label": "木造候車椅",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI1_10_9"
+    "dialog": "D_C02_DRAFT_NOTE_NI1_10_9",
+    "sign": false
    }
   ],
   "hidden": [
@@ -3246,24 +3250,21 @@ window.MAPS_CH02_DRAFT = {
    "#*######ccccccKccKccKcc#",
    "#*##K..#ccccccKccKccKcc#",
    "#cccccccccccccKccKccKcc#",
-   "#cccKKccccccccccccccccc#",
-   "#cccKKccccccccccccccccc#",
+   "#cccKKcccccccccccccKKKK#",
+   "#cccKKcccccccccccccKKKK#",
+   "#cccccccKKKKKKKKccccccc#",
+   "#KccccccKKKKKKKKccccccc#",
+   "#Kccccccccccccccccc#####",
+   "#ccKKKKccccccccKKKccUcc#",
+   "#cccccccccccccccccc#####",
    "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccKKKKKKcccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccc====ccccccccc#",
+   "#ccccccccc====KKKKKcccc#",
    "##########====##########",
-   "###########==###########"
+   "##########====##########"
   ],
   "start": {
    "x": 11,
-   "y": 18
+   "y": 15
   },
   "places": [
    {
@@ -3276,15 +3277,29 @@ window.MAPS_CH02_DRAFT = {
   ],
   "exits": [
    {
+    "x": 10,
+    "y": 16,
+    "to": "N03",
+    "tx": 14,
+    "ty": 28
+   },
+   {
     "x": 11,
-    "y": 19,
+    "y": 16,
     "to": "N03",
     "tx": 14,
     "ty": 28
    },
    {
     "x": 12,
-    "y": 19,
+    "y": 16,
+    "to": "N03",
+    "tx": 15,
+    "ty": 28
+   },
+   {
+    "x": 13,
+    "y": 16,
     "to": "N03",
     "tx": 15,
     "ty": 28
@@ -3316,7 +3331,7 @@ window.MAPS_CH02_DRAFT = {
    {
     "id": "C_NI2_1",
     "x": 2,
-    "y": 15,
+    "y": 13,
     "kind": "normal",
     "subject": "數學",
     "level": 2,
@@ -3333,14 +3348,16 @@ window.MAPS_CH02_DRAFT = {
     "y": 6,
     "label": "拉坯機",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI2_6_6"
+    "dialog": "D_C02_DRAFT_NOTE_NI2_6_6",
+    "sign": false
    },
    {
     "x": 13,
     "y": 4,
     "label": "晾坯架",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI2_13_4"
+    "dialog": "D_C02_DRAFT_NOTE_NI2_13_4",
+    "sign": false
    },
    {
     "x": 8,
@@ -3348,6 +3365,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "柴窯口",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI2_8_4",
+    "sign": false,
     "draft_label": "柴窯口（不點火）"
    }
   ],
@@ -3357,21 +3375,21 @@ window.MAPS_CH02_DRAFT = {
     "name": "柴堆後的小倉庫",
     "at": {
      "x": 20,
-     "y": 14
+     "y": 11
     },
     "cells": [
      [
       20,
-      14
+      11
      ]
     ],
     "area": [
      21,
-     14,
+     11,
      2,
      1
     ],
-    "trigger": "調查 (19,14) 的柴堆",
+    "trigger": "調查 (19,11) 的柴堆",
     "chests": [],
     "obstacle": "obj_hd_crates",
     "content": "隱藏知識卡：拉坯是什麼",
@@ -3481,21 +3499,24 @@ window.MAPS_CH02_DRAFT = {
     "y": 5,
     "label": "銀幕",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI3_15_5"
+    "dialog": "D_C02_DRAFT_NOTE_NI3_15_5",
+    "sign": false
    },
    {
     "x": 13,
     "y": 10,
     "label": "木長椅",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI3_13_10"
+    "dialog": "D_C02_DRAFT_NOTE_NI3_13_10",
+    "sign": false
    },
    {
     "x": 26,
     "y": 15,
     "label": "放映室窗口",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI3_26_15"
+    "dialog": "D_C02_DRAFT_NOTE_NI3_26_15",
+    "sign": false
    }
   ],
   "hidden": [
@@ -3627,6 +3648,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "人面陶罐展櫃",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI4_13_8",
+    "sign": false,
     "draft_label": "人面陶罐展櫃（看板）"
    },
    {
@@ -3634,14 +3656,16 @@ window.MAPS_CH02_DRAFT = {
     "y": 4,
     "label": "陶片壁櫃",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI4_10_4"
+    "dialog": "D_C02_DRAFT_NOTE_NI4_10_4",
+    "sign": false
    },
    {
     "x": 5,
     "y": 14,
     "label": "考古探坑模型",
     "kind": "landmark",
-    "dialog": "D_C02_DRAFT_NOTE_NI4_5_14"
+    "dialog": "D_C02_DRAFT_NOTE_NI4_5_14",
+    "sign": false
    }
   ],
   "hidden": [
@@ -3917,6 +3941,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "老礦工的筆記",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND1_26_9",
+    "sign": false,
     "draft_label": "老礦工的筆記（地形看板）"
    },
    {
@@ -3949,6 +3974,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "掛綠色礦燈的坑道口",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND1_26_33",
+    "sign": false,
     "draft_label": "環境記號：往北坑道口掛綠色礦燈＋白色粉筆箭頭（主線）"
    },
    {
@@ -3957,6 +3983,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "掛紅色礦燈的坑道口",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND1_34_35",
+    "sign": false,
     "draft_label": "環境記號：往東坑道口掛紅色礦燈、地上鏽紅色舊鐵軌（死路）"
    }
   ],
@@ -4625,6 +4652,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "有煤灰手印的淺色牆",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND2_22_25",
+    "sign": false,
     "draft_label": "有煤灰手印的淺色牆（暗門）"
    },
    {
@@ -5431,7 +5459,7 @@ window.MAPS_CH02_DRAFT = {
     "draft_label": "規則告示「跟著希利克走」（畫希利克）"
    },
    {
-    "x": 21,
+    "x": 24,
     "y": 28,
     "label": "獵寮",
     "kind": "landmark",
@@ -5444,6 +5472,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "倒樹上的箭頭",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_WL1_40_22",
+    "sign": false,
     "draft_label": "F1 錯路：倒樹上的回程箭頭"
    },
    {
@@ -5452,6 +5481,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "倒樹上的箭頭",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_WL1_5_14",
+    "sign": false,
     "draft_label": "F2 錯路：倒樹上的回程箭頭"
    },
    {
@@ -5460,6 +5490,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "倒樹上的箭頭",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_WL1_30_4",
+    "sign": false,
     "draft_label": "F3 錯路：倒樹上的回程箭頭"
    },
    {
@@ -5699,7 +5730,8 @@ window.MAPS_CH02_DRAFT = {
     "y": 29,
     "label": "下山小路門閂",
     "kind": "investigate",
-    "dialog": "D_C02_DRAFT_NOTE_WL2_46_29"
+    "dialog": "D_C02_DRAFT_NOTE_WL2_46_29",
+    "sign": false
    },
    {
     "x": 6,

@@ -362,11 +362,11 @@
     });
   }
   /** 擋路的格子（'x,y'）：物件、還沒打開的 opens、重來機關、press */
-  function blockerKeys(entries) {
+  function blockerKeys(entries, openPassages) {
     var out = {};
     entries.forEach(function (e) {
       Object.keys(e.state.pos).forEach(function (id) { var p = e.state.pos[id]; out[key(p[0], p[1])] = true; });
-      if (!e.state.done) Object.keys(e.pz.opens).forEach(function (k) { out[k] = true; });
+      if (!openPassages && !e.state.done) Object.keys(e.pz.opens).forEach(function (k) { out[k] = true; });
       if (e.pz.reset) out[key(e.pz.reset.x, e.pz.reset.y)] = true;
       if (e.pz.press) out[key(e.pz.press.x, e.pz.press.y)] = true;
     });
