@@ -52,7 +52,11 @@
     //   防禦題答對 → 閃避機率＝剩餘時間比例 − 這一擊的命中加成，夾在 0～CAP。答錯、時間到、不計時＝0。
     //   CAP 0.99：老闆「即使 99% 閃避也是有可能命中」；NORMAL_HIT：普通攻擊的命中加成（老闆沒說，技術長預設 0）；
     //   FALLBACK_HIT：技能資料漏填 hit 時用（取物理上限＝法術下限 0.30，不讓漏填變成好閃）；RANGE＝老闆給的範圍（給資料檢查用）
-    DODGE: { CAP: 0.99, NORMAL_HIT: 0, FALLBACK_HIT: 0.30, RANGE: { phys: [0.10, 0.30], magic: [0.30, 0.50] } }
+    DODGE: { CAP: 0.99, NORMAL_HIT: 0, FALLBACK_HIT: 0.30, RANGE: { phys: [0.10, 0.30], magic: [0.30, 0.50] } },
+    // v0.7.7（老闆 2026-12-20 晚「為何是剩餘 75% 時間即可閃避?」）：防禦題答對但沒閃過時的受傷分段。
+    //   用掉時間比例 f < 邊界 → 該段；其餘＝命中。拿掉舊的「f < 1/4 → Miss（完美防禦）0 傷害」：
+    //   0 傷害只來自「閃過」（讀秒閃避、敏捷閃避、職業特性），照老闆「剩多少 % 就多少 % 閃避、99% 也可能命中」
+    DEF_TIER_EDGES: [[0.5, 'graze'], [0.75, 'light']]
   };
   var STATS = ['STR', 'VIT', 'AGI', 'INT', 'SPI', 'LUK'];
   var ELEMS = ['金', '木', '水', '火', '土', '風', '光', '闇'];
@@ -68,7 +72,7 @@
   var TIERS = ['miss', 'graze', 'light', 'hit', 'crit'];
   var TIER_LABEL = { miss: 'Miss', graze: '擦傷', light: '輕傷', hit: '命中', crit: '被爆擊' };
   var TIER_MULT = { miss: P.TIER_MISS, graze: P.TIER_GRAZE, light: P.TIER_LIGHT, hit: P.TIER_HIT, crit: P.TIER_CRIT };
-  var TIER_EDGES = [[0.25, 'miss'], [0.5, 'graze'], [0.75, 'light']];   // f < 邊界 → 該段；其餘＝命中
+  var TIER_EDGES = SPEC.DEF_TIER_EDGES;   // f < 邊界 → 該段；其餘＝命中（v0.7.7 起沒有 miss 段，miss 只給閃過的那一擊）
   var SKILL_RATE = { wild: P.SKILL_RATE_WILD, elite: P.SKILL_RATE_ELITE, mboss: P.SKILL_RATE_BOSS, tboss1: P.SKILL_RATE_BOSS, tboss2: P.SKILL_RATE_BOSS, boss: P.SKILL_RATE_BOSS };
   var BOSS_KINDS = ['mboss', 'tboss1', 'tboss2'];
 
@@ -323,7 +327,10 @@
   }
 
   // ---------------------------------------------------------------- R11 受傷程度、R12 閃避
-  /** 五段受傷程度。limit＝0 是不計時：答對一律輕傷、答錯被爆擊 */
+  /**
+   * 受傷程度（沒閃過時）。limit＝0 是不計時：答對一律輕傷、答錯被爆擊。
+   * v0.7.7：答對的最快一段是擦傷（SPEC.DEF_TIER_EDGES），不再回傳 miss；有沒有傳 dodgeRng 的呼叫都一樣
+   */
   function defenseTier(correct, elapsed, limit) {
     if (!(limit > 0)) return correct ? 'light' : 'crit';
     if (!correct || elapsed >= limit) return 'crit';
@@ -566,7 +573,7 @@
   /**
    * 敵方回合第二步：防禦題答完。ans＝{ correct, elapsed（秒）, limit（秒；0＝不計時） }；
    * o＝{ pdef, heroAgi, taken, guardM, rng（敏捷閃避）, varyRng（浮動；測試傳 () => 0.5 得 1.0）,
-   *      dodgeRng（v0.7.6 讀秒閃避；沒傳＝不判定，舊呼叫與舊測試照舊） }
+   *      dodgeRng（v0.7.6 讀秒閃避；沒傳＝不擲讀秒閃避，受傷分段照 v0.7.7 一樣沒有 Miss 段） }
    * 回傳 { tier, hits: [{slot, damage, tier, skill, evaded, dodged, dodge（機率）, hit（命中加成）}], total, dodgedAll }
    * 讀秒閃避每隻出手各擲一次；閃過＝這一擊 0 傷害（技能目前沒有附帶狀態，沒有要一起取消的效果），不再擲敏捷閃避
    */

@@ -110,7 +110,7 @@ window.MONSTERS_C03_DRAFT = {
    }
   ],
   "desc": "怪盜做的紅白浮標，頂上有一盞小燈，底下有三隻發條腳。",
-  "wake": "發條浮標停機，掉出一顆小燈泡。",
+  "wake": "發條浮標轉不動了，咕咚一聲躺平了。",
   "q_nodes": [
    "國語-1022",
    "數學-1030",
@@ -320,7 +320,7 @@ window.MONSTERS_C03_DRAFT = {
    }
   ],
   "desc": "長著兩根水管手臂的圓肚子抽水機，咕嚕咕嚕地吸隧道的積水。",
-  "wake": "咕嚕號停機，水管垂下來。",
+  "wake": "咕嚕號不再咕嚕叫，水管垂下來。",
   "q_nodes": [
    "國語-1022",
    "數學-1030",
@@ -511,7 +511,7 @@ window.MONSTERS_C03_DRAFT = {
   "dialog_before": "D_C03_BOSS_1B",
   "dialog_after": "D_C03_BOSS_2_WIN",
   "desc": "背上裝了小燈塔的發條蟹，怪盜在旁邊指揮。",
-  "wake": "閃閃號停機。怪盜被光照得撞到欄杆，轉身逃走。",
+  "wake": "閃閃號的大鉗子垂下來。怪盜被光照得撞到欄杆，轉身逃走。",
   "draft_art": true,
   "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [
@@ -542,7 +542,7 @@ window.ITEMS_C03_DRAFT = {
   "desc": "回復 39 點體力。"
  },
  "c03_stop_key": {
-  "name": "停機鑰匙",
+  "name": "螃蟹鑰匙",
   "sprite": "item_star_gear",
   "kind": "material",
   "price": 0,
@@ -1132,7 +1132,7 @@ window.MAP_PATCH_C03_DRAFT = {
   "extra_shops": [
    {
     "x": 36,
-    "y": 25,
+    "y": 24,
     "npc": "c03_shop2",
     "shop_id": "c03_shop2"
    }

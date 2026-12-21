@@ -16,7 +16,8 @@ window.ART = {
    "bg": "bg_K04.webp"
   },
   "K05": {
-   "bg": "bg_K05.webp"
+   "bg": "bg_K05.webp",
+   "fg": "fg_K05.webp"
   },
   "K06": {
    "bg": "bg_K06.webp"
@@ -154,13 +155,15 @@ window.ART = {
    "fg": "fg_Y01.webp"
   },
   "Y02": {
-   "bg": "bg_Y02.webp"
+   "bg": "bg_Y02.webp",
+   "fg": "fg_Y02.webp"
   },
   "Y03": {
    "bg": "bg_Y03.webp"
   },
   "Y04": {
-   "bg": "bg_Y04.webp"
+   "bg": "bg_Y04.webp",
+   "fg": "fg_Y04.webp"
   },
   "Y05": {
    "bg": "bg_Y05.webp",

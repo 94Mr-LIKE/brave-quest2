@@ -112,6 +112,7 @@
     T07: { '55,15': [-36, 24], '56,15': [-36, 24] },
     N02: { '47,41': [0, 48], '48,41': [0, 48] },
     N05: { '22,20': [0, 40], '23,20': [0, 40] },
+    K05: { '39,23': [0, 48] },   // v0.7.7 捷徑①側洞：(39,23) 是黑洞本身，光圈移到洞口下方地面 (39,24)，和那格的光圈疊在一起
     K01: { '20,19': [0, 48], '21,19': [0, 48], '38,19': [0, 48], '39,19': [0, 48], '48,19': [0, 48], '49,19': [0, 48] },
     Y01: { '40,7': [0, 48], '41,7': [0, 48], '58,7': [0, 48], '59,7': [0, 48], '27,17': [0, 48], '28,17': [0, 48] },
     Y02: { '20,9': [0, 90], '21,9': [0, 90], '26,9': [0, 90], '27,9': [0, 90] }
@@ -2948,10 +2949,14 @@
       // 第三批：告示牌、關著的柵門、有委託的阿咕
       for (i = 0; i < (this.notes || []).length; i++) if (this.notes[i].data.x === x && this.notes[i].data.y === y) return { kind: 'note', note: this.notes[i].data };
       for (i = 0; i < (this.gates || []).length; i++) if (this.gates[i].closed && this.gates[i].data.x === x && this.gates[i].data.y === y) return { kind: 'gate', gate: this.gates[i].data };
+      // v0.7.7 工6：阿咕和跟隨的夥伴不佔格，常常剛好站在主角走進來的出口格上（NI2 從 N03 進門後阿哲站在 (11,16)）。
+      // 出口／傳送格上不算成「和他們說話」：點出口就是走出口，不會變成一直和阿哲說話而出不去
+      var goTile = !!J.World.exitAt(this.map, x, y) || !!(J.Puzzle && J.Puzzle.warpAt && J.Puzzle.warpAt(this.map, G().state, G().data.quests, x, y)) ||
+        !!(J.Puzzle && this.map.warps && J.Puzzle.mapWarpAt(this.map, G().state, G().data.quests, x, y));
       var pt = this.petTile();
-      if (pt && pt.x === x && pt.y === y && G().aguMarker && G().aguMarker()) return { kind: 'agu' };
+      if (!goTile && pt && pt.x === x && pt.y === y && G().aguMarker && G().aguMarker()) return { kind: 'agu' };
       var fo = this.followerAt(x, y);   // v0.7 第 2 章 M3：跟隨的夥伴（阿哲）有委託／推理時可以說話
-      if (fo) return { kind: 'follower', id: fo };
+      if (fo && !goTile) return { kind: 'follower', id: fo };
       if (this.station && this.station.x === x && this.station.y === y) return { kind: 'station', station: this.station };
       var sh = J.MapInfo.shrineAt(this.map, x, y);   // v0.9.5 媽祖神像、供桌
       if (sh) return { kind: 'shrine', spot: sh };

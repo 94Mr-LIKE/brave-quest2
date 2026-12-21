@@ -784,7 +784,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "滴答號的擺錘停下來，停機了。"
+   "text": "滴答號的擺錘停下來，不再滴答響了。"
   },
   {
    "who": "narrator",
@@ -1060,7 +1060,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "classmate",
    "emotion": "開心",
-   "text": "停機了！你好穩喔！"
+   "text": "打贏了！你好穩喔！"
   }
  ],
  "D_C04_STATION_IDLE": [
@@ -1909,7 +1909,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "咚鏘號敲出最後一聲「鏘——」，停機了。"
+   "text": "咚鏘號敲出最後一聲「鏘——」，就安靜下來了。"
   },
   {
    "who": "kaito",

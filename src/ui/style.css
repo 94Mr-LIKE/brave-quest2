@@ -1005,3 +1005,81 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
 @media (orientation: portrait) and (max-width: 700px), (orientation: landscape) and (max-height: 460px) {
   body:has(#pad:not([hidden])):not(.panel-open) #toasts .toast:not(:last-child) { display: none; }
 }
+
+/* ---------------- v0.7.7 星空照片畫面（ui/starphotos.js；V3 宇宙旅行，老闆 2026-12-20 選定） ----------------
+   照片來源小字：老闆 2026-12-21 定 4px（原本「縮小 8 倍」＝2px）；只改 --starphoto-credit-px 這一個數字就能換大小。
+   其他文字至少 20px、按鈕至少 44px 高；手機用實際像素重排（不整張等比縮小）。 */
+.starphotos { --starphoto-credit-px: 4px; position: relative; box-sizing: border-box; width: min(960px, calc(100vw - 12px)); height: min(540px, calc(100vh - 12px)); height: min(540px, calc(100dvh - 12px));
+  padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+  background: radial-gradient(ellipse at 70% 20%, #24306e 0%, #0d1438 55%, #070b22 100%); }
+.modal-back:has(> .starphotos) { padding: 4px; }
+.starphotos .sp-top { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title close" "route close"; column-gap: 10px; align-items: start; }
+.starphotos .sp-title { grid-area: title; font-size: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.starphotos .sp-route { grid-area: route; min-width: 0; padding: 0 14px; }
+.starphotos .sp-close { grid-area: close; flex: none; }
+.starphotos .sp-labs { position: relative; height: 28px; }
+.starphotos .sp-leg { position: absolute; top: 0; font-size: 20px; color: var(--accent); white-space: nowrap; transform: translateX(-11px); }
+.starphotos .sp-far { position: absolute; right: -10px; top: 0; font-size: 20px; color: var(--muted); white-space: nowrap; }
+.starphotos .sp-track { position: relative; height: 26px; }
+.starphotos .sp-line { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: #6f86d6; border-radius: 2px; }
+.starphotos .sp-dot { position: absolute; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); border-radius: 50%; background: #2a3d80; border: 3px solid #d9e2ff; box-sizing: border-box; }
+.starphotos .sp-dot.done { background: #f2c14e; border-color: #fff; }
+.starphotos .sp-dot.now { width: 26px; height: 26px; background: #e0782e; border-color: #fff; box-shadow: 0 0 12px #ffd34d; }
+.starphotos .sp-main { flex: 1 1 auto; min-height: 0; display: flex; gap: 10px; touch-action: pan-y; }
+.starphotos .sp-photo { flex: 1.45 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 2px; }
+.starphotos .sp-frame { flex: 1 1 auto; min-height: 0; background: #000; border: 4px solid var(--win-border); border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.starphotos .sp-img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.starphotos .sp-frame.sp-in { animation: sp-slide .32s ease-out; }
+@keyframes sp-slide { from { transform: translateX(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+.starphotos.sp-rm .sp-frame.sp-in { animation: none; }
+@media (prefers-reduced-motion: reduce) { .starphotos .sp-frame.sp-in { animation: none; } }
+.starphotos .sp-credit { flex: none; font-size: var(--starphoto-credit-px); line-height: 1.25; color: #c9d3f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.starphotos .sp-side { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; border: 3px solid rgba(244, 241, 230, .55); border-radius: 12px; background: rgba(29, 43, 94, .85); }
+.starphotos .sp-stop { font-size: 20px; color: var(--muted); }
+.starphotos .sp-name { margin: 0; font-size: 26px; line-height: 1.25; color: var(--accent); }
+.starphotos .sp-talk { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; align-items: flex-start; gap: 10px; }
+.starphotos .sp-agu { flex: none; margin-top: 6px; }
+.starphotos .sp-bubble { position: relative; flex: 1 1 auto; min-width: 0; background: #fffdf5; color: #2a1e22; border-radius: 14px; padding: 8px 12px; font-size: 21px; line-height: 1.5; }
+.starphotos .sp-bubble::before { content: ""; position: absolute; left: -12px; top: 22px; border: 8px solid transparent; border-right: 12px solid #fffdf5; border-left: 0; }
+.starphotos .sp-row { flex: none; display: flex; gap: 8px; }
+.starphotos .sp-row button { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+.starphotos .sp-end { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.starphotos .sp-end h2 { margin: 0; font-size: 24px; }
+.starphotos .sp-hint { margin: 0; font-size: 20px; color: var(--muted); }
+.starphotos .sp-list { flex: 1 1 auto; min-height: 0; overflow: auto; margin: 0; padding: 4px 8px 4px 36px; font-size: 20px; line-height: 1.4; background: rgba(7, 11, 34, .55); border-radius: 10px; }
+.starphotos .sp-list li { margin: 0 0 10px; }
+.starphotos .sp-list b { color: var(--accent); font-weight: normal; }
+.starphotos .sp-list .sp-page { word-break: break-all; color: var(--muted); }
+/* 手機橫放（844×390 這類矮螢幕）：航線縮成細進度點，大圖＋右側阿咕泡泡維持左右排 */
+@media (orientation: landscape) and (max-height: 460px) {
+  .starphotos { width: calc(100vw - 8px); height: calc(100vh - 8px); height: calc(100dvh - 8px); padding: 4px 8px; gap: 4px; }
+  .starphotos .sp-top { grid-template-areas: "route close"; align-items: center; }
+  .starphotos .sp-title, .starphotos .sp-labs { display: none; }
+  .starphotos .sp-track { height: 18px; }
+  .starphotos .sp-dot { width: 12px; height: 12px; border-width: 2px; }
+  .starphotos .sp-dot.now { width: 18px; height: 18px; }
+  .starphotos .sp-close { min-height: 44px; padding: 2px 12px; }
+  /* 矮螢幕的照片只有約 300px 高，照片區給太寬只是多黑邊；右欄放寬，667×375 的「◀ 回上一站」才不會被切、泡泡不用捲 */
+  .starphotos .sp-photo { flex-grow: 1; }
+  .starphotos .sp-side { gap: 4px; padding: 6px 8px; }
+  .starphotos .sp-name { font-size: 22px; }
+  .starphotos .sp-bubble { font-size: 20px; padding: 6px 10px; }
+}
+/* 直放（390×844、360×640）：航線最上、照片中間、阿咕泡泡在下；「下一站」不用捲就按得到 */
+@media (orientation: portrait) {
+  .starphotos { width: calc(100vw - 8px); height: calc(100vh - 8px); height: calc(100dvh - 8px); padding: 6px 8px; gap: 6px; }
+  .starphotos .sp-top { grid-template-areas: "route close"; align-items: center; }
+  .starphotos .sp-title, .starphotos .sp-far { display: none; }
+  .starphotos .sp-route { padding: 0 8px; }
+  .starphotos .sp-labs { display: flex; justify-content: space-between; height: auto; }
+  .starphotos .sp-leg { position: static; transform: none; }
+  .starphotos .sp-track { height: 20px; }
+  .starphotos .sp-dot { width: 13px; height: 13px; border-width: 2px; }
+  .starphotos .sp-dot.now { width: 19px; height: 19px; }
+  .starphotos .sp-main { flex-direction: column; gap: 6px; }
+  .starphotos .sp-photo { flex: 1 1 auto; min-height: 140px; }
+  .starphotos .sp-side { flex: none; gap: 4px; padding: 6px 8px; }
+  .starphotos .sp-talk { flex: none; overflow: visible; }
+  .starphotos .sp-name { font-size: 24px; }
+  .starphotos .sp-bubble { font-size: 20px; padding: 6px 10px; }
+}

@@ -675,7 +675,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "捲捲號停機了，地圖攤平在地上。"
+   "text": "捲捲號捲不動了，地圖攤平在地上。"
   },
   {
    "who": "hero",
@@ -1302,7 +1302,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "classmate",
    "emotion": "開心",
-   "text": "停機了！我全部記下來了！"
+   "text": "搞定了！我全部記下來了！"
   }
  ],
  "D_C05_STATION_IDLE": [
@@ -1829,7 +1829,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "kaito",
    "emotion": "擔心",
-   "text": "大啾、二啾、小啾，都停機了……"
+   "text": "大啾、二啾、小啾，都不動了……"
   },
   {
    "who": "kaito",

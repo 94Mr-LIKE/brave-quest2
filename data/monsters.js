@@ -46,7 +46,7 @@ window.MONSTERS = {
     skill: { name: "齒輪咬咬", rate: 0.2, act: "用銅齒輪夾一下", kind: "phys", hit: 0.10 },
     exp: 5, gold: 3, drops: [{ item: "star_gear", rate: 0.6, quest: "Q4_C01_M3", need: 4 }, { item: "herb", rate: 0.03 }], boss: false, dialog_first: "D_MON_FIRST_CLOCKBUG",
     desc: "怪盜做的銅色小甲蟲，背上插著發條鑰匙，喀啦喀啦到處咬東西。",
-    wake: "發條小蟲停機了，掉出一個小齒輪。"
+    wake: "發條小蟲的發條鬆了，喀啦一聲停了下來。"
   },
 
   // ── T05 萬華、T06 圓山 ──
@@ -88,7 +88,7 @@ window.MONSTERS = {
     skill: { name: "全速衝刺", rate: 0.3, act: "沿著軌道轟隆隆衝過來", kind: "phys", hit: 0.20 },
     exp: 22, gold: 15, drops: [{ item: "herb", rate: 0.5 }, { item: "c01_herbtea", rate: 0.2 }], boss: false, escort: "steam", dialog_first: "D_MON_FIRST_MINECART",
     desc: "坑道裡的小礦車裝上了發條鑰匙，沿著軌道橫衝直撞。",
-    wake: "轟隆號停機了，輪子掉了下來。"
+    wake: "轟隆號慢慢滑停，輪子掉了下來。"
   },
 
   // ───────────────────────────── 頭目 ─────────────────────────────
@@ -128,6 +128,6 @@ window.MONSTERS = {
     phases: 1, phase_q: 2,
     dialog_before: "D_BOSS_C01_BENGBENG_A", dialog_after: "D_BOSS_C01_BENGBENG_B", dialog_phase: { 2: "D_BOSS_C01_BENGBENG_P2", 3: "D_BOSS_C01_BENGBENG_P3" }, dialog_again: "D_BOSS_C01_BENGBENG_AGAIN",
     desc: "怪盜做的發條大螽斯，後腿一蹬就跳得好高。",
-    wake: "蹦蹦號停機了；怪盜丟下煙霧彈逃走了。"
+    wake: "蹦蹦號再也跳不動了；怪盜丟下煙霧彈逃走了。"
   }
 };

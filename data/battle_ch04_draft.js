@@ -47,7 +47,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "發條小蟲改成檜木色、背上沾木屑、頭上一片鈍的小鋸齒",
-  "wake": "停機，掉出一顆小齒輪",
+  "wake": "發條鬆了，趴在地上不動了",
   "draft_art": true,
   "draft_art_from": "mon_clockbug",
   "q_nodes": [
@@ -277,7 +277,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "小天燈改成紅色圓燈籠＋發條鑰匙，裡面是小燈泡",
-  "wake": "停機，燈泡熄掉、掛回隧道牆上",
+  "wake": "燈泡熄掉，安靜地掛回隧道牆上",
   "draft_art": true,
   "draft_art_from": "mon_bookworm",
   "q_nodes": [
@@ -336,7 +336,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "舊鐵道手壓台車裝上發條和兩個大輪子",
-  "wake": "停機，輪子掉下一顆螺絲",
+  "wake": "喀噠喀噠慢下來，輪子掉下一顆螺絲",
   "draft_art": true,
   "draft_art_from": "mon_e_minecart",
   "q_nodes": [
@@ -532,7 +532,7 @@ window.MONSTERS_C04_DRAFT = {
    "hit": 0.5
   },
   "desc": "怪盜在旁指揮的發條鑼鼓。",
-  "wake": "停機，鼓棒掉下來；怪盜被自己的機關絆倒後逃走。",
+  "wake": "敲不動了，鼓棒掉下來；怪盜被自己的機關絆倒後逃走。",
   "draft_art": true,
   "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [

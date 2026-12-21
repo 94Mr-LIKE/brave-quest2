@@ -761,7 +761,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "咕嚕號停機了，排水閘門可以拉了。"
+   "text": "咕嚕號安靜下來了，排水閘門可以拉了。"
   }
  ],
  "D_C03_KD_DOOR_A": [
@@ -869,7 +869,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "喀啦號停機了，掉下一顆小齒輪。"
+   "text": "喀啦號的發條鬆了，掉下一顆小齒輪。"
   }
  ],
  "D_C03_KD_DOOR_C": [
@@ -1559,7 +1559,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "classmate",
    "emotion": "開心",
-   "text": "停機了！零件我來撿！"
+   "text": "打贏了！掉的東西我來撿！"
   }
  ],
  "D_C03_ZHE_LIGHTHOUSE": [
@@ -1872,7 +1872,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "閃閃號的燈「啪」地一亮，然後停機了。"
+   "text": "閃閃號的燈「啪」地一亮，然後就不動了。"
   },
   {
    "who": "kaito",
@@ -2103,7 +2103,7 @@ window.QUESTS_C03_CONTENT = {
   "map": "K01",
   "kind": "talk",
   "line": "main",
-  "goal": "打倒發條浮標，收集 4 把『停機鑰匙』，再到放水燈的海邊讓大螃蟹機關停下來。",
+  "goal": "打倒發條浮標，收集 4 把『螃蟹鑰匙』，再到放水燈的海邊讓大螃蟹機關停下來。",
   "log_next": "水燈頭順利到海邊了！阿福伯說，可以回工作坊找他。",
   "subject": "混合",
   "units": [],
@@ -2124,7 +2124,7 @@ window.QUESTS_C03_CONTENT = {
   "steps": [
    {
     "id": "KEYS",
-    "goal": "打倒發條浮標，收集 4 把停機鑰匙。",
+    "goal": "打倒發條浮標，收集 4 把螃蟹鑰匙。",
     "done": {
      "any": [
       {

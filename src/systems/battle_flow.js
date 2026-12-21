@@ -18,9 +18,9 @@
   /**
    * 五種受傷程度（R11）。規格用詞（Miss／擦傷／輕傷／命中／被爆擊）放在 spec，畫面主文字用孩子看得懂的說法，
    * 再配一個圖示，不只靠顏色分辨（暫用建議，待老闆確認）。
+   * v0.7.7：拿掉「完美防禦！」（Miss 段）——答對最快一段改成擦傷；整題 0 傷害只會是全部閃過，用 DODGE_TEXT。
    */
   var TIER_TEXT = {
-    miss: { text: '完美防禦！', icon: '✨', spec: 'Miss', cls: 'tier-miss' },
     graze: { text: '擋住了！只擦到一點', icon: '🛡️', spec: '擦傷', cls: 'tier-graze' },
     light: { text: '擋住一半', icon: '🛡️', spec: '輕傷', cls: 'tier-light' },
     hit: { text: '被打中了', icon: '💥', spec: '命中', cls: 'tier-hit' },

@@ -1127,6 +1127,9 @@
     G.noteLog = (G.noteLog || []).concat([id]);
     // v0.7 第 2 章：調查點 flag＝調查過就立旗標（烏來天燈碎片 IT_C02_SCRAP_1～3、野柳說明牌）；台北章資料沒有這個欄位
     if (note.flag && !G.flags()[note.flag]) { G.flags()[note.flag] = 1; if (G.mapScene && G.mapScene.refreshMarkers) G.mapScene.refreshMarkers(); }
+    // v0.7.7 星空照片畫面：天文館 TI2「星象投影機」「天文望遠鏡模型」台詞說完後打開對應那一組（data/starphotos.js entries；不寫存檔）
+    var photoSet = J.StarPhotos && J.StarPhotos.forNote(id);
+    if (photoSet) return G.say(id, []).then(function () { G.photoLog = (G.photoLog || []).concat([photoSet]); return J.StarPhotos.open(photoSet, G); });
     return G.say(id, []);
   };   // v0.6：card＝地標知識卡
 
@@ -2364,7 +2367,7 @@
       msg.push(enchant.elem === '火' ? '劍上的火熄了。' : '劍上的附魔結束了。');
     }
     if (infos.length && BF.lvDiffText(infos[0].hs.lvd)) msg.push('（' + BF.lvDiffText(infos[0].hs.lvd) + '：先練功再來會更好打）');
-    res.killed.forEach(function (sl) { var f = G.bfoe(sl); if (f && !(b.boss && res.nextStage)) msg.push(f.label + '停機了！'); });
+    res.killed.forEach(function (sl) { var f = G.bfoe(sl); if (f && !(b.boss && res.nextStage)) msg.push(f.label + '被打倒了！'); });
     if (res.stage === 'held') msg.push(prevMon.name + '撐住了！再答對 ' + res.need + ' 題' + (res.nextStage || b.stage + 1 < b.stages.length ? '就能識破！' : '就能打倒！'));
     var play = function (done) {
       function show(p, i) {
@@ -2480,7 +2483,7 @@
       J.Quiz.ask({
         session: ctx.sess, mode: 'battle', state: G.state, timerMs: plan.question.limitMs,
         title: '🛡️ 防禦！', subtitle: names.join('、'), defense: true, dodgeHit: dodgeHit,
-        hintText: '答得越快，受到的傷害越少！在前 1/4 答對就是完美防禦。',
+        hintText: '答得越快，越容易閃開！沒閃開也會傷得比較輕。',
         onSave: function () { G.save(); },
         onRewards: function (res) { G.refreshHud(); if (res) G.afterReward(res.levelsGained); },
         onDone: function (r) { if (!r.left) J.BattleFlow.noteAnswer(G.bwatch(), r); if (!r.correct) J.Session.abandon(ctx.sess); G.bdefend(plan, r); }
@@ -2681,7 +2684,7 @@
     G.jingle(boss && drops.length ? 'rare_item' : 'victory', null, null, 7000);
     if (boss) G.preloadCue(last);   // 第 2 章：戰後對話的結尾短曲（換段時已先下載；直接打第 2 段的除錯入口也補一次）
     var h = J.UI.h;
-    var lines = [(last && last.wake) || '全部停機了！', '經驗值 +' + ctx.reward.exp + '　金幣 +' + ctx.reward.coins];
+    var lines = [(last && last.wake) || '全部打倒了！', '經驗值 +' + ctx.reward.exp + '　金幣 +' + ctx.reward.coins];
     if (drops.length) lines.push('得到：' + drops.map(function (d) { return (G.data.items[d] || {}).name || d; }).join('、'));
     if (vt.mp > 0) lines.push('琴聲讓魔力回復 ' + vt.mp + ' 點');
     if (vt.friend) lines.push('拿到「' + last.name + '」的怪物朋友卡！');

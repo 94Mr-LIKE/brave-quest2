@@ -206,7 +206,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "背上有發條鑰匙的小麻雀",
-  "wake": "停機，掉出一顆小齒輪",
+  "wake": "翅膀拍不動，輕輕落到地上",
   "draft_art": true,
   "draft_art_from": "mon_clockbug",
   "q_nodes": [
@@ -318,7 +318,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "三腳架上的發條測量望遠鏡",
-  "wake": "停機，鏡片蓋掉下來",
+  "wake": "轉不動了，鏡片蓋掉下來",
   "draft_art": true,
   "draft_art_from": "mon_e_minecart",
   "q_nodes": [
@@ -521,7 +521,7 @@ window.MONSTERS_C05_DRAFT = {
    "hit": 0.5
   },
   "desc": "怪盜在後面指揮的三隻發條麻雀（大啾、二啾、小啾）。",
-  "wake": "一隻一隻停機掉齒輪；怪盜被稻草害得打噴嚏、逃走。",
+  "wake": "一隻一隻落下來，不再啾啾叫；怪盜被稻草害得打噴嚏、逃走。",
   "draft_art": true,
   "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [
