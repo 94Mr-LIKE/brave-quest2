@@ -1881,6 +1881,9 @@
       prefer: function (x) { return (!units.length || units.indexOf(x.unit) >= 0) && (!nodes.length || nodes.indexOf(J.Curriculum.nodeOf(x)) >= 0) && x.level >= lr[0] && x.level <= lr[1]; }
     });
     function nextQ() {
+      // v0.7.8：這個委託已經不是「進行中」（同一個委託開了兩段答題，另一段先答完、完成了）→ 這一段不再出題。
+      // 以前會一直出「幫忙 4/3」永遠答不完（第 3 章全流程林大哥 M3 答了 86 題社會）
+      if (J.QuestLog.status(st, Q, id) !== 'active') return;
       if (J.QuestLog.canComplete(st, Q, id, G.data)) { G.completeQuest(id, scene); return; }
       var prog = (st.quests[id] || {}).progress || 0;
       var subj = J.QuestLog.helpSubject(q, prog);
@@ -2351,7 +2354,7 @@
     var anyCrit = infos.some(function (x) { return x.hs.crit; });
     var fb = infos.length ? BF.elemFeedback(infos[0].hs.elemMult) : null;
     var msg = pre.slice();
-    var dealt = res.parts.reduce(function (a, p) { return a + p.dealt; }, 0);
+    var dealt = res.parts.reduce(function (a, p) { return a + BV.shownDamage(p); }, 0);   // v0.7.8：訊息和飄字用同一個數字（真的扣掉的血）
     var groupHit = all && res.parts.length > 1;
     msg.push((anyCrit ? '爆擊！' : '') + (groupHit ? '打中 ' + res.parts.length + ' 隻，共' : fb ? fb.text : '') + '造成 ' + dealt + ' 點傷害！');
     if (skill && skill.elem && infos.some(function (x) { return x.hs.elemMult < 1; })) msg.push('被抵抗了！可以換別的屬性或普通攻擊。');   // SK10 A
@@ -2372,7 +2375,7 @@
     var play = function (done) {
       function show(p, i) {
         var inf = infos[i] ? infos[i].hs : {};
-        sc.hitEffect(p.slot, b.boss ? p.dealt : p.damage, !!inf.crit, { elem: BF.elemFeedback(inf.elemMult || 1), chain: inf.chainMult > 1, lvd: BF.lvDiffText(inf.lvd), enchant: enchant && enchant.elem });
+        sc.hitEffect(p.slot, BV.shownDamage(p), !!inf.crit, { elem: BF.elemFeedback(inf.elemMult || 1), chain: inf.chainMult > 1, lvd: BF.lvDiffText(inf.lvd), enchant: enchant && enchant.elem });
         sc.setHp(p.slot, G.bfoe(p.slot) ? G.bfoe(p.slot).hp : 0, G.bfoe(p.slot) ? G.bfoe(p.slot).maxHp : 1);
         if (p.killed && (!b.boss || b.bossGroup)) sc.downEffect(p.slot);
       }

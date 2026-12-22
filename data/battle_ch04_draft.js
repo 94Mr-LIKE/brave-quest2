@@ -47,7 +47,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "發條小蟲改成檜木色、背上沾木屑、頭上一片鈍的小鋸齒",
-  "wake": "發條鬆了，趴在地上不動了",
+  "wake": "發條木屑蟲的發條鬆了，趴在地上不動了。",
   "draft_art": true,
   "draft_art_from": "mon_clockbug",
   "q_nodes": [
@@ -100,7 +100,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "捲捲海風改成灰藍色、帶著冬天細雨絲",
-  "wake": "風停了，散成一陣微風飄走",
+  "wake": "蘭陽東北風停了，散成一陣微風飄走了。",
   "draft_art": true,
   "draft_art_from": "mon_strap",
   "q_nodes": [
@@ -162,7 +162,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "一顆大水滴，頭上頂一小片烏雲，一直下毛毛雨",
-  "wake": "烏雲散開，水滴縮小滲進土裡",
+  "wake": "綿綿雨滴頭上的烏雲散開，水滴縮小滲進土裡。",
   "draft_art": true,
   "draft_art_from": "mon_steam",
   "q_nodes": [
@@ -224,7 +224,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "裝在竹籃網袋裡的溫泉蛋，冒白煙一跳一跳",
-  "wake": "冷下來，滾回竹籃裡",
+  "wake": "跳跳溫泉蛋冷下來，滾回竹籃裡。",
   "draft_art": true,
   "draft_art_from": "mon_compass",
   "q_nodes": [
@@ -277,7 +277,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "小天燈改成紅色圓燈籠＋發條鑰匙，裡面是小燈泡",
-  "wake": "燈泡熄掉，安靜地掛回隧道牆上",
+  "wake": "發條小燈籠的燈泡熄掉，安靜地掛回隧道牆上。",
   "draft_art": true,
   "draft_art_from": "mon_bookworm",
   "q_nodes": [
@@ -336,7 +336,7 @@ window.MONSTERS_C04_DRAFT = {
    }
   ],
   "desc": "舊鐵道手壓台車裝上發條和兩個大輪子",
-  "wake": "喀噠喀噠慢下來，輪子掉下一顆螺絲",
+  "wake": "軋軋號喀噠喀噠慢下來，輪子掉下一顆螺絲。",
   "draft_art": true,
   "draft_art_from": "mon_e_minecart",
   "q_nodes": [
@@ -402,7 +402,7 @@ window.MONSTERS_C04_DRAFT = {
    "hit": 0.5
   },
   "desc": "三角形大節拍器，擺錘每擺一下就把一盞燈籠撥暗",
-  "wake": "擺錘停下，燈籠重新亮起，節奏地板 C 的拍子顯示出來",
+  "wake": "滴答號的擺錘停下，燈籠亮起，節奏地板 C 的拍子出現了。",
   "draft_art": true,
   "draft_art_from": "boss_dudu",
   "q_nodes": [
@@ -468,7 +468,7 @@ window.MONSTERS_C04_DRAFT = {
    "hit": 0.3
   },
   "desc": "歌仔戲小生是怪盜的變裝。",
-  "wake": "水袖被咚鏘號捲進去，露出斗篷藍邊。",
+  "wake": "歌仔戲小生的水袖被咚鏘號捲進去，露出斗篷藍邊。",
   "draft_art": true,
   "draft_art_from": "boss_b01_appraiser",
   "q_nodes": [
@@ -532,7 +532,7 @@ window.MONSTERS_C04_DRAFT = {
    "hit": 0.5
   },
   "desc": "怪盜在旁指揮的發條鑼鼓。",
-  "wake": "敲不動了，鼓棒掉下來；怪盜被自己的機關絆倒後逃走。",
+  "wake": "咚鏘號敲不動了，鼓棒掉下來；怪盜被自己的機關絆倒後逃走。",
   "draft_art": true,
   "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [

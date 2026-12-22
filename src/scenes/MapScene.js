@@ -2985,6 +2985,9 @@
       // v0.9.6（47 號 B08）放大地圖開著時和人說話、開寶箱：先關掉地圖，對話和題目才不會疊在地圖上
       if (J.UI.isOpen() && !J.UI.blocksMove()) { J.UI.closePassMove(); g.closedMapForTalk = (g.closedMapForTalk || 0) + 1; }
       this.p.path = [];
+      // v0.7.8：題目、選單、確認框等擋住移動的視窗開著時不再和人說話（以前點地走到 NPC 旁會再開一段答題：
+      // K02 林大哥 M3 答題框開著又說話一次 → 兩段答題，第一段的題目框留在畫面上、第二段答完還一直出「幫忙 4/3」）
+      if (J.UI.blocksMove()) { this.p.pending = null; return; }
       J.HUD.prompt(null);
       if (t.kind === 'npc') { this.faceNpc(t.npc); g.talkTo(t.npc, this); }
       else if (t.kind === 'note') g.readNote(t.note, this);

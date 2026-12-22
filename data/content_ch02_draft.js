@@ -1609,7 +1609,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_mob_n05a",
    "emotion": "開心",
-   "text": "幫我們拍一張好嗎？要笑喔！"
+   "text": "幫我拍一張好嗎？要笑喔！"
   }
  ],
  "D_C02_MOB_N05B": [
@@ -3872,7 +3872,7 @@ window.SPEAKERS_C02_CONTENT = {
  "c02_mob_n04a": "大姊姊",
  "c02_mob_n04c": "拍火車的叔叔",
  "c02_mob_n04d": "導覽大哥",
- "c02_mob_n05a": "拍照的情侶",
+ "c02_mob_n05a": "拍照的大姊姊",
  "c02_mob_n05b": "挑竹籃的阿伯",
  "c02_mob_n05c": "大學生",
  "c02_mob_n05d": "撐傘的阿嬤",
@@ -5095,7 +5095,7 @@ window.CH02_CONTENT_OVERLAY = {
    },
    "c02_mob_n05a": {
     "dialog": "D_C02_MOB_N05A",
-    "name": "拍照的情侶",
+    "name": "拍照的大姊姊",
     "dialog_done": {
      "quest": "Q4_C02_M5",
      "dialog": "D_C02_MOB_N05A_END"

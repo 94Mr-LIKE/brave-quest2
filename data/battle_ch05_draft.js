@@ -47,7 +47,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "七星潭的黑色圓礫石，長了一雙小眼睛",
-  "wake": "滾回礫石灘，變回一顆普通的石頭",
+  "wake": "滾滾七星石滾回礫石灘，變回一顆普通的石頭。",
   "draft_art": true,
   "draft_art_from": "mon_compass",
   "q_nodes": [
@@ -100,7 +100,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "一小團白色浪花",
-  "wake": "退回海裡，變成一圈泡泡",
+  "wake": "碎碎浪花退回海裡，變成一圈泡泡。",
   "draft_art": true,
   "draft_art_from": "mon_steam",
   "q_nodes": [
@@ -153,7 +153,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "一條長長的白色霧帶",
-  "wake": "被風吹散，飄回山頭",
+  "wake": "飄飄山嵐被風吹散，飄回山頭。",
   "draft_art": true,
   "draft_art_from": "mon_strap",
   "q_nodes": [
@@ -206,7 +206,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "背上有發條鑰匙的小麻雀",
-  "wake": "翅膀拍不動，輕輕落到地上",
+  "wake": "發條小麻雀的翅膀拍不動，輕輕落到地上。",
   "draft_art": true,
   "draft_art_from": "mon_clockbug",
   "q_nodes": [
@@ -259,7 +259,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "身體一節一節像稻穗的毛毛蟲",
-  "wake": "縮成一束稻穗，躺回田埂邊",
+  "wake": "稻穗毛毛蟲縮成一束稻穗，躺回田埂邊。",
   "draft_art": true,
   "draft_art_from": "mon_bookworm",
   "q_nodes": [
@@ -318,7 +318,7 @@ window.MONSTERS_C05_DRAFT = {
    }
   ],
   "desc": "三腳架上的發條測量望遠鏡",
-  "wake": "轉不動了，鏡片蓋掉下來",
+  "wake": "瞄瞄號轉不動了，鏡片蓋掉下來。",
   "draft_art": true,
   "draft_art_from": "mon_e_minecart",
   "q_nodes": [
@@ -381,7 +381,7 @@ window.MONSTERS_C05_DRAFT = {
    "hit": 0.3
   },
   "desc": "會自己捲起來的發條古地圖卷軸",
-  "wake": "卷軸攤平，露出古地圖謎缺的那一塊",
+  "wake": "捲捲號的卷軸攤平，露出古地圖缺的那一塊。",
   "draft_art": true,
   "draft_art_from": "boss_dudu",
   "q_nodes": [
@@ -447,7 +447,7 @@ window.MONSTERS_C05_DRAFT = {
    "hit": 0.3
   },
   "desc": "稻草人農夫是怪盜的變裝。",
-  "wake": "被識破，轉場第二段。",
+  "wake": "稻草人農夫被識破了！原來是怪盜變裝的！",
   "draft_art": true,
   "draft_art_from": "boss_b01_appraiser",
   "q_nodes": [
@@ -521,7 +521,7 @@ window.MONSTERS_C05_DRAFT = {
    "hit": 0.5
   },
   "desc": "怪盜在後面指揮的三隻發條麻雀（大啾、二啾、小啾）。",
-  "wake": "一隻一隻落下來，不再啾啾叫；怪盜被稻草害得打噴嚏、逃走。",
+  "wake": "啾啾三兄弟落下來了；怪盜被稻草害得打噴嚏、逃走。",
   "draft_art": true,
   "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [

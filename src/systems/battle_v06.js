@@ -600,6 +600,11 @@
     });
     return { tier: tier, hits: hits, total: total, dodgedAll: hits.length > 0 && hits.every(function (h) { return h.dodged; }) };
   }
+  /**
+   * v0.7.8：heroAttack 每一段畫面上要給玩家看的傷害數字＝真的扣掉的血（dealt）。飄字和「造成 N 點傷害」訊息都用這個，
+   * 打倒那一擊不會飄出比怪剩下的血還大的數字（v0.7.7 實機第 3 輪：發條小蟲飄 63、訊息寫 14）。
+   */
+  function shownDamage(part) { return part ? Math.max(0, num(part.dealt, 0)) : 0; }
   /** 勝利結算：打過的每一段、每一隻加總（頭目兩段＝兩段合計） */
   function settle(b, goldMult) {
     var mons = [];
@@ -619,7 +624,7 @@
     defenseTier: defenseTier, evadeRate: evadeRate, enemyDamage: enemyDamage, attackHit: attackHit, dodgeChance: dodgeChance,
     createWatch: createWatch, watchAnswer: watchAnswer, watchBattleEnd: watchBattleEnd,
     minCorrect: minCorrect, bossHit: bossHit, phaseLines: phaseLines, victoryReward: victoryReward,
-    create: create, selectTarget: selectTarget, turnOrder: turnOrder, heroAttack: heroAttack, nextStage: nextStage,
+    create: create, selectTarget: selectTarget, turnOrder: turnOrder, heroAttack: heroAttack, shownDamage: shownDamage, nextStage: nextStage,
     enemyPlan: enemyPlan, enemyResolve: enemyResolve, settle: settle, aliveFoes: aliveFoes
   };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.BattleV06 = BattleV06; }

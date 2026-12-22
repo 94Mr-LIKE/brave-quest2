@@ -1124,6 +1124,12 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c02_atayal": {
+  "file": "assets/npcs/npc_c02_atayal.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c02_bq_inn": {
   "file": "assets/npcs/npc_c02_bq_inn.png",
   "type": "single",
@@ -1196,6 +1202,18 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c02_jf_mob": {
+  "file": "assets/npcs/npc_c02_jf_mob.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_jf_snack": {
+  "file": "assets/npcs/npc_c02_jf_snack.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c02_jf_usher": {
   "file": "assets/npcs/npc_c02_jf_usher.png",
   "type": "single",
@@ -1232,8 +1250,44 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c02_mob_n02b": {
+  "file": "assets/npcs/npc_c02_mob_n02b.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n02c": {
+  "file": "assets/npcs/npc_c02_mob_n02c.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c02_mob_n02d": {
   "file": "assets/npcs/npc_c02_mob_n02d.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n03a": {
+  "file": "assets/npcs/npc_c02_mob_n03a.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n03c": {
+  "file": "assets/npcs/npc_c02_mob_n03c.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n03d": {
+  "file": "assets/npcs/npc_c02_mob_n03d.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n03e": {
+  "file": "assets/npcs/npc_c02_mob_n03e.png",
   "type": "single",
   "frameW": 192,
   "frameH": 640
@@ -1258,6 +1312,36 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  },
  "npc_c02_mob_n04d": {
   "file": "assets/npcs/npc_c02_mob_n04d.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n05a": {
+  "file": "assets/npcs/npc_c02_mob_n05a.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n05b": {
+  "file": "assets/npcs/npc_c02_mob_n05b.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n05c": {
+  "file": "assets/npcs/npc_c02_mob_n05c.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n05d": {
+  "file": "assets/npcs/npc_c02_mob_n05d.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_mob_n05e": {
+  "file": "assets/npcs/npc_c02_mob_n05e.png",
   "type": "single",
   "frameW": 192,
   "frameH": 640
@@ -1312,6 +1396,12 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  },
  "npc_c02_ts_tourist": {
   "file": "assets/npcs/npc_c02_ts_tourist.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c02_wl_uncle": {
+  "file": "assets/npcs/npc_c02_wl_uncle.png",
   "type": "single",
   "frameW": 192,
   "frameH": 640
@@ -1750,6 +1840,210 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  },
  "npc_c04_tunnel_staff": {
   "file": "assets/npcs/npc_c04_tunnel_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_amis_youth": {
+  "file": "assets/npcs/npc_c05_amis_youth.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_beach_vol": {
+  "file": "assets/npcs/npc_c05_beach_vol.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_bridge_kid": {
+  "file": "assets/npcs/npc_c05_bridge_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_fl_station": {
+  "file": "assets/npcs/npc_c05_fl_station.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_gf_station": {
+  "file": "assets/npcs/npc_c05_gf_station.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_guide_sis": {
+  "file": "assets/npcs/npc_c05_guide_sis.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_guild": {
+  "file": "assets/npcs/npc_c05_guild.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_hakka_grandma": {
+  "file": "assets/npcs/npc_c05_hakka_grandma.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_hakka_uncle": {
+  "file": "assets/npcs/npc_c05_hakka_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_inn": {
+  "file": "assets/npcs/npc_c05_inn.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_kavalan_aunt": {
+  "file": "assets/npcs/npc_c05_kavalan_aunt.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_lake_guide": {
+  "file": "assets/npcs/npc_c05_lake_guide.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_lake_kid": {
+  "file": "assets/npcs/npc_c05_lake_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_mill_host": {
+  "file": "assets/npcs/npc_c05_mill_host.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_mob_bike": {
+  "file": "assets/npcs/npc_c05_mob_bike.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_mob_coast": {
+  "file": "assets/npcs/npc_c05_mob_coast.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_mob_cyclist": {
+  "file": "assets/npcs/npc_c05_mob_cyclist.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_mob_icecream": {
+  "file": "assets/npcs/npc_c05_mob_icecream.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_mob_painter": {
+  "file": "assets/npcs/npc_c05_mob_painter.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_mob_student": {
+  "file": "assets/npcs/npc_c05_mob_student.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_pine_vol": {
+  "file": "assets/npcs/npc_c05_pine_vol.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_sakizaya_sis": {
+  "file": "assets/npcs/npc_c05_sakizaya_sis.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_shop": {
+  "file": "assets/npcs/npc_c05_shop.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_smith": {
+  "file": "assets/npcs/npc_c05_smith.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_snack": {
+  "file": "assets/npcs/npc_c05_snack.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_star_uncle": {
+  "file": "assets/npcs/npc_c05_star_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_station_staff": {
+  "file": "assets/npcs/npc_c05_station_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_stone_kid": {
+  "file": "assets/npcs/npc_c05_stone_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_sugar_staff": {
+  "file": "assets/npcs/npc_c05_sugar_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_tourist": {
+  "file": "assets/npcs/npc_c05_tourist.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_truku_youth": {
+  "file": "assets/npcs/npc_c05_truku_youth.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_tunnel_uncle": {
+  "file": "assets/npcs/npc_c05_tunnel_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_yl_station": {
+  "file": "assets/npcs/npc_c05_yl_station.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c05_yuli_farmer": {
+  "file": "assets/npcs/npc_c05_yuli_farmer.png",
   "type": "single",
   "frameW": 192,
   "frameH": 640

@@ -1539,7 +1539,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_egg_kid",
    "emotion": "開心",
-   "text": "玉米好了！分你一口。"
+   "text": "蛋煮好了！分你一顆。"
   }
  ],
  "D_C04_INN_IDLE": [

@@ -4774,7 +4774,7 @@ window.CH05_CONTENT_OVERLAY = {
    },
    "c05_mob_icecream": {
     "dialog": "D_C05_MOB_ICECREAM",
-    "name": "吃冰棒的一家人",
+    "name": "吃冰棒的媽媽",
     "dialog_done": {
      "quest": "Q4_C05_M6",
      "dialog": "D_C05_MOB_ICECREAM_END"
