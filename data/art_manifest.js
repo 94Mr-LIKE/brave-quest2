@@ -1,6 +1,18 @@
 /* 由 tools/pack_assets.py 自動產生：已放好的 GPT 美術清單（地圖背景 bg_/fg_、戰鬥背景 bb_、介面圖）。請勿手動修改。 */
 window.ART = {
  "maps": {
+  "H01": {
+   "bg": "bg_H01.webp",
+   "fg": "fg_H01.webp"
+  },
+  "H02": {
+   "bg": "bg_H02.webp",
+   "fg": "fg_H02.webp"
+  },
+  "HI2": {
+   "bg": "bg_HI2.webp",
+   "fg": "fg_HI2.webp"
+  },
   "K01": {
    "bg": "bg_K01.webp",
    "fg": "fg_K01.webp"
@@ -36,7 +48,8 @@ window.ART = {
    "fg": "fg_KI1.webp"
   },
   "KI2": {
-   "bg": "bg_KI2.webp"
+   "bg": "bg_KI2.webp",
+   "fg": "fg_KI2.webp"
   },
   "KI3": {
    "bg": "bg_KI3.webp",
@@ -121,13 +134,16 @@ window.ART = {
    "fg": "fg_T07.webp"
   },
   "T08": {
-   "bg": "bg_T08.webp"
+   "bg": "bg_T08.webp",
+   "fg": "fg_T08.webp"
   },
   "TD1": {
-   "bg": "bg_TD1.webp"
+   "bg": "bg_TD1.webp",
+   "fg": "fg_TD1.webp"
   },
   "TD2": {
-   "bg": "bg_TD2.webp"
+   "bg": "bg_TD2.webp",
+   "fg": "fg_TD2.webp"
   },
   "TI1": {
    "bg": "bg_TI1.webp",
@@ -217,6 +233,9 @@ window.ART = {
  },
  "ui": {
   "bgpatch_KD2_open": "assets/ui/bgpatch_KD2_open.png",
+  "bgpatch_TD1_gate_open": "assets/ui/bgpatch_TD1_gate_open.png",
+  "bgpatch_TD1_open": "assets/ui/bgpatch_TD1_open.png",
+  "bgpatch_TD2_open": "assets/ui/bgpatch_TD2_open.png",
   "chest_closed": "assets/ui/chest_closed.png",
   "chest_hidden_closed": "assets/ui/chest_hidden_closed.png",
   "chest_hidden_open": "assets/ui/chest_hidden_open.png",
@@ -242,6 +261,10 @@ window.ART = {
   "gate_iron_open": "assets/ui/gate_iron_open.png",
   "gate_mine_bars_closed": "assets/ui/gate_mine_bars_closed.png",
   "gate_mine_bars_open": "assets/ui/gate_mine_bars_open.png",
+  "gate_t06_east_n": "assets/ui/gate_t06_east_n.png",
+  "gate_t06_east_s": "assets/ui/gate_t06_east_s.png",
+  "gate_t06_mouth_l": "assets/ui/gate_t06_mouth_l.png",
+  "gate_t06_mouth_r": "assets/ui/gate_t06_mouth_r.png",
   "gate_water_kd1_0_closed": "assets/ui/gate_water_kd1_0_closed.png",
   "gate_water_kd1_0_open": "assets/ui/gate_water_kd1_0_open.png",
   "gate_water_kd1_1_closed": "assets/ui/gate_water_kd1_1_closed.png",

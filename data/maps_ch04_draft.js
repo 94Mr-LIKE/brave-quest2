@@ -71,7 +71,7 @@ window.MAPS_CH04_DRAFT = {
    "TT................................====F,,,,,,,,,,,,,,,,,,,,,,,,UUU...TTT",
    "TT................................====F,,,,,,,,,,,,,,,,,,,,,,,,TTT...TTT",
    "TT................................====F,,,,,,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT====TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "spawns": [],
@@ -158,7 +158,7 @@ window.MAPS_CH04_DRAFT = {
    },
    {
     "x": 50,
-    "y": 32,
+    "y": 31,
     "id": "c04_memorial_vol",
     "sprite": "npc_c04_memorial_vol",
     "name": "設治紀念館志工（講老樟樹）",
@@ -743,7 +743,8 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "draft_label": "隧道口柵欄（迷宮委託接下後打開）"
+    "draft_label": "隧道口柵欄（迷宮委託接下後打開）",
+    "open_hide": true
    },
    {
     "x": 21,
@@ -759,7 +760,8 @@ window.MAPS_CH04_DRAFT = {
        "quest": "Q4_C04_M5"
       }
      ]
-    }
+    },
+    "open_hide": true
    },
    {
     "x": 26,
@@ -776,7 +778,8 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "draft_label": "維修小門（從裡面打開後才能走）"
+    "draft_label": "維修小門（從裡面打開後才能走）",
+    "open_hide": true
    },
    {
     "x": 27,
@@ -792,7 +795,8 @@ window.MAPS_CH04_DRAFT = {
        "flag": "PZ_C04_SIDE_LEVER"
       }
      ]
-    }
+    },
+    "open_hide": true
    }
   ],
   "hidden": [
@@ -1412,7 +1416,7 @@ window.MAPS_CH04_DRAFT = {
    },
    {
     "x": 21,
-    "y": 10,
+    "y": 9,
     "id": "c04_boat_sis",
     "sprite": "npc_c04_boat_sis",
     "name": "划船區的姊姊",
@@ -1623,7 +1627,8 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "draft_label": "「整理中」圍欄（頭目委託接下後打開）"
+    "draft_label": "「整理中」圍欄（頭目委託接下後打開）",
+    "open_hide": true
    },
    {
     "x": 41,
@@ -1639,7 +1644,8 @@ window.MAPS_CH04_DRAFT = {
        "quest": "Q4_C04_M6"
       }
      ]
-    }
+    },
+    "open_hide": true
    }
   ],
   "hidden": [
@@ -1767,7 +1773,7 @@ window.MAPS_CH04_DRAFT = {
    "=======================================================T",
    "=======================================================T",
    "TTTTTTTTHHH...FFF.....FF.........FF...FF.......F......TT",
-   "TT....TT..............................................TT",
+   "TT....TT.......................................F......TT",
    "TT....UU...........................................K..TT",
    "TT....TTFFFF..FFFF.....................FFFFFF.........TT",
    "TT....TTFFFF..FFFF.....................FFFFFF.........TT",
@@ -1778,14 +1784,14 @@ window.MAPS_CH04_DRAFT = {
    "TTTTTTTTF......................................F......TT",
    "TTTTTTTTFFFFF....FF.....................FFF........K..TT",
    "TTTTTTTTFFFFFF..........................FFFFF.......HHTT",
-   "TTTTTTTT............................................HHTT",
+   "TTTTTTTTFFFFFF......................................HHTT",
    "TTTTTTTT.......FF.....................FF..............TT",
    "TTTTTTTT..FF...FF.....................FF....FF.....K..TT",
    "TTTTTTTTFFFF...................................F......TT",
    "TTTTTTTTFFFF..........................................TT",
    "TT..HHH..HHH..TTHHHHHHHHHHHHHHHHHHHHHHHHTT.......HHH..TT",
    "TT..HHH..HHH..TTHHHHHHHHHHHHHHHHHHHHHHHHTT.......HHH..TT",
-   "TT...........FTTHHHHHHHHHHHHHHHHHHHHHHHHTT......F.....TT",
+   "TT............TTHHHHHHHHHHHHHHHHHHHHHHHHTT......F.....TT",
    "TT............TTHHHHHHHHHHHHHHHHHHHHHHHHTT..........FFTT",
    "TT.........F..TTHHHHHHHHHHHHHHHHHHHHHHHHTT............TT",
    "TT.....FF.....TTHHHHHHHHHHHHHHHHHHHHHHHHTT..FF........TT",
@@ -2374,7 +2380,7 @@ window.MAPS_CH04_DRAFT = {
   "events": []
  },
  "YI2": {
-  "name": "宜蘭縣史館 展示室（內部虛構）",
+  "name": "宜蘭縣史館 展示室",
   "type": "interior",
   "view": "正面",
   "light": "v1",
@@ -2486,6 +2492,7 @@ window.MAPS_CH04_DRAFT = {
     "star": 2
    }
   ],
+  "draft_name": "宜蘭縣史館 展示室（內部虛構）",
   "places": [],
   "safe": [],
   "rests": [],
@@ -3096,7 +3103,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 41,
@@ -3106,7 +3114,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 40,
@@ -3116,7 +3125,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 41,
@@ -3126,7 +3136,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 40,
@@ -3136,7 +3147,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 41,
@@ -3146,7 +3158,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 40,
@@ -3156,7 +3169,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 41,
@@ -3166,7 +3180,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "發條柵欄",
-    "draft_label": "發條柵欄（節奏地板 A 解開後升起）"
+    "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
+    "open_hide": true
    },
    {
     "x": 47,
@@ -3963,7 +3978,8 @@ window.MAPS_CH04_DRAFT = {
        "flag": "PZ_C04_SIDE_LEVER"
       }
      ]
-    }
+    },
+    "open_hide": true
    },
    {
     "x": 46,
@@ -3979,7 +3995,8 @@ window.MAPS_CH04_DRAFT = {
        "flag": "PZ_C04_SIDE_LEVER"
       }
      ]
-    }
+    },
+    "open_hide": true
    },
    {
     "x": 13,
@@ -3989,7 +4006,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "B 室西門",
-    "draft_label": "B 室西門（節奏地板 B 解開後打開）"
+    "draft_label": "B 室西門（節奏地板 B 解開後打開）",
+    "open_hide": true
    },
    {
     "x": 14,
@@ -3999,7 +4017,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "B 室西門",
-    "draft_label": "B 室西門（節奏地板 B 解開後打開）"
+    "draft_label": "B 室西門（節奏地板 B 解開後打開）",
+    "open_hide": true
    },
    {
     "x": 13,
@@ -4009,7 +4028,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "B 室西門",
-    "draft_label": "B 室西門（節奏地板 B 解開後打開）"
+    "draft_label": "B 室西門（節奏地板 B 解開後打開）",
+    "open_hide": true
    },
    {
     "x": 14,
@@ -4019,7 +4039,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "B 室西門",
-    "draft_label": "B 室西門（節奏地板 B 解開後打開）"
+    "draft_label": "B 室西門（節奏地板 B 解開後打開）",
+    "open_hide": true
    },
    {
     "x": 5,
@@ -4029,7 +4050,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "軌道門",
-    "draft_label": "軌道門（三台台車都推上對的軌道後打開）"
+    "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
+    "open_hide": true
    },
    {
     "x": 6,
@@ -4039,7 +4061,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "軌道門",
-    "draft_label": "軌道門（三台台車都推上對的軌道後打開）"
+    "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
+    "open_hide": true
    },
    {
     "x": 5,
@@ -4049,7 +4072,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "軌道門",
-    "draft_label": "軌道門（三台台車都推上對的軌道後打開）"
+    "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
+    "open_hide": true
    },
    {
     "x": 6,
@@ -4059,7 +4083,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "軌道門",
-    "draft_label": "軌道門（三台台車都推上對的軌道後打開）"
+    "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
+    "open_hide": true
    },
    {
     "x": 33,
@@ -4069,7 +4094,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "主門 C",
-    "draft_label": "主門 C（節奏地板 C 解開後打開）"
+    "draft_label": "主門 C（節奏地板 C 解開後打開）",
+    "open_hide": true
    },
    {
     "x": 34,
@@ -4079,7 +4105,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "主門 C",
-    "draft_label": "主門 C（節奏地板 C 解開後打開）"
+    "draft_label": "主門 C（節奏地板 C 解開後打開）",
+    "open_hide": true
    },
    {
     "x": 33,
@@ -4089,7 +4116,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "主門 C",
-    "draft_label": "主門 C（節奏地板 C 解開後打開）"
+    "draft_label": "主門 C（節奏地板 C 解開後打開）",
+    "open_hide": true
    },
    {
     "x": 34,
@@ -4099,7 +4127,8 @@ window.MAPS_CH04_DRAFT = {
     },
     "kind": "bars",
     "label": "主門 C",
-    "draft_label": "主門 C（節奏地板 C 解開後打開）"
+    "draft_label": "主門 C（節奏地板 C 解開後打開）",
+    "open_hide": true
    }
   ],
   "hidden": [

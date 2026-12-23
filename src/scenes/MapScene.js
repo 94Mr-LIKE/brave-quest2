@@ -107,18 +107,27 @@
   // 光圈畫在格子中央就會落在門板／玻璃上（老闆 12/20 退回天文館）。這裡把光圈移到門正下方的地面、左右對準門洞。
   // 逐個出口量的值見成品匣 v076_傳送陣檢查\逐個清單.md；出口資料也可以直接寫 exits[].ring_off（優先）。
   var EXIT_RING_OFF = {
-    T04: { '57,38': [2, 58], '58,38': [2, 58], '18,8': [-3, 48], '19,8': [-3, 48], '20,8': [-3, 48] },   // 士林補景 v4：天文館整棟右移 30px（門洞 x2739–2831）；故宮門洞暗部 x866–998
-    T05: { '12,31': [-12, 52], '13,31': [-12, 52] },
-    T07: { '55,15': [-36, 24], '56,15': [-36, 24] },
+    // v0.7.9 路面類出口（技術長 2026-12-23）：出口格緊貼路緣石，列名的格子可以往上移，最多 24px（T01、T08、K05、K06）
+    T01: { '63,20': [0, -18] },   // v0.7.9 往圓山的路：下面那圈往上避開路緣石；光圈高 30px，18px 剛好和上面 (63,19) 那圈相接不重疊
+    T04: { '57,38': [2, 58], '58,38': [2, 58], '18,8': [-3, 48], '19,8': [-3, 48], '20,8': [-3, 48], '7,42': [16, 0] },   // v0.7.9 (7,42) 士林站：對準電扶梯中心。士林補景 v4：天文館整棟右移 30px（門洞 x2739–2831）；故宮門洞暗部 x866–998
+    T05: { '12,31': [-12, 52], '13,31': [-12, 52], '35,36': [-32, 0] },   // v0.7.9 (35,36) 龍山寺站：電扶梯在出口格左邊約 0.7 格
+    T07: { '54,15': [12, 24], '55,15': [12, 24] },   // v0.7.9 永樂市場出口格往左搬一格到門洞下方，光圈位置和原本相同
+    T08: { '55,18': [0, -6], '55,19': [0, -12], '55,20': [0, -18], '55,21': [0, -24] },   // v0.7.9 東出口四圈等距（42px），最下面一圈避開紅磚路緣
     N02: { '47,41': [0, 48], '48,41': [0, 48] },
+    N03: { '14,27': [0, 48], '15,27': [0, 48] },   // v0.7.9 窯場：光圈原本在門洞裡
+    N04: { '55,19': [0, 48], '56,19': [0, 48], '9,9': [0, 72], '10,9': [0, 72] },   // v0.7.9 菁桐站房門、礦坑口：移到門前／洞口前亮的地面
     N05: { '22,20': [0, 40], '23,20': [0, 40] },
-    K05: { '39,23': [0, 48] },   // v0.7.7 捷徑①側洞：(39,23) 是黑洞本身，光圈移到洞口下方地面 (39,24)，和那格的光圈疊在一起
+    K04: { '55,18': [0, 10] },   // v0.7.9 避開上面的路緣
+    K06: { '29,4': [0, -24] },   // v0.7.9 公車站：候車亭正前方，光圈往上避開路緣石
+    K05: { '27,28': [0, -14], '28,28': [0, -14], '39,23': [12, 48], '39,24': [12, 0] },   // v0.7.7 捷徑①側洞：(39,23) 是黑洞本身，光圈移到洞口下方地面 (39,24)，和那格的光圈疊在一起；v0.7.9 再往右 12px 對準洞口中心
     K01: { '20,19': [0, 48], '21,19': [0, 48], '38,19': [0, 48], '39,19': [0, 48], '48,19': [0, 48], '49,19': [0, 48] },
     Y01: { '40,7': [0, 48], '41,7': [0, 48], '58,7': [0, 48], '59,7': [0, 48], '27,17': [0, 48], '28,17': [0, 48] },
-    Y02: { '20,9': [0, 90], '21,9': [0, 90], '26,9': [0, 90], '27,9': [0, 90] }
+    Y02: { '20,9': [0, 90], '21,9': [0, 90], '26,9': [0, 90], '27,9': [0, 90] },
+    Y04: { '0,18': [0, 14], '0,19': [0, 8] }   // v0.7.9 上面那圈原本壓到草叢
   };
   function exitRingOff(mapId, e) { return e.ring_off || (EXIT_RING_OFF[mapId] || {})[e.x + ',' + e.y] || [0, 0]; }
   var GLOW_DEPTH = 1;       // 燈光光暈：背景（0）與傳送光圈（0.5）之上、所有角色（深度＝腳底 y ≥ 32）之下
+  var GHOST_DEPTH = 60000, GHOST_ALPHA = 0.35, GHOST_SLOTS = 6;   // 剪影：所有前景之上；主角以外最多同時 6 個（顧手機效能）
   var BUCKET = 8;          // 大地圖備援圖塊的分區大小（格）：鏡頭外的分區隱藏
   // v0.7 白模模式（buildBlockout）的顏色：可走＝淺色、不可走＝深色、出口＝黃、安全區＝淺藍
   var BLOCKOUT_COLORS = {
@@ -626,8 +635,17 @@
 
     /** v0.7.6 上鎖的出口不畫光圈（例 K01 隧道口上鎖時光圈會疊在鐵柵上）：和擋門圖同一個判斷 G.exitOpen（含測試模式全開），refreshLockArts 每次都會呼叫 */
     refreshExitRings() {
-      var g = G();
-      (this.exitRings || []).forEach(function (r) { r.img.setVisible(!g.exitOpen || !!g.exitOpen(r.exit)); });
+      var g = G(), gated = this.gatedExits();
+      (this.exitRings || []).forEach(function (r) { r.img.setVisible((!g.exitOpen || !!g.exitOpen(r.exit)) && !gated[r.exit.x + ',' + r.exit.y]); });
+    }
+
+    /** v0.7.9 出口自己沒有條件、但被關著的柵門擋在門後（例 T06 坑道口）也算上鎖；柵門開關由 refreshGates 更新 gt.closed，再走到 refreshExitRings */
+    gatedExits() {
+      var self = this, closed = {}, any = false, sets = (G().data || {}).tilesets;
+      (this.gates || []).forEach(function (gt) { if (gt.closed && !gt.data.solid_open) { closed[gt.data.x + ',' + gt.data.y] = any = true; } });
+      if (!any || !sets || !J.Puzzle || !J.World) return {};
+      var at = this.p ? { x: this.p.tx, y: this.p.ty } : { x: this.startX, y: this.startY };
+      return J.Puzzle.gatedExits(this.map.exits, closed, function (x, y) { return J.World.isWalkable(sets, self.map, x, y); }, at);
     }
 
     /** ?debug=1：碰撞格子疊圖＋滑鼠所在格的座標與字元 */
@@ -1710,6 +1728,8 @@
         gt.closed = closed;
         // v0.7.4 solid_open：開了以後仍然擋路、只換圖（K06 大螃蟹機關停機後腳收起來、留在原地）
         if (closed || gt.data.solid_open) self.blocked[gt.data.x + ',' + gt.data.y] = true; else delete self.blocked[gt.data.x + ',' + gt.data.y];
+        // v0.7.9 gates[].open_hide：背景已經畫好洞口或路口的地方（T06 坑道口、後山小徑），打開後不再疊一張開著的門；關著照舊畫柵門
+        if (!closed && gt.data.open_hide) { gt.img.setVisible(false); return; }
         // 整合5（O-2 照 A）：有正式圖時打開的門畫成暗門洞（open 圖），沒有圖照舊整個拿掉
         var gk = self.gateKey(gt.data, closed);
         if (gk) { gt.img.setTexture(J.Assets.texKey(gk)).setVisible(true); return; }
@@ -2147,7 +2167,8 @@
       this.hasFg = Object.keys(this.fgSet).length > 0;
       // 剪影：角色被前景擋住時，在最上層畫一個約 35% 透明的單色影子表示位置
       this.ghost = this.add.sprite(this.player.x, this.player.y, this.player.texture.key, this.player.frame.name).setOrigin(0.5, 1)
-        .setTint(0xdfeeff).setTintMode(Phaser.TintModes.FILL).setAlpha(0.35).setDepth(60000).setVisible(false);
+        .setTint(0xdfeeff).setTintMode(Phaser.TintModes.FILL).setAlpha(GHOST_ALPHA).setDepth(GHOST_DEPTH).setVisible(false);
+      this.ghostSlots = [];   // v0.7.9 阿咕、夥伴、野怪、動物的剪影位（場景重新開始時精靈都重建）
     }
 
     /** fg 圖：哪些格子有畫東西（不透明像素夠多），角色走到那裡就顯示剪影 */
@@ -2172,6 +2193,7 @@
 
     updateGhost() {
       if (!this.ghost) return;
+      if (this.updateOtherGhosts) this.updateOtherGhosts();
       var pl = this.player;
       // B4 整合1：橫向只算主角身體（寬 ≤ 40，不超出自己那一欄）。原本用整個圖格寬（64−8＝56 > 格寬 48），左右各伸進鄰欄 4px，
       // 主角只是走在樹、屋簷「旁邊」也會出剪影（士林 v2 前景實測 342 格會出剪影，其中約 100 格主角身上其實沒被蓋到）
@@ -2179,7 +2201,7 @@
       var body = { x: pl.x - bw / 2, y: pl.y - pl.displayHeight + 4, w: bw, h: pl.displayHeight - 6 };
       // B4 整合3（QA D-44）：以「前景實際蓋到身體框的比例」為準（低解析遮罩，每格 8×8），≥ GHOST_MIN_COVER 才出剪影；
       // 以前只要身體框碰到「有前景的格子」就亮，前景殘塊或格子另一角的樹冠也會讓站在空地的主角一直是剪影
-      var hit = this.hasFg && (this.fgMask ? J.MapInfo.ghostHit(this.fgMask, body, T) : J.MapInfo.rectHitsCells(body, this.fgSet, T));
+      var hit = this.hasFg && (this.fgMask ? J.MapInfo.ghostShow(this.fgMask, body, T) : J.MapInfo.rectHitsCells(body, this.fgSet, T));
       this.ghost.setVisible(!!hit);
       if (!hit) return;
       // v0.7.5：蓋住比例 ≥ GHOST_MIN_COVER（0.35）才出剪影，而且只畫在被前景蓋住的那部分（露在外面的身體照常）
@@ -2190,19 +2212,48 @@
       this.ghost.setPosition(pl.x, pl.y); this.ghost.setFrame(pl.frame.name); if (this.ghost.scaleY !== pl.scaleY) this.ghost.setScale(pl.scaleX, pl.scaleY);
     }
 
+    /** v0.7.9（老闆 2026-12-22）：會走動的東西和主角同一條剪影規則——阿咕、跟隨夥伴、野怪、動物被前景蓋住時，一樣在被蓋住的那段畫剪影。
+     *  每一幀把「現在被蓋住的」依序放進剪影位（最多 GHOST_SLOTS 個，用到才建，換圖重來）；每個位子有自己的小畫布，圖格和位置沒變就不重畫。
+     *  站著不動的 NPC 不出剪影：位置是地圖資料固定的，被蓋住要改地圖資料或前景圖，不是靠剪影補。 */
+    updateOtherGhosts() {
+      var self = this, slots = this.ghostSlots || (this.ghostSlots = []), n = 0;
+      function one(spr) {
+        if (n >= GHOST_SLOTS || !spr || !spr.scene || !spr.visible || !(spr.alpha > 0.05)) return;
+        var dw = spr.displayWidth, dh = spr.displayHeight, bw = Math.min(dw - 8, T - 8);
+        // 用「畫出來」的左右位置（阿咕會用 originX 移到主角肩後），腳底照邏輯位置（飄高不算）
+        var cx = spr.x + (0.5 - spr.originX) * dw;
+        if (!J.MapInfo.ghostShow(self.fgMask, { x: cx - bw / 2, y: spr.y - dh + 4, w: bw, h: dh - 6 }, T)) return;
+        var s = slots[n];
+        if (!s) s = slots[n] = { key: 'ghostcv' + (n + 1), ghostSig: null, ghost: self.add.sprite(spr.x, spr.y, spr.texture.key, spr.frame.name).setDepth(GHOST_DEPTH).setVisible(false) };
+        if (!self.ghostPartial(spr, s)) { s.ghostSig = null; s.ghost.setVisible(false); return; }
+        s.ghost.setAlpha(GHOST_ALPHA * Math.min(1, spr.alpha));
+        n++;
+      }
+      if (this.hasFg && this.fgMask) {
+        one(this.pet);
+        (this.followers || []).forEach(function (f) { one(f.img); });
+        (this.monsters || []).forEach(function (m) { if (m.active && m.inView !== false) one(m.sprite); });
+        (this.animals || []).forEach(function (a) { if (a.inView !== false) one(a.sprite); });
+      }
+      for (var i = n; i < slots.length; i++) if (slots[i].ghost.visible) slots[i].ghost.setVisible(false);
+    }
+
     /** v0.7.5：剪影只畫在「被前景蓋住」的那部分。共用一張小畫布（貼圖 key 'ghostcv'，整個遊戲只有一張，換圖沿用、不每幀新建）：
      *  主角這一格的圖 → 填剪影色 → 只留下 fg 大圖同位置有像素的地方＋上層格（沒有 fg 大圖的地圖只用上層格）。
-     *  主角圖格、位置、翻轉、fg 都沒變時不重畫（站著不動不用每幀上傳貼圖）。成功回 true。 */
-    ghostPartial(pl) {
+     *  主角圖格、位置、翻轉、fg 都沒變時不重畫（站著不動不用每幀上傳貼圖）。成功回 true。
+     *  v0.7.9：slot＝別的角色的剪影位 { key, ghost, ghostSig }（updateOtherGhosts）；不給就是主角（this.ghost、'ghostcv'）。 */
+    ghostPartial(pl, slot) {
       try {
+        var H = slot || this, CK = slot ? slot.key : 'ghostcv';
         var fr = pl.frame, dw = Math.ceil(pl.displayWidth), dh = Math.ceil(pl.displayHeight);
         var x0 = pl.x - pl.originX * pl.displayWidth, y0 = pl.y - pl.originY * pl.displayHeight;
+        if (slot) { x0 = Math.round(x0); y0 = Math.round(y0); }   // 飄動、呼吸不到 1 像素的變化不重畫
         var fgKey = this.fgFile && this.textures.exists('map:' + this.fgFile) ? 'map:' + this.fgFile : null;
         var sig = [fr.texture.key, fr.name, pl.flipX ? 1 : 0, x0, y0, dw, dh, fgKey].join('|');
-        if (sig === this.ghostSig && this.ghost.texture.key === 'ghostcv') { this.ghost.setVisible(true); return true; }
-        var cv = this.textures.exists('ghostcv') ? this.textures.get('ghostcv') : null;
-        if (cv && (cv.width < dw || cv.height < dh)) { this.ghost.setTexture(pl.texture.key); this.textures.remove('ghostcv'); cv = null; }
-        if (!cv) cv = this.textures.createCanvas('ghostcv', Math.max(160, dw), Math.max(160, dh));
+        if (sig === H.ghostSig && H.ghost.texture.key === CK) { H.ghost.setVisible(true); return true; }
+        var cv = this.textures.exists(CK) ? this.textures.get(CK) : null;
+        if (cv && (cv.width < dw || cv.height < dh)) { H.ghost.setTexture(pl.texture.key); this.textures.remove(CK); cv = null; }
+        if (!cv) cv = this.textures.createCanvas(CK, Math.max(160, dw), Math.max(160, dh));
         if (!cv) return false;
         var ctx = cv.context, CW = cv.width, CH = cv.height;
         ctx.globalCompositeOperation = 'source-over';
@@ -2230,9 +2281,9 @@
         ctx.drawImage(mask, 0, 0);
         ctx.globalCompositeOperation = 'source-over';
         cv.refresh();
-        this.ghostSig = sig;
-        if (this.ghost.texture.key !== 'ghostcv') this.ghost.setTexture('ghostcv');
-        this.ghost.clearTint().setOrigin(0, 0).setScale(1).setPosition(x0, y0).setVisible(true);
+        H.ghostSig = sig;
+        if (H.ghost.texture.key !== CK) H.ghost.setTexture(CK);
+        H.ghost.clearTint().setOrigin(0, 0).setScale(1).setPosition(x0, y0).setVisible(true);
         return true;
       } catch (e) { return false; }
     }
@@ -2281,10 +2332,14 @@
       });
       pet.x = r.x; pet.y = r.y;
       // 老闆 2026-10-19 截圖：主角圖比一格高（80px／格子 48px），阿咕在主角正上方那格時看起來像停在主角頭上。
-      // 這時只把阿咕「畫」到主角右肩後面（改 origin，不改位置，跟隨、碰撞、深度都不受影響），離開正上方再慢慢移回來。
+      // 這時只把阿咕「畫」到主角肩後面（預設右肩；改 origin，不改位置，跟隨、碰撞、深度都不受影響），離開正上方再慢慢移回來。
       var pl = this.player, behind = Math.abs(pet.x - pl.x) < T * 0.5 && pl.y - pet.y > 0 && pl.y - pet.y <= T * 1.2;
       this.petShift = this.petShift || 0;
-      var want = behind ? T * 0.6 : 0, k = Math.min(1, delta / 120);
+      // v0.7.9（老闆 2026-12-22 截圖：士林 (36,18)，右邊那欄是樹，阿咕被畫到樹冠上，像站在樹頂）：
+      // 先看左右哪一邊站得住再移；目前這邊還可以就不換邊（不會左右跳）；兩邊都是牆就只移一點點，不壓到牆或樹上
+      var self = this, side = J.PetFollow.shoulderSide(function (dx) { return self.walkable(Math.floor(pet.x / T) + dx, Math.floor((pet.y - 1) / T)); }, behind, this.petSide);
+      this.petSide = side.side;
+      var want = T * side.shift, k = Math.min(1, delta / 120);
       this.petShift += (want - this.petShift) * k;
       if (Math.abs(this.petShift - want) < 0.5) this.petShift = want;
       var ox = 0.5 - this.petShift / (pet.displayWidth || T);
@@ -2746,7 +2801,7 @@
       // v0.9.5 放大地圖（passMove 視窗）開著時，點面板外露出來的遊戲畫面也能走（只有擋路的視窗才不理會）
       if (!this.p || J.UI.blocksMove() || this.transitioning || G().busy) return;
       var x = Math.floor(pointer.worldX / T), y = Math.floor(pointer.worldY / T);
-      // 阿咕被畫到主角右肩後（updatePet 的 petShift）時，點到畫面上的阿咕就當作點阿咕所在的那一格
+      // 阿咕被畫到主角肩後（updatePet 的 petShift）時，點到畫面上的阿咕就當作點阿咕所在的那一格
       if (this.petShift && this.pet && this.pet.getBounds().contains(pointer.worldX, pointer.worldY)) {
         var pt = this.petTile();
         if (pt) { x = pt.x; y = pt.y; }
@@ -3071,7 +3126,7 @@
       // 番薯仔跟在後面（防閃爍：方向有遲滯、短暫停頓不切站姿、站姿沿用目前方向、透明度平滑變化）
       this.updatePet(delta);
       if (this.followers && this.followers.length) this.updateFollowers();
-      if (this.petMark && this.petMarkOn) this.petMark.setPosition(this.pet.x + T * 0.45 + (this.petShift || 0), this.pet.y - this.pet.displayHeight + 6);   // 阿咕比主角矮：記號放在阿咕右上，不要疊在主角身上
+      if (this.petMark && this.petMarkOn) this.petMark.setPosition(this.pet.x + T * (this.petShift < 0 ? -0.45 : 0.45) + (this.petShift || 0), this.pet.y - this.pet.displayHeight + 6);   // 阿咕比主角矮：記號放在阿咕右上（阿咕移到左肩後時放左上），不要疊在主角身上
       this.updateGhost();
       if (time >= (this.seeAt || 0)) { this.seeAt = time + 120; this.hudSeeThrough(false); }
 
@@ -3295,7 +3350,7 @@
       var hud = typeof document !== 'undefined' && document.getElementById('hud');   // node 單元測試（沒有 DOM）直接跳過
       if (!hud) return;
       var els = { card: hud.querySelector('.hud-card'), buttons: hud.querySelector('.hud-buttons'), minimap: hud.querySelector('.minimap') };
-      var on = [];
+      var on = [], npcOnly = false;
       if (!off && !hud.hidden && this.player && this.sys && this.sys.isActive()) {
         var cam = this.cameras.main, cv = this.game.canvas.getBoundingClientRect(), k = cv.width / (this.scale.width || 1), wv = cam.worldView, z = cam.zoom * k;
         var box = function (s) {
@@ -3307,7 +3362,14 @@
         var panels = {};
         Object.keys(els).forEach(function (n) { var e = els[n]; panels[n] = e && e.offsetParent !== null ? e.getBoundingClientRect() : null; });
         on = J.BattleFlow.panelsOverHero(heroes, panels);
+        // v0.7.9：狀態卡蓋到主角旁邊（可以說話的距離）的人物也要看得到；只管狀態卡，距離和透明度在 config.js HUD_SEE_NPC
+        var SN = J.CONFIG.HUD_SEE_NPC, me = this.player, far = (SN.RANGE + 0.5) * J.CONFIG.TILE;
+        var who = (this.npcs || []).map(function (n) { return n.img; }).concat((this.monsters || []).filter(function (m) { return m.boss && m.active; }).map(function (m) { return m.sprite; }));   // 人物＋站定的頭目
+        var near = who.filter(function (s) { return s && Math.abs(s.x - me.x) <= far && Math.abs(s.y - me.y) <= far; }).map(box).filter(Boolean);
+        npcOnly = on.indexOf('card') < 0 && J.BattleFlow.panelsOverHero(near, { card: panels.card }).length > 0;
       }
+      if (els.card) els.card.style.opacity = npcOnly ? String(J.CONFIG.HUD_SEE_NPC.OPACITY) : '';
+      this.seeNpc = npcOnly;   // 測試用
       var BF = J.BattleFlow, st = G().state;   // 遊戲裡的「減少動態」設定（和系統設定）→ 直接切換，不淡入淡出
       hud.classList.toggle('reduce-motion', !!(st && BF.reduceMotion && BF.reduceMotion(st.settings, BF.systemReducedMotion())));
       Object.keys(els).forEach(function (n) { if (els[n]) els[n].classList.toggle('hud-see', on.indexOf(n) >= 0); });

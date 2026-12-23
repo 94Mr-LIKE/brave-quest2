@@ -362,6 +362,36 @@
     return !gt.quest || cond(state, quests, gt.quest);
   }
   function exitOpen(state, quests, ex) { return !ex.requires || cond(state, quests, ex.requires); }
+  /**
+   * v0.7.9 被關著的柵門擋在門後的出口（例 T06 坑道口：出口在 (48,6)、柵門在前一格 (48,7)，出口自己沒寫 requires）。
+   * 從出口往回走、不穿過關著的柵門，只到得了柵門後面一小塊（最多 GATE_POCKET 格）→ 算上鎖。
+   * 其他出口格不能穿過（踩到就換圖，上鎖的會被彈回來）：T06 坑道口右邊緊鄰東側鐵門，不擋就會繞出去。
+   * from＝玩家站的格子：人就在那一小塊裡（從另一張地圖走過來）時不算，不然看不到回頭路。
+   * closed＝{ 'x,y': true } 現在關著的柵門；walk(x, y)＝地形可不可走。回傳 { 'x,y': true }
+   */
+  var GATE_POCKET = 24;
+  function gatedExits(exits, closed, walk, from) {
+    var out = {}, isExit = {};
+    (exits || []).forEach(function (ex) { isExit[ex.x + ',' + ex.y] = true; });
+    (exits || []).forEach(function (ex) {
+      var k0 = ex.x + ',' + ex.y;
+      if (closed[k0]) { out[k0] = true; return; }
+      var seen = {}, q = [[ex.x, ex.y]], n = 1, hit = false;
+      seen[k0] = true;
+      while (q.length && n <= GATE_POCKET) {
+        var c = q.shift();
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+          var x = c[0] + d[0], y = c[1] + d[1], k = x + ',' + y;
+          if (seen[k]) return;
+          if (closed[k]) { hit = true; return; }
+          if (isExit[k] || !walk(x, y)) return;
+          seen[k] = true; n++; q.push([x, y]);
+        });
+      }
+      if (hit && n <= GATE_POCKET && !(from && seen[from.x + ',' + from.y])) out[k0] = true;
+    });
+    return out;
+  }
   function restOpts(map, r) {
     return { heal: r.heal !== false, save: r.save !== false, respawn: r.respawn !== undefined ? !!r.respawn : mapKind(map) === 'dungeon' };
   }
@@ -706,7 +736,7 @@
     fracText: fracText, mixedText: mixedText, cartFits: cartFits, cartRunNew: cartRunNew, cartTrack: cartTrack, cartPlacedOn: cartPlacedOn, cartsLeft: cartsLeft, cartPush: cartPush, cartAt: cartAt,
     hiddenAt: hiddenAt, hiddenOpen: hiddenOpen, investigate: investigate, hiddenBlocked: hiddenBlocked, hiddenCells: hiddenCells, hiddenObstacle: hiddenObstacle,
     chestKind: chestKind, chestVisible: chestVisible, chestNeedsQuestion: chestNeedsQuestion, jokeGet: jokeGet, jokeList: jokeList,
-    gateOpen: gateOpen, exitOpen: exitOpen, restOpts: restOpts, restAt: restAt, warpEvents: warpEvents, warpAt: warpAt, talkEvents: talkEvents, lockedRegions: lockedRegions, needsQuest: needsQuest, rescueRegion: rescueRegion,
+    gateOpen: gateOpen, exitOpen: exitOpen, gatedExits: gatedExits, restOpts: restOpts, restAt: restAt, warpEvents: warpEvents, warpAt: warpAt, talkEvents: talkEvents, lockedRegions: lockedRegions, needsQuest: needsQuest, rescueRegion: rescueRegion,
     mrtStations: mrtStations, mrtLockExit: mrtLockExit, mrtStationsFor: mrtStationsFor,
     switchAt: switchAt, switchStage: switchStage, switchName: switchName, switchPull: switchPull, switchCells: switchCells, mapWarpAt: mapWarpAt,
     respawnMode: respawnMode, spawnAlive: spawnAlive, spawnSpot: spawnSpot, isFixed: isFixed,

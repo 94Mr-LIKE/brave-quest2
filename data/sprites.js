@@ -1487,7 +1487,7 @@ window.SPRITES = {
  "mon_c02_coal_bug": {"file": "assets/monsters/mon_c02_coal_bug.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_coal_bug_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c02_e_drill": {"file": "assets/monsters/mon_c02_e_drill.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c02_e_drill_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_c02_mb_blower": {"file": "assets/monsters/boss_c02_mb_blower.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c02_mb_blower_battle.png", "cols": 8, "idle": 4, "attack": 8}},
- "boss_b02_lanternmaster": {"file": "assets/monsters/boss_b02_lanternmaster.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 80, "battle_sheet": {"file": "assets/monsters/boss_b02_lanternmaster_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b02_lanternmaster": {"file": "assets/monsters/boss_b02_lanternmaster.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 108, "battle_sheet": {"file": "assets/monsters/boss_b02_lanternmaster_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_b02_piaopiao": {"file": "assets/monsters/boss_b02_piaopiao.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b02_piaopiao_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c03_buoy": {"file": "assets/monsters/mon_c03_buoy.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_buoy_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c03_umbrella": {"file": "assets/monsters/mon_c03_umbrella.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_umbrella_battle.png", "cols": 8, "idle": 4, "attack": 8}},
@@ -1928,6 +1928,24 @@ window.SPRITES = {
   "frameW": 96,
   "frameH": 288
  },
+ "bgpatch_TD1_open": {
+  "file": "assets/ui/bgpatch_TD1_open.png",
+  "type": "single",
+  "frameW": 104,
+  "frameH": 258
+ },
+ "bgpatch_TD1_gate_open": {
+  "file": "assets/ui/bgpatch_TD1_gate_open.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 96
+ },
+ "bgpatch_TD2_open": {
+  "file": "assets/ui/bgpatch_TD2_open.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 184
+ },
  "obj_rhythm_drum_0": {
   "file": "assets/ui/obj_rhythm_drum_0.png",
   "type": "single",
@@ -2189,14 +2207,14 @@ window.SPRITES = {
  "obj_k01_tunnel_gate_locked": {
   "file": "assets/ui/obj_k01_tunnel_gate_locked.png",
   "type": "single",
-  "frameW": 38,
-  "frameH": 80
+  "frameW": 50,
+  "frameH": 74
  },
  "obj_k01_tunnel_open_patch": {
   "file": "assets/ui/obj_k01_tunnel_open_patch.png",
   "type": "single",
-  "frameW": 38,
-  "frameH": 80
+  "frameW": 50,
+  "frameH": 74
  },
  "obj_c03_crab_machine_on": {
   "file": "assets/ui/obj_c03_crab_machine_on.png",

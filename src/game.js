@@ -199,10 +199,14 @@
     // 整合3（審查 S-6、S-7）：位置、旅店的地圖不存在或不可走 → start_map（貼入被改過的存檔碼也不會全黑）；讀到體力 0 先照累倒處理
     // B4 整合3（審查 S-2）：舊存檔站的格子後來變擋路（格子修正）→ 同一張地圖最近的可站格，不要整個送回 start_map
     // （地圖尺寸改過的舊存檔交給後面的 migrateCoords 換算，這裡不動）
-    var dimsNow = J.MapInfo.currentDims(G.data.maps), dimsSaved = (st.mapDims && Object.keys(st.mapDims).length) ? st.mapDims : J.MapInfo.LEGACY_DIMS;
+    var dimsNow = J.MapInfo.currentDims(G.data.maps), dimsSaved = J.MapInfo.savedDims(st);
     var lm = st.location && st.location.map, sameDims = lm && (!dimsSaved[lm] || (dimsNow[lm] && dimsSaved[lm][0] === dimsNow[lm][0] && dimsSaved[lm][1] === dimsNow[lm][1]));
     var reloc = sameDims && J.MapInfo.relocateBlocked(st, G.data.maps, function (m, x, y) { return J.World.isWalkable(G.data.tilesets, m, x, y); }, function (h) { return J.Puzzle.hiddenOpen(st, h); });
     if (reloc) { G.relocLog = reloc; console.info('[存檔] 站的格子現在不能走，移到最近的可站格：', reloc); }
+    // v0.5：地圖改大小後，舊存檔的位置（location、lastInn）換算到新地圖最近能站的格子；換算不到就到那張地圖的起點
+    // v0.7.9：要在下面「位置無效」之前換算——基隆 KI2 縮小後，舊座標在新地圖外面，先檢查會被清掉、整個人送回台北 T01
+    var moved = J.MapInfo.migrateCoords(st, G.data.maps, G.data.tilesets, function (h) { return J.Puzzle.hiddenOpen(st, h); });
+    if (moved.length) console.info('[存檔] 地圖尺寸改變，位置已換算：', moved);
     var badPlaces = J.Character.fixPlaces(st, G.data.maps, function (m, x, y) { return J.World.isWalkable(G.data.tilesets, m, x, y); });
     if (badPlaces.length) console.info('[存檔] 位置無效，改回起點：', badPlaces);
     if (st.player && st.player.hp === 0) G.koHome();   // v0.7.3 A1：讀檔時體力 0 也照打輸，回這一章的旅店或起點
@@ -210,9 +214,6 @@
     // 整合6 D-27：新遊戲、v0.5 舊檔搬移後兩格都沒裝備 → 裝上家人給的練習木棒、布衣（只給一次）
     if (isNew || st.migratedV05) { var gear = J.Character.giveStarterGear(st, G.data); if (gear.length) console.info('[裝備] 起始裝備：', gear); }
     J.Character.clampVitals(st, G.data);
-    // v0.5：地圖放大後，舊存檔的位置（location、lastInn）換算到新地圖最近能站的格子
-    var moved = J.MapInfo.migrateCoords(st, G.data.maps, G.data.tilesets);
-    if (moved.length) console.info('[存檔] 地圖尺寸改變，位置已換算：', moved);
     // 整合3（審查 M-2）：人已經在日治區（T07／T08／TI4）但 M5 沒完成的壞存檔 → 讀檔時補記完成，不讓孩子卡在過去
     var rescued = J.Puzzle.rescueRegion(st, G.data.quests, G.data.maps, st.location && st.location.map);
     if (rescued.length) console.info('[存檔] 補記完成的委託（讀檔自救）：', rescued);
@@ -604,6 +605,7 @@
     if (J.Content && !J.Content.ready(G.data.maps[to])) { J.Content.ensureChapter(J.Content.chapterOf(G.data.maps[to])).then(function (r) { if (r.ok) G.changeMap(to, x, y, facing); else { console.warn('[章節] 載入失敗：', r); J.UI.toast('那裡的資料還沒準備好，等一下再試試看。', 4000); } }); return; }
     J.UI.closePassMove();   // v0.9.3 開著放大地圖走到出口：換地圖前把舊地圖關掉
     G.state.location = { map: to, x: x, y: y };
+    if (J.MapInfo) G.state.mapDims = Object.assign({}, G.state.mapDims, J.MapInfo.currentDims({ [to]: G.data.maps[to] }));   // v0.7.9：中途才載入的章節也記下地圖尺寸，以後地圖改大小才換算得回來
     if (J.Content) G.state.chapter = J.Content.chapterOf(G.data.maps[to]);   // 存檔 v3：目前在第幾章（v0.6.5 審查 S-1：地圖沒寫 chapter＝第 1 章，和 content.js 檔頭一致）
     G.save();
     var sc = G.mapScene;

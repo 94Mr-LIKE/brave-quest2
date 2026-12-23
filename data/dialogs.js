@@ -3780,7 +3780,7 @@ window.DIALOGS = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "鐵門從裡面門住了，推不開。"
+   "text": "鐵門從裡面鎖住了，推不開。"
   },
   {
    "who": "agu",

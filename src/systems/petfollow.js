@@ -74,7 +74,20 @@
     return st.alpha;
   }
 
-  var PetFollow = { create: create, step: step, chooseDir: chooseDir, fadeAlpha: fadeAlpha, speedFor: speedFor, IDLE_MS: IDLE_MS, GHOST_ALPHA: GHOST_ALPHA };
+  /**
+   * v0.7.9 阿咕在主角正後方時要「畫」到哪一邊的肩後（只影響畫面；純函式）。
+   * free(dx)：阿咕那一列、左（-1）／右（1）鄰格走得過去嗎；behind：在主角正後方嗎；side：目前在哪一邊（1 右、-1 左）
+   * 目前這邊站得住就不換邊；站不住換另一邊；兩邊都站不住只移一點點。shift 單位＝格
+   */
+  function shoulderSide(free, behind, side) {
+    if (!behind) return { side: 1, shift: 0 };
+    side = side < 0 ? -1 : 1;
+    if (free(side)) return { side: side, shift: side * 0.6 };
+    if (free(-side)) return { side: -side, shift: -side * 0.6 };
+    return { side: side, shift: side * 0.35 };
+  }
+
+  var PetFollow = { create: create, step: step, chooseDir: chooseDir, fadeAlpha: fadeAlpha, shoulderSide: shoulderSide, speedFor: speedFor, IDLE_MS: IDLE_MS, GHOST_ALPHA: GHOST_ALPHA };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.PetFollow = PetFollow; }
   if (typeof module !== 'undefined') module.exports = PetFollow;
 })();

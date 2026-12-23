@@ -636,7 +636,7 @@ window.SPAWNS_C02_DRAFT = {
     18,
     40,
     10,
-    6
+    4
    ],
    "note": "八里左岸草地（東）"
   },
@@ -647,7 +647,7 @@ window.SPAWNS_C02_DRAFT = {
     28,
     36,
     6,
-    10
+    8
    ],
    "note": "八里草坡"
   },
@@ -655,9 +655,9 @@ window.SPAWNS_C02_DRAFT = {
    "monster": "c02_clay_compass",
    "count": 1,
    "area": [
-    34,
+    36,
     37,
-    8,
+    6,
     9
    ],
    "note": "八里草坡"
@@ -704,9 +704,9 @@ window.SPAWNS_C02_DRAFT = {
    "count": 1,
    "area": [
     2,
-    21,
+    27,
     11,
-    15
+    9
    ],
    "note": "鐵道南邊東側草地（發條小天燈）"
   },
@@ -958,9 +958,9 @@ window.SPAWNS_C02_DRAFT = {
    "count": 1,
    "area": [
     33,
-    7,
+    8,
     13,
-    7
+    6
    ],
    "note": "主路 F3→上坡口（4 格寬）"
   },

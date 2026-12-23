@@ -32,34 +32,34 @@ window.MAPS_CH03_DRAFT = {
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
-   "~~===*===*===*===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
+   "~~KKK*===*===*===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
    "~~===============~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
-   "~~===============~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
+   "~~=============KK~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTTTTTTTTTTTT",
    "TT========================================================TTTTTTTTTTTTTT",
    "TT========================================================T..KKKKKK..TTT",
    "TT========================================================T..KKKKKK..TTT",
    "TT.....................RR.........................RR......T..KKKKKK..TTT",
-   "TT...............RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRR....T..KKKKKK..TTT",
-   "TT...............RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRR....T...==.....TTT",
-   "TT...............HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHH....T...==.....TTT",
-   "TT...............HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHH....T...==.....TTT",
-   "TT...............HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHH....T...==.....TTT",
-   "TT...............HHH==HHHHHHDHHHH==HHH==HHHHHHHH==HHHH....TTTT==TTTTTTTT",
+   "TTKKKKKK..KKKK...RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRR...T..KKKKKK..TTT",
+   "TTKKKKKK..KKKK...RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRR...T...==.....TTT",
+   "TT...............HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHH...T...==.....TTT",
+   "TT...............HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHH...T...==.....TTT",
+   "TT.KKK..KKK..KK..HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHH...TTTT==TTTTTTTT",
+   "TT...............HHH==HHHHHHDHHHH==HHH==HHHHHHHH==HHHHH...TTTT==TTTTTTTT",
    "TT========================================================TTTT==TTTTTTTT",
    "TT========================================================TTTT==TTTTTTTT",
    "================================================================TTTTTTTT",
    "================================================================TTTTTTTT",
-   "T===============================================================TTTTTTTT",
-   "T=========================RR=======RR====RR====RR==RR===========TTTTTTTT",
+   "T==========KKKK=================================================TTTTTTTT",
+   "T==========KKKK===========RRKKKKK==RR====RRKKKKRR==RR===========TTTTTTTT",
    "TTTRRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRR..TTTT==TTTTTTTT",
    "TTTRRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRR..TTTT==.TTTTTTT",
    "TTTHHHHHHHHHHHHHHHHH..HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHH..TTTT==.TTTTTTT",
    "TTTHHHHHHHHHHHHHHHHH..HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHH..TTTT==TTTTTTTT",
    "TTTHHHHHHHHHHHHHHHHH..HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHH..TTTT==========",
    "TTTHHHHHHHDDDHHHHHHH..HHHDHHHHDHHHHDHH==HHHDHHHHDHHHHDHH..TTTT==========",
-   "TT========================================================TTTTTUTTTTTTTT",
-   "TT========================================================TTTTTUTTTTTTTT",
-   "TT========================================================TTTTTUTTTTTTTT",
+   "TTT=======================================================TTTTTUTTTTTTTT",
+   "TTT=======================================================TTTTTUTTTTTTTT",
+   "TTT=======================================================TTTTTUTTTTTTTT",
    "TT=======RR==========RR=....====....RRRR..........RR......TTTTTUTTTTTTTT",
    "TT..RRRRRRRRRRRRRRRRRRRRRRRR====RRRRRRRRRRRRRRRRRRRRRRRR..TTTTTUTTTTTTTT",
    "TT..RRRRRRRRRRRRRRRRRRRRRRRR====RRRRRRRRRRRRRRRRRRRRRRRR..TTTTTUTTTTTTTT",
@@ -70,7 +70,7 @@ window.MAPS_CH03_DRAFT = {
    "==========================================================TTTTTTTTTTTTTT",
    "==========================================================TTTTTTTTTTTTTT",
    "T=========================================================TTTTTTTTTTTTTT",
-   "TT..........................====..........................TTTTTTTTTTTTTT",
+   "TT......KKKK....KK..........====........KKKK....KK........TTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT====TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -188,7 +188,7 @@ window.MAPS_CH03_DRAFT = {
    },
    {
     "x": 59,
-    "y": 18,
+    "y": 17,
     "id": "c03_clan_aunt",
     "sprite": "npc_c03_clan_aunt",
     "name": "志工阿姨（主普壇前）",
@@ -525,16 +525,16 @@ window.MAPS_CH03_DRAFT = {
     "x": 38,
     "y": 19,
     "to": "KI2",
-    "tx": 15,
-    "ty": 18,
+    "tx": 11,
+    "ty": 14,
     "label": "水燈頭工作坊"
    },
    {
     "x": 39,
     "y": 19,
     "to": "KI2",
-    "tx": 16,
-    "ty": 18,
+    "tx": 12,
+    "ty": 14,
     "label": "水燈頭工作坊"
    },
    {
@@ -555,7 +555,7 @@ window.MAPS_CH03_DRAFT = {
    },
    {
     "x": 46,
-    "y": 11,
+    "y": 12,
     "to": "K06",
     "tx": 27,
     "ty": 4,
@@ -606,13 +606,13 @@ window.MAPS_CH03_DRAFT = {
     "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41",
     "locked_art": {
      "sprite": "obj_k01_tunnel_gate_locked",
-     "px": 4,
-     "py": 2034
+     "px": 12,
+     "py": 1949
     },
     "open_art": {
      "sprite": "obj_k01_tunnel_open_patch",
-     "px": 4,
-     "py": 2034
+     "px": 12,
+     "py": 1949
     }
    },
    {
@@ -629,13 +629,13 @@ window.MAPS_CH03_DRAFT = {
     "locked_dialog": "D_C03_DRAFT_NOTE_K01_1_41",
     "locked_art": {
      "sprite": "obj_k01_tunnel_gate_locked",
-     "px": 4,
-     "py": 2034
+     "px": 12,
+     "py": 1949
     },
     "open_art": {
      "sprite": "obj_k01_tunnel_open_patch",
-     "px": 4,
-     "py": 2034
+     "px": 12,
+     "py": 1949
     }
    }
   ],
@@ -860,7 +860,8 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "quest": "Q4_C03_M3"
     },
-    "draft_label": "巡邏車停車處柵門（捷徑②）"
+    "draft_label": "巡邏車停車處柵門（捷徑②）",
+    "open_hide": true
    },
    {
     "x": 52,
@@ -870,7 +871,8 @@ window.MAPS_CH03_DRAFT = {
     "open": {
      "quest": "Q4_C03_M3"
     },
-    "draft_label": "巡邏車停車處柵門（捷徑②）"
+    "draft_label": "巡邏車停車處柵門（捷徑②）",
+    "open_hide": true
    }
   ],
   "hidden": [
@@ -1074,7 +1076,7 @@ window.MAPS_CH03_DRAFT = {
    },
    {
     "x": 50,
-    "y": 3,
+    "y": 2,
     "id": "c03_fisher_kid",
     "sprite": "npc_c03_fisher_kid",
     "name": "阿杰",
@@ -1337,7 +1339,7 @@ window.MAPS_CH03_DRAFT = {
   "npcs": [
    {
     "x": 20,
-    "y": 14,
+    "y": 13,
     "id": "c03_light_vol",
     "sprite": "npc_c03_light_vol",
     "name": "燈塔解說志工（M6 委託人）",
@@ -1557,7 +1559,7 @@ window.MAPS_CH03_DRAFT = {
    "TTTTTTUTTTTTTTTTTT.....................TTTTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTTTT.....................TTTTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTT###########==############TTTTTTTTTTTTTTT",
-   "TTTTTTUTTTTTTTTT###########==############TTTTTTTTTTTTTTT",
+   "TTTTTTUTTTTTTTTT#########################TTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTT#########################TTTTTTTTTTTTTTT",
    "TTTT.....TTTTTTT#########################TTTTTTTTTTTTTTT",
    "TTTT.....TTTTTTT#########################TTTTTTTTTTTTTTT",
@@ -1718,7 +1720,7 @@ window.MAPS_CH03_DRAFT = {
   "gates": [
    {
     "x": 27,
-    "y": 28,
+    "y": 27,
     "label": "隧道口鐵柵",
     "kind": "iron",
     "open": {
@@ -1731,11 +1733,12 @@ window.MAPS_CH03_DRAFT = {
       }
      ]
     },
-    "draft_label": "隧道口鐵柵（左）"
+    "draft_label": "隧道口鐵柵（左）",
+    "open_hide": true
    },
    {
     "x": 28,
-    "y": 28,
+    "y": 27,
     "label": "隧道口鐵柵",
     "kind": "iron",
     "open": {
@@ -1748,7 +1751,8 @@ window.MAPS_CH03_DRAFT = {
       }
      ]
     },
-    "draft_label": "隧道口鐵柵（右）"
+    "draft_label": "隧道口鐵柵（右）",
+    "open_hide": true
    }
   ],
   "hidden": [
@@ -1829,7 +1833,7 @@ window.MAPS_CH03_DRAFT = {
    },
    {
     "x": 27,
-    "y": 29,
+    "y": 28,
     "to": "KD1",
     "tx": 27,
     "ty": 39,
@@ -1847,7 +1851,7 @@ window.MAPS_CH03_DRAFT = {
    },
    {
     "x": 28,
-    "y": 29,
+    "y": 28,
     "to": "KD1",
     "tx": 28,
     "ty": 39,
@@ -2147,8 +2151,8 @@ window.MAPS_CH03_DRAFT = {
   ],
   "exits": [
    {
-    "x": 26,
-    "y": 3,
+    "x": 29,
+    "y": 4,
     "to": "K01",
     "tx": 45,
     "ty": 12,
@@ -2312,15 +2316,15 @@ window.MAPS_CH03_DRAFT = {
   "events": []
  },
  "KI2": {
-  "name": "水燈頭工作坊（虛構）",
+  "name": "水燈頭工作坊",
   "type": "interior",
   "view": "正面",
   "light": "v1",
   "real_ref": "虛構工作坊；水燈頭是放水燈遊行的主角（臺灣宗教百景，同 K06）",
   "art_note": "虛構工作坊（不寫真實師傅與店名）：中央工作台上一座做到一半的水燈頭（紙紮小房子外形，竹骨、彩紙），西牆竹骨材料架、東牆彩紙櫃；地上剪下來的彩紙屑。水燈頭不被借走、不做成怪物、不寫祭儀用途細節。西南材料堆後面一個小角落（隱藏區）。",
   "start": {
-   "x": 15,
-   "y": 18
+   "x": 11,
+   "y": 14
   },
   "chapter": 3,
   "kind": "interior",
@@ -2331,32 +2335,28 @@ window.MAPS_CH03_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "################################",
-   "################################",
-   "################################",
-   "#ccKKKKKKccccccccccccccKKKKKKcc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#ccccccccccccKKKKKKcccccccccccc#",
-   "#ccccccccccccKKKKKKcccccccccccc#",
-   "#ccccccccccccKKKKKKcccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "####ccccccccccccccccccccccccccc#",
-   "#ccUccccccccccccccccccccccccccc#",
-   "#cc#ccccccccccccccccccccccccccc#",
-   "####ccccccccccccccccccccccccccc#",
-   "####cccccccccc====ccccccccccccc#",
-   "###############==###############",
-   "###############==###############"
+   "########################",
+   "########################",
+   "########################",
+   "#KKKKKKKcccccccccKKKKKK#",
+   "#cccccccccccccccccccccc#",
+   "#ccccccccKKKKKKcccccccc#",
+   "#KKKKKcccKKKKKKcccKKKKK#",
+   "#KKKKKcccKKKKKKcccKKKKK#",
+   "#KKKKKccccccccccccKKKKK#",
+   "#KKKccccccccccccccccccc#",
+   "####ccccccccccccccccccc#",
+   "#ccUccccccccccccccccccc#",
+   "#cc#KKKKKKccccKKKKKKccc#",
+   "####KKKKKKccccKKKKKKccc#",
+   "###########==###########",
+   "###########==###########"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 20,
-    "y": 9,
+    "x": 15,
+    "y": 7,
     "id": "c03_apprentice",
     "sprite": "npc_c03_apprentice",
     "name": "小玲（學徒）",
@@ -2365,8 +2365,8 @@ window.MAPS_CH03_DRAFT = {
     "dialog": "D_C03_DRAFT_NPC_c03_apprentice"
    },
    {
-    "x": 11,
-    "y": 9,
+    "x": 8,
+    "y": 7,
     "id": "c03_lantern_uncle_in",
     "sprite": "npc_c03_lantern_uncle_in",
     "name": "阿福伯（工作坊內；M2 前在這裡，事件後回 K01 門口）",
@@ -2377,8 +2377,8 @@ window.MAPS_CH03_DRAFT = {
   ],
   "notes": [
    {
-    "x": 16,
-    "y": 9,
+    "x": 12,
+    "y": 8,
     "kind": "landmark",
     "label": "做到一半的水燈頭",
     "dialog": "D_C03_DRAFT_NOTE_KI2_16_8",
@@ -2386,7 +2386,7 @@ window.MAPS_CH03_DRAFT = {
     "sign": false
    },
    {
-    "x": 6,
+    "x": 4,
     "y": 4,
     "kind": "landmark",
     "label": "竹骨材料架",
@@ -2395,7 +2395,7 @@ window.MAPS_CH03_DRAFT = {
     "sign": false
    },
    {
-    "x": 26,
+    "x": 19,
     "y": 4,
     "kind": "landmark",
     "label": "彩紙櫃",
@@ -2406,8 +2406,8 @@ window.MAPS_CH03_DRAFT = {
   ],
   "chests": [
    {
-    "x": 29,
-    "y": 15,
+    "x": 21,
+    "y": 13,
     "id": "C_KI2_1",
     "kind": "normal",
     "level": 2,
@@ -2419,6 +2419,7 @@ window.MAPS_CH03_DRAFT = {
     "star": 2
    }
   ],
+  "draft_name": "水燈頭工作坊（虛構）",
   "places": [],
   "safe": [],
   "rests": [],
@@ -2430,12 +2431,12 @@ window.MAPS_CH03_DRAFT = {
     "name": "材料堆後的角落",
     "at": {
      "x": 3,
-     "y": 14
+     "y": 11
     },
     "cells": [
      [
       3,
-      14
+      11
      ]
     ],
     "chests": [],
@@ -2445,15 +2446,15 @@ window.MAPS_CH03_DRAFT = {
   ],
   "exits": [
    {
-    "x": 15,
-    "y": 19,
+    "x": 11,
+    "y": 15,
     "to": "K01",
     "tx": 38,
     "ty": 20
    },
    {
-    "x": 16,
-    "y": 19,
+    "x": 12,
+    "y": 15,
     "to": "K01",
     "tx": 39,
     "ty": 20

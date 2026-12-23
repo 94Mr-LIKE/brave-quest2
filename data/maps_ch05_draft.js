@@ -35,42 +35,42 @@ window.MAPS_CH05_DRAFT = {
    "TTTHHHHHHHDDDHHHHHHHHHHHDHHHDHHHDHH==HHH==HHHHDHHDHHHHDHHH==HHHHDHHDHHTT",
    "TT====================================================================TT",
    "TT====================================================================TT",
-   "TT====================================================================TT",
-   "TT====================================================================TT",
+   "TTHHH==TT====T==HHHH==================================================TT",
+   "TTHHH===========HHHH==T==TT==TT==T=====T==TT==T==TT==T==TT==TT==T====TTT",
    "TT====================RRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
    "TT====================RRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
    "TT====================HHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
    "TT====================HHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
    "TT====================HHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
-   "TT====================HHHDHHHHHDHHH==HHHDHHHHDHHHHDHHHHDHHHHDHHHHDHHHHTT",
+   "TT====TTTTT===========HHHDHHHHHDHHH==HHHDHHHHDHHHHDHHHHDHHHHDHHHHDHHHHTT",
    "TT====================================================================TT",
    "TT====================================================================TT",
-   "TT====================================================================TT",
-   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,TTT,,,,,,,,,,,,,,,,TTT,,,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,TTT,,RRRRRRRRRRRR,,TTT,,,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,TTT,,RRRRRRRRRRRR,,TTT,,,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,,,HHHHHHHHHHHH,,,,,TTT,,,,TT",
-   "TTTHHHDHHHDHHHDHH==HHHDHHHDHHHDHHT====F,,,,,,,HHHHHHHHHHHH,,,,,TTT,,,,TT",
-   "TTT==============================T====F,,,,,,,HHHHDHHHDHHH,,,,,TTT,,,,TT",
-   "TTT==============================T====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+   "TTTTTTT===TT==TT====TT==T==TT==TT========TTT===TT==T==TT===========TTTTT",
+   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====FTTTTT,,TTTTTTTTTTTT,,,,,,,,,,,,TT",
+   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====FTTTTT,,TTTTTTTTTTTT,,TTTTTT,,,,TT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====FTTTTT,,RRRRRRRRRRRR,,TTTTTT,,,TTT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====FTTTTT,,RRRRRRRRRRRR,,TTTTTT,,,TTT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====FTTTTT,,HHHHHHHHHHHH,,TTTTTT,,,TTT",
+   "TTTHHHDHHHDHHHDHH==HHHDHHHDHHHDHHT====FTTTTT,,HHHHHHHHHHHH,,TTTTTT,,,TTT",
+   "TTT==============================T====F,,TTT,,HHHHDHHHDHHH,,TTTTTT,,,TTT",
+   "TTT==============================T====F,,,,,,,TTT,,,T,,,,,,,,,,,,,,,,,TT",
    "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
    "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT=========================,,,,,,TTT,,TT",
    "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT=========================,,,,,,TTT,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,,,,,,,,,,TTT,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,,,,,,TTT,,,,,,TT",
-   "TTTHHHDHHHDHHHDHH==HHHDHHHHDHHHHHT====F,,TTT,,,,,,,,,,,,,,,,,TTT,,,,,,TT",
-   "TTT==============================T====F,,TTT,,,,,,,,,,,TTT,,,TTT,,,,,,TT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,TTT,,,,,,,,,,,,,,,,,,,,,TTT,,TT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,TTT,,,HHHHH,,,TTT,,,TTTRRRR,,TT",
+   "TTTHHHDHHHDHHHDHH==HHHDHHHHDHHHHHT====F,,TTT,,,HHHHH,,,TTT,,,TTTHHHH,,TT",
+   "TTT==============================T====F,,TTT,,,HHHHH,,,TTT,,,TTTHHHH,,TT",
    "TTT==============================T====F,,TTT,,,,,,,,,,,TTT,,,,,,,,,,,,TT",
    "TTTFFFFFFFFFFFFFRRRRRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,TTT,,,,,,,,,,,,TT",
-   "TTTFRRRRRRRRRRRFRRRRRRRRRRRRRRRRRT====F,,,,,,,,TTT,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTFRRRRRRRRRRRFHHHHHHHHHHHHHHHHHT====F,,,,,,,,TTT,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTFRRRRRRRRRRRFHHHHHHHHHHHHHHHHHT====F,,,,,,,,TTT,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTFRRRRRRRRRRRFHHHHHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTFFFFFFFFFFFFFHHHDHHHHDHHHHDHHHT====F,,,,,,,,,,,,,,,,,,,,,,,,TTT,,,TTT",
+   "TTTFRRRRRRRRRRRFRRRRRRRRRRRRRRRRRT====F,,,,,,,,TTTTT,,,,,,,TTTTTTTTTTTTT",
+   "TTTFRRRRRRRRRRRFHHHHHHHHHHHHHHHHHT====F,,TTTT,,TTTTT,,,,,,,TTTTTTTTTTTTT",
+   "TTTFRRRRRRRRRRRFHHHHHHHHHHHHHHHHHT====F,,TTTT,,TTTTT,,,TT,,TTTTTTTTTTTTT",
+   "TTTFRRRRRRRRRRRFHHHHHHHHHHHHHHHHHT====F,,TTTT,,TTTTT,,,TT,,,,,,TTTTTTTTT",
+   "TTTFFFFFFFFFFFFFHHHDHHHHDHHHHDHHHT====F,,TTTT,,TTTTT,,,TT,,,,,,TTT,,,TTT",
    "TT====================================F,,,,,,,,,,,,,,,,,,,,,,,,UUU,,,TTT",
    "TT====================================F,,,,,,,,,,,,,,,,,,,,,,,,TTT,,,TTT",
-   "TT====================================F,,,,,,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
+   "TT====================================FTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~====TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -138,7 +138,7 @@ window.MAPS_CH05_DRAFT = {
    },
    {
     "x": 25,
-    "y": 36,
+    "y": 35,
     "id": "c05_mob_student",
     "sprite": "npc_c05_mob_student",
     "name": "放學的國中生（路人）",
@@ -408,16 +408,16 @@ window.MAPS_CH05_DRAFT = {
     "x": 58,
     "y": 7,
     "to": "HI2",
-    "tx": 15,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "花蓮商店"
    },
    {
     "x": 59,
     "y": 7,
     "to": "HI2",
-    "tx": 16,
-    "ty": 18,
+    "tx": 11,
+    "ty": 14,
     "label": "花蓮商店"
    }
   ],
@@ -542,7 +542,8 @@ window.MAPS_CH05_DRAFT = {
     "kind": "landmark",
     "label": "賞星廣場",
     "dialog": "D_C05_DRAFT_NOTE_H02_15_17",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 22,
@@ -550,7 +551,8 @@ window.MAPS_CH05_DRAFT = {
     "kind": "landmark",
     "label": "海洋生態解說牌",
     "dialog": "D_C05_DRAFT_NOTE_H02_22_15",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 25,
@@ -2479,8 +2481,8 @@ window.MAPS_CH05_DRAFT = {
   "real_ref": "虛構",
   "art_note": "一間店分兩邊：西邊道具店（藥瓶、乾糧、雨衣、地圖架）；東邊武器防具店（老闆以前修農機，牆上掛扳手造型的槌、鐵皮盾）；中間一塊用漂流木做的招牌，上面嵌幾顆七星潭撿來又放回去之前拍照留念的石頭圖案（只是畫，不是真的石頭）。東南倉庫門後一個小角落（隱藏區）。",
   "start": {
-   "x": 15,
-   "y": 18
+   "x": 10,
+   "y": 14
   },
   "chapter": 5,
   "kind": "interior",
@@ -2491,32 +2493,28 @@ window.MAPS_CH05_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "################################",
-   "################################",
-   "################################",
-   "#cccKKKKKKKKccKKKKccKKKKKKKKccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#ccccccccccccccccccccccccccc####",
-   "#cccccccccccccccccccccccccccUcc#",
-   "#ccccccccccccccccccccccccccc#cc#",
-   "#ccccccccccccccccccccccccccc####",
-   "#ccccccccccccc====cccccccccc####",
-   "###############==###############",
-   "###############==###############"
+   "######################",
+   "######################",
+   "######################",
+   "#KKKKKKKccccccKKKKKKK#",
+   "#cccccccccccccccccccc#",
+   "#ccKKKKccccccccKKKKcc#",
+   "#KcKKKKccccccccKKKKcK#",
+   "#KcccccccKKKKcccccccK#",
+   "#KcKKKKccKKKKccKKKKcK#",
+   "#ccKKKKccccccccKKKKcc#",
+   "#cccccccccccccccccccc#",
+   "#cccKKKccccccKKKc#####",
+   "#KccKKKccccccKKKcUccK#",
+   "#Kccccccc====cccc#####",
+   "##########==##########",
+   "##########==##########"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 8,
-    "y": 6,
+    "x": 7,
+    "y": 5,
     "id": "c05_shop",
     "sprite": "npc_c05_shop",
     "name": "道具店大哥",
@@ -2525,8 +2523,8 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NPC_c05_shop"
    },
    {
-    "x": 23,
-    "y": 6,
+    "x": 14,
+    "y": 5,
     "id": "c05_smith",
     "sprite": "npc_c05_smith",
     "name": "武器防具店阿伯（以前修農機）",
@@ -2537,34 +2535,37 @@ window.MAPS_CH05_DRAFT = {
   ],
   "notes": [
    {
-    "x": 10,
-    "y": 6,
+    "x": 7,
+    "y": 3,
     "kind": "landmark",
     "label": "道具櫃",
     "dialog": "D_C05_DRAFT_NOTE_HI2_10_6",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 21,
-    "y": 6,
+    "x": 14,
+    "y": 3,
     "kind": "landmark",
     "label": "農機工具牆",
     "dialog": "D_C05_DRAFT_NOTE_HI2_21_6",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 16,
-    "y": 5,
+    "x": 10,
+    "y": 2,
     "kind": "landmark",
     "label": "漂流木招牌",
     "dialog": "D_C05_DRAFT_NOTE_HI2_16_5",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
    {
     "x": 2,
-    "y": 15,
+    "y": 12,
     "id": "C_HI2_1",
     "kind": "normal",
     "level": 1,
@@ -2582,16 +2583,16 @@ window.MAPS_CH05_DRAFT = {
    "shop_id": "c05_item_hualien",
    "type": "道具店",
    "npc": "c05_shop",
-   "x": 8,
-   "y": 6
+   "x": 7,
+   "y": 5
   },
   "extra_shops": [
    {
     "shop_id": "c05_gear_hualien",
     "type": "武器防具店",
     "npc": "c05_smith",
-    "x": 23,
-    "y": 6
+    "x": 14,
+    "y": 5
    }
   ],
   "puzzles": [],
@@ -2601,33 +2602,34 @@ window.MAPS_CH05_DRAFT = {
     "id": "HD_C05_HI2_1",
     "name": "倉庫門後的角落",
     "at": {
-     "x": 27,
-     "y": 14
+     "x": 16,
+     "y": 12
     },
     "cells": [
      [
-      27,
-      14
+      16,
+      12
      ],
      [
-      28,
-      14
+      17,
+      12
      ]
     ],
-    "chests": []
+    "chests": [],
+    "obstacle": "obj_hd_cloth"
    }
   ],
   "exits": [
    {
-    "x": 15,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "H01",
     "tx": 58,
     "ty": 8
    },
    {
-    "x": 16,
-    "y": 19,
+    "x": 11,
+    "y": 15,
     "to": "H01",
     "tx": 59,
     "ty": 8

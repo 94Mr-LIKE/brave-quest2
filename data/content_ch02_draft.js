@@ -5188,7 +5188,7 @@ window.CH02_CONTENT_OVERLAY = {
        ]
       },
       "map": "N04",
-      "x": 54,
+      "x": 53,
       "y": 20,
       "facing": "down"
      }

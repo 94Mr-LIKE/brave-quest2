@@ -40,6 +40,13 @@
     return tot ? n / tot : 0;
   }
   function ghostHit(mask, rect, tile, min) { return fgCover(mask, rect, tile) >= (min === undefined ? GHOST_MIN_COVER : min); }
+  // v0.7.9（老闆 2026-12-22 截圖：士林 (36,18) 整顆頭被前景蓋住，身體只蓋到兩成 → 沒有剪影，看起來像斷頭）：
+  // 頭那一段（身體框最上面約三成，主角圖＝24px）被蓋住一半以上，也要出剪影；只擋到腳的桌子、矮櫃照舊不出
+  var GHOST_HEAD_PART = 0.32, GHOST_HEAD_COVER = 0.5;
+  /** 剪影出不出的總規則（主角、阿咕、夥伴、野怪、動物都用這一條；純函式）：身體框蓋到 ≥ GHOST_MIN_COVER，或頭那一段蓋到 ≥ GHOST_HEAD_COVER */
+  function ghostShow(mask, rect, tile) {
+    return ghostHit(mask, rect, tile) || fgCover(mask, { x: rect.x, y: rect.y, w: rect.w, h: rect.h * GHOST_HEAD_PART }, tile) >= GHOST_HEAD_COVER;
+  }
   /** v0.7.5：角色圖框 spr（世界座標 {x,y,w,h}）裡，被「上層格」set（'x,y'→true）蓋住的部分，換成圖框內的局部矩形（剪影裁切用；純函式） */
   function ghostCellRects(spr, set, tile) {
     var out = [];
@@ -79,6 +86,26 @@
     }
     return null;
   }
+  /** 還沒打開的隱藏區封鎖格 {"x,y": true} */
+  function closedCells(m, isOpen) {
+    var closed = {};
+    (m.hidden || []).forEach(function (h) { if (!(isOpen && isOpen(h))) (h.cells || []).forEach(function (c) { closed[c[0] + ',' + c[1]] = true; }); });
+    return closed;
+  }
+  /** 從地圖起點走得到的格子 {"x,y": true}（closed 當牆）；起點不能站回 null */
+  function reachFromStart(m, walk, closed) {
+    if (!m.start || !walk(m, m.start.x, m.start.y)) return null;
+    var H = m.grid.length, W = m.grid[0].length, reach = {}, q = [[m.start.x, m.start.y]];
+    reach[m.start.x + ',' + m.start.y] = true;
+    while (q.length) {
+      var p = q.shift();
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var nx = p[0] + d[0], ny = p[1] + d[1], k = nx + ',' + ny;
+        if (nx >= 0 && ny >= 0 && nx < W && ny < H && !reach[k] && !closed[k] && walk(m, nx, ny)) { reach[k] = true; q.push([nx, ny]); }
+      });
+    }
+    return reach;
+  }
   /**
    * 存檔位置 state.location 的格子現在不能走（地圖格子修正過）→ 換到同一張地圖最近的可站格：
    * walk(map,x,y) 可走、不是出口、不在沒打開的隱藏區、不是 NPC／寶箱／告示站的格子。回傳 { from, to } 或 null（沒換）
@@ -89,20 +116,7 @@
     var H = m.grid.length, W = m.grid[0].length;
     var exitAt = function (x, y) { return (m.exits || []).some(function (e) { return e.x === x && e.y === y; }); };
     // 只挑「從地圖起點走得到」的格子（沒打開的隱藏區封鎖格當牆），免得被放進木箱後面的窄巷之類關起來的地方
-    var closed = {};
-    (m.hidden || []).forEach(function (h) { if (!(isOpen && isOpen(h))) (h.cells || []).forEach(function (c) { closed[c[0] + ',' + c[1]] = true; }); });
-    var reach = null;
-    if (m.start && walk(m, m.start.x, m.start.y)) {
-      reach = {}; reach[m.start.x + ',' + m.start.y] = true;
-      var q = [[m.start.x, m.start.y]];
-      while (q.length) {
-        var p = q.shift();
-        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
-          var nx = p[0] + d[0], ny = p[1] + d[1], k = nx + ',' + ny;
-          if (nx >= 0 && ny >= 0 && nx < W && ny < H && !reach[k] && !closed[k] && walk(m, nx, ny)) { reach[k] = true; q.push([nx, ny]); }
-        });
-      }
-    }
+    var closed = closedCells(m, isOpen), reach = reachFromStart(m, walk, closed);
     // B5 整合1：game.js 傳進來的 walk 不含固定物件；不要把舊存檔搬到 NPC／寶箱／告示站的那一格（例：屋簷修正後 TI3 (17,4) 最近的是告示 (18,4)）
     var blk = World.blockers(m);
     var to = nearestStandable(function (x, y) {
@@ -431,6 +445,16 @@
    */
   // 勇者大冒險II（GDD 7.2 B2）：四年級版沒有 v0.4 以前的舊存檔，表是空的（存檔一開始就記 mapDims）
   var LEGACY_DIMS = {};
+  /**
+   * v0.7.9 縮小過的室內圖，縮小前的尺寸。v0.7.8 以前，玩到一半才坐車進第 2 章以後的存檔不會記到那一章的地圖尺寸（mapDims 只在讀檔時記）：
+   * 那種存檔停在這幾張圖裡，就當成縮小前的座標換算。v0.7.9 起換地圖時就會記（game.js changeMap），不會誤判。
+   */
+  var RESIZED_DIMS = { KI2: [32, 20], HI2: [32, 20] };
+  /** 存檔時各地圖的尺寸：存檔裡記的優先，沒記到的用上面兩張表 */
+  function savedDims(state) {
+    var d = state && state.mapDims;
+    return Object.assign({}, RESIZED_DIMS, d && Object.keys(d).length ? d : LEGACY_DIMS);
+  }
 
   function validDim(d) { return Array.isArray(d) && d.length === 2 && d[0] > 0 && d[1] > 0 && d[0] < 1000 && d[1] < 1000; }
 
@@ -442,9 +466,12 @@
   }
 
   /** 在新尺寸的地圖上找一格能站的位置：依比例換算後找最近能站的格子；找不到用 start（或 start 附近能站的格子） */
-  function remapPoint(map, tilesets, x, y, oldDim, newDim) {
+  function remapPoint(map, tilesets, x, y, oldDim, newDim, isOpen) {
     var blk = World.blockers(map);
-    var ok = function (xx, yy) { return World.isWalkable(tilesets, map, xx, yy, blk) && !World.exitAt(map, xx, yy); };
+    // v0.7.9：有給 isOpen（讀檔）時，只落在從起點走得到的格子，不會掉進還沒打開的隱藏角落
+    var closed = isOpen ? closedCells(map, isOpen) : {};
+    var reach = isOpen ? reachFromStart(map, function (m, xx, yy) { return World.isWalkable(tilesets, m, xx, yy); }, closed) : null;
+    var ok = function (xx, yy) { return World.isWalkable(tilesets, map, xx, yy, blk) && !World.exitAt(map, xx, yy) && !closed[xx + ',' + yy] && (!reach || !!reach[xx + ',' + yy]); };
     if (typeof x === 'number' && typeof y === 'number') {
       var kx = newDim[0] / oldDim[0], ky = newDim[1] / oldDim[1];
       var nx = Math.min(newDim[0] - 1, Math.max(0, Math.floor((x + 0.5) * kx))), ny = Math.min(newDim[1] - 1, Math.max(0, Math.floor((y + 0.5) * ky)));
@@ -461,9 +488,9 @@
    * 找不到就送到那張地圖的 start。最後把目前的地圖尺寸記進 state.mapDims（下次比較用）。
    * 寶箱、委託、頭目都用 id 記錄，不受影響。回傳換算紀錄 [{field, map, from, to, how}]。
    */
-  function migrateCoords(state, maps, tilesets) {
+  function migrateCoords(state, maps, tilesets, isOpen) {
     var log = [], now = currentDims(maps);
-    var saved = state.mapDims && Object.keys(state.mapDims).length ? state.mapDims : LEGACY_DIMS;
+    var saved = savedDims(state);
     ['location', 'lastInn'].forEach(function (field) {
       var loc = state[field];
       if (!loc || !maps[loc.map]) return;
@@ -474,11 +501,11 @@
       var bl = World.blockers(map);
       var spot = field === 'lastInn' ? innSpot(map, function (x, y) { return World.isWalkable(tilesets, map, x, y, bl); }) : null;
       if (spot) to = { x: spot.x, y: spot.y, how: 'inn' };
-      else to = remapPoint(map, tilesets, loc.x, loc.y, oldDim, newDim);
+      else to = remapPoint(map, tilesets, loc.x, loc.y, oldDim, newDim, isOpen);
       log.push({ field: field, map: loc.map, from: [loc.x, loc.y], to: [to.x, to.y], how: to.how, oldDim: oldDim, newDim: newDim });
       state[field] = { map: loc.map, x: to.x, y: to.y };
     });
-    state.mapDims = now;
+    state.mapDims = Object.assign({}, state.mapDims, now);   // 還沒載入的章節，原本記的尺寸留著
     return log;
   }
 
@@ -594,9 +621,9 @@
     return { x: view.x + Math.min(view.w - 1, Math.floor(px / cssW * view.w)), y: view.y + Math.min(view.h - 1, Math.floor(py / cssH * view.h)) };
   }
 
-  var MapInfo = { noteSignHidden: noteSignHidden, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpot: innSpot, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
+  var MapInfo = { noteSignHidden: noteSignHidden, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpot: innSpot, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostShow: ghostShow, GHOST_HEAD_PART: GHOST_HEAD_PART, GHOST_HEAD_COVER: GHOST_HEAD_COVER, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
     wanderTarget: wanderTarget, petSpot: petSpot, glowRgb: glowRgb, lightSpots: lightSpots, scaleMap: scaleMap, scalePoint: scalePoint, snapCell: snapCell,
-    LEGACY_DIMS: LEGACY_DIMS, currentDims: currentDims, remapPoint: remapPoint, migrateCoords: migrateCoords };
+    LEGACY_DIMS: LEGACY_DIMS, savedDims: savedDims, currentDims: currentDims, remapPoint: remapPoint, migrateCoords: migrateCoords };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.MapInfo = MapInfo; }
   if (typeof module !== 'undefined') module.exports = MapInfo;
 })();

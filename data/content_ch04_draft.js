@@ -2284,7 +2284,7 @@ window.SPEAKERS_C04_CONTENT = {
  "c04_river_uncle": "冬山河的阿伯",
  "c04_boat_sis": "划船區大姊姊",
  "c04_craft_uncle": "木工阿伯",
- "c04_mob_tourist": "來玩的媽媽",
+ "c04_mob_tourist": "來玩的阿姨",
  "c04_night_staff": "夜間巡場叔叔",
  "c04_egg_aunt": "煮蛋的阿姨",
  "c04_atayal_youth": "導覽哥哥",
@@ -3285,7 +3285,7 @@ window.CH04_CONTENT_OVERLAY = {
    },
    "c04_mob_tourist": {
     "dialog": "D_C04_MOB_FAMILY",
-    "name": "來玩的一家人",
+    "name": "來玩的阿姨",
     "dialog_done": {
      "quest": "Q4_C04_M6",
      "dialog": "D_C04_MOB_FAMILY_END"
