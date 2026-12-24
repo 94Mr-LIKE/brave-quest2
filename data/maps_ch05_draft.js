@@ -291,7 +291,7 @@ window.MAPS_CH05_DRAFT = {
     "h": 6
    },
    {
-    "name": "吉安慶修院（背景）",
+    "name": "吉安慶修院",
     "x": 3,
     "y": 37,
     "w": 13,
@@ -392,16 +392,16 @@ window.MAPS_CH05_DRAFT = {
     "x": 40,
     "y": 7,
     "to": "HI1",
-    "tx": 11,
-    "ty": 18,
+    "tx": 9,
+    "ty": 14,
     "label": "洄瀾旅店"
    },
    {
     "x": 41,
     "y": 7,
     "to": "HI1",
-    "tx": 12,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "洄瀾旅店"
    },
    {
@@ -812,7 +812,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "鯉魚潭",
     "dialog": "D_C05_DRAFT_NOTE_H03_7_13",
     "draft_label": "鯉魚潭（環潭步道約 5 公里）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 34,
@@ -820,7 +821,8 @@ window.MAPS_CH05_DRAFT = {
     "kind": "landmark",
     "label": "鯉魚山",
     "dialog": "D_C05_DRAFT_NOTE_H03_34_21",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 4,
@@ -838,7 +840,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "鳳林老菸樓",
     "dialog": "D_C05_DRAFT_NOTE_H03_46_26",
     "draft_label": "鳳林老菸樓（太子樓）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 41,
@@ -846,7 +849,8 @@ window.MAPS_CH05_DRAFT = {
     "kind": "landmark",
     "label": "鳳林車站",
     "dialog": "D_C05_DRAFT_NOTE_H03_41_35",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 52,
@@ -856,6 +860,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H03_52_31",
     "draft_label": "菸葉工具 1（曬場上的竹編菸籃）",
     "flag": "C05_TOOL_1",
+    "art": "obj_c05_basket",
+    "art_off": [
+     0,
+     -4
+    ],
     "flag_when": {
      "active": "Q4_C05_M2"
     },
@@ -870,8 +879,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TOOL_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
     "x": 38,
@@ -881,6 +889,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H03_38_25",
     "draft_label": "菸葉工具 2（街邊的綁菸繩）",
     "flag": "C05_TOOL_2",
+    "art": "obj_c05_rope",
+    "art_off": [
+     0,
+     -4
+    ],
     "flag_when": {
      "active": "Q4_C05_M2"
     },
@@ -895,8 +908,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TOOL_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
     "x": 10,
@@ -906,6 +918,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H03_10_35",
     "draft_label": "菸葉工具 3（田邊的小板凳）",
     "flag": "C05_TOOL_3",
+    "art": "obj_c05_stool",
+    "art_off": [
+     0,
+     38
+    ],
     "flag_when": {
      "active": "Q4_C05_M2"
     },
@@ -920,8 +937,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TOOL_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    }
   ],
   "chests": [
@@ -1116,16 +1132,16 @@ window.MAPS_CH05_DRAFT = {
     "x": 44,
     "y": 32,
     "to": "HI4",
-    "tx": 11,
-    "ty": 18,
+    "tx": 9,
+    "ty": 14,
     "label": "菸樓社區展覽室"
    },
    {
     "x": 45,
     "y": 32,
     "to": "HI4",
-    "tx": 12,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "菸樓社區展覽室"
    }
   ],
@@ -1176,8 +1192,8 @@ window.MAPS_CH05_DRAFT = {
    "TT......................TU.TTT====..............HHHHHHHHHH....TT",
    "TT......................UUUTTT====............................TT",
    "TT......................TTTTTT====........==..................TT",
-   "TT......................TTTTTT====........==..................TT",
-   "TT..........................TT====TT######==##################TT",
+   "TT........*...*.........TTTTTT====........==..................TT",
+   "TT........*...*.............TT====TT######==##################TT",
    "TT........*...*.............TT====TT##########################TT",
    "TT..........................======TT##########################TT",
    "TT..........................======TT##########################TT",
@@ -1252,7 +1268,8 @@ window.MAPS_CH05_DRAFT = {
     "kind": "landmark",
     "label": "冰品部",
     "dialog": "D_C05_DRAFT_NOTE_H04_36_7",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 41,
@@ -1261,7 +1278,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "日式宿舍",
     "dialog": "D_C05_DRAFT_NOTE_H04_41_7",
     "draft_label": "日式宿舍（檜木）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 49,
@@ -1302,7 +1320,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "掃叭隧道北口",
     "dialog": "D_C05_DRAFT_NOTE_H04_41_26",
     "draft_label": "掃叭隧道北口（紅磚拱）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 57,
@@ -1310,7 +1329,8 @@ window.MAPS_CH05_DRAFT = {
     "kind": "landmark",
     "label": "光復車站",
     "dialog": "D_C05_DRAFT_NOTE_H04_57_22",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -1374,7 +1394,7 @@ window.MAPS_CH05_DRAFT = {
     "h": 15
    },
    {
-    "name": "萬榮鄉運動場（遠看）",
+    "name": "萬榮鄉運動場",
     "x": 3,
     "y": 3,
     "w": 20,
@@ -1414,7 +1434,8 @@ window.MAPS_CH05_DRAFT = {
       }
      ]
     },
-    "draft_label": "隧道口柵欄（迷宮委託接下後打開）"
+    "draft_label": "隧道口柵欄（迷宮委託接下後打開）",
+    "open_hide": true
    },
    {
     "x": 43,
@@ -1430,7 +1451,8 @@ window.MAPS_CH05_DRAFT = {
        "quest": "Q4_C05_M5"
       }
      ]
-    }
+    },
+    "open_hide": true
    }
   ],
   "hidden": [
@@ -1694,7 +1716,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "客城橋",
     "dialog": "D_C05_DRAFT_NOTE_H05_44_7",
     "draft_label": "客城橋（紅色拱形鐵橋）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 22,
@@ -1721,7 +1744,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "掃叭隧道南口",
     "dialog": "D_C05_DRAFT_NOTE_H05_9_10",
     "draft_label": "掃叭隧道南口（紅磚拱）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 18,
@@ -1729,7 +1753,8 @@ window.MAPS_CH05_DRAFT = {
     "kind": "landmark",
     "label": "玉里車站",
     "dialog": "D_C05_DRAFT_NOTE_H05_18_33",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
@@ -1759,6 +1784,7 @@ window.MAPS_CH05_DRAFT = {
     "hidden": "HD_C05_H05_1"
    }
   ],
+  "light_baked": true,
   "draft_name": "玉里・樂合稻田・客城橋（黃昏・頭目）",
   "places": [
    {
@@ -1802,7 +1828,9 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_EXIT"
     },
-    "draft_label": "南口鐵門（從隧道裡拉下拉桿後才能走）"
+    "draft_label": "南口鐵門（從隧道裡拉下拉桿後才能走）",
+    "open_hide": true,
+    "art_closed": "gate_h05_mouth_l_closed"
    },
    {
     "x": 8,
@@ -1811,7 +1839,9 @@ window.MAPS_CH05_DRAFT = {
     "kind": "iron",
     "open": {
      "flag": "PZ_C05_EXIT"
-    }
+    },
+    "open_hide": true,
+    "art_closed": "gate_h05_mouth_r_closed"
    }
   ],
   "hidden": [
@@ -1874,8 +1904,8 @@ window.MAPS_CH05_DRAFT = {
     "x": 52,
     "y": 28,
     "to": "HI3",
-    "tx": 15,
-    "ty": 18,
+    "tx": 9,
+    "ty": 14,
     "label": "老碾米廠（屋主家）",
     "requires": {
      "boss": "b05_jiujiu"
@@ -1886,8 +1916,8 @@ window.MAPS_CH05_DRAFT = {
     "x": 53,
     "y": 28,
     "to": "HI3",
-    "tx": 16,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "老碾米廠（屋主家）",
     "requires": {
      "boss": "b05_jiujiu"
@@ -2066,6 +2096,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_47_4",
     "draft_label": "海灘垃圾 1（S3）",
     "flag": "C05_TRASH_1",
+    "sparkle": true,
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2091,6 +2122,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_49_12",
     "draft_label": "海灘垃圾 2（S3）",
     "flag": "C05_TRASH_2",
+    "sparkle": true,
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2116,6 +2148,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_47_19",
     "draft_label": "海灘垃圾 3（S3）",
     "flag": "C05_TRASH_3",
+    "sparkle": true,
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2141,6 +2174,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_50_27",
     "draft_label": "海灘垃圾 4（S3）",
     "flag": "C05_TRASH_4",
+    "sparkle": true,
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2166,6 +2200,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_48_35",
     "draft_label": "海灘垃圾 5（S3）",
     "flag": "C05_TRASH_5",
+    "sparkle": true,
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2237,10 +2272,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_PRANK_3"
    }
   ],
+  "light_baked": true,
   "draft_name": "豐濱海岸（港口部落外圍・新社，壓縮；黃昏觀禮）",
   "places": [
    {
-    "name": "新社香蕉絲工坊（外觀）",
+    "name": "新社香蕉絲工坊",
     "x": 6,
     "y": 3,
     "w": 16,
@@ -2254,7 +2290,7 @@ window.MAPS_CH05_DRAFT = {
     "h": 6
    },
    {
-    "name": "祭場（圍欄外看）",
+    "name": "祭場",
     "x": 19,
     "y": 24,
     "w": 11,
@@ -2335,8 +2371,8 @@ window.MAPS_CH05_DRAFT = {
   "real_ref": "虛構",
   "art_note": "虛構小旅店：木櫃台、東北的窗看得到海、西北牆上一張火車時刻表（只寫站名：花蓮、鳳林、光復、玉里，不寫真實班次時間）。東南儲藏間後面一個小角落（隱藏區）。",
   "start": {
-   "x": 11,
-   "y": 18
+   "x": 9,
+   "y": 14
   },
   "chapter": 5,
   "kind": "interior",
@@ -2347,71 +2383,71 @@ window.MAPS_CH05_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "########################",
-   "########################",
-   "########################",
-   "#KKKcccccccccccccccKKKK#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccKKKKKKKKccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc#cc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccc====ccccccccc#",
-   "###########==###########",
-   "###########==###########"
+   "####################",
+   "####################",
+   "####################",
+   "#KKKKKKKKKKcccKKKKK#",
+   "#cccccKKKKKKccccccc#",
+   "#cccccccccccccccccc#",
+   "#KcccccccccccKKKKcc#",
+   "#KKKKKKccccccKKKKcc#",
+   "#KKKKKKcccccKKccccc#",
+   "#KKKKKKcccccKKccccc#",
+   "#KKKKKKcccccccc#####",
+   "#KccccccccccKKcUccK#",
+   "#KcccKKK====KKKcccK#",
+   "#########==#########",
+   "#########==#########",
+   "#########==#########"
   ],
   "spawns": [],
   "npcs": [
    {
     "x": 11,
-    "y": 4,
+    "y": 3,
     "id": "c05_inn",
     "sprite": "npc_c05_inn",
     "name": "旅店阿姨（旅店）",
     "quest": null,
     "quests": [],
-    "dialog": "D_C05_DRAFT_NPC_c05_inn"
+    "dialog": "D_C05_DRAFT_NPC_c05_inn",
+    "counter": "down"
    }
   ],
   "notes": [
    {
-    "x": 13,
-    "y": 5,
+    "x": 6,
+    "y": 4,
     "kind": "landmark",
     "label": "櫃台",
     "dialog": "D_C05_DRAFT_NOTE_HI1_13_5",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 18,
-    "y": 4,
+    "x": 16,
+    "y": 3,
     "kind": "landmark",
     "label": "看得到海的窗",
     "dialog": "D_C05_DRAFT_NOTE_HI1_18_4",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 4,
-    "y": 4,
+    "x": 2,
+    "y": 3,
     "kind": "landmark",
     "label": "火車時刻表牆",
     "dialog": "D_C05_DRAFT_NOTE_HI1_4_4",
     "draft_label": "火車時刻表牆（只有站名）",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
    {
-    "x": 2,
-    "y": 15,
+    "x": 4,
+    "y": 12,
     "id": "C_HI1_1",
     "kind": "normal",
     "level": 1,
@@ -2428,7 +2464,7 @@ window.MAPS_CH05_DRAFT = {
   "inn": {
    "npc": "c05_inn",
    "x": 11,
-   "y": 7,
+   "y": 3,
    "name": "洄瀾旅店",
    "price": 10
   },
@@ -2439,33 +2475,34 @@ window.MAPS_CH05_DRAFT = {
     "id": "HD_C05_HI1_1",
     "name": "儲藏間後的角落",
     "at": {
-     "x": 19,
-     "y": 13
+     "x": 14,
+     "y": 11
     },
     "cells": [
      [
-      19,
-      13
+      14,
+      11
      ],
      [
-      20,
-      13
+      15,
+      11
      ]
     ],
-    "chests": []
+    "chests": [],
+    "obstacle": "obj_hd_cloth"
    }
   ],
   "exits": [
    {
-    "x": 11,
-    "y": 19,
+    "x": 9,
+    "y": 15,
     "to": "H01",
     "tx": 40,
     "ty": 8
    },
    {
-    "x": 12,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "H01",
     "tx": 41,
     "ty": 8
@@ -2645,12 +2682,12 @@ window.MAPS_CH05_DRAFT = {
   "real_ref": "玉里樂合谷豐碾米廠碾米機：花蓮縣登錄古物（102-07-01 公告）、約 1963 年建、1980 年停業、早期水車動力後改電力、木造碾米機連同穀倉機房礱穀機保留原貌已不運轉 https://www.hccc.gov.tw/zh-tw/CulturalHeritage/Detail/143 （查詢 2026-11-20，底稿開頁）。屋主家配置虛構",
   "art_note": "**虛構化的屋主家老碾米廠**（劇情 R5-2；真實文物在私人民宿、記憶庫標不開放參觀，底稿 5-1）：**不畫真實民宿的外觀與格局、不寫民宿名稱、不放售票或參觀動線**，畫面要看得出是「別人家裡」，主角是被屋主請進來的。正中是一台很高的木造碾米機（木框架、上方漏斗、側面傳動輪與皮帶），**上方少了一個木漏斗**（被怪盜借走的零件，原位留一張發藍光的借條）；西牆穀倉木門、東牆舊農具（竹篩、木耙）、一台礱穀機。屋主手寫的小紙卡只寫「谷豐米廠、早期用水車、後來改用電」（不是展覽說明板）。尺寸照「很高、比大人高很多」畫，不寫「7.2 米」（只見於次級資料）。西南牆角一個小角落（隱藏區）。",
   "start": {
-   "x": 15,
-   "y": 18
+   "x": 9,
+   "y": 14
   },
   "arrive_event": {
-   "x": 15,
-   "y": 10
+   "x": 9,
+   "y": 8
   },
   "chapter": 5,
   "kind": "interior",
@@ -2661,32 +2698,28 @@ window.MAPS_CH05_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "################################",
-   "################################",
-   "################################",
-   "#ccKKKKKccccccccccccccccKKKKKcc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccKKKKKKKKccccccccccc#",
-   "#cccccccccccKKKKKKKKccccccccccc#",
-   "#cccccccccccKKKKKKKKccccccccccc#",
-   "#cccccccccccKKKKKKKKccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "#cccKKKccccccccccccccccccKKKccc#",
-   "####ccccccccccccccccccccccccccc#",
-   "#ccUccccccccccccccccccccccccccc#",
-   "#cc#ccccccccccccccccccccccccccc#",
-   "####ccccccccccccccccccccccccccc#",
-   "####cccccccccc====ccccccccccccc#",
-   "###############==###############",
-   "###############==###############"
+   "####################",
+   "####################",
+   "####################",
+   "#KKKKKKKKKKKKKKKKKK#",
+   "#KKccccKKKKKKKccccc#",
+   "#KKccccKKKKKKcccccc#",
+   "#KKKKccKKKKKKccKccc#",
+   "#KKKccccccccccKKKKK#",
+   "#cccccccccccccKKKKK#",
+   "#cccccccccccccccccc#",
+   "#####cccccccccccccc#",
+   "#KKcUcKKccccKKKKKKK#",
+   "#KKcccKK====KKKKKKK#",
+   "#########==#########",
+   "#########==#########",
+   "#########==#########"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 20,
-    "y": 10,
+    "x": 12,
+    "y": 8,
     "id": "c05_mill_host",
     "sprite": "npc_c05_mill_host",
     "name": "民宿阿姨（M6 收尾時在這裡；平時在 H05 門口，同一個 id，劇情決定出現時機）",
@@ -2697,51 +2730,62 @@ window.MAPS_CH05_DRAFT = {
   ],
   "notes": [
    {
-    "x": 16,
-    "y": 9,
+    "x": 10,
+    "y": 6,
     "kind": "landmark",
     "label": "木造碾米機",
     "dialog": "D_C05_DRAFT_NOTE_HI3_16_9",
     "draft_label": "木造碾米機（少了一個木漏斗）",
-    "block": false
+    "dialog_after": {
+     "when": {
+      "quest": "Q4_C05_M6"
+     },
+     "dialog": "D_C05_DRAFT_NOTE_HI3_16_9_AFTER"
+    },
+    "block": false,
+    "sign": false
    },
    {
-    "x": 5,
-    "y": 4,
+    "x": 3,
+    "y": 3,
     "kind": "landmark",
     "label": "穀倉木門",
     "dialog": "D_C05_DRAFT_NOTE_HI3_5_4",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 26,
-    "y": 4,
+    "x": 16,
+    "y": 3,
     "kind": "landmark",
     "label": "舊農具牆",
     "dialog": "D_C05_DRAFT_NOTE_HI3_26_4",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 5,
-    "y": 13,
+    "x": 2,
+    "y": 7,
     "kind": "landmark",
     "label": "礱穀機",
     "dialog": "D_C05_DRAFT_NOTE_HI3_5_13",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 26,
-    "y": 13,
+    "x": 18,
+    "y": 8,
     "kind": "landmark",
     "label": "屋主手寫的小紙卡「谷豐米廠」",
     "dialog": "D_C05_DRAFT_NOTE_HI3_26_13",
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
    {
-    "x": 30,
-    "y": 17,
+    "x": 18,
+    "y": 10,
     "id": "C_HI3_1",
     "kind": "normal",
     "level": 2,
@@ -2752,6 +2796,9 @@ window.MAPS_CH05_DRAFT = {
     }
    }
   ],
+  "lit_when": {
+   "quest": "Q4_C05_M6"
+  },
   "places": [],
   "safe": [],
   "rests": [],
@@ -2762,33 +2809,34 @@ window.MAPS_CH05_DRAFT = {
     "id": "HD_C05_HI3_1",
     "name": "牆角的小角落",
     "at": {
-     "x": 4,
-     "y": 14
+     "x": 5,
+     "y": 11
     },
     "cells": [
      [
-      3,
-      14
+      4,
+      11
      ],
      [
-      4,
-      14
+      5,
+      11
      ]
     ],
-    "chests": []
+    "chests": [],
+    "obstacle": "obj_hd_crates"
    }
   ],
   "exits": [
    {
-    "x": 15,
-    "y": 19,
+    "x": 9,
+    "y": 15,
     "to": "H05",
     "tx": 52,
     "ty": 29
    },
    {
-    "x": 16,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "H05",
     "tx": 53,
     "ty": 29
@@ -2804,8 +2852,8 @@ window.MAPS_CH05_DRAFT = {
   "real_ref": "鳳林菸樓：大阪式、太子樓排熱排濕、多建於民國 54–57 年 S5-23（次級摘要，來源待覆核）。展覽室虛構",
   "art_note": "虛構的社區展覽室（在菸樓一樓）。北牆一整排晾菸竹竿架，有 5 個掛鉤，每個掛鉤上方貼著阿婆手寫的編號 1–5 和工具剪影（照順序掛回去＝在地小故事），開場時竹竿被機關撞倒斜在地上；西牆一張菸樓剖面解說板（畫出屋頂上的太子樓和熱氣往上跑的箭頭），東牆老照片牆（田裡種菸葉、晾菸葉；照片人物不畫臉部細節）。知識卡寫「很多客家家庭從西部搬來東部種菸葉」，不寫「客家人自古都種菸」（底稿）。東南角一個小角落（隱藏區）。",
   "start": {
-   "x": 11,
-   "y": 18
+   "x": 9,
+   "y": 14
   },
   "chapter": 5,
   "kind": "interior",
@@ -2816,32 +2864,28 @@ window.MAPS_CH05_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "########################",
-   "########################",
-   "########################",
-   "#ccKKKKKKKKKKKKKKKKKKcc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccKKK#",
-   "#cccccccccccccccccccKKK#",
-   "#cccccccccccccccccccccc#",
-   "#KKKccccccccccccccccccc#",
-   "#KKKccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc#cc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccc====ccccccccc#",
-   "###########==###########",
-   "###########==###########"
+   "####################",
+   "####################",
+   "####################",
+   "#KKKKKKKKKKKKKKKKKK#",
+   "#cccccccccccccccccc#",
+   "#cccccccccccccccccc#",
+   "#KKKKcccKKKKcccKKKK#",
+   "#KKKKcccKKKKcccKKKK#",
+   "#cccccccccccccccccc#",
+   "#ccccKKKKccKKKKcccc#",
+   "#KKccKKKKccKKKK#####",
+   "#KKccccccccccccUccK#",
+   "#Kcccccc====ccc#ccK#",
+   "#########==#########",
+   "#########==#########",
+   "#########==#########"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 8,
-    "y": 6,
+    "x": 6,
+    "y": 5,
     "id": "c05_hakka_grandma",
     "sprite": "npc_c05_hakka_grandma",
     "name": "客家阿婆（主線 M2；在地小故事）",
@@ -2850,8 +2894,8 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NPC_c05_hakka_grandma"
    },
    {
-    "x": 15,
-    "y": 10,
+    "x": 13,
+    "y": 8,
     "id": "c05_hakka_uncle",
     "sprite": "npc_c05_hakka_uncle",
     "name": "菸樓伯伯（S8）",
@@ -2862,30 +2906,37 @@ window.MAPS_CH05_DRAFT = {
   ],
   "notes": [
    {
-    "x": 4,
-    "y": 10,
+    "x": 2,
+    "y": 7,
     "kind": "landmark",
     "label": "菸樓剖面解說板",
     "dialog": "D_C05_DRAFT_NOTE_HI4_4_10",
     "draft_label": "菸樓剖面解說板（太子樓）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 19,
+    "x": 17,
     "y": 7,
     "kind": "landmark",
     "label": "老照片牆",
     "dialog": "D_C05_DRAFT_NOTE_HI4_19_7",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
-    "x": 6,
-    "y": 14,
+    "x": 4,
+    "y": 11,
     "kind": "investigate",
     "label": "晾菸竹夾",
     "dialog": "D_C05_DRAFT_NOTE_HI4_6_14",
     "draft_label": "菸葉工具 4（地上的晾菸竹夾）",
     "flag": "C05_TOOL_4",
+    "art": "obj_c05_clip",
+    "art_off": [
+     0,
+     -4
+    ],
     "flag_when": {
      "active": "Q4_C05_M2"
     },
@@ -2900,17 +2951,21 @@ window.MAPS_CH05_DRAFT = {
       "C05_TOOL_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
-    "x": 17,
-    "y": 6,
+    "x": 14,
+    "y": 4,
     "kind": "investigate",
     "label": "斗笠",
     "dialog": "D_C05_DRAFT_NOTE_HI4_17_6",
     "draft_label": "菸葉工具 5（倒下竹竿旁的斗笠）",
     "flag": "C05_TOOL_5",
+    "art": "obj_c05_hat",
+    "art_off": [
+     0,
+     -4
+    ],
     "flag_when": {
      "active": "Q4_C05_M2"
     },
@@ -2925,18 +2980,17 @@ window.MAPS_CH05_DRAFT = {
       "C05_TOOL_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
-    "x": 11,
-    "y": 4,
+    "x": 9,
+    "y": 3,
     "kind": "investigate",
     "label": "晾菸竹竿架",
     "dialog": "D_C05_DRAFT_NOTE_HI4_11_4",
     "draft_label": "晾菸竹竿架（照編號掛回 5 件工具）",
     "hang": {
-     "panel_note": "（圖是佔位圖）",
+     "panel_note": "先看影子的形狀，再選工具。",
      "id": "PZ_C05_TOOLWALL",
      "quest": "Q4_C05_M2",
      "var": "C05_TOOL_HUNG",
@@ -2999,13 +3053,14 @@ window.MAPS_CH05_DRAFT = {
       }
      ]
     },
-    "block": false
+    "block": false,
+    "sign": false
    }
   ],
   "chests": [
    {
     "x": 2,
-    "y": 15,
+    "y": 12,
     "id": "C_HI4_1",
     "kind": "normal",
     "level": 1,
@@ -3016,6 +3071,9 @@ window.MAPS_CH05_DRAFT = {
     }
    }
   ],
+  "lit_when": {
+   "flag": "PZ_C05_TOOLWALL"
+  },
   "draft_name": "鳳林菸樓社區展覽室（虛構）",
   "places": [],
   "safe": [],
@@ -3027,33 +3085,34 @@ window.MAPS_CH05_DRAFT = {
     "id": "HD_C05_HI4_1",
     "name": "角落的小儲藏處",
     "at": {
-     "x": 19,
-     "y": 13
+     "x": 14,
+     "y": 11
     },
     "cells": [
      [
-      19,
-      13
+      14,
+      11
      ],
      [
-      20,
-      13
+      15,
+      11
      ]
     ],
-    "chests": []
+    "chests": [],
+    "obstacle": "obj_hd_crates"
    }
   ],
   "exits": [
    {
-    "x": 11,
-    "y": 19,
+    "x": 9,
+    "y": 15,
     "to": "H03",
     "tx": 44,
     "ty": 33
    },
    {
-    "x": 12,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "H03",
     "tx": 45,
     "ty": 33
@@ -3137,7 +3196,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "刻痕不完整的磚",
     "dialog": "D_C05_DRAFT_NOTE_HD1_6_29",
     "draft_label": "誘答：刻痕不完整的磚（「記號對不上」）",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 31,
@@ -3146,7 +3206,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "補過的磚",
     "dialog": "D_C05_DRAFT_NOTE_HD1_31_29",
     "draft_label": "誘答：普通的補過的磚",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 54,
@@ -3164,6 +3225,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_HD1_4_31",
     "draft_label": "動物卡片架（4 張卡）",
     "flag": "C05_CARDS_GOT",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -3182,6 +3244,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "里程樁「距北口 700 公尺」",
     "dialog": "D_C05_DRAFT_NOTE_HD1_4_14",
     "draft_label": "里程樁 P5「距北口 700 公尺」",
+    "vars": {
+     "meters": 700
+    },
     "block": false
    },
    {
@@ -3191,6 +3256,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "里程樁「距北口 900 公尺」",
     "dialog": "D_C05_DRAFT_NOTE_HD1_6_26",
     "draft_label": "里程樁 P6「距北口 900 公尺」",
+    "vars": {
+     "meters": 900
+    },
     "block": false
    },
    {
@@ -3200,6 +3268,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "里程樁「距北口 600 公尺」",
     "dialog": "D_C05_DRAFT_NOTE_HD1_31_26",
     "draft_label": "里程樁 P4「距北口 600 公尺」",
+    "vars": {
+     "meters": 600
+    },
     "block": false
    },
    {
@@ -3210,6 +3281,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_HD1_25_2",
     "draft_label": "古地圖 A（怪盜掉的半張）",
     "flag": "C05_MAPA_GOT",
+    "sparkle": true,
     "block": false,
     "sign": false
    }
@@ -3267,6 +3339,7 @@ window.MAPS_CH05_DRAFT = {
     "hidden": "HD_C05_HD1_1"
    }
   ],
+  "light_baked": true,
   "draft_name": "掃叭隧道 第 1 層（入口紅磚拱；內部虛構）",
   "no_minimap": true,
   "places": [
@@ -3505,7 +3578,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 A",
-    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_l_top"
    },
    {
     "x": 51,
@@ -3515,7 +3590,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 A",
-    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_r_top"
    },
    {
     "x": 50,
@@ -3525,7 +3602,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 A",
-    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_l_low"
    },
    {
     "x": 51,
@@ -3535,7 +3614,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 A",
-    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_r_low"
    },
    {
     "x": 51,
@@ -3543,9 +3624,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_0"
    },
    {
     "x": 52,
@@ -3553,9 +3635,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_1"
    },
    {
     "x": 53,
@@ -3563,9 +3646,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_4"
    },
    {
     "x": 54,
@@ -3573,9 +3657,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_5"
    },
    {
     "x": 51,
@@ -3583,9 +3668,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_12"
    },
    {
     "x": 52,
@@ -3593,9 +3679,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_13"
    },
    {
     "x": 53,
@@ -3603,9 +3690,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_16"
    },
    {
     "x": 54,
@@ -3613,9 +3701,10 @@ window.MAPS_CH05_DRAFT = {
     "open": {
      "flag": "PZ_C05_FAUNA"
     },
-    "kind": "bars",
+    "kind": "water",
     "label": "滲水池",
-    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）"
+    "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "art": "gate_water_yd1_17"
    }
   ],
   "hidden": [
@@ -3642,6 +3731,11 @@ window.MAPS_CH05_DRAFT = {
     ],
     "chests": [
      "C_HD1_H"
+    ],
+    "covers": [
+     "obj_hd_cover_HD1_0",
+     "obj_hd_cover_HD1_1",
+     "obj_hd_cover_HD1_2"
     ]
    }
   ],
@@ -3775,6 +3869,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "里程樁「距北口 1700 公尺」",
     "dialog": "D_C05_DRAFT_NOTE_HD2_44_9",
     "draft_label": "里程樁 Q3「距北口 1700 公尺」",
+    "vars": {
+     "meters": 1700
+    },
     "block": false
    },
    {
@@ -3784,6 +3881,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "里程樁「距北口 2000 公尺」",
     "dialog": "D_C05_DRAFT_NOTE_HD2_44_21",
     "draft_label": "里程樁 Q5「距北口 2000 公尺」",
+    "vars": {
+     "meters": 2000
+    },
     "block": false
    },
    {
@@ -4450,19 +4550,31 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H03_52_31": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）竹編菸籃"
+   "text": "竹編菸籃，是用竹子編成的大籃子。"
+  },
+  {
+   "who": "narrator",
+   "text": "採下來的菸葉，就裝在籃子裡。"
   }
  ],
  "D_C05_DRAFT_NOTE_H03_38_25": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）綁菸繩"
+   "text": "這是綁菸葉用的繩子。"
+  },
+  {
+   "who": "narrator",
+   "text": "把菸葉綁在竹竿上，就可以掛起來。"
   }
  ],
  "D_C05_DRAFT_NOTE_H03_10_35": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）小板凳"
+   "text": "矮矮的小板凳，坐著做事不會累。"
+  },
+  {
+   "who": "narrator",
+   "text": "整理菸葉，常常要坐很久。"
   }
  ],
  "D_C05_DRAFT_NPC_c05_sugar_staff": [
@@ -4714,31 +4826,51 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H06_47_4": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）海灘垃圾"
+   "text": "海浪會把垃圾沖到沙灘上。"
+  },
+  {
+   "who": "narrator",
+   "text": "來海邊玩，要把垃圾帶回家。"
   }
  ],
  "D_C05_DRAFT_NOTE_H06_49_12": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）海灘垃圾"
+   "text": "塑膠瓶漂在海上，很久都不會爛掉。"
+  },
+  {
+   "who": "narrator",
+   "text": "少用一個瓶子，海就乾淨一點。"
   }
  ],
  "D_C05_DRAFT_NOTE_H06_47_19": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）海灘垃圾"
+   "text": "海龜會把塑膠袋當成水母吃下去。"
+  },
+  {
+   "who": "narrator",
+   "text": "塑膠袋不可以丟在海邊。"
   }
  ],
  "D_C05_DRAFT_NOTE_H06_50_27": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）海灘垃圾"
+   "text": "破掉的漁網，會纏住魚和海龜。"
+  },
+  {
+   "who": "narrator",
+   "text": "看到很大的垃圾，請大人幫忙。"
   }
  ],
  "D_C05_DRAFT_NOTE_H06_48_35": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）海灘垃圾"
+   "text": "沙灘乾淨，螃蟹才有好地方住。"
+  },
+  {
+   "who": "narrator",
+   "text": "撿垃圾要戴手套，小心尖尖的東西。"
   }
  ],
  "D_C05_DRAFT_NPC_c05_inn": [
@@ -4900,19 +5032,31 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_HI4_6_14": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）晾菸竹夾"
+   "text": "這是晾菸葉用的竹夾。"
+  },
+  {
+   "who": "narrator",
+   "text": "夾住菸葉，就可以掛起來。"
   }
  ],
  "D_C05_DRAFT_NOTE_HI4_17_6": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）斗笠"
+   "text": "斗笠，是在田裡工作戴的帽子。"
+  },
+  {
+   "who": "narrator",
+   "text": "可以擋太陽，也可以擋小雨。"
   }
  ],
  "D_C05_DRAFT_NOTE_HI4_11_4": [
   {
    "who": "narrator",
-   "text": "（第 5 章白模）晾菸竹竿架"
+   "text": "以前的人，用竹竿架晾菸葉。"
+  },
+  {
+   "who": "narrator",
+   "text": "架子上有 5 個掛鉤，是掛工具的地方。"
   }
  ],
  "D_C05_DRAFT_NOTE_HD1_27_7": [

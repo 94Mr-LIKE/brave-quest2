@@ -1050,7 +1050,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_sakizaya_sis",
    "emotion": "平靜",
-   "text": "就是「你好嗎」。我是撒奇萊雅族。"
+   "text": "就是「你好」。我是撒奇萊雅族。"
   },
   {
    "who": "c05_sakizaya_sis",
@@ -1337,7 +1337,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_guild",
    "emotion": "平靜",
-   "text": "想轉職，先來問我規則喔。"
+   "text": "想轉職，到第 2 章的板橋找公會導師喔。"
   }
  ],
  "D_C05_GUILD_IDLE_END": [
@@ -2068,7 +2068,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "「上游是私人獵場，請先跟主人說一聲。」"
+   "text": "「上游是族人的獵場，請先問過主人。」"
   }
  ],
  "D_C05_HT_STORY": [
@@ -2115,17 +2115,17 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_ht_elder",
    "emotion": "平靜",
-   "text": "他們把大石頭燒得燙燙的，"
+   "text": "他們把大石頭燒燙，一起滾下山！"
   },
   {
    "who": "c05_ht_elder",
    "emotion": "平靜",
-   "text": "等巨人來了，一起把石頭滾下山！"
+   "text": "巨人以為是獵物，張嘴就咬，好燙！"
   },
   {
    "who": "c05_ht_elder",
    "emotion": "驚訝",
-   "text": "巨人嚇了一跳，跌跌撞撞跑進大海。"
+   "text": "他燙得一路打滾，滾進了大海。"
   },
   {
    "who": "c05_ht_elder",
@@ -2325,7 +2325,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_hc_grandma",
    "emotion": "神祕",
-   "text": "過水溝前，阿嬤先說一個故事。"
+   "text": "過水溝前，阿嬤說個阿美族的故事。"
   },
   {
    "who": "c05_hc_grandma",
@@ -2365,7 +2365,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_hc_grandma",
    "emotion": "開心",
-   "text": "從此，七彩就成了我們部落的記號。"
+   "text": "從此，七彩成了他們部落的記號。"
   },
   {
    "who": "c05_hc_grandma",
@@ -2418,7 +2418,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_hc_grandma",
    "emotion": "平靜",
-   "text": "阿美族很會在海邊、山上找吃的。"
+   "text": "我們很會在海邊、山上找吃的。"
   },
   {
    "who": "c05_hc_grandma",
@@ -2454,7 +2454,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_hc_elder",
    "emotion": "平靜",
-   "text": "這是撒奇萊雅語的「你好嗎」。這裡是磯崎。"
+   "text": "這是撒奇萊雅語的「你好」。這裡是磯崎。"
   },
   {
    "who": "c05_hc_elder",
@@ -2493,12 +2493,12 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_hc_elder",
    "emotion": "平靜",
-   "text": "老人家說，我們的祖先從海的那邊來。"
+   "text": "老人家說，祖先很早就住在花蓮。"
   },
   {
    "who": "c05_hc_elder",
    "emotion": "平靜",
-   "text": "他們住在花蓮的平原，叫做達固湖灣。"
+   "text": "住的地方在平原上，叫做達固湖灣。"
   },
   {
    "who": "c05_hc_elder",
@@ -3228,7 +3228,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "上游是私人的獵場，跟主人說一聲再去。"
+   "text": "上游是族人的獵場，先問過主人再去。"
   }
  ],
  "D_C05_DRAFT_NOTE_H05_9_10_OPEN": [
@@ -3679,7 +3679,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "原民會公告的祭典放假日期，"
+   "text": "原民會 115 年公告的放假日期，"
   },
   {
    "who": "narrator",
@@ -4561,7 +4561,12 @@ window.QUESTS_C05_CONTENT = {
 window.DIALOG_FLAGS_C05_CONTENT = {
  "D_C05_WIT1": "clue_scarecrow_1",
  "D_C05_M3A": "clue_scarecrow_2",
- "D_C05_WIT3": "clue_scarecrow_3"
+ "D_C05_WIT3": "clue_scarecrow_3",
+ "D_C05_KAVALAN_STORY": "ST_KAVALAN_2",
+ "D_C05_KAVALAN_STORY_ALT": "ST_KAVALAN_2",
+ "D_C05_HT_STORY": "ST_TRUKU_1",
+ "D_C05_HC1_STORY": "ST_AMIS_1",
+ "D_C05_HC2_STORY": "ST_SAKIZAYA_1"
 };
 window.ITEM_ON_GET_C05_CONTENT = {};
 window.CH05_CONTENT_OVERLAY = {
@@ -5077,7 +5082,7 @@ window.CH05_CONTENT_OVERLAY = {
    }
   },
   "HI4": {
-   "6,14": {
+   "4,11": {
     "dialog": "D_C05_M2_PICK",
     "dialog_after": {
      "when": {
@@ -5095,7 +5100,7 @@ window.CH05_CONTENT_OVERLAY = {
      "dialog": "D_C05_DRAFT_NOTE_HI4_6_14"
     }
    },
-   "17,6": {
+   "14,4": {
     "dialog": "D_C05_M2_PICK",
     "dialog_after": {
      "when": {
@@ -5113,7 +5118,7 @@ window.CH05_CONTENT_OVERLAY = {
      "dialog": "D_C05_DRAFT_NOTE_HI4_17_6"
     }
    },
-   "11,4": {
+   "9,3": {
     "dialog": "D_C05_M2_WALL",
     "dialog_after": {
      "when": {
@@ -5247,8 +5252,8 @@ window.CH05_CONTENT_OVERLAY = {
      ]
     },
     "to": "HI3",
-    "tx": 15,
-    "ty": 10
+    "tx": 9,
+    "ty": 8
    }
   ],
   "H06": [
@@ -5269,6 +5274,76 @@ window.CH05_CONTENT_OVERLAY = {
       {
        "not": {
         "flag": "_dlg:D_C05_ILISIN_VIEW"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "TR_C05_KAVALAN_STORY",
+    "area": [
+     12,
+     9,
+     5,
+     4
+    ],
+    "dialog": "D_C05_KAVALAN_STORY",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "Q4_C05_S3"
+        },
+        {
+         "flag": "ST_KAVALAN_1"
+        },
+        {
+         "not": {
+          "flag": "ST_KAVALAN_2"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C05_KAVALAN_STORY"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "TR_C05_KAVALAN_STORY_ALT",
+    "area": [
+     12,
+     9,
+     5,
+     4
+    ],
+    "dialog": "D_C05_KAVALAN_STORY_ALT",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "Q4_C05_S3"
+        },
+        {
+         "not": {
+          "flag": "ST_KAVALAN_1"
+         }
+        },
+        {
+         "not": {
+          "flag": "ST_KAVALAN_2"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C05_KAVALAN_STORY_ALT"
        }
       }
      ]

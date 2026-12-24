@@ -390,6 +390,11 @@ window.MAPS = {
     ],
     "trigger": "調查 (61,2) 的樹叢（樹冠下 U 格可走）",
     "obstacle": "obj_hd_bush",
+    "open_art": {
+     "sprite": "bgpatch_T01_hidden_open",
+     "px": 2808,
+     "py": 46
+    },
     "chests": [
      "C_T01_H"
     ]
@@ -1009,7 +1014,7 @@ window.MAPS = {
   ],
   "places": [
    {
-    "name": "龍山寺（外觀）",
+    "name": "龍山寺",
     "x": 22,
     "y": 3,
     "w": 20,
@@ -1458,7 +1463,7 @@ window.MAPS = {
     "h": 5
    },
    {
-    "name": "圓山大飯店（遠景）",
+    "name": "圓山大飯店",
     "x": 8,
     "y": 2,
     "w": 13,
@@ -1863,7 +1868,7 @@ window.MAPS = {
   ],
   "places": [
    {
-    "name": "迪化街（主街）",
+    "name": "迪化街",
     "x": 0,
     "y": 16,
     "w": 70,
@@ -1917,13 +1922,6 @@ window.MAPS = {
     "y": 38,
     "w": 25,
     "h": 8
-   },
-   {
-    "name": "街屋後院（隱藏）",
-    "x": 20,
-    "y": 3,
-    "w": 8,
-    "h": 5
    }
   ],
   "exits": [
@@ -3489,6 +3487,8 @@ window.MAPS = {
      "flag": "PZ_C01_CODE"
     },
     "title": "密碼門",
+    "art_closed": "gate_td1_code_l_closed",
+    "art_open": "gate_td1_code_l_open",
     "dialog": "D_C01_AUTO_GATE_TD1_28_13"
    },
    {
@@ -3502,6 +3502,8 @@ window.MAPS = {
      "flag": "PZ_C01_CODE"
     },
     "title": "密碼門",
+    "art_closed": "gate_td1_code_r_closed",
+    "art_open": "gate_td1_code_r_open",
     "dialog": "D_C01_AUTO_GATE_TD1_29_13"
    }
   ],

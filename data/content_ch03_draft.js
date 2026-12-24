@@ -373,17 +373,17 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_guild",
    "emotion": "平靜",
+   "text": "想轉職，要到第 2 章的板橋找公會導師。"
+  },
+  {
+   "who": "c03_guild",
+   "emotion": "平靜",
    "text": "轉職不用錢，轉完會回到 Lv1。"
   },
   {
    "who": "c03_guild",
    "emotion": "平靜",
    "text": "不過能力至少留下七成，不會變很弱。"
-  },
-  {
-   "who": "c03_guild",
-   "emotion": "平靜",
-   "text": "轉完先去碼頭練習區練幾場再出發。"
   },
   {
    "who": "c03_guild",
@@ -400,7 +400,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_guild",
    "emotion": "平靜",
-   "text": "想轉職或看職業介紹，隨時來找我。"
+   "text": "想轉職，到第 2 章的板橋找公會導師喔。"
   }
  ],
  "D_C03_GUILD_LOCKED": [

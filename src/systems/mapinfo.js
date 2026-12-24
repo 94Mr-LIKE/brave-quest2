@@ -296,6 +296,17 @@
    * 沒有背景（色塊版）時 sign:false 照舊畫木牌，不然孩子看不到那裡有東西。調查、擋路都照舊。
    */
   function noteSignHidden(mech, n, hasBg) { return !!(n && mech && mech[n.x + ',' + n.y]) || (!!hasBg && !!n && n.sign === false); }
+  /**
+   * v0.7.10（技術長 2026-12-24）：背景上看不到東西的調查點，地上畫一個小亮點。notes[].sparkle：true＝畫在告示那一格；
+   * [dx,dy]＝告示在牆或樹上，亮點畫在旁邊走得到的那一格（站在亮點上按 Ⓐ 一樣查得到）。沒寫 → null
+   */
+  function sparkleCell(n) {
+    if (!n || !n.sparkle) return null;
+    var d = Array.isArray(n.sparkle) ? n.sparkle : [0, 0];
+    return { x: n.x + d[0], y: n.y + d[1] };
+  }
+  /** 看過就收掉：告示有自己的 flag 就只看它（H06 五件垃圾共用一段台詞，撿一件不能連另外四件一起收）；沒有才看存檔裡有留的「播過這段對話」。兩種都沒有的一直亮著 */
+  function sparkleSeen(n, flags) { return !!(n && flags && flags[n.flag || '_dlg:' + n.dialog]); }
 
   // ---------------------------------------------------------------- 背景音樂
   var MAP_BGM = ['village', 'field', 'forest', 'cave', 'town', 'castle', 'maze', 'festival'];   // v0.6.8 加深山迷宮 maze、v0.6.10 加祭典 festival（地圖寫 bgm: 'maze'／'festival' 才會播）
@@ -449,7 +460,7 @@
    * v0.7.9 縮小過的室內圖，縮小前的尺寸。v0.7.8 以前，玩到一半才坐車進第 2 章以後的存檔不會記到那一章的地圖尺寸（mapDims 只在讀檔時記）：
    * 那種存檔停在這幾張圖裡，就當成縮小前的座標換算。v0.7.9 起換地圖時就會記（game.js changeMap），不會誤判。
    */
-  var RESIZED_DIMS = { KI2: [32, 20], HI2: [32, 20] };
+  var RESIZED_DIMS = { KI2: [32, 20], HI2: [32, 20], HI4: [24, 20], HI1: [24, 20], HI3: [32, 20], NI3: [32, 20] };   // HI1、HI3、HI4：v0.7.10 縮成 20×16；NI3：v0.7.10 縮成 24×19
   /** 存檔時各地圖的尺寸：存檔裡記的優先，沒記到的用上面兩張表 */
   function savedDims(state) {
     var d = state && state.mapDims;
@@ -621,7 +632,7 @@
     return { x: view.x + Math.min(view.w - 1, Math.floor(px / cssW * view.w)), y: view.y + Math.min(view.h - 1, Math.floor(py / cssH * view.h)) };
   }
 
-  var MapInfo = { noteSignHidden: noteSignHidden, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpot: innSpot, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostShow: ghostShow, GHOST_HEAD_PART: GHOST_HEAD_PART, GHOST_HEAD_COVER: GHOST_HEAD_COVER, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
+  var MapInfo = { noteSignHidden: noteSignHidden, sparkleCell: sparkleCell, sparkleSeen: sparkleSeen, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpot: innSpot, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostShow: ghostShow, GHOST_HEAD_PART: GHOST_HEAD_PART, GHOST_HEAD_COVER: GHOST_HEAD_COVER, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
     wanderTarget: wanderTarget, petSpot: petSpot, glowRgb: glowRgb, lightSpots: lightSpots, scaleMap: scaleMap, scalePoint: scalePoint, snapCell: snapCell,
     LEGACY_DIMS: LEGACY_DIMS, savedDims: savedDims, currentDims: currentDims, remapPoint: remapPoint, migrateCoords: migrateCoords };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.MapInfo = MapInfo; }

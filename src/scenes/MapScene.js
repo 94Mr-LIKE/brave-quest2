@@ -123,7 +123,8 @@
     K01: { '20,19': [0, 48], '21,19': [0, 48], '38,19': [0, 48], '39,19': [0, 48], '48,19': [0, 48], '49,19': [0, 48] },
     Y01: { '40,7': [0, 48], '41,7': [0, 48], '58,7': [0, 48], '59,7': [0, 48], '27,17': [0, 48], '28,17': [0, 48] },
     Y02: { '20,9': [0, 90], '21,9': [0, 90], '26,9': [0, 90], '27,9': [0, 90] },
-    Y04: { '0,18': [0, 14], '0,19': [0, 8] }   // v0.7.9 上面那圈原本壓到草叢
+    Y04: { '0,18': [0, 14], '0,19': [0, 8] },   // v0.7.9 上面那圈原本壓到草叢
+    H05: { '7,8': [0, 48], '8,8': [0, 48] }   // v0.7.10 掃叭隧道南口：光圈原本浮在黑洞中間，移到門檻下的石板地
   };
   function exitRingOff(mapId, e) { return e.ring_off || (EXIT_RING_OFF[mapId] || {})[e.x + ',' + e.y] || [0, 0]; }
   var GLOW_DEPTH = 1;       // 燈光光暈：背景（0）與傳送光圈（0.5）之上、所有角色（深度＝腳底 y ≥ 32）之下
@@ -207,6 +208,7 @@
           if (pz.type === 'rhythm') more = more.concat(DRUM_ART);
           if (pz.lamp_art) more.push(pz.lamp_art + '_off', pz.lamp_art + '_on');
         });
+        (map.notes || []).forEach(function (n) { if (n.art) more.push(n.art); });   // v0.7.10：調查點自己的圖（第 5 章撿拾工具）
         (map.gates || []).forEach(function (gt) { if (gt.art) more.push(gt.art + '_closed', gt.art + '_open'); if (gt.art_closed) more.push(gt.art_closed); if (gt.art_open) more.push(gt.art_open); });
         more.forEach(function (k) { if (A.has(k)) A.queue(self, k); });
       }
@@ -888,14 +890,19 @@
       var hd = this.hasBg && this.textures.exists('ui:gate48');
       var mechAt = J.MapInfo.mechCells(this.map);   // 第 2 章礦坑：告示和拉桿／轉轍拉桿畫在同一格時，小看板不畫（調查與提示照舊）
       (this.map.notes || []).forEach(function (n) {
-        var img = hd ? self.add.image(n.x * T + T / 2, n.y * T + T, 'ui:note48').setOrigin(0.5, 1).setDepth((n.y + 1) * T)
+        // v0.7.10：notes[].art＝畫這張圖、不畫木牌；art_off＝[dx,dy]，底邊中央對齊格子再加偏移。撿走後在 refreshMarkers 收掉
+        var own = n.art && self.hasArt(n.art), off = n.art_off || [0, 0];
+        var img = own ? self.add.image(n.x * T + T / 2 + off[0], n.y * T + T + off[1], J.Assets.texKey(n.art)).setOrigin(0.5, 1).setDepth((n.y + 1) * T + off[1] - 1)
+          : hd ? self.add.image(n.x * T + T / 2, n.y * T + T, 'ui:note48').setOrigin(0.5, 1).setDepth((n.y + 1) * T)
           : self.add.image(n.x * T, n.y * T + T, self.tex, self.frameOf('banner')).setOrigin(0, 1).setScale(S).setDepth((n.y + 1) * T);
         if (J.MapInfo.noteSignHidden(mechAt, n, hd)) img.setVisible(false);   // v0.7.3：同格有拉桿，或 sign:false 的地上東西（有正式背景時）
-        self.notes.push({ data: n, img: img });
+        if (own) img.setVisible(true);   // 上一行只管木牌；自己的圖照畫
+        self.notes.push({ data: n, img: img, spark: hd && n.sparkle ? self.addSparkle(n) : null });   // v0.7.10：背景看不到東西的調查點，地上一個小亮點
       });
       (this.map.gates || []).forEach(function (gt) {
         var gk = self.gateKey(gt, true);
-        var img = gk ? self.add.image(gt.x * T + T / 2, gt.y * T + T, J.Assets.texKey(gk)).setOrigin(0.5, 1).setDepth((gt.y + 1) * T - 1) : hd ? self.add.image(gt.x * T, gt.y * T + T, 'ui:gate48').setOrigin(0, 1).setDepth((gt.y + 1) * T - 1)
+        var ady = gt.art_dy || 0;   // v0.7.10 gates[].art_dy：指定的門圖往下移幾 px（KD1 密碼門嵌進岩壁缺口）；碰撞格不動
+        var img = gk ? self.add.image(gt.x * T + T / 2, gt.y * T + T + ady, J.Assets.texKey(gk)).setOrigin(0.5, 1).setDepth((gt.y + 1) * T + ady - 1) : hd ? self.add.image(gt.x * T, gt.y * T + T, 'ui:gate48').setOrigin(0, 1).setDepth((gt.y + 1) * T - 1)
           : self.add.image(gt.x * T, gt.y * T + T, self.tex, self.frameOf('fence')).setOrigin(0, 1).setScale(S).setDepth((gt.y + 1) * T - 1);
         self.gates.push({ data: gt, img: img, closed: true });
       });
@@ -1208,8 +1215,14 @@
           if (l.art_off && self.hasArt(self.lampArt(pz) + '_off')) rec.img.setPosition(rec.img.x + l.art_off[0], rec.img.y + l.art_off[1]);
           // 第 3 章：燈座有名字（puzzles[].lamps[].label，例 KD1「閘門甲」「閘門乙」，排水說明板靠這兩個字對應）→ 頭上放站名小牌同款的白底藍字牌；沒寫 label 的燈座照舊
           if (l.label) {
-            var lab = self.stationLabelTexture(l.label, 20);
+            // v0.7.10：放卡片的池子（pz.cards）四座燈座只隔 1 格，全名會疊在一起 → 牌子用短名（dir），池子的名字只在中間那一座上面放一次；放在牆頂上緣再上面的地面（牆頂在前景圖裡，會蓋住名牌）
+            var pool = pz.cards ? pz.lamps.filter(function (o) { return String(o.label || '').indexOf(pz.title) === 0; }) : [];
+            var lab = self.stationLabelTexture(pz.cards ? l.dir : l.label, 20);
             rec.label = self.add.image(rec.img.x, rec.img.y - rec.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
+            if (pool.length && pool[pool.length >> 1] === l) {
+              var top = self.stationLabelTexture(pz.title, 20);
+              rec.title = self.add.image(rec.img.x, rec.label.y - 44, top.key).setOrigin(0.5, 1).setScale(1 / top.res).setDepth(LABEL_DEPTH);
+            }
           }
         });
         (pz.bases || []).forEach(function (bs) { add(bs, self.artOr('obj_lamp_base_empty', 'ui:base48'), { kind: 'base', pz: pz }); });
@@ -2499,6 +2512,34 @@
       this.petMarkOn = !!am;
       if (this.petMark) { this.petMark.setVisible(!!am); if (am) this.petMark.setTexture(am === 'ready' ? 'ui:ready' : 'ui:bang'); }
       if (this.gates && this.gates.length) this.refreshGates();
+      // v0.7.10：有自己的圖的調查點，旗標立了（撿走）就收起來，也不再能調查
+      (this.notes || []).forEach(function (o) { if (o.data.art && o.data.flag && g.flags()[o.data.flag]) { o.gone = true; o.img.setVisible(false); } });
+      // v0.7.10：地上的小亮點，看過（有現成旗標）就收掉；flag_when（接了委託才撿得到）還沒成立也不亮。調查照舊
+      (this.notes || []).forEach(function (o) {
+        if (!o.spark) return;
+        var can = !o.data.flag_when || J.Puzzle.cond(g.state, g.data.quests, o.data.flag_when);
+        o.spark.setVisible(!!can && !J.MapInfo.sparkleSeen(o.data, g.flags()));
+      });
+    }
+
+    /**
+     * v0.7.10：調查點的小亮點（notes[].sparkle）。程式畫的 24×24 小材質（半格），貼在地上：深度在背景之上、所有人物之下。
+     * 外圈深金色，亮的沙灘和暗的礦坑都看得到；不用相加混合，亮地上才不會糊掉。慢慢一明一暗在 updateMotionFx，減少動態時固定亮度。
+     */
+    addSparkle(n) {
+      if (!this.textures.exists('fx:sparkle')) {
+        var g = this.make.graphics({ x: 0, y: 0, add: false }), star = function (r, w) {
+          var pts = [];
+          for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4, k = i % 2 ? w : r; pts.push({ x: 12 + Math.cos(a) * k, y: 12 + Math.sin(a) * k }); }
+          return pts;
+        };
+        g.fillStyle(0xffd34d, 0.5); g.fillEllipse(12, 12, 24, 16);
+        g.fillStyle(0x7a4300, 0.95); g.fillPoints(star(12, 6), true);
+        g.fillStyle(0xfff6c8, 1); g.fillPoints(star(10, 4), true);
+        g.generateTexture('fx:sparkle', 24, 24); g.destroy();
+      }
+      var c = J.MapInfo.sparkleCell(n);
+      return this.add.image(c.x * T + T / 2, c.y * T + T / 2 + 6, 'fx:sparkle').setDepth(GLOW_DEPTH);
     }
 
     walkable(x, y) {
@@ -2810,6 +2851,13 @@
       var target = this.interactableAt(x, y);
       if (target) {
         if (this.isAdjacent(x, y)) { this.face(x, y); this.interact(target); return; }
+        // v0.7.10：點櫃台後面的店員＝走到櫃台前的客人格（已經站在那裡就直接說話）；客人格走不到才照舊找鄰格
+        var guest = target.kind === 'npc' ? this.counterGuest(target.npc) : null;
+        if (guest && this.walkTo(guest.x, guest.y, null)) {
+          this.p.pending = { x: x, y: y, target: target };
+          if (!this.p.path.length) this.arrive();
+          return;
+        }
         this.walkTo(x, y, target);
         return;
       }
@@ -3002,7 +3050,7 @@
       if (v6) return v6;
       for (i = 0; i < this.lamps.length; i++) if (this.lamps[i].data.x === x && this.lamps[i].data.y === y) return { kind: 'lamp', lamp: this.lamps[i].data };
       // 第三批：告示牌、關著的柵門、有委託的阿咕
-      for (i = 0; i < (this.notes || []).length; i++) if (this.notes[i].data.x === x && this.notes[i].data.y === y) return { kind: 'note', note: this.notes[i].data };
+      for (i = 0; i < (this.notes || []).length; i++) if (this.notes[i].data.x === x && this.notes[i].data.y === y && !this.notes[i].gone) return { kind: 'note', note: this.notes[i].data };
       for (i = 0; i < (this.gates || []).length; i++) if (this.gates[i].closed && this.gates[i].data.x === x && this.gates[i].data.y === y) return { kind: 'gate', gate: this.gates[i].data };
       // v0.7.7 工6：阿咕和跟隨的夥伴不佔格，常常剛好站在主角走進來的出口格上（NI2 從 N03 進門後阿哲站在 (11,16)）。
       // 出口／傳送格上不算成「和他們說話」：點出口就是走出口，不會變成一直和阿哲說話而出不去
@@ -3021,11 +3069,27 @@
     }
 
     /**
+     * v0.7.10（技術長 2026-12-24 決定）：旅店老闆站在櫃台後面，隔一格櫃台也能說話。只有資料標了 counter 的 NPC 才算：
+     * counter＝客人站的方向（"down"＝櫃台在 NPC 下面一格、客人在下面兩格）。回傳客人格與客人要面向的方向；
+     * 沒標、中間那格走得過去（不是櫃台）、或客人格不能站 → null
+     */
+    counterGuest(npc) {
+      var d = npc && npc.counter && J.Move8.DIRS[npc.counter];
+      if (!d || this.walkable(npc.x + d[0], npc.y + d[1]) || !this.walkable(npc.x + 2 * d[0], npc.y + 2 * d[1])) return null;
+      return { x: npc.x + 2 * d[0], y: npc.y + 2 * d[1], cx: npc.x + d[0], cy: npc.y + d[1], facing: J.Move8.dirOf(-d[0], -d[1]) };
+    }
+
+    /**
      * 面前或旁邊可以互動的東西：站的那格（車站）→ 面前那格 → 其他正交鄰格 →
      * v1.0.6 斜角（兩個正交鄰格至少一個可走才算，不能隔著牆角說話；actionKey 會先轉向再對話）
      */
     nearbyInteractable() {
       var p = this.p, self = this;
+      // v0.7.10：面向櫃台站在客人格 → 和櫃台後面的店員說話（櫃台上自己有東西可調查時，那樣東西優先）
+      for (var i = 0; i < (this.npcs || []).length; i++) {
+        var n = this.npcs[i].data, c = this.counterGuest(n);
+        if (c && c.x === p.tx && c.y === p.ty && p.facing === c.facing && !this.interactableAt(p.tx, p.ty) && !this.interactableAt(c.cx, c.cy)) return { t: this.interactableAt(n.x, n.y), x: n.x, y: n.y };
+      }
       return J.Move8.nearby(p.tx, p.ty, p.facing, function (x, y) { return self.interactableAt(x, y); }, function (x, y) { return self.walkable(x, y); });
     }
 
@@ -3078,6 +3142,7 @@
       if (t.kind === 'agu') return '和阿咕說話';
       if (t.kind === 'follower') return '和' + G().speaker(t.id).name + '說話';
       if (t.kind === 'rest') return '在' + (t.rest.label || '休息點') + '休息';
+      if (t.kind === 'pzlamp' && t.pz.cards) return '把卡片放進' + t.lamp.label;
       if (t.kind === 'pzlamp') return t.lamp.label ? '點' + t.lamp.label + '的燈座' : '點' + (t.lamp.dir || '') + '邊的燈座';
       if (t.kind === 'pzreset') return '拉重來拉桿';
       if (t.kind === 'pzlever') return '拉' + (t.pz.label || '拉桿');
@@ -3168,6 +3233,8 @@
       var rm = this.rmNow, dbg = G().debug, stepB = dbg && typeof dbg.npcStep === 'boolean' ? dbg.npcStep : MS.NPC_IDLE_STEP === true, i;
       for (i = 0; i < this.npcs.length; i++) this.npcFx(this.npcs[i], now, rm, stepB);
       for (i = 0; i < (this.followers || []).length; i++) this.followerFx(this.followers[i], now, rm);
+      var glint = rm ? 0.9 : 0.8 + 0.2 * Math.sin(now / 480);   // v0.7.10 小亮點：約 3 秒一明一暗
+      (this.notes || []).forEach(function (o) { if (o.spark && o.spark.visible) o.spark.setAlpha(glint); });
       var pl = this.player, p = this.p;
       if (pl && pl.scene && p) {
         if (!this.heroFx) this.heroFx = { sy0: pl.scaleY || 1 };

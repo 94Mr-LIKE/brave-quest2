@@ -30,6 +30,9 @@
 
   function rate(o) { return o.done ? o.firstTry / o.done : null; }
 
+  /** 單元名稱給人看的樣子：拿掉「待查證」的工作備註。只改顯示；state.stats.units 的鍵（科目|unit）照舊，舊存檔不受影響 */
+  function showUnit(unit) { return String(unit || '').replace(/；?[^（；）]*待查證(?=）)/g, '').replace(/（）/g, ''); }
+
   function build(state, now) {
     var subjects = Object.keys(state.stats.subjects).map(function (k) {
       var s = state.stats.subjects[k];
@@ -37,7 +40,7 @@
     });
     var weak = Object.keys(state.stats.units).map(function (k) {
       var u = state.stats.units[k];
-      return { key: k, subject: u.subject, unit: u.unit, done: u.done, rate: rate(u) };
+      return { key: k, subject: u.subject, unit: showUnit(u.unit), done: u.done, rate: rate(u) };
     }).filter(function (u) { return u.done > 0; })
       .sort(function (a, b) { return a.rate - b.rate || b.done - a.done; })
       .slice(0, 3);
@@ -55,7 +58,7 @@
     };
   }
 
-  var Report = { recordSubmission: recordSubmission, recordDone: recordDone, build: build };
+  var Report = { recordSubmission: recordSubmission, recordDone: recordDone, build: build, showUnit: showUnit };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.Report = Report; }
   if (typeof module !== 'undefined') module.exports = Report;
 })();

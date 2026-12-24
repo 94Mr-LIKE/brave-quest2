@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 4 章內容草稿：劇本對話 180 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 4 章內容草稿：劇本對話 181 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 4 第二遍，讀 content/ch04/*.json；那些檔由 node tools/build_chapter_content.js --ch 4 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1112,7 +1112,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_guild",
    "emotion": "平靜",
-   "text": "轉職的規則，跟基隆攤位一樣喔。"
+   "text": "想轉職，要到第 2 章的板橋找公會導師。"
   },
   {
    "who": "c04_guild",
@@ -2254,6 +2254,78 @@ window.DIALOGS_C04_CONTENT = {
    "emotion": "開心",
    "text": "萬民衣找回來了？來，請你吃一片水果！"
   }
+ ],
+ "D_C04_YK_STORY": [
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "神祕",
+   "text": "抬頭看，星星好多吧？我說個故事。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "很久很久以前，我們的祖先住在南方的島。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "有一天，他們坐上船，往北邊出發。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "他們經過一個叫 Sanasai 的地方，"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "又划了好久好久，看到一片大平原。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "開心",
+   "text": "就是這裡，蘭陽平原。祖先就住下來了。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "在大海上，怎麼知道要往哪裡划？"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "老人家說，晚上就看星星。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "今天，我們也用星星找路。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "每個水道口都有觀星台，先抬頭看。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "最亮的三顆星排成什麼形狀，記住。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "再找刻著一樣形狀的木樁，划進去。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "想回來，就往碼頭這盞燈划。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "故事冊多了一頁：〈從 Sanasai 來〉。"
+  }
  ]
 };
 window.SPEAKERS_C04_CONTENT = {
@@ -3044,7 +3116,8 @@ window.QUESTS_C04_CONTENT = {
 window.DIALOG_FLAGS_C04_CONTENT = {
  "D_C04_M3A": "clue_xs_1",
  "D_C04_WIT2": "clue_xs_2",
- "D_C04_WIT3": "clue_xs_3"
+ "D_C04_WIT3": "clue_xs_3",
+ "D_C04_YK_STORY": "ST_KAVALAN_1"
 };
 window.ITEM_ON_GET_C04_CONTENT = {};
 window.CH04_CONTENT_OVERLAY = {
@@ -3556,6 +3629,23 @@ window.CH04_CONTENT_OVERLAY = {
     "to": "YI2",
     "tx": 15,
     "ty": 10
+   }
+  ],
+  "YK1": [
+   {
+    "id": "TR_C04_YK_STORY",
+    "area": [
+     23,
+     32,
+     3,
+     3
+    ],
+    "dialog": "D_C04_YK_STORY",
+    "requires": {
+     "not": {
+      "flag": "_dlg:D_C04_YK_STORY"
+     }
+    }
    }
   ]
  }

@@ -2336,6 +2336,204 @@ window.SPRITES = {
   "frameW": 48,
   "frameH": 48
  },
+ "bgpatch_KD1_crack_open": {
+  "file": "assets/ui/bgpatch_KD1_crack_open.png",
+  "type": "single",
+  "frameW": 168,
+  "frameH": 168
+ },
+ "bgpatch_T01_hidden_open": {
+  "file": "assets/ui/bgpatch_T01_hidden_open.png",
+  "type": "single",
+  "frameW": 76,
+  "frameH": 100
+ },
+ "bgpatch_Y02_service_door_open": {
+  "file": "assets/ui/bgpatch_Y02_service_door_open.png",
+  "type": "single",
+  "frameW": 129,
+  "frameH": 111
+ },
+ "gate_t06_east_n": {
+  "file": "assets/ui/gate_t06_east_n.png",
+  "type": "single",
+  "frameW": 64,
+  "frameH": 90
+ },
+ "gate_t06_east_s": {
+  "file": "assets/ui/gate_t06_east_s.png",
+  "type": "single",
+  "frameW": 64,
+  "frameH": 48
+ },
+ "gate_t06_mouth_l": {
+  "file": "assets/ui/gate_t06_mouth_l.png",
+  "type": "single",
+  "frameW": 56,
+  "frameH": 151
+ },
+ "gate_t06_mouth_r": {
+  "file": "assets/ui/gate_t06_mouth_r.png",
+  "type": "single",
+  "frameW": 56,
+  "frameH": 151
+ },
+ "gate_td1_code_l_closed": {
+  "file": "assets/ui/gate_td1_code_l_closed.png",
+  "type": "single",
+  "frameW": 106,
+  "frameH": 104
+ },
+ "gate_td1_code_l_open": {
+  "file": "assets/ui/gate_td1_code_l_open.png",
+  "type": "single",
+  "frameW": 106,
+  "frameH": 104
+ },
+ "gate_td1_code_r_closed": {
+  "file": "assets/ui/gate_td1_code_r_closed.png",
+  "type": "single",
+  "frameW": 78,
+  "frameH": 104
+ },
+ "gate_td1_code_r_open": {
+  "file": "assets/ui/gate_td1_code_r_open.png",
+  "type": "single",
+  "frameW": 78,
+  "frameH": 104
+ },
+ "gate_y02_service_l_closed": {
+  "file": "assets/ui/gate_y02_service_l_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_y02_service_r_closed": {
+  "file": "assets/ui/gate_y02_service_r_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_c05_basket": {
+  "file": "assets/ui/obj_c05_basket.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 46
+ },
+ "obj_c05_clip": {
+  "file": "assets/ui/obj_c05_clip.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 43
+ },
+ "obj_c05_hat": {
+  "file": "assets/ui/obj_c05_hat.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 42
+ },
+ "obj_c05_rope": {
+  "file": "assets/ui/obj_c05_rope.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 36
+ },
+ "obj_c05_stool": {
+  "file": "assets/ui/obj_c05_stool.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 46
+ },
+ "obj_hd_cover_HD1_0": {
+  "file": "assets/ui/obj_hd_cover_HD1_0.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_hd_cover_HD1_1": {
+  "file": "assets/ui/obj_hd_cover_HD1_1.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_hd_cover_HD1_2": {
+  "file": "assets/ui/obj_hd_cover_HD1_2.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_kd1_crack_46_31": {
+  "file": "assets/ui/obj_kd1_crack_46_31.png",
+  "type": "single",
+  "frameW": 64,
+  "frameH": 48
+ },
+ "obj_kd1_crack_47_31": {
+  "file": "assets/ui/obj_kd1_crack_47_31.png",
+  "type": "single",
+  "frameW": 76,
+  "frameH": 48
+ },
+ "obj_kd1_crack_47_32": {
+  "file": "assets/ui/obj_kd1_crack_47_32.png",
+  "type": "single",
+  "frameW": 76,
+  "frameH": 48
+ },
+ "obj_kd1_crack_47_33": {
+  "file": "assets/ui/obj_kd1_crack_47_33.png",
+  "type": "single",
+  "frameW": 76,
+  "frameH": 48
+ },
+ "gate_h05_mouth_l_closed": {
+  "file": "assets/ui/gate_h05_mouth_l_closed.png",
+  "type": "single",
+  "frameW": 68,
+  "frameH": 143
+ },
+ "gate_h05_mouth_r_closed": {
+  "file": "assets/ui/gate_h05_mouth_r_closed.png",
+  "type": "single",
+  "frameW": 68,
+  "frameH": 143
+ },
+ "gate_hd1_bars_l_top": {
+  "file": "assets/ui/gate_hd1_bars_l_top.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 55
+ },
+ "gate_hd1_bars_l_low": {
+  "file": "assets/ui/gate_hd1_bars_l_low.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 48
+ },
+ "gate_hd1_bars_r_top": {
+  "file": "assets/ui/gate_hd1_bars_r_top.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 55
+ },
+ "gate_hd1_bars_r_low": {
+  "file": "assets/ui/gate_hd1_bars_r_low.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 48
+ },
+ "gate_kd1_code_l_closed": {
+  "file": "assets/ui/gate_kd1_code_l_closed.png",
+  "type": "single",
+  "frameW": 120,
+  "frameH": 70
+ },
+ "gate_kd1_code_r_closed": {
+  "file": "assets/ui/gate_kd1_code_r_closed.png",
+  "type": "single",
+  "frameW": 92,
+  "frameH": 70
+ },
  "chest_normal_closed": {
   "file": "assets/ui/chest_normal_closed.png",
   "type": "single",

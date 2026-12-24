@@ -9,9 +9,47 @@ window.ART = {
    "bg": "bg_H02.webp",
    "fg": "fg_H02.webp"
   },
+  "H03": {
+   "bg": "bg_H03.webp",
+   "fg": "fg_H03.webp"
+  },
+  "H04": {
+   "bg": "bg_H04.webp",
+   "fg": "fg_H04.webp"
+  },
+  "H05": {
+   "bg": "bg_H05.webp",
+   "fg": "fg_H05.webp"
+  },
+  "H06": {
+   "bg": "bg_H06.webp",
+   "fg": "fg_H06.webp"
+  },
+  "HD1": {
+   "bg": "bg_HD1.webp",
+   "fg": "fg_HD1.webp"
+  },
+  "HI1": {
+   "bg": "bg_HI1.webp",
+   "fg": "fg_HI1.webp"
+  },
   "HI2": {
    "bg": "bg_HI2.webp",
    "fg": "fg_HI2.webp"
+  },
+  "HI3": {
+   "bg": "bg_HI3.webp",
+   "fg": "fg_HI3.webp"
+  },
+  "HI3_lit": {
+   "bg": "bg_HI3_lit.webp"
+  },
+  "HI4": {
+   "bg": "bg_HI4.webp",
+   "fg": "fg_HI4.webp"
+  },
+  "HI4_lit": {
+   "bg": "bg_HI4_lit.webp"
   },
   "K01": {
    "bg": "bg_K01.webp",
@@ -38,10 +76,12 @@ window.ART = {
    "fg": "fg_K06.webp"
   },
   "KD1": {
-   "bg": "bg_KD1.webp"
+   "bg": "bg_KD1.webp",
+   "fg": "fg_KD1.webp"
   },
   "KD2": {
-   "bg": "bg_KD2.webp"
+   "bg": "bg_KD2.webp",
+   "fg": "fg_KD2.webp"
   },
   "KI1": {
    "bg": "bg_KI1.webp",
@@ -232,10 +272,13 @@ window.ART = {
   "volcano": "bb_volcano.png"
  },
  "ui": {
+  "bgpatch_KD1_crack_open": "assets/ui/bgpatch_KD1_crack_open.png",
   "bgpatch_KD2_open": "assets/ui/bgpatch_KD2_open.png",
+  "bgpatch_T01_hidden_open": "assets/ui/bgpatch_T01_hidden_open.png",
   "bgpatch_TD1_gate_open": "assets/ui/bgpatch_TD1_gate_open.png",
   "bgpatch_TD1_open": "assets/ui/bgpatch_TD1_open.png",
   "bgpatch_TD2_open": "assets/ui/bgpatch_TD2_open.png",
+  "bgpatch_Y02_service_door_open": "assets/ui/bgpatch_Y02_service_door_open.png",
   "chest_closed": "assets/ui/chest_closed.png",
   "chest_hidden_closed": "assets/ui/chest_hidden_closed.png",
   "chest_hidden_open": "assets/ui/chest_hidden_open.png",
@@ -257,14 +300,26 @@ window.ART = {
   "gate_code_open": "assets/ui/gate_code_open.png",
   "gate_fence_closed": "assets/ui/gate_fence_closed.png",
   "gate_fence_open": "assets/ui/gate_fence_open.png",
+  "gate_h05_mouth_l_closed": "assets/ui/gate_h05_mouth_l_closed.png",
+  "gate_h05_mouth_r_closed": "assets/ui/gate_h05_mouth_r_closed.png",
+  "gate_hd1_bars_l_low": "assets/ui/gate_hd1_bars_l_low.png",
+  "gate_hd1_bars_l_top": "assets/ui/gate_hd1_bars_l_top.png",
+  "gate_hd1_bars_r_low": "assets/ui/gate_hd1_bars_r_low.png",
+  "gate_hd1_bars_r_top": "assets/ui/gate_hd1_bars_r_top.png",
   "gate_iron_closed": "assets/ui/gate_iron_closed.png",
   "gate_iron_open": "assets/ui/gate_iron_open.png",
+  "gate_kd1_code_l_closed": "assets/ui/gate_kd1_code_l_closed.png",
+  "gate_kd1_code_r_closed": "assets/ui/gate_kd1_code_r_closed.png",
   "gate_mine_bars_closed": "assets/ui/gate_mine_bars_closed.png",
   "gate_mine_bars_open": "assets/ui/gate_mine_bars_open.png",
   "gate_t06_east_n": "assets/ui/gate_t06_east_n.png",
   "gate_t06_east_s": "assets/ui/gate_t06_east_s.png",
   "gate_t06_mouth_l": "assets/ui/gate_t06_mouth_l.png",
   "gate_t06_mouth_r": "assets/ui/gate_t06_mouth_r.png",
+  "gate_td1_code_l_closed": "assets/ui/gate_td1_code_l_closed.png",
+  "gate_td1_code_l_open": "assets/ui/gate_td1_code_l_open.png",
+  "gate_td1_code_r_closed": "assets/ui/gate_td1_code_r_closed.png",
+  "gate_td1_code_r_open": "assets/ui/gate_td1_code_r_open.png",
   "gate_water_kd1_0_closed": "assets/ui/gate_water_kd1_0_closed.png",
   "gate_water_kd1_0_open": "assets/ui/gate_water_kd1_0_open.png",
   "gate_water_kd1_1_closed": "assets/ui/gate_water_kd1_1_closed.png",
@@ -313,17 +368,27 @@ window.ART = {
   "gate_water_yd1_8_open": "assets/ui/gate_water_yd1_8_open.png",
   "gate_water_yd1_9_closed": "assets/ui/gate_water_yd1_9_closed.png",
   "gate_water_yd1_9_open": "assets/ui/gate_water_yd1_9_open.png",
+  "gate_y02_service_l_closed": "assets/ui/gate_y02_service_l_closed.png",
+  "gate_y02_service_r_closed": "assets/ui/gate_y02_service_r_closed.png",
   "icon-180": "assets/ui/icon-180.png",
   "icon-192": "assets/ui/icon-192.png",
   "icon-512": "assets/ui/icon-512.png",
   "light_glow": "assets/ui/light_glow.png",
   "obj_c03_crab_machine_off": "assets/ui/obj_c03_crab_machine_off.png",
   "obj_c03_crab_machine_on": "assets/ui/obj_c03_crab_machine_on.png",
+  "obj_c05_basket": "assets/ui/obj_c05_basket.png",
+  "obj_c05_clip": "assets/ui/obj_c05_clip.png",
+  "obj_c05_hat": "assets/ui/obj_c05_hat.png",
+  "obj_c05_rope": "assets/ui/obj_c05_rope.png",
+  "obj_c05_stool": "assets/ui/obj_c05_stool.png",
   "obj_crack_bush": "assets/ui/obj_crack_bush.png",
   "obj_crack_wall": "assets/ui/obj_crack_wall.png",
   "obj_hd_blind": "assets/ui/obj_hd_blind.png",
   "obj_hd_bush": "assets/ui/obj_hd_bush.png",
   "obj_hd_cloth": "assets/ui/obj_hd_cloth.png",
+  "obj_hd_cover_HD1_0": "assets/ui/obj_hd_cover_HD1_0.png",
+  "obj_hd_cover_HD1_1": "assets/ui/obj_hd_cover_HD1_1.png",
+  "obj_hd_cover_HD1_2": "assets/ui/obj_hd_cover_HD1_2.png",
   "obj_hd_cover_KD2_0": "assets/ui/obj_hd_cover_KD2_0.png",
   "obj_hd_cover_KD2_1": "assets/ui/obj_hd_cover_KD2_1.png",
   "obj_hd_cover_KD2_2": "assets/ui/obj_hd_cover_KD2_2.png",
@@ -350,6 +415,10 @@ window.ART = {
   "obj_k01_tunnel_gate_locked": "assets/ui/obj_k01_tunnel_gate_locked.png",
   "obj_k01_tunnel_open_patch": "assets/ui/obj_k01_tunnel_open_patch.png",
   "obj_k05_sidehole_locked": "assets/ui/obj_k05_sidehole_locked.png",
+  "obj_kd1_crack_46_31": "assets/ui/obj_kd1_crack_46_31.png",
+  "obj_kd1_crack_47_31": "assets/ui/obj_kd1_crack_47_31.png",
+  "obj_kd1_crack_47_32": "assets/ui/obj_kd1_crack_47_32.png",
+  "obj_kd1_crack_47_33": "assets/ui/obj_kd1_crack_47_33.png",
   "obj_kd2_north_gate_locked": "assets/ui/obj_kd2_north_gate_locked.png",
   "obj_lamp_base_empty": "assets/ui/obj_lamp_base_empty.png",
   "obj_lamp_base_off": "assets/ui/obj_lamp_base_off.png",

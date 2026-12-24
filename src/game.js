@@ -454,7 +454,7 @@
   };
   /** 升到轉職等級時的提示。勇者大冒險II：台北切片沒有轉職地點（JOB_RULES.places 是空的，GDD 7.2 B6）→ 說第 2 期才開放 */
   G.jobUnlockText = function () {
-    if (!((G.data.jobRules || {}).places || []).length) return '見習冒險者 10 級了！轉職的地方還在準備中，之後的冒險才會開放。';
+    if (!((G.data.jobRules || {}).places || []).length) return '你 10 級了！到第 2 章的板橋，找公會導師就能轉職。';   // 2026-12-24：板橋公會導師（N01 c02_guild，job_free）已經可以轉職
     var shrine = Object.keys(G.data.maps).filter(function (k) { return G.data.maps[k].statue; })[0];
     var shrineName = shrine ? (G.data.maps[shrine].name || '神像') : null;
     return shrineName ? '可以考立志小考了！到' + shrineName + '的神像前，或' + G.jobMapName() + '的職業公會都可以，考過就能轉職。' : '可以到' + G.jobMapName() + '的職業公會考立志小考了！';
@@ -1132,7 +1132,7 @@
     // v0.7.7 星空照片畫面：天文館 TI2「星象投影機」「天文望遠鏡模型」台詞說完後打開對應那一組（data/starphotos.js entries；不寫存檔）
     var photoSet = J.StarPhotos && J.StarPhotos.forNote(id);
     if (photoSet) return G.say(id, []).then(function () { G.photoLog = (G.photoLog || []).concat([photoSet]); return J.StarPhotos.open(photoSet, G); });
-    return G.say(id, []);
+    return G.say(id, [], note.vars);   // v0.7.10：vars＝台詞裡的 {…}（掃叭隧道里程樁共用一句，每根樁自己的公尺數）
   };   // v0.6：card＝地標知識卡
 
   /**
@@ -1186,6 +1186,7 @@
           F[hw.id] = true;
           G.save();
           if (scene && scene.refreshMarkers) scene.refreshMarkers();
+          if (scene && scene.refreshV06) scene.refreshV06();   // v0.7.10：HI4 五件掛好 → 當場換成掛滿的背景（map.lit_when，同解開機關 puzzleSolved）
           return G.say(hw.dialog_done, [{ who: 'narrator', text: '工具牆整整齊齊。' }]).then(function () { return 'solved'; });
         }
         G.save();
@@ -1818,6 +1819,7 @@
     // v0.7.2：迷宮委託的完成條件就是「看過這段結束台詞」（第 2 章 M4＝_dlg:D_C02_ND2_LOCO）→ 已經播過，完成時不再播第二次
     if (endId && q.maze && q.maze.done && q.maze.done.flag === '_dlg:' + endId) endId = null;
     return (endId ? G.say(endId, []) : Promise.resolve()).then(function () {
+      if (scene && scene.checkLit) scene.checkLit();   // v0.7.10：HI3 木漏斗送回（M6 完成、結束台詞播完）→ 當場換成漏斗裝回的背景（map.lit_when）；沒寫 lit_when 的地圖不變
       return after.mrt_puzzle && !G.flags().mrtPuzzle ? G.mrtPuzzle() : null;
     }).then(function () {
       return after.dialog ? G.say(after.dialog, []) : null;

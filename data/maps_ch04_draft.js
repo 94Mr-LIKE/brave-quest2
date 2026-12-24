@@ -779,7 +779,8 @@ window.MAPS_CH04_DRAFT = {
      ]
     },
     "draft_label": "維修小門（從裡面打開後才能走）",
-    "open_hide": true
+    "open_hide": true,
+    "art_closed": "gate_y02_service_l_closed"
    },
    {
     "x": 27,
@@ -796,7 +797,8 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "open_hide": true
+    "open_hide": true,
+    "art_closed": "gate_y02_service_r_closed"
    }
   ],
   "hidden": [
@@ -919,6 +921,11 @@ window.MAPS_CH04_DRAFT = {
        "flag": "PZ_C04_SIDE_LEVER"
       }
      ]
+    },
+    "open_art": {
+     "sprite": "bgpatch_Y02_service_door_open",
+     "px": 1243,
+     "py": 440
     }
    },
    {
@@ -937,6 +944,11 @@ window.MAPS_CH04_DRAFT = {
        "flag": "PZ_C04_SIDE_LEVER"
       }
      ]
+    },
+    "open_art": {
+     "sprite": "bgpatch_Y02_service_door_open",
+     "px": 1243,
+     "py": 440
     }
    }
   ],
@@ -1061,11 +1073,12 @@ window.MAPS_CH04_DRAFT = {
   ],
   "notes": [
    {
-    "x": 11,
+    "x": 13,
     "y": 22,
     "kind": "landmark",
     "label": "貯木池",
     "dialog": "D_C04_DRAFT_NOTE_Y03_11_22",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -1123,6 +1136,7 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：山上的檜木",
     "dialog": "D_C04_DRAFT_NOTE_Y03_11_14",
     "draft_label": "老照片（山上的檜木）",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -1133,6 +1147,7 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：運材火車",
     "dialog": "D_C04_DRAFT_NOTE_Y03_25_5",
     "draft_label": "老照片（運材火車）",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -1143,6 +1158,7 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：貯木池放木頭",
     "dialog": "D_C04_DRAFT_NOTE_Y03_23_12",
     "draft_label": "老照片（貯木池放木頭）",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -1153,6 +1169,7 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：竹林車站",
     "dialog": "D_C04_DRAFT_NOTE_Y03_48_14",
     "draft_label": "老照片（竹林車站）",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -1163,6 +1180,7 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：宿舍前的全家福",
     "dialog": "D_C04_DRAFT_NOTE_Y03_30_30",
     "draft_label": "老照片（宿舍前的全家福）",
+    "sparkle": true,
     "block": false,
     "sign": false
    }
@@ -2280,7 +2298,8 @@ window.MAPS_CH04_DRAFT = {
     "name": "旅店老闆（旅店）",
     "quest": null,
     "quests": [],
-    "dialog": "D_C04_DRAFT_NPC_c04_inn"
+    "dialog": "D_C04_DRAFT_NPC_c04_inn",
+    "counter": "down"
    }
   ],
   "notes": [
@@ -3672,6 +3691,7 @@ window.MAPS_CH04_DRAFT = {
     "label": "怪盜的藍圖與紙條「今晚，戲棚外見」",
     "dialog": "D_C04_DRAFT_NOTE_YD2_40_2",
     "flag": "_note:YD2:WORKBENCH",
+    "sparkle": true,
     "block": false,
     "sign": false
    }
@@ -4349,6 +4369,7 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_31_16",
     "draft_label": "陶片 1（J2 平台）",
     "flag": "IT_C04_SHARD_1",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -4360,6 +4381,7 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_6_16",
     "draft_label": "陶片 2（J3 平台）",
     "flag": "IT_C04_SHARD_2",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -4371,6 +4393,7 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_7",
     "draft_label": "陶片 3（J4 平台）",
     "flag": "IT_C04_SHARD_3",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -4382,6 +4405,7 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_24_1",
     "draft_label": "陶片 4（老社的小島）",
     "flag": "IT_C04_SHARD_4",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -5511,7 +5535,7 @@ window.DIALOGS_CH04_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "走錯會被送回路口；想回碼頭，就朝黃燈走。"
+   "text": "走錯了就往回走；想回碼頭，就朝黃燈走。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_29_31": [

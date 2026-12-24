@@ -18,6 +18,7 @@
   var isNode = typeof module !== 'undefined' && typeof require === 'function';
   var Daily = isNode ? require('./daily.js') : window.JQ.Daily;
   var Playtime = isNode ? require('./playtime.js') : window.JQ.Playtime;
+  var Report = isNode ? require('./report.js') : window.JQ.Report;
   var SUBJECTS = ['國語', '英語', '數學', '自然', '社會'];
   var TIME_SEC = { 1: 30, 2: 40, 3: 60, 4: 90 };
   // 勇者大冒險II（GDD 7.2 B11）：不再寫死學期；出題範圍由呼叫端傳 opts.eligible（Curriculum：走到最遠那張地圖已開放的節點）
@@ -133,7 +134,7 @@
     var correct = (answers || []).filter(function (a) { return a && a.correct; }).length;
     var pass = correct >= R.pass;
     var units = [];
-    (answers || []).forEach(function (a) { if (a && !a.correct) { var u = (a.subject ? a.subject + '：' : '') + (a.unit || '（沒有單元名稱）'); if (units.indexOf(u) < 0) units.push(u); } });
+    (answers || []).forEach(function (a) { if (a && !a.correct) { var u = (a.subject ? a.subject + '：' : '') + (Report.showUnit(a.unit) || '（沒有單元名稱）'); if (units.indexOf(u) < 0) units.push(u); } });
     r.inProgress = null;
     var job = (data && data.jobs && data.jobs[jobId]) || { name: jobId };
     var out = { pass: pass, correct: correct, total: (answers || []).length, need: R.pass, wrongUnits: units, title: null, amulet: null };
