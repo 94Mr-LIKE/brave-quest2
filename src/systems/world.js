@@ -133,7 +133,7 @@
         phases: Number(m.phases || 3), phase_q: Number(m.phase_q || 2), last_q_level: Number(m.last_q_level || 4),
         dialog_before: m.dialog_before || null, dialog_after: m.dialog_after || null,
         // 勇者大冒險II 第三批：第一次遇到的阿咕提醒、頭目換階段、輸了再來的台詞（劇本 dialogs_taipei.js）
-        dialog_first: m.dialog_first || null, dialog_phase: m.dialog_phase || null, dialog_again: m.dialog_again || null,
+        dialog_first: m.dialog_first || null, dialog_phase: m.dialog_phase || null, dialog_again: m.dialog_again || null, dialog_retry: m.dialog_retry || null,
         desc: m.desc || '', wake: m.wake || ((m.display_name || displayName(m.name) || id) + '清醒了，開心地跑走了。')
       });
     });

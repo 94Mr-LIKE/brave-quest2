@@ -74,15 +74,15 @@ window.ITEMS = {
   c01_noodle:       { name: "麵線",       sprite: "item_c01_noodle",     kind: "consumable", price: 14, effect: { hp: 17, mp: 5 }, desc: "熱呼呼的麵線，回復 17 點體力和 5 點魔力。" },
 
   // ── 新北章消耗品與道具店貨品（03_數值 9.4、數值總表 v1.2 第 3 節）──
-  // 圖示暫借現有圖。肉圓的攻擊加成、頭燈的視野加成先保留規格數字，等遊戲程式接上。
+  // 圖示暫借現有圖。肉圓規格是攻擊 +20%，引擎只有防禦這種效果，v0.7.11 先當防禦 +20%；頭燈的「多看一圈」引擎沒有，v0.7.11 起不上架（買過的人留著當紀念）。
   c02_herb:        { name: "大藥草",     sprite: "item_herb",       kind: "consumable", price: 16, effect: { hp: 28 }, desc: "比較大片的藥草，吃了可以回復 28 點體力。" },
   c02_detox:       { name: "解毒草",     sprite: "item_c01_detox",  kind: "consumable", price: 9,  effect: { hp: 14 }, desc: "吃了可以回復 14 點體力。" },
-  c02_meibu:       { name: "九份紅糟肉圓", sprite: "item_c01_cake", kind: "consumable", price: 39, effect: { attack: 0.2, battles: 3 }, desc: "吃了之後，接下來 3 場戰鬥的攻擊會強 20%。" },
+  c02_meibu:       { name: "九份紅糟肉圓", sprite: "item_c01_cake", kind: "consumable", price: 39, effect: { guard: 0.2, battles: 3 }, desc: "吃了之後，接下來 3 場戰鬥的防禦增加 20%。" },
   c02_bamboorice:  { name: "竹筒飯",     sprite: "item_c01_noodle", kind: "consumable", price: 31, effect: { hp: 48 }, desc: "竹筒裡的香香米飯，吃了可以回復 48 點體力。" },
   c02_candy:       { name: "提神糖",     sprite: "item_c01_candy",  kind: "consumable", price: 16, effect: { mp: 8 }, desc: "吃了可以回復 8 點魔力。" },
   c02_smoke:       { name: "煙霧彈",     sprite: "item_c01_smoke",  kind: "consumable", price: 8,  effect: { flee: true, no_boss: true }, desc: "冒出一團煙，讓你一定能逃掉。頭目戰不能用。" },
   c02_ticket:      { name: "回程車票",   sprite: "item_c01_ticket", kind: "consumable", price: 5,  effect: { warp: "last_mrt" }, desc: "用這張票，可以回到上次搭捷運的車站。" },
-  c02_headlamp:    { name: "礦工頭燈",   sprite: "item_c01_cap",    kind: "key", price: 40, precious: true, effect: { vision: 1 }, desc: "戴在頭上的小燈，在迷宮裡能多看一圈。" },
+  c02_headlamp:    { name: "礦工頭燈",   sprite: "item_c01_cap",    kind: "key", price: 40, precious: true, effect: {}, desc: "礦工戴在頭上的小燈，留著當紀念。" },
   // 板橋武器防具店 c02_bq_smith（03_數值 3.2 普通款通用；老闆 2026-12-15 裁示上架）。圖示暫借船錨斧、皮衣
   c02_wrench:      { name: "鐵道大扳手", sprite: "item_anchor_axe", kind: "weapon", fam: "gen", price: 250, atk: 5, def: 0, mdef: 0, mp: 0, elem: null, jobs: null, effect: {}, desc: "修火車用的大扳手，又重又結實。大家都能用。" },
   c02_coat:        { name: "列車長外套", sprite: "item_leather",    kind: "armor",  fam: "gen", price: 200, atk: 0, def: 4, mdef: 0, mp: 0, jobs: null, effect: {}, desc: "列車長穿的厚外套，擋風又耐磨。大家都能穿。" },

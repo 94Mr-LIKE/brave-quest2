@@ -50,6 +50,12 @@
   function huntInfo(q) { return q.hunt || null; }
   /** v0.7.4 第 5 章：hunt.kill＝true → 數「打倒幾隻」（hunt.monster，hunt.map／maps 限定地圖），不數背包 */
   function huntKill(q) { var h = huntInfo(q); return !!(h && h.kill); }
+  /** v0.7.11 第 9 章 S4：help 委託也可以寫 hunt.kill＝先打倒 n 隻才出題。打倒數另外記在 kills，不佔答題的 progress */
+  function killKey(q) { return (q.kind || 'help') === 'help' ? 'kills' : 'progress'; }
+  function killText(q, n, data) {
+    var h = huntInfo(q), mon = data && data.monsters && data.monsters[h.monster];
+    return '打倒「' + (mon ? mon.short_name || mon.name : h.monster) + '」' + n + '/' + h.n;
+  }
 
   /**
    * v0.7.4 第 5 章：打贏一場後，每隻被打倒的怪各算一次。只算「進行中」的打倒計數委託（沒接不算、完成後不算），
@@ -59,13 +65,14 @@
     var out = [];
     Object.keys(quests || {}).forEach(function (id) {
       var q = quests[id], h = huntInfo(q), r = rec(state, id);
-      if ((q.kind || 'help') !== 'hunt' || !huntKill(q) || h.monster !== monsterId || !r || r.status !== 'active') return;
+      var kind = q.kind || 'help';
+      if ((kind !== 'hunt' && kind !== 'help') || !huntKill(q) || h.monster !== monsterId || !r || r.status !== 'active') return;
       var maps = Array.isArray(h.maps) && h.maps.length ? h.maps : (h.map ? [h.map] : null);
       if (maps && maps.indexOf(mapId) < 0) return;
-      var have = r.progress || 0;
+      var key = killKey(q), have = r[key] || 0;
       if (have >= h.n) return;
-      r.progress = have + 1;
-      out.push({ id: id, have: r.progress, need: h.n });
+      r[key] = have + 1;
+      out.push({ id: id, have: r[key], need: h.n });
     });
     return out;
   }
@@ -83,9 +90,10 @@
     return null;
   }
 
-  /** v0.7.4 第 5 章 S3：help 委託的答題前置（q.help_requires，例：先撿完 5 件海灘垃圾）；沒寫＝隨時可答 */
+  /** v0.7.4 第 5 章 S3：help 委託的答題前置（q.help_requires，例：先撿完 5 件海灘垃圾；v0.7.11 加 hunt.kill＝先打倒 n 隻）；沒寫＝隨時可答 */
   function helpReady(state, quests, id) {
     var q = quests[id];
+    if (q && huntKill(q) && ((rec(state, id) || {}).kills || 0) < huntInfo(q).n) return false;
     return !(q && q.help_requires && Puzzle && Puzzle.cond && !Puzzle.cond(state, quests, q.help_requires));
   }
   /** help 委託答對一題 */
@@ -105,9 +113,8 @@
     if (np) return np;
     var kind = q.kind || 'help';
     if (kind === 'hunt' && huntKill(q)) {   // v0.7.4 第 5 章：打倒計數（進度存在委託紀錄 progress）
-      var hk = huntInfo(q), mon = data && data.monsters && data.monsters[hk.monster];
-      var kn = Math.min(hk.n, r.progress || 0);
-      return { have: kn, need: hk.n, text: '打倒「' + (mon ? mon.short_name || mon.name : hk.monster) + '」' + kn + '/' + hk.n };
+      var hk = huntInfo(q), kn = Math.min(hk.n, r.progress || 0);
+      return { have: kn, need: hk.n, text: killText(q, kn, data) };
     }
     if (kind === 'hunt') {
       var h = huntInfo(q) || { item: '', n: 1 };
@@ -131,6 +138,7 @@
       var opened = !!state.chests[c];
       return { have: opened ? 1 : 0, need: 1, text: '打開寶箱' + (opened ? '（完成）' : '') };
     }
+    if (huntKill(q) && !helpReady(state, quests, id)) return { have: r.progress || 0, need: helpCount(q), text: killText(q, r.kills || 0, data) };   // v0.7.11：還沒打夠，先顯示打倒幾隻
     var subj = Array.isArray(q.subjects) && q.subjects.length ? (q.subjects.length >= 5 ? '五科輪流' : q.subjects.join('、') + '輪流') : (q.subject || '');
     return { have: r.progress || 0, need: helpCount(q), text: '幫忙答對 ' + (r.progress || 0) + '/' + helpCount(q) + ' 題（' + subj + '）' };
   }
@@ -233,7 +241,7 @@
     Object.keys(quests).forEach(function (id) {
       var s = status(state, quests, id);
       var q = quests[id];
-      if (s === 'active') active.push({ id: id, title: q.title || id, map: q.map, kind: q.kind || 'help', goal: q.goal || '', next: q.log_next || '', objective: progress(state, quests, id, data).text, ready: canComplete(state, quests, id, data), side: /SIDE/.test(id) });
+      if (s === 'active') active.push({ id: id, title: q.title || id, map: q.map, kind: q.kind || 'help', goal: q.goal || '', next: q.log_next || '', objective: progress(state, quests, id, data).text, ready: canComplete(state, quests, id, data), side: q.line ? q.line === 'side' : /SIDE|_S\d/.test(id) });
       else if (s === 'done') done.push({ id: id, title: q.title || id, map: q.map, next: q.log_next || '' });
     });
     return { active: active, done: done };

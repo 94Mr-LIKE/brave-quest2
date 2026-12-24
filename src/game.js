@@ -191,10 +191,34 @@
     return home;
   };
 
+  /**
+   * v0.7.11：讀檔只載入人在的那一章。背包或身上有別章的道具（id 是 c03_… 這種）→ 補那幾章的道具表，不然背包會顯示英文代碼、
+   * 藥水不能用、裝備沒有數值。只收道具，那一章的地圖、委託、題目都不動。
+   * 不用補回傳 null；要補回傳 Promise（載不到也會完成，照樣進遊戲；同一份存檔只試一次）
+   */
+  G.loadBagItems = function (st) {
+    if (G._bagLoad && G._bagLoad.state === st) return G._bagLoad.promise;
+    var CH = J.Chapters && J.Chapters.CH, inv = st.inventory || {}, eq = st.equipment || {}, todo = {};
+    if (!CH || !J.Content || !J.Content.loadScript || !G.data.items) return null;
+    Object.keys(inv).filter(function (id) { return inv[id] > 0; }).concat([eq.weapon, eq.armor]).forEach(function (id) {
+      var m = /^c(\d\d)_/.exec(id || ''), n = m ? Number(m[1]) : 0;
+      if (n && !G.data.items[id] && CH[n] && CH[n].scripts) todo[n] = CH[n].scripts.filter(function (s) { return /\/battle_/.test(s); })[0];
+    });
+    if (!Object.keys(todo).length) return null;
+    var load = G._bagLoad = { state: st };
+    load.promise = Promise.all(Object.keys(todo).map(function (n) {
+      return J.Content.loadScript(todo[n]).then(function () { G.addChapterItems(window, n); })
+        .catch(function (e) { console.warn('[背包] 第 ' + n + ' 章的道具資料載入失敗：', e); });
+    })).then(function () { load.promise = null; });
+    return load.promise;
+  };
+
   G.startWorld = function (isNew, preparedState) {
     var st = G.state;
     var loading = J.Chapters && J.Content && preparedState !== st && J.Chapters.prepareWorld(G, isNew);
     if (loading) return loading;
+    var bag = G.loadBagItems && G.loadBagItems(st);   // v0.7.11：背包裡有別章的道具 → 先補好名字與數值，下面算體力、魔力才會對
+    if (bag) return bag.then(function () { if (G.state === st) return G.startWorld(isNew, preparedState); });
     J.Daily.ensure(st.daily, Date.now());
     // 整合3（審查 S-6、S-7）：位置、旅店的地圖不存在或不可走 → start_map（貼入被改過的存檔碼也不會全黑）；讀到體力 0 先照累倒處理
     // B4 整合3（審查 S-2）：舊存檔站的格子後來變擋路（格子修正）→ 同一張地圖最近的可站格，不要整個送回 start_map
@@ -439,12 +463,37 @@
     G.busy = true;
     var s = G.state.settings;
     var cue = id && D[id] && G.DIALOG_JINGLE[id], cued = false;
-    return J.UI.dialog(lines, {
+    var said = J.UI.dialog(lines, {
       speaker: G.speaker, playerName: G.state.player.name, playerGender: G.state.player.gender, taigiSub: s.taigiSub,
       tts: s.tts !== false, voiceAuto: s.voiceAuto !== false, dialogId: (id && D[id]) ? id : null,
       // 第 2 章：某一句出現時播短曲（只播一次；短曲是 bgm:'pause'，地圖曲等它播完才接回；略過沒看到那一句就不播）
       onLine: cue ? function (idx) { if (!cued && idx === cue.line) { cued = true; G.jingle(cue.jingle, null, null, 25000); } } : null
     }).then(function () { G.busy = false; if (id && D[id] && J.Puzzle) G.dialogDone(id); });
+    return id && D[id] && (window.DIALOG_MENUS || {})[id] ? said.then(function () { return G.dialogMenu(id); }) : said;   // v0.7.11 台詞播完接選單
+  };
+  /**
+   * v0.7.11 台詞播完接選單（資料 DIALOG_MENUS，和 DIALOG_FLAGS 並排；沒寫的台詞照舊）：
+   *   { '台詞 id': { options: [{ text, dialog?, to?, tx?, ty?, when? }], ask? } }　選了就播 dialog；有 to 就送過去；都沒有＝什麼都不做（再見）
+   *   { '台詞 id': { next: '台詞 id' } }　不問，直接接著播
+   * 選項的 pick:true 給告示的 pick.ask 用（G.readNote）；出口的 line 有寫選單時，踩上去先問（MapScene.goExit）
+   * when 不成立的選項不列；只剩「再見」這種就不問。問句預設用那段台詞的最後一句。
+   */
+  G.dialogMenu = function (id) {
+    var m = (window.DIALOG_MENUS || {})[id], lines = (G.data.dialogs || {})[id] || [], last = lines[lines.length - 1];
+    if (!m) return Promise.resolve();
+    if (m.next) return G.say(m.next, []);
+    var list = (m.options || []).filter(function (o) { return !o.when || J.Puzzle.cond(G.state, G.data.quests, o.when); });
+    if (!last || !list.some(function (o) { return o.dialog || o.to || o.pick; })) return Promise.resolve();
+    var ask = m.ask || ((last.who === 'narrator' ? '' : G.speaker(last.who).name + '：') + last.text);
+    return J.UI.choose(ask, list.map(function (o, i) { return { value: String(i), text: o.text }; }), { cancel: false }).then(function (v) {
+      var o = v === null || v === undefined ? null : list[Number(v)];
+      G.menuLog = (G.menuLog || []).concat([id + ':' + (o ? o.text : '')]);   // 測試用
+      if (!o) return;
+      return (o.dialog ? G.say(o.dialog, []) : Promise.resolve()).then(function () {
+        if (o.to && G.mapScene && G.data.maps[o.to]) { G.save(); G.mapScene.leaveBy({ to: o.to, tx: o.tx, ty: o.ty }); }
+        return o;
+      });
+    });
   };
 
   /** 職業公會所在地圖的名字（jobs.js 的 JOB_RULES.change_map） */
@@ -899,10 +948,11 @@
       if ((q.kind || 'help') === 'help' && J.QuestLog.helpReady && !J.QuestLog.helpReady(st, Q, f.id)) { G.runHelp(f.id, npc, scene); return; }   // v0.7.4 答題前置沒做完：不問要不要繼續
       if ((q.kind || 'help') === 'help') {
         var p = J.QuestLog.progress(st, Q, f.id, G.data);
+        if (q.dialog_quiz && !p.have) { G.runHelp(f.id, npc, scene); return; }   // v0.7.11：第一次出題前有台詞（委託人說要考考你）→ 直接播，不先問要不要繼續
         J.UI.confirm('「' + q.title + '」：' + p.text + '。要繼續幫忙嗎？', '繼續幫忙', '等一下').then(function (y) { if (y) G.runHelp(f.id, npc, scene); });
         return;
       }
-      G.say(null, [{ who: npc.id, text: q.goal || q.title }]).then(function () { J.UI.toast('進度：' + J.QuestLog.progress(st, Q, f.id, G.data).text, 3500); });
+      G.say(G.ruleDialog(npc), [{ who: npc.id, text: q.goal || q.title }]).then(function () { J.UI.toast('進度：' + J.QuestLog.progress(st, Q, f.id, G.data).text, 3500); });
       return;
     }
     if (f && f.status === 'available' && Q[f.id].kind === 'talk' && !(Q[f.id].steps || []).length) { G.talkQuest(f.id, npc, scene); return; }   // 第三批：0 題、只對話（Q4_T01_4）
@@ -916,7 +966,7 @@
         scene.refreshMarkers();
         if (scene.refreshGates) scene.refreshGates();
         if (q2.dialog_accept_after) { G.say(q2.dialog_accept_after, []); return; }   // 整合：接下後接著播（M5 鐵柵打開 → 坑道口知識卡）
-        if ((q2.kind || 'help') === 'help') G.runHelp(f.id, npc, scene);
+        if ((q2.kind || 'help') === 'help' && !(q2.hunt && q2.hunt.kill)) G.runHelp(f.id, npc, scene);
         else if (q2.kind === 'boss') { J.UI.toast('目標：' + (q2.goal || ''), 5000); G.respawnBosses(); }
         else if (J.QuestLog.canComplete(st, Q, f.id, G.data)) G.completeQuest(f.id, scene);
       });
@@ -929,8 +979,17 @@
     G.say(lq && lq.dialog_locked ? lq.dialog_locked : G.idleDialog(npc), [{ who: npc.id, text: '你好呀，' + st.player.name + '！' }]);
   };
 
+  /** 第 6 章：npcs[].dialog_rules＝[{ when, dialog }]，由上往下第一個成立的台詞；沒寫或都不成立回 null（照原本） */
+  G.ruleDialog = function (npc) {
+    var list = npc && Array.isArray(npc.dialog_rules) ? npc.dialog_rules : [];
+    var hit = list.filter(function (r) { return r && J.Puzzle && J.Puzzle.cond(G.state, G.data.quests, r.when) && (G.data.dialogs || {})[r.dialog]; })[0];
+    return hit ? hit.dialog : null;
+  };
+
   /** 第三批：NPC 平常的台詞；dialog_done 的委託完成後換一句（結局後的閒聊，例：D_DIRECTOR_IDLE_END） */
   G.idleDialog = function (npc) {
+    var dr = G.ruleDialog(npc);
+    if (dr) return dr;
     var dd = npc.dialog_done, da = npc.dialog_active;
     if (dd && dd.quest && dd.dialog && J.QuestLog.status(G.state, G.data.quests, dd.quest) === 'done') return dd.dialog;
     // 整合2：dialog_active＝那個委託進行中時換一句（例：M6 進行中布攤阿姨說 D_C01_CLOTH_CLUE）
@@ -1115,12 +1174,16 @@
     if (note.flag && note.flag_when && !G.flags()[note.flag]) {
       if (!(J.Puzzle && J.Puzzle.cond(G.state, G.data.quests, note.flag_when))) note = Object.assign({}, note, { flag: null });
       else if (note.pick) {
+        var take = function () {
         G.flags()[note.flag] = 1;
         if (G.mapScene && G.mapScene.refreshMarkers) G.mapScene.refreshMarkers();
         G.save();
         var got = (note.pick.of || [note.flag]).filter(function (f) { return G.flags()[f]; }).length;
         G.noteLog = (G.noteLog || []).concat([note.pick.dialog]);
         return G.say(note.pick.dialog, [{ who: 'narrator', text: '撿起了{tool}！' }], { tool: note.pick.name || note.label, n: got });
+        };
+        // v0.7.11：pick.ask＝先播這一段並問（DIALOG_MENUS 裡選項有 pick:true 的才算要拿）；選「先不要」不立旗標，再按會再問
+        return note.pick.ask ? G.say(note.pick.ask, []).then(function (o) { if (o && o.pick) return take(); }) : take();
       }
     }
     var id = note.card || note.dialog;
@@ -1132,6 +1195,7 @@
     // v0.7.7 星空照片畫面：天文館 TI2「星象投影機」「天文望遠鏡模型」台詞說完後打開對應那一組（data/starphotos.js entries；不寫存檔）
     var photoSet = J.StarPhotos && J.StarPhotos.forNote(id);
     if (photoSet) return G.say(id, []).then(function () { G.photoLog = (G.photoLog || []).concat([photoSet]); return J.StarPhotos.open(photoSet, G); });
+    if (Array.isArray(note.cards) && id === note.dialog) return G.say(id, [], note.vars).then(function () { return G.sayChain(note.cards); });   // 第 6 章：告示看完接著看知識卡（可以好幾張）
     return G.say(id, [], note.vars);   // v0.7.10：vars＝台詞裡的 {…}（掃叭隧道里程樁共用一句，每根樁自己的公尺數）
   };   // v0.6：card＝地標知識卡
 
@@ -1158,18 +1222,19 @@
     var F = G.flags(), scene = G.mapScene, bit = function (k) { return 1 << (k.n - 1); };
     var toolOf = function (id) { return hw.tools.filter(function (t) { return t.id === id; })[0]; };
     var hungTools = function () { return hw.hooks.filter(function (k) { return G.hangHung(hw) & bit(k); }).map(function (k) { return k.tool; }); };
+    var slot = hw.slot || '掛鉤', clue = hw.clue === undefined ? '影子' : hw.clue, verb = hw.verb || '掛', unit = hw.unit || '件';   // v0.7.11：價錢牌黑板用同一個畫面，字可以換（hw.ask／slot／clue／verb／unit）；沒寫照舊
     var opts = hw.hooks.map(function (k) {
       var on = G.hangHung(hw) & bit(k);
-      return { value: k.n, text: '掛鉤 ' + k.n + '：' + (on ? '已掛好「' + toolOf(k.tool).name + '」' : '影子' + k.shadow) };
+      return { value: k.n, text: slot + ' ' + k.n + '：' + (on ? '已' + verb + '好「' + toolOf(k.tool).name + '」' : clue + k.shadow) };
     }).concat([{ value: null, text: '等一下' }]);
     // v0.7.4 實機：選項自己帶「等一下」，不要 UI.choose 再加一顆（smoke_c05 截圖兩顆「等一下」）
-    return J.UI.choose('竹竿架：要掛在哪一個掛鉤？', opts, { cancel: false }).then(function (n) {
+    return (hw.ask ? J.UI.choose(hw.ask, opts, { cancel: false }) : J.UI.choose('竹竿架：要掛在哪一個掛鉤？', opts, { cancel: false })).then(function (n) {
       var hook = hw.hooks.filter(function (k) { return k.n === n; })[0];
       if (!hook) return 'cancel';
-      if (G.hangHung(hw) & bit(hook)) { J.UI.toast('掛鉤 ' + hook.n + ' 已經掛好了。', 2200); return G.hangLoop(hw); }
+      if (G.hangHung(hw) & bit(hook)) { J.UI.toast(slot + ' ' + hook.n + ' 已經' + verb + '好了。', 2200); return G.hangLoop(hw); }
       var bag = hw.tools.filter(function (t) { return hungTools().indexOf(t.id) < 0; });
       var ask = scene && scene.hangAsk ? scene.hangAsk(hw, hook, bag)
-        : J.UI.choose('掛鉤 ' + hook.n + '：影子' + hook.shadow + '　要掛哪一件？', bag.map(function (t) { return { value: t.id, text: t.name }; }).concat([{ value: null, text: '等一下' }]), { cancel: false });
+        : J.UI.choose(slot + ' ' + hook.n + '：' + clue + hook.shadow + '　要' + verb + '哪一' + unit + '？', bag.map(function (t) { return { value: t.id, text: t.name }; }).concat([{ value: null, text: '等一下' }]), { cancel: false });
       return ask.then(function (tid) {
         if (!tid) return G.hangLoop(hw);
         G.hangLog = (G.hangLog || []).concat([hook.n + ':' + tid]);   // 測試用
@@ -1190,7 +1255,7 @@
           return G.say(hw.dialog_done, [{ who: 'narrator', text: '工具牆整整齊齊。' }]).then(function () { return 'solved'; });
         }
         G.save();
-        J.UI.toast('「' + toolOf(tid).name + '」掛上掛鉤 ' + hook.n + ' 了！（' + cnt + '／' + hw.hooks.length + '）', 2500);
+        J.UI.toast('「' + toolOf(tid).name + '」' + verb + '上' + slot + ' ' + hook.n + ' 了！（' + cnt + '／' + hw.hooks.length + '）', 2500);
         return G.hangLoop(hw);
       });
     });
@@ -1400,8 +1465,10 @@
     if (scene) { scene.refreshGates(); if (scene.refreshV06) scene.refreshV06(); if (scene.refreshPlacements && J.Cond && J.Cond.anyPlacements(G.data.maps)) scene.refreshPlacements(); }   // 第 2 章地基：機關旗標／變數改了，NPC 站位（placements）重算（沒有 placements 的資料不跑）
     if (rw.chest) J.UI.toast('🧰 有一個寶箱出現了！', 3500);
     // 整合4 D-14：六燈全亮播 D_C01_TIME_GO（dialog_done）；同一段台詞也是 M5 的 dialog_end，委託完成時不再播第二次
-    var said = J.Puzzle.solvedDialog(pz, G.data.dialogs);
-    return G.say(J.Puzzle.solvedDialog(pz, G.data.dialogs), [{ who: 'narrator', text: '機關解開了！' }]).then(function () { G.skipEndDialog = said; return G.checkMaze(scene); }).then(function () {
+    var said = J.Puzzle.solvedDialog(pz, G.data.dialogs), line = [{ who: 'narrator', text: '機關解開了！' }];
+    var both = pz.dialog_done_after;   // v0.7.11 第 7 章：同一扇門要兩個機關都解開，最後解開的那一個改播「門打開」（任何順序）
+    if (both && J.Puzzle.cond(G.state, G.data.quests, both.when)) said = both.dialog; else both = null;
+    return (both ? G.say(said, line) : G.say(J.Puzzle.solvedDialog(pz, G.data.dialogs), line)).then(function () { G.skipEndDialog = said; return G.checkMaze(scene); }).then(function () {
       G.skipEndDialog = null;
       var ev = rw.event && ((scene.map.events || []).filter(function (e) { return e.id === rw.event; })[0]);
       if (ev) return G.warp(ev, scene);
@@ -1425,7 +1492,7 @@
     if (pz.cards && !G._lampCard && !J.Puzzle.lampOn(G.state, pz, lamp) && !(lamp.requires && !J.Puzzle.cond(G.state, G.data.quests, lamp.requires))) {
       var left = J.Puzzle.lampCardsLeft(G.state, pz);
       if (!left.length) return Promise.resolve();
-      return J.UI.choose((lamp.label || '') + '：要放哪一張卡？', left.map(function (c) { return { value: c.id, text: c.name + '：' + c.text }; }).concat([{ value: null, text: '等一下' }]), { cancel: false }).then(function (v) {
+      return J.UI.choose((lamp.label || '') + '：' + (pz.card_ask || '要放哪一張卡？'), left.map(function (c) { return { value: c.id, text: c.name + '：' + c.text }; }).concat([{ value: null, text: '等一下' }]), { cancel: false }).then(function (v) {
         if (!v) return null;
         G._lampCard = v;
         return G.lampTouch(pz, lamp, scene);
@@ -1442,9 +1509,9 @@
       return G.say(wl.id, [{ who: 'agu', text: '咕，不是這裡。再看看提示。' }], wl.vars || undefined);
     }
     if (r.result === 'lit') { J.Audio.play('select'); scene.refreshV06(); return G.say(pz.dialog_one, [{ who: 'narrator', text: '燈座亮起來了。' }]); }
-    if (r.result === 'wrong') { J.Audio.play('wrong'); scene.lampsFade(pz); return G.say(pz.dialog_reset, [{ who: 'agu', text: '燈全熄了。沒關係，再試一次！' }]); }
+    if (r.result === 'wrong') { J.Audio.play('wrong'); scene.lampsFade(pz); var rh = (pz.dialog_reset_hints || []).filter(function (h) { return h.n === r.wrongN; })[0], rs = G.say(pz.dialog_reset, [{ who: 'agu', text: '燈全熄了。沒關係，再試一次！' }]); return rh ? rs.then(function () { return G.say(rh.dialog, []); }) : rs; }   // v0.7.11：dialog_reset_hints:[{ n, dialog }]＝第 n 次按錯時多給一句提示
     if (r.result === 'solved') { scene.refreshV06(); return G.puzzleSolved(pz, scene); }
-    J.UI.toast('這座燈已經亮著了。', 2000);
+    J.UI.toast(pz.toast_already || '這座燈已經亮著了。', 2000);   // v0.7.11：不是燈座的機關寫自己的句子
     return Promise.resolve();
   };
   G.lampReset = function (pz, scene) {
@@ -1702,6 +1769,8 @@
     var wt = J.Puzzle.warpTarget(ev, G.state, G.data.quests, G.validDest, G.data.startMap, !!(opts && opts.debug));
     if (!wt.ok) { console.warn('[傳送] 條件不成立，不傳送：', ev && ev.id); return Promise.resolve(false); }
     if (wt.reason === 'fallback') console.warn('[傳送] 目的地無效，改回起點：', ev.id, ev.to, ev.tx, ev.ty);
+    // v0.7.11：傳送事件有寫 ask（選單台詞）→ 退回一格、先問再走（第 8 章渡輪）；沒寫的照舊直接傳送
+    if (ev.ask && (window.DIALOG_MENUS || {})[ev.ask]) { if (scene.bounceBack) scene.bounceBack(); return G.say(ev.ask, []); }
     G.warping = true;
     G.warpLog = (G.warpLog || []).concat([ev.id]);   // 測試用
     return G.say(ev.dialog, []).then(function () {
@@ -1875,7 +1944,8 @@
     // v0.7.4：答題前置還沒做完（q.help_requires，例 S3 先撿完 5 件垃圾）→ 委託人說要先做什麼，不出題
     if (J.QuestLog.helpReady && !J.QuestLog.helpReady(st, Q, id)) {
       G.helpLockedLog = (G.helpLockedLog || []).concat([id]);   // 測試用
-      return G.say(null, [{ who: (npc && npc.id && npc.id !== 'agu') ? npc.id : q.giver, text: q.help_requires_text || q.goal || q.title }]);
+      return G.say(q.help_requires_dialog || null, [{ who: (npc && npc.id && npc.id !== 'agu') ? npc.id : q.giver, text: q.help_requires_text || q.goal || q.title }])
+        .then(function () { if (q.hunt && q.hunt.kill) J.UI.toast('進度：' + J.QuestLog.progress(st, Q, id, G.data).text, 3500); });   // v0.7.11：先打怪再出題，和打怪委託一樣顯示打倒幾隻
     }
     var lr = q.level_range || [1, 4];
     var units = q.units || [], nodes = q.nodes || [];
@@ -1913,6 +1983,8 @@
         }
       });
     }
+    // v0.7.11：q.dialog_quiz＝第 1 題出題前播一次的台詞（第 9 章 S4：打完怪回來，志工說「考考你們」）
+    if (q.dialog_quiz && !((st.quests[id] || {}).progress)) return G.say(q.dialog_quiz, []).then(nextQ);
     nextQ();
   };
 
@@ -2151,7 +2223,8 @@
       ctx.el.top.hidden = false;
     } else ctx.el.top.hidden = true;
     ctx.el.status.innerHTML = '';
-    var heroLine = h('div', { html: '<b style="color:#ffd34d">' + J.UI.esc(st.player.name) + '</b>　等級 ' + st.player.level + '<span class="small bq2-stat">　攻擊 ' + s6.ATK + '　防禦 ' + Math.round(s6.PDEF) + '</span>' });
+    var guard = J.SpecialItems ? J.SpecialItems.guardMult(st) : 1;   // v0.7.11：吃了加防禦的食物 → 顯示加成後的數字和「↑」（傷害也是用這個算）
+    var heroLine = h('div', { html: '<b style="color:#ffd34d">' + J.UI.esc(st.player.name) + '</b>　等級 ' + st.player.level + '<span class="small bq2-stat">　攻擊 ' + s6.ATK + '　防禦 ' + (guard > 1 ? Math.round(s6.PDEF * guard) + '↑' : Math.round(s6.PDEF)) + '</span>' });
     var enchant = ctx.ob.fx.enchant;
     if (enchant) heroLine.appendChild(h('span.small', { text: '　附魔 ' + ELEM_ICON[enchant.elem] + enchant.elem + ' ×' + enchant.left }));
     ctx.el.status.appendChild(heroLine);
@@ -2396,6 +2469,8 @@
       G.brender(healed); G.btarget(); G.bmsg(msg.join(' '));
       if (healed) sc.healEffect();
       var dl = BF.bossDialogs(res, prevMon, res.nextStage ? stageMons[b.stage + 1] : null);
+      // v0.7.11：體力打光但答對題數還不夠（撐住了）→ 播頭目自己的台詞 dialog_retry，再繼續出題；每一段只播一次
+      if (res.stage === 'held' && prevMon.dialog_retry && ctx.retrySaid !== prevMon.id) { ctx.retrySaid = prevMon.id; dl.push({ id: prevMon.dialog_retry, kind: 'retry' }); }
       var chain = Promise.resolve();
       dl.forEach(function (d) {
         chain = chain.then(function () {
@@ -2537,8 +2612,10 @@
     var usable = Object.keys(st.inventory).filter(function (id) { var it = D.items[id]; return it && st.inventory[id] > 0 && it.type === 'consumable' && (it.heal > 0 || it.mp > 0); });
     ctx.el.cmds.innerHTML = '';
     if (!usable.length && !(J.SpecialItems && J.SpecialItems.battleList(st, window.ITEMS || {}, ctx.b).length)) { G.bmsg('沒有可以用的道具。'); }   // 整合2：只有煙霧彈時不說沒有道具
-    usable.forEach(function (id) {
-      var it = D.items[id];
+    else G.bmsg('要用哪一個道具？');   // v0.7.11：開場那句很長，看清單時換成短的，訊息框才不會變高、蓋住敵人
+    var rows = J.SpecialItems ? J.SpecialItems.rows(st, D.items, window.ITEMS || {}, usable) : usable.map(function (id) { return { id: id, count: st.inventory[id] }; });   // v0.7.11：同名同效果合成一列
+    rows.forEach(function (row) {
+      var id = row.id, it = D.items[id];
       ctx.el.cmds.appendChild(h('button', { onclick: function () {
         var r = J.Character.useItem(st, id, D);
         if (!r.ok) { G.bmsg(r.reason === 'full' ? '體力是滿的，不用吃喔。' : '現在不能用。'); return; }
@@ -2548,10 +2625,11 @@
         G.bmsg('用了' + it.name + '，體力回復 ' + r.healed + ' 點！');
         G.bcommands(false);
         setTimeout(G.bstep, 800);
-      } }, [it.name + ' ×' + st.inventory[id]]));
+      } }, [it.name + ' ×' + row.count, row.brief ? h('span.item-fx', { text: row.brief }) : null]));
     });
     G.bspecialItems(h);   // 整合2：煙霧彈
-    ctx.el.cmds.appendChild(h('button.ghost', { onclick: function () { G.bcommands(true); } }, ['返回']));
+    ctx.el.cmds.appendChild(h('button.ghost.item-back', { onclick: function () { G.bmsg(''); G.bcommands(true); } }, ['返回']));   // v0.7.11：item-back＝這是道具清單（style.css 讓框不長高、裡面捲動，返回一直看得到）
+    ctx.el.cmds.scrollTop = 0;
     var f = ctx.el.cmds.querySelector('button'); if (f) f.focus();
   };
 
@@ -2559,7 +2637,9 @@
   G.bspecialItems = function (h) {
     var ctx = G.battleCtx, st = G.state, SI = J.SpecialItems;
     if (!SI || !ctx) return;
-    SI.battleList(st, window.ITEMS || {}, ctx.b).forEach(function (row) {
+    var list = SI.battleList(st, window.ITEMS || {}, ctx.b), okOf = {};
+    list.forEach(function (r) { okOf[r.id] = r.ok; });
+    SI.rows(st, G.data.items, window.ITEMS || {}, list.map(function (r) { return r.id; })).forEach(function (row) {   // v0.7.11：各章的煙霧彈效果一樣 → 一列
       var it = G.data.items[row.id] || { name: row.id };
       ctx.el.cmds.appendChild(h('button', { onclick: function () {
         var r = SI.useSmoke(st, window.ITEMS || {}, row.id, ctx.b);
@@ -2571,7 +2651,7 @@
         G.refreshHud();
         ctx.leaving = true;
         setTimeout(function () { G.bend('fled'); }, 700);
-      } }, [it.name + ' ×' + st.inventory[row.id] + (row.ok ? '' : '（頭目戰不能用）')]));
+      } }, [it.name + ' ×' + row.count + (okOf[row.id] ? '' : '（頭目戰不能用）')]));
     });
   };
 
@@ -2593,7 +2673,7 @@
       r = SI.useGuard(st, raw, id, { inBattle: inBattle });
       if (!r.ok) return { ok: false, text: SI.REASON_TEXT[r.reason] || '現在不能用。' };
       G.save();
-      return { ok: true, text: '🛡️ 吃了糕餅，接下來 ' + r.battles + ' 場戰鬥防禦變強！' };
+      return { ok: true, text: '🛡️ 用了' + ((G.data.items[id] || {}).name || '點心') + '，接下來 ' + r.battles + ' 場戰鬥防禦變強！' };
     }
     if (kind === 'smoke') return { ok: false, text: SI.REASON_TEXT['not-battle'] };
     return { ok: false, text: '現在不能用。' };
@@ -2634,13 +2714,19 @@
    * 怪物、任務掉落物 → G.data；各圖 spawns、battle_bg、chapter → 白模地圖；第 2 章 4 個節點與 88 題 → 課程表與 G.questions（台北章地圖的出題池不變）
    */
   G.applyCh02Battle = function (win, maps) { return G.applyChapterBattle(win, maps, 2); };
+  /** 第 n 章的道具表併進 G.data.items（進那一章時、或讀檔時背包裡有那一章的道具）。
+   *  原始資料也併進 window.ITEMS：煙霧彈、3 場防禦的食物要讀原始的 effect（SpecialItems），少了這步背包沒有「使用」、戰鬥清單也沒有 */
+  G.addChapterItems = function (win, n) {
+    var raw = win['ITEMS_C' + ('0' + n).slice(-2) + '_DRAFT'] || {}, items = J.World.normalizeItems(raw);
+    win.ITEMS = win.ITEMS || {};
+    Object.keys(raw).forEach(function (id) { G.data.items[id] = items[id]; win.ITEMS[id] = raw[id]; });
+  };
   /** 各章通用（第 n 章的鍵名 MONSTERS_C0n_DRAFT…）；課程表疊在「已經疊過前面幾章」的表上，先載第 2 章再載第 3 章兩章的節點都在 */
   G.applyChapterBattle = function (win, maps, n) {
     var C = 'C' + ('0' + n).slice(-2), w = function (k) { return win[k + '_' + C + '_DRAFT']; };
     if (!w('MONSTERS')) return false;
     Object.assign(G.data.monsters, J.World.normalizeMonsters(w('MONSTERS')));
-    var items = J.World.normalizeItems(w('ITEMS') || {});
-    Object.keys(w('ITEMS') || {}).forEach(function (id) { G.data.items[id] = items[id]; });
+    G.addChapterItems(win, n);
     G.itemOnGet = Object.assign(G.itemOnGet || {}, w('ITEM_ON_GET') || {});
     var sp = w('SPAWNS') || {}, pt = w('MAP_PATCH') || {};
     Object.keys(maps).forEach(function (mid) {
@@ -3090,6 +3176,7 @@
       Object.assign(G.data.quests, quests);
       window.SPEAKERS = Object.assign(window.SPEAKERS || {}, win['SPEAKERS_' + C + '_CONTENT'] || {});
       window.DIALOG_FLAGS = Object.assign(window.DIALOG_FLAGS || {}, win['DIALOG_FLAGS_' + C + '_CONTENT'] || {});
+      window.DIALOG_MENUS = Object.assign(window.DIALOG_MENUS || {}, win['DIALOG_MENUS_' + C + '_CONTENT'] || {});
       var keep = window.WORLD && window.WORLD.dialog_flags;   // 這一章委託條件用到的 _dlg:（播過某段對話）加進記錄清單
       if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, quests], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
     } });

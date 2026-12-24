@@ -290,7 +290,7 @@
       // 第 4 章節奏地板：換圖／讀檔都從「還沒開始」重來（進度不存檔）；沒有 rhythm 機關的地圖＝null，下面節奏地板接線都不跑
       this.rhythmPzs = (map.puzzles || []).filter(function (p) { return p.type === 'rhythm'; });
       if (!this.rhythmPzs.length) { this.rhythmPzs = null; this.rhythmHudRemove(); }
-      this.rhythmObjs = null; this.rhythmOn = null; this.rhythmPending = null; this.rhythmCam = null;
+      this.rhythmObjs = null; this.rhythmOn = null; this.rhythmPending = null; this.rhythmCam = null; this.rhythmCamOn = false; this.rhythmBox = null;
       if (g.rhythmResetAll) g.rhythmResetAll();
       if (g.mechResetAll) g.mechResetAll();   // 第 4 章水草、台車：一樣換圖／讀檔就從頭（只有已解開的旗標存檔）
       this.mechObjs = null;
@@ -1137,6 +1137,8 @@
       var imgs = Object.keys(e.blockImgs || {}).map(function (id) { return e.blockImgs[id]; });
       this.pushBlockers();
       this.tweens.add({ targets: imgs, alpha: 0, duration: 250, onComplete: function () { self.refreshPush(); self.tweens.add({ targets: imgs, alpha: 1, duration: 250 }); } });
+      var said = (e.pz.def.dialogs || {}).reset;   // v0.7.11：有寫重來台詞的機關（ND1、ND2 礦車）才說；沒寫的照舊安靜
+      if (said) this.time.delayedCall(260, function () { g.say(said, []); });
       return true;
     }
     /** press（翹翹板木頭尾端）：到位 → 解開；沒到位 → 播回饋台詞（none／far／mid） */
@@ -1443,6 +1445,32 @@
       this.rhythmHudPlace();
     }
     rhythmCaption(text) { this.rhythmHud(text); }
+    /**
+     * v0.7.11 有搖桿時，四塊踏板會被譜板、搖桿、A／B 鍵蓋住（360×640、844×390）：主角在節奏地板的房間裡 → 算出畫面上沒被蓋住的那一塊，
+     * 用推物謎題的 camPlan 拉遠到踏板全部放得進去。回傳 null（電腦、不在房間裡、推物謎題範圍）或 { plan, dx, dy（空位中心離畫布中心多遠，遊戲像素） }
+     */
+    rhythmView() {
+      var o = this.rhythmPzs && this.rhythmObjs ? this.rhythmHere() : null, hud = o && document.getElementById('rhythm-hud'), pad = document.getElementById('pad');
+      if (!hud || !pad || pad.hidden) return null;
+      var cv = this.game.canvas.getBoundingClientRect(), k = cv.width / this.scale.width, W = this.scale.width, H = this.scale.height;
+      var rect = function (sel) { var e = document.querySelector(sel), r = e && e.offsetParent !== null ? e.getBoundingClientRect() : null; return r && r.height > 0 ? r : null; };
+      var L = cv.left, R = cv.right, U = cv.top, D = Math.min(cv.bottom, window.innerHeight), rh = hud.getBoundingClientRect(), joy = rect('#pad .joystick');
+      var win = window.innerWidth + 'x' + window.innerHeight, old = this.rhythmBox;
+      if (!joy && !(old && old.win === win)) return null;
+      if (!joy) { L = old.L; R = old.R; U = old.U; D = old.D; }   // 對話中搖桿先藏起來：沿用剛才的空位，鏡頭不要晃
+      else if (W < H) { U = Math.max(U, rh.bottom); D = Math.min(D, joy.top); }   // 直式：譜板下面～搖桿上面
+      else {                                                                          // 橫式：譜板、搖桿右邊～A／B 鍵左邊，上面讓開狀態列和按鈕
+        L = Math.max(L, rh.right, joy.right);
+        [].forEach.call(document.querySelectorAll('#pad button'), function (b) { var r = b.getBoundingClientRect(); if (r.height > 0 && r.left > L) R = Math.min(R, r.left); });
+        ['#hud .hud-card', '#hud .hud-buttons'].forEach(function (s) { var r = rect(s); if (r) U = Math.max(U, r.bottom); });
+      }
+      this.rhythmBox = { win: win, L: L, R: R, U: U, D: D };
+      var cells = [[o.pz.x, o.pz.y]];
+      o.pads.forEach(function (r) { cells.push([r.pad.x, r.pad.y], [r.pad.x + 1, r.pad.y + 1]); });
+      var b = o.box, plan = J.PushPuzzle.camPlan([{ pz: { id: o.pz.id, areas: { room: [b[0], b[1], b[2] - b[0] + 1, b[3] - b[1] + 1] }, targets: cells }, state: { pos: {} } }],
+        this.p.tx, this.p.ty, (R - L) / k, (D - U) / k, PUSH_ZMIN, T);
+      return plan && { plan: plan, dx: ((L + R) / 2 - cv.left) / k - W / 2, dy: ((U + D) / 2 - cv.top) / k - H / 2 };
+    }
     /** 播放示範 [a,b)：每步踏板亮＋音＋譜板亮出圖示＋字幕；間隔 700ms。回傳 Promise */
     rhythmDemo(pz, a, b) {
       var self = this, g = G(), run = g.rhythmRun(pz), steps = J.Puzzle.rhythmSteps(this.map, pz), gap = 700;
@@ -1451,13 +1479,13 @@
       // 示範時鏡頭移到地板中央（站在播放台旁時，手機直式看不到另一邊的踏板）；播完回到原本的跟隨位置
       var cam = this.cameras.main, o = this.rhythmObjs && this.rhythmObjs[pz.id];
       var pads = o ? o.pads.map(function (r) { return r.pad; }) : [];
-      if (pads.length) {
+      if (pads.length && !this.rhythmView()) {   // v0.7.11 有搖桿時 pushCamera 已經讓踏板全部看得到，不用再移
         var cx = (Math.min.apply(null, pads.map(function (d) { return d.x; })) + Math.max.apply(null, pads.map(function (d) { return d.x; })) + 2) / 2 * T;
         var cy = (Math.min.apply(null, pads.map(function (d) { return d.y; })) + Math.max.apply(null, pads.map(function (d) { return d.y; })) + 2) / 2 * T;
         this.rhythmCam = { dx: this.player.x - cx, dy: this.player.y - cy };
         if (!this.map.statue) cam.setFollowOffset(this.rhythmCam.dx, (this.viewMid || 0) + this.rhythmCam.dy);
       }
-      var restore = function () { self.rhythmCam = null; self.drumPlay(pz, false); if (cam && self.sys && self.sys.isActive() && !self.map.statue) cam.setFollowOffset(0, self.viewMid || 0); };
+      var restore = function () { var moved = self.rhythmCam; self.rhythmCam = null; self.drumPlay(pz, false); if (moved && cam && self.sys && self.sys.isActive() && !self.map.statue) cam.setFollowOffset(0, self.viewMid || 0); };
       this.rhythmDemoLog = (this.rhythmDemoLog || []).concat([pz.id + ':' + a + '-' + b]);   // 測試用
       this.drumPlay(pz, true);
       return new Promise(function (done) {
@@ -1643,7 +1671,7 @@
 
     /** v0.7.4 第 5 章 M2 掛工具：掛鉤的影子＋背包裡還沒掛的工具（圖是程式畫的佔位圖），選一件。回傳 Promise（工具 id 或 null） */
     hangAsk(hw, hook, bag) {
-      var h = J.UI.h;
+      var h = J.UI.h, title = (hw.slot || '掛鉤') + ' ' + hook.n + '：要' + (hw.verb || '掛') + '哪一' + (hw.unit || '件') + '？', plain = hw.clue !== undefined;   // v0.7.11：hw.clue 有寫＝線索是文字（價錢牌黑板），不畫影子
       return new Promise(function (resolve) {
         var done = false, handle;
         var pick = function (v) { done = true; handle.close(); resolve(v); };
@@ -1651,17 +1679,19 @@
           var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; drawToolPic(cv.getContext('2d'), shape, 96, 96, shadow);
           cv.setAttribute('aria-hidden', 'true'); return cv;
         };
-        var tools = bag.map(function (t) { return h('button.plant-pot', { onclick: function () { pick(t.id); }, 'aria-label': t.name }, [pic(t.id, false), h('span', { text: t.name })]); });
+        var tools = bag.map(function (t) { return h('button.plant-pot', { onclick: function () { pick(t.id); }, 'aria-label': t.name }, plain ? [h('span', { text: t.name })] : [pic(t.id, false), h('span', { text: t.name })]); });
         var cancel = h('button.ghost', { onclick: function () { pick(null); } }, ['等一下']);
         var box = h('div.win.panel.plant-panel', {}, [
-          h('p.plant-title', { text: '掛鉤 ' + hook.n + '：要掛哪一件？' }),
-          h('div.plant-pots.hang-shadow', {}, [h('div.plant-pot', { 'aria-hidden': 'true' }, [pic(hook.tool, true), h('span', { text: '影子' })])]),
-          h('p.plant-text', { text: '影子：' + hook.shadow }),
+          h('p.plant-title', { text: title }),
+          h('div.hang-clue', {}, [   // v0.7.11：影子圖和文字排成一行，矮畫面才放得下
+            plain ? null : h('div.plant-pots.hang-shadow', {}, [h('div.plant-pot', { 'aria-hidden': 'true' }, [pic(hook.tool, true), h('span', { text: '影子' })])]),
+            h('p.plant-text', { text: (plain ? hw.clue : '影子：') + hook.shadow })
+          ]),
           h('div.plant-pots', {}, tools),
           h('p.plant-note', { text: hw.panel_note || '' }),
           h('div.row.end', {}, [cancel])
         ]);
-        handle = J.UI.open(box, { label: '掛鉤 ' + hook.n + '：要掛哪一件？', onClose: function () { if (!done) resolve(null); }, focus: tools[0] || cancel });
+        handle = J.UI.open(box, { label: title, onClose: function () { if (!done) resolve(null); }, focus: tools[0] || cancel });
       });
     }
 
@@ -1906,15 +1936,19 @@
      * 離開範圍慢慢回到 1 倍與原本的跟隨位置。橫式、桌機（畫布 960×540）不動。
      */
     pushCamera() {
-      if (!this.pushes || !this.cameras) return;
+      if ((!this.pushes && !this.rhythmPzs) || !this.cameras) return;
       var cam = this.cameras.main, p = this.p;
       if (!cam || !p || !this.player || this.map.statue) return;
       var W = this.scale.width, H = this.scale.height, oy0 = this.viewMid || 0;
       var plan = W < H ? J.PushPuzzle.camPlan(this.pushes, p.tx, p.ty, W, H - (this.padPx || 0) - (this.hudPxV || 0), PUSH_ZMIN, T) : null;
+      var rv = plan ? null : this.rhythmView();   // v0.7.11 節奏地板（有搖桿）：同一套拉遠，對準譜板和搖桿之間的空位
+      if (rv) plan = rv.plan;
       if (!plan && !this.pushCamOn) return;
       if (plan && !this.pushCamOn) cam.setDeadzone();   // 大地圖的跟隨死區會讓鏡頭偏一格：拉遠時先拿掉
       this.pushCamOn = true;
+      if (!!rv !== !!this.rhythmCamOn) { this.rhythmCamOn = !!rv; if (!rv) this.fitView(true); }   // 踏板靠近地圖邊緣：拉遠時先不限制鏡頭範圍，離開就設回來
       var z = plan ? plan.z : 1, ox = plan ? this.player.x - plan.cx : 0, oy = plan ? this.player.y - (plan.cy - oy0 / z) : oy0;
+      if (rv) { if (cam.useBounds) cam.removeBounds(); ox = this.player.x - (plan.cx - rv.dx / z); oy = this.player.y - (plan.cy - rv.dy / z); }
       var fo = cam.followOffset, k = 0.15;
       if (Math.abs(cam.zoom - z) < 0.004 && Math.abs(fo.x - ox) < 0.5 && Math.abs(fo.y - oy) < 0.5) {
         cam.setZoom(z); cam.setFollowOffset(ox, oy);
@@ -3013,6 +3047,8 @@
       if (!g.exitOpen(ex)) { this.bounceBack(); g.exitLocked(ex, this); return; }
       // 第三批：捷運（暫時傳送點；GDD 7.3 C8 捷運系統下一批做）→ 台詞、謎題、搭車都在 game.js（G.rideMrt），最後呼叫 leaveBy
       if (ex.mrt) { g.rideMrt(ex, this); return; }
+      // v0.7.11：出口的 line 有寫選單（DIALOG_MENUS）→ 退回一格、先問再走（第 7 章霧臺公車站牌）；沒寫的出口照舊直接走
+      if (ex.line && (window.DIALOG_MENUS || {})[ex.line]) { this.bounceBack(); g.say(ex.line, []); return; }
       this.leaveBy(ex);
     }
 
@@ -3142,6 +3178,7 @@
       if (t.kind === 'agu') return '和阿咕說話';
       if (t.kind === 'follower') return '和' + G().speaker(t.id).name + '說話';
       if (t.kind === 'rest') return '在' + (t.rest.label || '休息點') + '休息';
+      if (t.kind === 'pzlamp' && t.pz.prompt) return t.pz.prompt.replace('{label}', t.lamp.label || '');   // v0.7.11：選卡機關自己的說法（資料寫 prompt）；沒寫照舊
       if (t.kind === 'pzlamp' && t.pz.cards) return '把卡片放進' + t.lamp.label;
       if (t.kind === 'pzlamp') return t.lamp.label ? '點' + t.lamp.label + '的燈座' : '點' + (t.lamp.dir || '') + '邊的燈座';
       if (t.kind === 'pzreset') return '拉重來拉桿';
@@ -3417,7 +3454,7 @@
       var hud = typeof document !== 'undefined' && document.getElementById('hud');   // node 單元測試（沒有 DOM）直接跳過
       if (!hud) return;
       var els = { card: hud.querySelector('.hud-card'), buttons: hud.querySelector('.hud-buttons'), minimap: hud.querySelector('.minimap') };
-      var on = [], npcOnly = false;
+      var on = [], npcOnly = false, seeObj = [];
       if (!off && !hud.hidden && this.player && this.sys && this.sys.isActive()) {
         var cam = this.cameras.main, cv = this.game.canvas.getBoundingClientRect(), k = cv.width / (this.scale.width || 1), wv = cam.worldView, z = cam.zoom * k;
         var box = function (s) {
@@ -3426,6 +3463,12 @@
           return { left: x - w * s.originX, top: y - hh * s.originY, right: x + w * (1 - s.originX), bottom: y + hh * (1 - s.originY) };
         };
         var heroes = [box(this.player), box(this.pet)].filter(Boolean);
+        // v0.7.11：有搖桿時大字幕（委託完成……）放在最上面；主角剛好站在那裡（橫放的室內圖）→ 改放到主角腳下，不蓋住主角
+        var ban = document.querySelector && !(document.getElementById('pad') || { hidden: true }).hidden && document.querySelector('.big-banner'), me0 = heroes[0];
+        if (ban && me0 && !ban.style.top) {
+          var br = ban.getBoundingClientRect();
+          if (J.BattleFlow.rectsOverlap(me0, br) && me0.bottom + 4 + br.height <= window.innerHeight) { ban.style.top = Math.round(me0.bottom + 4) + 'px'; ban.classList.add('low'); }
+        }
         var panels = {};
         Object.keys(els).forEach(function (n) { var e = els[n]; panels[n] = e && e.offsetParent !== null ? e.getBoundingClientRect() : null; });
         on = J.BattleFlow.panelsOverHero(heroes, panels);
@@ -3434,8 +3477,16 @@
         var who = (this.npcs || []).map(function (n) { return n.img; }).concat((this.monsters || []).filter(function (m) { return m.boss && m.active; }).map(function (m) { return m.sprite; }));   // 人物＋站定的頭目
         var near = who.filter(function (s) { return s && Math.abs(s.x - me.x) <= far && Math.abs(s.y - me.y) <= far; }).map(box).filter(Boolean);
         npcOnly = on.indexOf('card') < 0 && J.BattleFlow.panelsOverHero(near, { card: panels.card }).length > 0;
+        // v0.7.11：手機上狀態卡、小地圖會蓋住遠一點的頭目、小亮點、水草槽、軌道 → OBJ_RANGE 格內被蓋到也變半透明
+        var reach = (SN.OBJ_RANGE + 0.5) * J.CONFIG.TILE;
+        var things = who.slice((this.npcs || []).length)
+          .concat((this.notes || []).filter(function (o) { return (o.spark && o.spark.visible) || (o.data && o.data.art); }).map(function (o) { return o.img.visible ? o.img : o.spark; }))
+          .concat((this.v06Objs || []).filter(function (o) { return /^pz(slot|src|track)$/.test(o.kind); }).map(function (o) { return o.img; }))
+          .filter(function (s) { return s && Math.abs(s.x - me.x) <= reach && Math.abs(s.y - me.y) <= reach; }).map(box).filter(Boolean);
+        seeObj = J.BattleFlow.panelsOverHero(things, { card: panels.card, minimap: panels.minimap }).filter(function (n) { return on.indexOf(n) < 0; });
       }
-      if (els.card) els.card.style.opacity = npcOnly ? String(J.CONFIG.HUD_SEE_NPC.OPACITY) : '';
+      if (els.card) els.card.style.opacity = npcOnly || seeObj.indexOf('card') >= 0 ? String(J.CONFIG.HUD_SEE_NPC.OPACITY) : '';
+      if (els.minimap) els.minimap.style.opacity = seeObj.indexOf('minimap') >= 0 ? String(J.CONFIG.HUD_SEE_NPC.OPACITY) : '';
       this.seeNpc = npcOnly;   // 測試用
       var BF = J.BattleFlow, st = G().state;   // 遊戲裡的「減少動態」設定（和系統設定）→ 直接切換，不淡入淡出
       hud.classList.toggle('reduce-motion', !!(st && BF.reduceMotion && BF.reduceMotion(st.settings, BF.systemReducedMotion())));

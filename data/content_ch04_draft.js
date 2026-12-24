@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 4 章內容草稿：劇本對話 181 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 4 章內容草稿：劇本對話 182 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 4 第二遍，讀 content/ch04/*.json；那些檔由 node tools/build_chapter_content.js --ch 4 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1584,7 +1584,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_hist_vol",
    "emotion": "平靜",
-   "text": "牆上的解說板有寫，去看看吧。"
+   "text": "玻璃櫃裡的小卡片有寫，去看看吧。"
   }
  ],
  "D_C04_HVOL_IDLE_END": [
@@ -2253,6 +2253,13 @@ window.DIALOGS_C04_CONTENT = {
    "who": "c04_mob_vendor",
    "emotion": "開心",
    "text": "萬民衣找回來了？來，請你吃一片水果！"
+  }
+ ],
+ "D_C04_DRAFT_NOTE_Y02_28_10_AFTER": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "小鐵門打開了，可以從這裡進隧道。"
   }
  ],
  "D_C04_YK_STORY": [

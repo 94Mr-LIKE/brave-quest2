@@ -44,6 +44,39 @@
     return { ok: true, fled: true };
   }
 
+  /**
+   * v0.7.11：清單上同名的消耗品怎麼列（各章有自己的「煙霧彈」「回復藥」，背包裡會一起出現）。只管顯示，存檔的 inventory 不改。
+   * 名字和效果都一樣 → 合成一列、數量相加（id＝最先拿到、還有剩的那一種，用的時候先扣它）；名字一樣、效果不同 → 各一列，brief＝效果摘要。
+   * 武器、防具、任務素材不合併。回 [{ id, ids, count, brief }]，順序照 ids。
+   */
+  function rows(state, items, rawItems, ids) {
+    var out = [], byKey = {}, names = {};
+    ids.forEach(function (id) {
+      var it = items[id] || {}, eff = effectOf(rawItems, id), n = state.inventory[id];
+      var key = it.type === 'consumable' ? JSON.stringify([it.name, it.heal || 0, it.mp || 0].concat(Object.keys(eff).sort().map(function (k) { return k + ':' + eff[k]; }))) : id;
+      if (byKey[key]) { byKey[key].ids.push(id); byKey[key].count += n; return; }
+      out.push(byKey[key] = { id: id, ids: [id], count: n, brief: '' });
+      if (it.type === 'consumable') (names[it.name] = names[it.name] || []).push(byKey[key]);
+    });
+    Object.keys(names).forEach(function (nm) { if (names[nm].length > 1) names[nm].forEach(function (r) { r.brief = brief(items[r.id], effectOf(rawItems, r.id)); }); });
+    return out;
+  }
+  /** 商店「已有」：連同名同效果的別章道具一起算（合併規則同 rows） */
+  function haveCount(state, items, rawItems, id) {
+    var inv = Object.assign({}, state.inventory), ids = Object.keys(inv).filter(function (k) { return k !== id && inv[k] > 0 && items[k]; }).concat([id]);
+    inv[id] = inv[id] || 0;
+    var row = rows({ inventory: inv }, items, rawItems, ids).filter(function (r) { return r.ids.indexOf(id) >= 0; })[0];
+    return row.count;
+  }
+  /** 效果摘要：回復 39／魔力 +13／防禦 +20% */
+  function brief(it, eff) {
+    var t = [];
+    if (it.heal > 0) t.push('回復 ' + it.heal);
+    if (it.mp > 0) t.push('魔力 +' + it.mp);
+    if (kindOf(eff) === 'guard') t.push('防禦 +' + Math.round(eff.guard * 100) + '%');
+    return t.join('、');
+  }
+
   /** 搭捷運時記下落點（G.mrtMenu） */
   function recordMrt(state, s) {
     if (!s || !s.map) return;
@@ -96,7 +129,7 @@
 
   var REASON_TEXT = { 'bad-dest': '車票上的站找不到了，先走路去車站吧。', boss: '頭目戰不能用煙霧彈！', 'no-mrt': '還沒搭過捷運，車票不知道要回哪一站。', era: '這個時代還沒有捷運，車票用不了。', battle: '戰鬥中不能用。', none: '現在不能用。', 'not-battle': '戰鬥時才能用。' };
 
-  var SpecialItems = { effectOf: effectOf, kindOf: kindOf, battleList: battleList, canSmoke: canSmoke, useSmoke: useSmoke,
+  var SpecialItems = { effectOf: effectOf, kindOf: kindOf, battleList: battleList, rows: rows, haveCount: haveCount, canSmoke: canSmoke, useSmoke: useSmoke,
     recordMrt: recordMrt, lastMrt: lastMrt, canTicket: canTicket, useTicket: useTicket,
     useGuard: useGuard, guardMult: guardMult, guardLeft: guardLeft, battleEnded: battleEnded, REASON_TEXT: REASON_TEXT };
   if (typeof window !== 'undefined' && window) { window.JQ = window.JQ || {}; window.JQ.SpecialItems = SpecialItems; }

@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 298 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
+ * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 299 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
  * 由工具產生（tools/build_ch02_draft.py，讀 content/ch02/*.json；那些檔由 node tools/build_content_import_ch02.js 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡；只有 JQ.Content 第 2 章草稿（?debug=1 的 JQ.Game.debug.loadCh02Draft()）會和白模地圖檔一起載入。
  */
@@ -1712,6 +1712,18 @@ window.DIALOGS_C02_CONTENT = {
    "text": "【重來拉桿】拉下去，礦車回到原來的地方。"
   }
  ],
+ "D_C02_PUSH_RESET": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "喀啦！礦車都回到原來的地方了。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先想好要推哪一台，再慢慢推。"
+  }
+ ],
  "D_C02_SIGN_NOTE": [
   {
    "who": "narrator",
@@ -3324,7 +3336,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "小小的木頭窗口，上面寫著「售票」。"
+   "text": "小小的木頭窗口，以前在這裡賣車票。"
   },
   {
    "who": "narrator",
@@ -5341,12 +5353,14 @@ window.CH02_CONTENT_OVERLAY = {
   "ND1": {
    "PZ_C02_A": {
     "dialogs": {
-     "many_hint": "D_C02_HINT_PZA_2"
+     "many_hint": "D_C02_HINT_PZA_2",
+     "reset": "D_C02_PUSH_RESET"
     }
    },
    "PZ_C02_B": {
     "dialogs": {
-     "many_hint": "D_C02_HINT_PZB_2"
+     "many_hint": "D_C02_HINT_PZB_2",
+     "reset": "D_C02_PUSH_RESET"
     }
    }
   },
@@ -5354,7 +5368,8 @@ window.CH02_CONTENT_OVERLAY = {
    "PZ_C02_MAIN": {
     "dialogs": {
      "stuck_hint": "D_C02_HINT_PZM_2",
-     "many_hint": "D_C02_HINT_PZM_1"
+     "many_hint": "D_C02_HINT_PZM_1",
+     "reset": "D_C02_PUSH_RESET"
     }
    }
   }

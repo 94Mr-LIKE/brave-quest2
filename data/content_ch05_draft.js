@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 5 章內容草稿：劇本對話 295 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 5 章內容草稿：劇本對話 298 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 5 第二遍，讀 content/ch05/*.json；那些檔由 node tools/build_chapter_content.js --ch 5 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1028,7 +1028,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "遠遠的海邊，聚著好多人。"
+   "text": "阿姨看著遠遠的海邊，笑了。"
   },
   {
    "who": "c05_kavalan_aunt",
@@ -1094,7 +1094,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_beach_vol",
    "emotion": "擔心",
-   "text": "解說牌被鐵皮麻雀啄花了。"
+   "text": "地上的解說牌，被鐵皮麻雀啄花了。"
   },
   {
    "who": "c05_beach_vol",
@@ -1974,7 +1974,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上畫著大羅盤，八個方位字都寫著。"
+   "text": "還不知道要往哪裡走。先找找看古地圖吧。"
   }
  ],
  "D_C05_HD_POST_WRONG3": [
@@ -3216,7 +3216,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "解說牌補好了，每個字都看得清楚。"
+   "text": "地上的解說牌補好了，每個字都看得清楚。"
   }
  ],
  "D_C05_SIGN_HT_EXIT": [
@@ -3231,11 +3231,11 @@ window.DIALOGS_C05_CONTENT = {
    "text": "上游是族人的獵場，先問過主人再去。"
   }
  ],
- "D_C05_DRAFT_NOTE_H05_9_10_OPEN": [
+ "D_C05_DRAFT_NOTE_H05_9_10_AFTER": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "鐵門開了，可以走進隧道深處。"
+   "text": "鐵門打開了，可以從這裡走進隧道。"
   }
  ],
  "D_C05_SIGN_HC1_EXIT": [
@@ -3707,6 +3707,222 @@ window.DIALOGS_C05_CONTENT = {
    "who": "narrator",
    "emotion": "平靜",
    "text": "2007 年，政府正式承認撒奇萊雅族。"
+  }
+ ],
+ "D_C05_TRUKU_STORY": [
+  {
+   "who": "c05_truku_youth",
+   "emotion": "開心",
+   "text": "田邊安靜了。我說個太魯閣族的故事。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "神祕",
+   "text": "這是我舅公講給我聽的。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "神祕",
+   "text": "老人家說，很久以前有一個巨人，叫馬威。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "平靜",
+   "text": "他好高好大，一步就跨過一座山。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "生氣",
+   "text": "族人辛苦打到的獵物，他常常搶走。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "擔心",
+   "text": "一個人打不過他，大家都很煩惱。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "平靜",
+   "text": "後來，大家聚在一起想辦法。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "平靜",
+   "text": "他們把大石頭燒燙，一起滾下山！"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "平靜",
+   "text": "巨人以為是獵物，張嘴就咬，好燙！"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "驚訝",
+   "text": "他燙得一路打滾，滾進了大海。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "神祕",
+   "text": "他露出海面的兩隻腳，變成了兩座島。"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "開心",
+   "text": "就是蘭嶼和綠島。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "巨人的腳變成島！好想去看看！"
+  },
+  {
+   "who": "c05_truku_youth",
+   "emotion": "平靜",
+   "text": "一個人做不到的事，大家一起就做得到。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "故事冊多了一頁：〈巨人馬威〉。"
+  }
+ ],
+ "D_C05_AMIS_STORY": [
+  {
+   "who": "c05_amis_youth",
+   "emotion": "開心",
+   "text": "海邊安靜了。我說個阿美族的故事。"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "平靜",
+   "text": "我阿嬤最愛講這一個。"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "平靜",
+   "text": "很久以前，有兩個年輕人都很勇敢。"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "平靜",
+   "text": "他們都喜歡部落裡一位美麗的女孩。"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "平靜",
+   "text": "頭目說：「撐竿跳過深深的溪谷吧！」"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "平靜",
+   "text": "頭目，就是部落的領袖。"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "擔心",
+   "text": "溪谷好深好寬，大家都替他們擔心。"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "神祕",
+   "text": "突然，一道五彩的光照亮了山谷——"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "驚訝",
+   "text": "其中一個年輕人，咻！跳過去了！"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "開心",
+   "text": "女孩織了一條像彩虹一樣的布裙。"
+  },
+  {
+   "who": "c05_amis_youth",
+   "emotion": "開心",
+   "text": "從此，七彩成了他們部落的記號。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "像彩虹一樣的布裙，一定很漂亮！"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "故事冊多了一頁：〈七彩布裙〉。"
+  }
+ ],
+ "D_C05_SAKI_STORY": [
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "開心",
+   "text": "謝謝你幫忙。姊姊說個故事給你聽。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "這是磯崎的阿公講給我聽的。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "老人家說，祖先很早就住在花蓮。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "住的地方在平原上，叫做達固湖灣。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "就在今天的花蓮市。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "擔心",
+   "text": "後來發生了一場戰爭，"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "族人搬到各地，住進阿美族的部落裡。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "也有人來到海邊的磯崎。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "很長一段時間，大家把自己的話，"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "平靜",
+   "text": "悄悄記在心裡，在家裡說給孩子聽。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "開心",
+   "text": "直到 2007 年，我們的名字終於回來了。"
+  },
+  {
+   "who": "c05_sakizaya_sis",
+   "emotion": "開心",
+   "text": "撒奇萊雅族，正式成為一族！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "把話記在心裡那麼久，好厲害……"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "故事冊多了一頁：〈達固湖灣的家〉。"
   }
  ]
 };
@@ -4564,6 +4780,9 @@ window.DIALOG_FLAGS_C05_CONTENT = {
  "D_C05_WIT3": "clue_scarecrow_3",
  "D_C05_KAVALAN_STORY": "ST_KAVALAN_2",
  "D_C05_KAVALAN_STORY_ALT": "ST_KAVALAN_2",
+ "D_C05_TRUKU_STORY": "ST_TRUKU_1",
+ "D_C05_AMIS_STORY": "ST_AMIS_1",
+ "D_C05_SAKI_STORY": "ST_SAKIZAYA_1",
  "D_C05_HT_STORY": "ST_TRUKU_1",
  "D_C05_HC1_STORY": "ST_AMIS_1",
  "D_C05_HC2_STORY": "ST_SAKIZAYA_1"
@@ -5227,6 +5446,70 @@ window.CH05_CONTENT_OVERLAY = {
       "flag": "_dlg:D_C05_ARRIVE"
      }
     }
+   },
+   {
+    "id": "TR_C05_SAKI_STORY",
+    "area": [
+     18,
+     43,
+     5,
+     3
+    ],
+    "dialog": "D_C05_SAKI_STORY",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "Q4_C05_S4"
+        },
+        {
+         "not": {
+          "flag": "ST_SAKIZAYA_1"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C05_SAKI_STORY"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "H04": [
+   {
+    "id": "TR_C05_TRUKU_STORY",
+    "area": [
+     10,
+     15,
+     5,
+     4
+    ],
+    "dialog": "D_C05_TRUKU_STORY",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "Q4_C05_S2"
+        },
+        {
+         "not": {
+          "flag": "ST_TRUKU_1"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C05_TRUKU_STORY"
+       }
+      }
+     ]
+    }
    }
   ],
   "H05": [
@@ -5344,6 +5627,37 @@ window.CH05_CONTENT_OVERLAY = {
       {
        "not": {
         "flag": "_dlg:D_C05_KAVALAN_STORY_ALT"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "TR_C05_AMIS_STORY",
+    "area": [
+     7,
+     34,
+     4,
+     4
+    ],
+    "dialog": "D_C05_AMIS_STORY",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "Q4_C05_S1"
+        },
+        {
+         "not": {
+          "flag": "ST_AMIS_1"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C05_AMIS_STORY"
        }
       }
      ]

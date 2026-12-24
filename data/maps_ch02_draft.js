@@ -3174,8 +3174,8 @@ window.MAPS_CH02_DRAFT = {
   ],
   "notes": [
    {
-    "x": 4,
-    "y": 6,
+    "x": 5,
+    "y": 4,
     "label": "售票口",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI1_4_6",
@@ -3190,7 +3190,7 @@ window.MAPS_CH02_DRAFT = {
     "sign": false
    },
    {
-    "x": 10,
+    "x": 8,
     "y": 9,
     "label": "木造候車椅",
     "kind": "landmark",

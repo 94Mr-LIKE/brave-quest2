@@ -2506,7 +2506,7 @@ window.DIALOGS = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上的方位盤，八個方位的字都寫著。"
+   "text": "地上的八條刻痕，指著八個方位。"
   }
  ],
  "D_C01_TIME_AGAIN": [
@@ -3382,56 +3382,56 @@ window.DIALOGS = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「北」。"
+   "text": "這條刻痕，指著「北」。"
   }
  ],
  "D_C01_AUTO_FLOOR_27_12": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「東北」。"
+   "text": "這條刻痕，指著「東北」。"
   }
  ],
  "D_C01_AUTO_FLOOR_27_15": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「東」。"
+   "text": "這條刻痕，指著「東」。"
   }
  ],
  "D_C01_AUTO_FLOOR_27_18": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「東南」。"
+   "text": "這條刻痕，指著「東南」。"
   }
  ],
  "D_C01_AUTO_FLOOR_24_18": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「南」。"
+   "text": "這條刻痕，指著「南」。"
   }
  ],
  "D_C01_AUTO_FLOOR_21_18": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「西南」。"
+   "text": "這條刻痕，指著「西南」。"
   }
  ],
  "D_C01_AUTO_FLOOR_21_15": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「西」。"
+   "text": "這條刻痕，指著「西」。"
   }
  ],
  "D_C01_AUTO_FLOOR_21_12": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "地上刻著「西北」。"
+   "text": "這條刻痕，指著「西北」。"
   }
  ],
  "D_C01_TD1_CODE_WRONG": [

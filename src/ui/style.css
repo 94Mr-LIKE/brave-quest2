@@ -75,6 +75,12 @@ button[aria-pressed="true"], button.selected { background: #f2c14e; color: #2a1e
 .panel .close { float: right; }
 /* v0.7.0 長清單（商店、轉職、背包）捲下去「✕ 關閉」不跟著捲走：黏在面板上緣 */
 .panel > .close { position: sticky; top: 0; z-index: 3; background: var(--win-bg2); }
+/* v0.7.11 往下捲時「✕ 關閉」疊在捲過去的那一列上（故事冊、背包、商店、委託…）→ 標題和關閉鈕同一列、整列不透明一起留在最上面，內容從這一列下面捲過去。
+   陰影把上緣和左右的留白也補滿，字不會從旁邊露出來；用鍵盤移到上面的按鈕時，停在這一列下面。密碼門（.pz-panel）有自己的排法，不動 */
+.panel:not(.pz-panel) > .close + h2 { position: sticky; top: 0; z-index: 2; min-height: 52px; margin-bottom: 2px; padding-top: 6px; background: var(--win-bg2);
+  box-shadow: -10px 0 0 var(--win-bg2), 10px 0 0 var(--win-bg2), -10px -14px 0 var(--win-bg2), 10px -14px 0 var(--win-bg2); }
+.panel:not(.pz-panel):has(> .close + h2) { scroll-padding-top: 58px; }
+@media (orientation: portrait) and (max-width: 700px) { .minimap-panel > .close + h2 { position: static !important; box-shadow: none !important; } .minimap-panel { scroll-padding-top: 0 !important; } }   /* 直放手機的放大地圖：框矮、地名長達三行，標題固定會把地圖擠掉 → 這一個照舊 */
 
 /* ---------- 標題畫面 ---------- */
 .title-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -1082,4 +1088,151 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
   .starphotos .sp-talk { flex: none; overflow: visible; }
   .starphotos .sp-name { font-size: 24px; }
   .starphotos .sp-bubble { font-size: 20px; padding: 6px 10px; }
+}
+
+/* v0.7.11 手機橫放（844×390 這類矮畫面）打怪、打頭目看不到敵人：
+   狀態、訊息、指令三個框以前寬度加起來放不下，指令框掉到第二行，下面變成兩層；上面頭目資訊框又有三行，中間只剩一條縫，頭目縮成 22px。
+   → 三個框排成一排（攻擊、防禦自己一行，狀態框才不會太寬），頭目名字、段數、體力條排成一行，中間都留給敵人。字級、按鈕大小不變。 */
+@media (orientation: landscape) and (max-height: 460px) {
+  .battle-ui.bq2-battle { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+  .bq2-battle > .status { min-width: 0; max-width: 40vw; }
+  .bq2-battle > .status .bq2-stat { display: block; margin-left: -1em; }   /* 字串開頭有一個全形空格 */
+  .bq2-battle > .msg { min-width: 0; min-height: 116px; }
+  .bq2-battle > .cmds { min-width: 0; }
+  .battle-top:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 12px; width: max-content; max-width: calc(100vw - 16px); padding: 4px 14px; }
+  .battle-top .boss-phase { display: flex; gap: 0 12px; }
+}
+/* 更窄的橫放（568×320）：三個框排一排訊息框會太窄，訊息放在上面一整行 */
+@media (orientation: landscape) and (max-height: 460px) and (max-width: 600px) {
+  .battle-ui.bq2-battle { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  .bq2-battle > .status { max-width: none; }
+  .bq2-battle > .msg { grid-column: 1 / -1; grid-row: 1; min-height: 0; padding-top: 4px; padding-bottom: 4px; }
+}
+
+/* v0.7.11 節奏地板（有搖桿的手機、平板）：房間裡先收起「迷宮裡看不到地圖」那一框；直式把標題和譜板排成一行，多讓一點高度給踏板 */
+body:has(#pad:not([hidden])):has(#rhythm-hud) #hud .minimap[data-off="true"] { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  body:has(#pad:not([hidden])) .rhythm-hud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; max-width: calc(100vw - 12px); }
+  .rhythm-hud .rh-cap { flex: 1 1 100%; }
+}
+/* v0.7.11 有搖桿時，大字幕（委託完成……）放在畫面最上面：暫時蓋住狀態列 2 秒多，不蓋住主角（主角站在最上面時由 MapScene.hudSeeThrough 改放到主角腳下） */
+body:has(#pad:not([hidden])) .big-banner { top: max(8px, env(safe-area-inset-top)); transform: translate(-50%, 0); }
+@media (orientation: landscape) and (max-height: 460px) {
+  .big-banner { padding: 6px 24px; }
+  body:has(#pad:not([hidden])):has(.big-banner.low):not(.panel-open) #toasts { top: max(8px, env(safe-area-inset-top)); bottom: auto; left: max(8px, env(safe-area-inset-left)); transform: none; align-items: flex-start; }   /* 大字幕移到主角腳下時，提示訊息先移到左上，不蓋住大字幕的第二行 */
+}
+@media (orientation: portrait) and (max-width: 700px) { body:has(#pad:not([hidden])) .big-banner { top: 88px; } }   /* 直放時提示訊息在最上面 → 大字幕放在它下面，不互相蓋住 */
+/* v0.7.11 小手機直放（360×640）：題目兩行、說明三行時，第 4 個選項下半被「需要幫忙」那一列蓋住 → 只收緊間距，字和按鈕不變 */
+@media (orientation: portrait) and (max-width: 420px) and (max-height: 700px) {
+  .quiz .scene { margin: 2px 0; padding-top: 2px; padding-bottom: 2px; }
+  .quiz .stem { margin: 2px 0; }
+  .quiz .options { gap: 3px; margin-top: 2px; }
+  .quiz .keypad { gap: 3px; margin: 2px 0; }
+}
+
+/* v0.7.11 戰鬥的道具清單（.item-back＝正在看清單）：以前每多一列整個框就長高一列，狀態框和訊息框被往上推，把敵人蓋住。
+   → 框高有上限（兩列半，露出半列看得出下面還有），東西多就在框裡往下滑；「返回」固定在右上角。三個框照樣排成一排。字和按鈕大小不變。
+   返回跨所有列（空的列高 0，所以列距用按鈕自己的 margin）。 */
+.bq2-battle > .cmds:has(> .item-back) { --row: 52px; box-sizing: border-box; flex: 1 1 364px; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)) 64px; gap: 0 8px; padding-bottom: 6px;
+  max-height: calc(var(--row) * 2.5 + 34px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scroll-padding: 8px; }
+.bq2-battle:has(> .cmds > .item-back) > .msg { min-width: 200px; }
+.bq2-battle > .cmds:has(> .item-back) > button { margin-bottom: 8px; padding-left: 8px; padding-right: 8px; touch-action: pan-y; }
+.bq2-battle > .cmds > .item-back { grid-column: -2 / -1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 0; white-space: nowrap; }
+.bq2-battle > .cmds .item-fx { display: block; line-height: 1.2; color: var(--accent); }
+@media (orientation: portrait) and (max-width: 700px) {
+  .bq2-battle > .cmds:has(> .item-back) { --row: 46px; flex-basis: 100%; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) 64px; gap: 0 6px; padding-bottom: 0; max-height: calc(var(--row) * 2.5 + 22px); }
+  .bq2-battle > .cmds:has(> .item-back) > button { margin-bottom: 6px; }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  .bq2-battle > .cmds:has(> .item-back) { --row: 44px; width: min(46vw, 400px); grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) 64px; max-height: calc(var(--row) * 2.5 + 30px); }
+}
+
+/* v0.7.11 選東西的框（水草槽、工具牆、展台、黑板）：展台有 5 件，960×540 比畫面高，第 5 件和「等一下」要往下捲
+   → 框放寬、影子和文字排一行、矮畫面和小手機圖縮小。字、按鈕不變小。 */
+.plant-panel { width: min(880px, 96vw); }
+.plant-panel .plant-pot > span { white-space: nowrap; }
+.hang-clue { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; }
+.hang-clue > .hang-shadow { flex: none; }
+.hang-clue > .plant-text { margin: 0; }
+@media (max-height: 620px), (orientation: portrait) and (max-width: 420px) {
+  .plant-panel { padding-top: 8px; padding-bottom: 8px; }
+  .plant-panel .plant-pot canvas { width: 72px; height: 72px; }
+  .plant-panel .hang-shadow .plant-pot { min-width: 0; padding: 2px; }
+  .plant-panel .plant-pots { gap: 8px; }
+}
+@media (orientation: portrait) and (max-width: 420px) {
+  .plant-panel .plant-pot { min-width: 92px; padding: 4px; gap: 0; }
+  .plant-panel .plant-pot canvas { width: 56px; height: 56px; }
+  .plant-panel .plant-title, .plant-panel .plant-text { font-size: 20px; }
+  .plant-panel .plant-note { margin: 4px 0 2px; }
+}
+/* 按鈕 4 顆以上（選卡、站牌）：以前一個一行、比小手機的畫面高 → 框放寬，選項排成兩欄（放不下就一欄） */
+.choose-box:has(> .row.many) { width: min(880px, 96vw); max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
+.choose-box > .row.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+.choose-box > .row.many > button { min-width: 0; min-height: 44px; }
+@media (max-height: 620px), (orientation: portrait) and (max-width: 420px) {
+  .choose-box:has(> .row.many) { padding-top: 8px; padding-bottom: 8px; }
+  .choose-box:has(> .row.many) > p { margin: 2px 0 8px; }
+  .choose-box > .row.many { gap: 6px; }
+  .choose-box > .row.many > button { padding: 4px 8px; line-height: 1.25; }
+}
+.choose-box > .row.many > button:last-child { grid-column-end: -1; }   /* 「等一下」在右下角，左下角留給 Ⓑ */
+@media (orientation: landscape) and (max-height: 620px) {   /* 左下角本來就空著，框不必再替 Ⓑ 多留一條 */
+  #pad:not([hidden]) ~ #layer .panel.plant-panel, #pad:not([hidden]) ~ #layer .panel.choose-box:has(> .row.many) { padding-bottom: 10px; }
+}
+
+/* v0.7.11 倒數條下面的說明：直放手機原本折成 3 行，把選項和數字鍵盤往下推 → 直放手機用短的一行 */
+.quiz .tip-short { display: none; }
+@media (orientation: portrait) and (max-width: 700px) {
+  .quiz .tip-long:has(+ .tip-short) { display: none; }
+  .quiz .tip-short { display: inline; white-space: nowrap; }
+}
+/* v0.7.11 題目框：
+   1. 「朗讀」的外框蓋住上面「閃避 N%」的下半 → 兩列中間空 6px。
+   2. 數字鍵盤最下面一排被「需要幫忙」那一列蓋住 → 矮畫面一排 7 顆（每顆 ≥44px）。 */
+@media (max-height: 620px), (orientation: portrait) and (max-width: 700px) {
+  .quiz .timer-row { margin-bottom: 6px; }
+}
+@media (min-height: 461px) and (max-height: 620px) {
+  .quiz .keypad { grid-template-columns: repeat(7, minmax(44px, 1fr)); max-width: 640px; gap: 6px; margin: 4px 0; }
+}
+
+/* 小手機直放（360×640）：題目長時最下面一排鍵、第 4 個選項、「確定」下緣要往下捲 → 框用滿畫面高、敵人名字只留一行、行距縮小；一兩個字的大字選項兩個一排。字、按鈕（≥44px）不變小。 */
+@media (orientation: portrait) and (max-width: 420px) and (max-height: 700px) {
+  .quiz { max-height: calc(100vh - 6px); max-height: calc(100dvh - 6px); padding-top: 4px; }
+  .quiz-head > .small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .quiz .scene { line-height: 1.35; }
+  .quiz .stem { line-height: 1.3; font-size: 21px; }
+  .quiz .options button { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+  .quiz .options.opt-short { grid-template-columns: 1fr 1fr; }
+  .quiz .number-display { min-height: 44px; padding: 0 14px; font-size: 28px; }
+  .quiz .keypad button { min-height: 46px; padding: 2px 0; line-height: 1.2; }
+  .quiz-foot { bottom: 0; margin-bottom: 0; padding-bottom: 4px; }
+  .quiz-foot .feedback:empty { margin: 0; }
+  .quiz.tight .quiz-head > .small { display: none; }
+  .quiz.tight .quiz-head { margin-bottom: 0; }
+  .quiz.tight .timer-row { margin-top: 0; }
+  .quiz.tight .quiz-foot { margin-top: 3px; }
+  .quiz.tight .scene { line-height: 1.3; }
+  .quiz.tight .stem { line-height: 1.25; }
+  .quiz.tight .options button { padding-top: 2px; padding-bottom: 2px; line-height: 1.2; }
+}
+/* 橫放手機（844×390）題目長時同一個毛病：最下面一排鍵、「確定」下緣被切 → 敵人名字那一行先不顯示，按鈕列貼齊框底 */
+@media (orientation: landscape) and (max-height: 460px) {
+  .quiz.tight .quiz-head { margin-bottom: 0; }
+  .quiz.tight .quiz-head > .small { display: none; }
+  .quiz.tight .quiz-foot { bottom: 0; margin: 3px -4px 0; padding-bottom: 4px; }
+}
+/* 直放手機的題目按鈕列：以前「確定」被擠到第二行、孤零零靠左 → 按鈕平均拉寬排滿一整行，三顆排得進一行；四顆（有「刪去卡」）排成兩行，每行都排滿 */
+@media (orientation: portrait) and (max-width: 700px) {
+  .quiz-foot > .row { gap: 4px; }
+  .quiz-foot > .row > .grow { display: none; }
+  .quiz-foot > .row > button { flex: 1 1 auto; padding-left: 4px; padding-right: 4px; }
+}
+/* v0.7.11 橫放、高 461～620（960×540 這類小平板，有搖桿）：提示訊息原本疊在右側，兩則時往下蓋到 A 鍵
+   → 和矮的橫放手機一樣放在「Ⓐ 說話」提示的上方、搖桿和 A／B 鍵中間，一次只顯示最新一則。電腦（沒有搖桿）不變。 */
+@media (orientation: landscape) and (min-height: 461px) and (max-height: 620px) {
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts { top: auto; right: auto; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); transform: translateX(-50%); align-items: center; }
+  body:has(#pad:not([hidden])):not(.panel-open) .toast { max-width: calc(100vw - 390px); }
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts .toast:not(:last-child) { display: none; }
 }

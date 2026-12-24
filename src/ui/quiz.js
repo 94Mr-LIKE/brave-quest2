@@ -73,12 +73,14 @@
     var actions = h('div.row', {}, [hintBtn, cardBtn, eraserBtn, clearBtn, h('span.grow'), leaveBtn, submitBtn]);
     var payRow = h('div.row', { hidden: true });
     var footer = h('div.quiz-foot', {}, [feedback, actions]);
-    var panel = h('div.win.quiz', {}, [head, timerRow, h('div.row', {}, [speakBtn, h('span.small.grow', { text: o.hintText || (battle ? '答得越快傷害越高；在虛線前答對是會心一擊！' : '') })]),
+    var panel = h('div.win.quiz', {}, [head, timerRow, h('div.row', {}, [speakBtn, h('span.small.grow.tip-long', { text: o.hintText || (battle ? '答得越快傷害越高；在虛線前答對是會心一擊！' : '') }), battle ? h('span.small.grow.tip-short', { text: o.defense ? '答得快，更好閃！' : '答得快，傷害高！' }) : null]),
       sceneEl, stemEl, tipEl, answerArea, hintBox, payRow, footer]);
     var handle = J.UI.open(panel, { label: '題目：' + q.stem, escClose: false });
 
     buildAnswer();
     refreshEraser();
+    // v0.7.11 題目特別長（一打開最後一個選項、數字鍵就被按鈕列蓋住）→ 加 .tight，小手機直放時收緊間距、敵人名字那一行先不顯示（style.css）
+    if (answersHidden()) panel.classList.add('tight');
     // C4 阿咕陪看第一題：這個節點第一次出題（Session.next 已記在存檔），阿咕說一句、自動打開第 1 層提示（免費、不算用了提示）
     // 第三批：台詞接劇本 D_AGU_FIRST_Q（第 1 句 → 這一科的小提醒 D_AGU_TIP_* → 其餘句子）；沒有對話資料時退回 companionLine()
     var dlg = (J.Game && J.Game.data && J.Game.data.dialogs) || window.DIALOGS || {};
@@ -165,6 +167,10 @@
     function orderHidden() {
       var foot = footer.getBoundingClientRect().top, lim = Math.min(foot, window.innerHeight) - 2;
       return Array.prototype.filter.call(answerArea.querySelectorAll('.options button:not([disabled])'), function (b) { return b.getBoundingClientRect().bottom > lim; });
+    }
+    function answersHidden() {
+      var foot = footer.getBoundingClientRect().top;
+      return Array.prototype.some.call(answerArea.querySelectorAll('.options button, .keypad button'), function (b) { return b.getBoundingClientRect().bottom > foot; });
     }
     function orderCue() {
       if (!panel.isConnected || answer.order.length || feedback.textContent) return;

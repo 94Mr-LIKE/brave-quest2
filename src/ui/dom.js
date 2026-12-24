@@ -268,7 +268,7 @@
         if (o.primary && !first) first = b;
         return b;
       });
-      var box = h('div.win.panel.narrow.choose-box', {}, [h('p', { text: message }), h('div.row.end', {}, btns)]);
+      var box = h('div.win.panel.narrow.choose-box', {}, [h('p', { text: message }), h('div.row.end' + (btns.length > 3 ? '.many' : ''), {}, btns)]);
       handle = open(box, { label: message, onClose: function () { if (!done) resolve(null); }, focus: first || btns[0] });
     });
   }

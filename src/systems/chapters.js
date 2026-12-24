@@ -3,7 +3,7 @@
   'use strict';
   var win = typeof window !== 'undefined' ? window : {};
   var J = win.JQ = win.JQ || {};
-  var POLICY = { 2: 'testmode', 3: 'testmode', 4: 'testmode', 5: 'testmode' };
+  var POLICY = { 2: 'testmode', 3: 'testmode', 4: 'testmode', 5: 'testmode', 6: 'testmode', 7: 'testmode', 8: 'testmode', 9: 'testmode' };
   var CH = { 2: {
     arrive: 'D_C02_ARRIVE', start: { map: 'NI1', x: 11, y: 18 },
     // 到站過場（老闆 2026-12-16 選定）：第一次到站的對話就播老街曲 c02_jingtong（從 0 秒），落在 NI1 時是同一首，接著播不重來
@@ -38,6 +38,42 @@
     station: { name: '花蓮（第 5 章）', on: 4 }, ask: '要搭火車去花蓮嗎？（第 5 章試玩版）', stay: '花蓮',
     // 怎麼回去：H01 花蓮車站站務員
     backNpc: 'c05_station_staff', back: [{ name: '宜蘭（回第 4 章）', chapter: 4 }, { name: '基隆（回第 3 章）', chapter: 3 }, { name: '菁桐（回第 2 章）', chapter: 2 }, { name: '台北（回第 1 章）', chapter: 1 }]
+  }, 6: {
+    // 第 6 章台東（色塊版）：和第 3～5 章同一套，只在測試模式開放；進去才下載
+    scripts: ['data/maps_ch06_draft.js', 'data/content_ch06_draft.js', 'data/battle_ch06_draft.js'],
+    arrive: 'D_C06_ARRIVE', start: { map: 'E02', x: 60, y: 9 },
+    finalQuest: 'Q4_C06_M6', card: null, from: { quest: 'Q4_C05_M6' }, next: 7,   // 預告卡 D_C06_CARD_NEXT 由 M6 的 after 播，這裡不重播
+    // 怎麼進來：第 5 章 M6 打完後問一次要不要出發；之後在花蓮車站站務員（第 5 章的回程選單）多一站「池上」
+    station: { name: '池上（第 6 章）', on: 5 }, ask: '要搭火車去台東的池上嗎？（第 6 章試玩版）', stay: '台東',
+    // 怎麼回去：E02 池上車站站務員
+    backNpc: 'c06_station_staff', back: [{ name: '花蓮（回第 5 章）', chapter: 5 }, { name: '宜蘭（回第 4 章）', chapter: 4 }, { name: '基隆（回第 3 章）', chapter: 3 }, { name: '菁桐（回第 2 章）', chapter: 2 }, { name: '台北（回第 1 章）', chapter: 1 }]
+  }, 7: {
+    // 第 7 章屏東（色塊版）：和第 3～6 章同一套，只在測試模式開放；進去才下載
+    scripts: ['data/maps_ch07_draft.js', 'data/content_ch07_draft.js', 'data/battle_ch07_draft.js'],
+    arrive: 'D_C07_ARRIVE', start: { map: 'P01', x: 12, y: 14 },
+    finalQuest: 'Q4_C07_M6', card: null, from: { quest: 'Q4_C06_M6' }, next: 8,   // 預告卡由 M6 的 after 播，這裡不重播
+    // 怎麼進來：第 6 章 M6 打完後問一次要不要搭南迴線；之後在池上車站站務員（第 6 章的回程選單）多一站「屏東」
+    station: { name: '屏東（第 7 章）', on: 6 }, ask: '要搭火車去屏東嗎？（第 7 章試玩版）', stay: '屏東',
+    // 怎麼回去：P01 屏東車站站務員
+    backNpc: 'c07_station_staff', back: [{ name: '池上（回第 6 章）', chapter: 6 }, { name: '花蓮（回第 5 章）', chapter: 5 }, { name: '宜蘭（回第 4 章）', chapter: 4 }, { name: '基隆（回第 3 章）', chapter: 3 }, { name: '菁桐（回第 2 章）', chapter: 2 }, { name: '台北（回第 1 章）', chapter: 1 }]
+  }, 8: {
+    // 第 8 章高雄（色塊版）：和第 3～7 章同一套，只在測試模式開放；進去才下載
+    scripts: ['data/maps_ch08_draft.js', 'data/content_ch08_draft.js', 'data/battle_ch08_draft.js'],
+    arrive: 'D_C08_ARRIVE', start: { map: 'G01', x: 12, y: 14 },
+    finalQuest: 'Q4_C08_M6', card: null, from: { quest: 'Q4_C07_M6' }, next: 9,   // 預告卡由 M6 的 after 播，這裡不重播
+    // 怎麼進來：第 7 章 M6 打完後問一次要不要搭火車；之後在屏東車站站務員（第 7 章的回程選單）多一站「高雄」
+    station: { name: '高雄（第 8 章）', on: 7 }, ask: '要搭火車去高雄嗎？（第 8 章試玩版）', stay: '高雄',
+    // 怎麼回去：G01 高雄車站站務員
+    backNpc: 'c08_station_staff', back: [{ name: '屏東（回第 7 章）', chapter: 7 }, { name: '池上（回第 6 章）', chapter: 6 }, { name: '花蓮（回第 5 章）', chapter: 5 }, { name: '宜蘭（回第 4 章）', chapter: 4 }, { name: '基隆（回第 3 章）', chapter: 3 }, { name: '菁桐（回第 2 章）', chapter: 2 }, { name: '台北（回第 1 章）', chapter: 1 }]
+  }, 9: {
+    // 第 9 章台南（色塊版）：和第 3～8 章同一套，只在測試模式開放；進去才下載。這一期最後一章，第 10 章還沒做
+    scripts: ['data/maps_ch09_draft.js', 'data/content_ch09_draft.js', 'data/battle_ch09_draft.js'],
+    arrive: 'D_C09_ARRIVE', start: { map: 'A01', x: 12, y: 14 },
+    finalQuest: 'Q4_C09_M6', card: null, from: { quest: 'Q4_C08_M6' }, next: 10,   // 預告卡由 M6 的 after 播，這裡不重播
+    // 怎麼進來：第 8 章 M6 打完後問一次要不要搭火車；之後在高雄車站站務員（第 8 章的回程選單）多一站「台南」
+    station: { name: '台南（第 9 章）', on: 8 }, ask: '要搭火車去台南嗎？（第 9 章試玩版）', stay: '台南',
+    // 怎麼回去：A01 臺南車站站務員
+    backNpc: 'c09_station_staff', back: [{ name: '高雄（回第 8 章）', chapter: 8 }, { name: '屏東（回第 7 章）', chapter: 7 }, { name: '池上（回第 6 章）', chapter: 6 }, { name: '花蓮（回第 5 章）', chapter: 5 }, { name: '宜蘭（回第 4 章）', chapter: 4 }, { name: '基隆（回第 3 章）', chapter: 3 }, { name: '菁桐（回第 2 章）', chapter: 2 }, { name: '台北（回第 1 章）', chapter: 1 }]
   } };
   // 各章對話旗標的命名（D_C02_…、D_BOSS_C02_…）：讀檔清理對話紀錄時，第 2 章以後的一律保留，不必等那一章的資料載入
   var CH_DLG = /^_dlg:D_(?:BOSS_)?C(\d\d)_/;

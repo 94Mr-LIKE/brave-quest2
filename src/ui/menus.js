@@ -52,8 +52,9 @@
       var list = h('ul.list');
       var ids = Object.keys(st.inventory).filter(function (id) { return st.inventory[id] > 0; });
       if (!ids.length) list.appendChild(h('li', { text: '背包是空的。' }));
-      ids.forEach(function (id) {
-        var it = D.items[id] || { name: id, type: 'material', desc: '' };
+      var rows = J.SpecialItems ? J.SpecialItems.rows(st, D.items, window.ITEMS || {}, ids) : ids.map(function (id) { return { id: id, count: st.inventory[id] }; });   // v0.7.11：同名同效果合成一列
+      rows.forEach(function (r) {
+        var id = r.id, it = D.items[id] || { name: '別的地方拿到的東西', type: 'material', desc: '資料還沒讀到，重新整理再看一次。' };   // v0.7.11：不顯示英文代碼
         var btns = [];
         if ((it.type === 'consumable') && (it.heal > 0 || it.mp > 0)) btns.push(h('button', { onclick: function () { use(id); } }, ['使用']));
         else if (J.SpecialItems && G.useSpecial && J.SpecialItems.kindOf(J.SpecialItems.effectOf(window.ITEMS || {}, id))) btns.push(h('button', { onclick: function () { useSpecial(id); } }, ['使用']));   // 整合2：車票、糕餅（煙霧彈按了提示戰鬥時用）
@@ -68,7 +69,7 @@
         if (it.mpBonus) extra.push('魔力 +' + it.mpBonus);
         if ((it.type === 'weapon' || it.type === 'armor') && whoCanText(G, it)) extra.push(whoCanText(G, it));
         if (it.fx_desc) extra.push('特效：' + it.fx_desc);
-        list.appendChild(h('li', {}, [icon(it, id), h('div.what', {}, [h('b', { text: it.name + ' ×' + st.inventory[id] }), h('div.small', { text: (TYPE_NAME[it.type] || '') + '　' + it.desc + (extra.length ? '（' + extra.join('、') + '）' : '') })])].concat(btns)));
+        list.appendChild(h('li', {}, [icon(it, id), h('div.what', {}, [h('b', { text: it.name + ' ×' + r.count }), r.brief ? h('b', { text: '　' + r.brief }) : null, h('div.small', { text: (TYPE_NAME[it.type] || '') + '　' + it.desc + (extra.length ? '（' + extra.join('、') + '）' : '') })])].concat(btns)));
       });
       body.appendChild(skillSlots());
       body.appendChild(h('h3', { text: '道具' }));
@@ -152,7 +153,7 @@
         // v0.9.4（40 號）：有買不起的東西時，在清單上方提醒怎麼存錢
         if (cat.some(function (it) { return J.Shop.shortfall(st, it.price) > 0; })) body.appendChild(h('p.small.shop-broke', { text: '錢不夠喔！去打幾隻怪物、完成委託，就能存到錢。' }));
         cat.forEach(function (it) {
-          var have = st.inventory[it.id] || 0;
+          var have = J.SpecialItems && J.SpecialItems.haveCount ? J.SpecialItems.haveCount(st, D.items, window.ITEMS || {}, it.id) : (st.inventory[it.id] || 0);   // v0.7.11：別章買的同名同效果道具一起算，和背包合成一列的數字一樣
           var info = [];
           if (it.atk) info.push('攻擊 +' + it.atk);
           if (it.def) info.push('防禦力 +' + it.def);
@@ -259,11 +260,18 @@
     });
     // ---------- 故事冊（v0.7，故事大綱 v5）：17 族各一格；聽過的可以重讀（一次一頁、可翻頁）；沒聽過顯示「？」和不劇透的提示
     // 焦點放到第一個能按的（翻到第一頁／最後一頁時那顆會停用 → 改放另一顆，方向鍵才繼續有用）
-    function storyFocus(sel) { setTimeout(function () { var b = Array.prototype.filter.call(body.querySelectorAll(sel), function (x) { return !x.disabled; })[0]; if (b) b.focus(); }, 0); }
+    // v0.7.11 top＝打開一則或翻頁：按鈕在最下面，焦點過去時不可以把畫面一起捲下去（手機上看不到標題和開頭）→ 從這一頁的最上面開始看
+    function storyFocus(sel, top) {
+      setTimeout(function () {
+        var b = Array.prototype.filter.call(body.querySelectorAll(sel), function (x) { return !x.disabled; })[0];
+        if (b) b.focus({ preventScroll: !!top });
+        if (top) panel.scrollTop = 0;
+      }, 0);
+    }
     function flip(d) {
       var ids = J.Storybook.unlockedIds(st), i = ids.indexOf(reading);
       if (i < 0 || !ids[i + d]) return;
-      reading = ids[i + d]; render(); storyFocus(d < 0 ? '.story-prev, .story-next, .story-back' : '.story-next, .story-prev, .story-back');
+      reading = ids[i + d]; render(); storyFocus(d < 0 ? '.story-prev, .story-next, .story-back' : '.story-next, .story-prev, .story-back', true);
     }
     function renderStory() {
       var SB = J.Storybook;
@@ -304,7 +312,7 @@
       var grid = h('ul.story-grid', { 'aria-label': '故事冊 17 族' });
       SB.tribes(st).forEach(function (t) {
         var cell = t.open ?
-          h('button.story-cell', { 'data-tribe': t.code, 'aria-label': t.name + '，聽過 ' + t.unlocked.length + '／' + t.pages.length + ' 則，按一下閱讀', onclick: function () { reading = t.unlocked[0]; render(); storyFocus('.story-next:not([disabled]), .story-back'); } },
+          h('button.story-cell', { 'data-tribe': t.code, 'aria-label': t.name + '，聽過 ' + t.unlocked.length + '／' + t.pages.length + ' 則，按一下閱讀', onclick: function () { reading = t.unlocked[0]; render(); storyFocus('.story-next:not([disabled]), .story-back', true); } },
             [h('b', { text: t.name }), h('span.small', { text: '聽過 ' + t.unlocked.length + '／' + t.pages.length + ' 則' })]) :
           h('button.story-cell.locked', { 'data-tribe': t.code, 'aria-label': t.name + '，還沒聽過的故事，' + t.hint, onclick: function () { J.UI.toast('還沒聽過' + t.name + '的故事。' + t.hint + '！'); } },
             [h('b', { text: t.name }), h('span.small', { text: t.hint })]);   // v0.6.5 技術長定案：沒解鎖也顯示族名，下面照舊寫「在＿＿的山裡會遇到」

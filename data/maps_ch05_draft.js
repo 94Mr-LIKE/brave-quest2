@@ -549,8 +549,9 @@ window.MAPS_CH05_DRAFT = {
     "x": 22,
     "y": 15,
     "kind": "landmark",
-    "label": "海洋生態解說牌",
+    "label": "地上的海洋生態解說牌",
     "dialog": "D_C05_DRAFT_NOTE_H02_22_15",
+    "draft_label": "海洋生態解說牌",
     "block": false,
     "sign": false
    },
@@ -1744,6 +1745,12 @@ window.MAPS_CH05_DRAFT = {
     "label": "掃叭隧道南口",
     "dialog": "D_C05_DRAFT_NOTE_H05_9_10",
     "draft_label": "掃叭隧道南口（紅磚拱）",
+    "dialog_after": {
+     "when": {
+      "flag": "PZ_C05_EXIT"
+     },
+     "dialog": "D_C05_DRAFT_NOTE_H05_9_10_AFTER"
+    },
     "block": false,
     "sign": false
    },
@@ -2083,7 +2090,7 @@ window.MAPS_CH05_DRAFT = {
     "x": 44,
     "y": 14,
     "kind": "landmark",
-    "label": "海邊的人群",
+    "label": "看海的地方",
     "dialog": "D_C05_DRAFT_NOTE_H06_44_14",
     "draft_label": "海邊的人群（遠景）",
     "block": false
@@ -2437,7 +2444,7 @@ window.MAPS_CH05_DRAFT = {
     "x": 2,
     "y": 3,
     "kind": "landmark",
-    "label": "火車時刻表牆",
+    "label": "火車路線圖",
     "dialog": "D_C05_DRAFT_NOTE_HI1_4_4",
     "draft_label": "火車時刻表牆（只有站名）",
     "block": false,
@@ -2919,8 +2926,9 @@ window.MAPS_CH05_DRAFT = {
     "x": 17,
     "y": 7,
     "kind": "landmark",
-    "label": "老照片牆",
+    "label": "老照片屏風",
     "dialog": "D_C05_DRAFT_NOTE_HI4_19_7",
+    "draft_label": "老照片牆",
     "block": false,
     "sign": false
    },
@@ -3419,6 +3427,7 @@ window.MAPS_CH05_DRAFT = {
     "id": "PZ_C05_MAPA",
     "type": "lamps",
     "title": "古地圖 A",
+    "prompt": "在{label}蓋章",
     "requires": {
      "flag": "C05_MAPA_GOT"
     },
@@ -3438,7 +3447,7 @@ window.MAPS_CH05_DRAFT = {
       "x": 29,
       "y": 4,
       "dir": "羅盤",
-      "label": "地上的羅盤",
+      "label": "古地圖的起點",
       "order": 1
      },
      {
@@ -4049,6 +4058,7 @@ window.MAPS_CH05_DRAFT = {
     "id": "PZ_C05_MAPB",
     "type": "lamps",
     "title": "古地圖 B",
+    "prompt": "在{label}蓋章",
     "requires": {
      "flag": "C05_MAPB_GOT"
     },
@@ -4374,7 +4384,7 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H01_28_46": [
   {
    "who": "narrator",
-   "text": "河堤上的風好大，看得到國福大橋。"
+   "text": "河堤上的風好大，國福大橋就在附近。"
   },
   {
    "who": "narrator",
@@ -4436,21 +4446,21 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H02_15_17": [
   {
    "who": "narrator",
-   "text": "地上畫著星座圖，還有幾張長椅。"
+   "text": "地上畫著星座圖，還有月亮的樣子。"
   },
   {
    "who": "narrator",
-   "text": "晚上坐在這裡，可以看好多星星。"
+   "text": "晚上站在這裡，可以看好多星星。"
   }
  ],
  "D_C05_DRAFT_NOTE_H02_22_15": [
   {
    "who": "narrator",
-   "text": "海洋生態解說牌，介紹海邊的生物。"
+   "text": "地上的海洋生態解說牌，畫著鯨魚和貝殼。"
   },
   {
    "who": "narrator",
-   "text": "有幾個字被啄花了，看不清楚。"
+   "text": "旁邊的小字被啄花了，看不清楚。"
   }
  ],
  "D_C05_DRAFT_NOTE_H02_25_8": [
@@ -4520,7 +4530,7 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H03_4_2": [
   {
    "who": "narrator",
-   "text": "鯉魚潭的遊客中心，門口有一張大地圖。"
+   "text": "鯉魚潭的遊客中心，門口停著腳踏車。"
   },
   {
    "who": "narrator",
@@ -4610,7 +4620,7 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H04_36_7": [
   {
    "who": "narrator",
-   "text": "招牌寫著「冰品」，門口好多人在排隊。"
+   "text": "門口掛著冰淇淋招牌，櫃台上擺著玻璃罐。"
   },
   {
    "who": "narrator",
@@ -4640,7 +4650,7 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H04_18_16": [
   {
    "who": "narrator",
-   "text": "圍欄外遠遠看，運動場上好熱鬧。"
+   "text": "圍欄裡面是運動場，看得到紅色的跑道。"
   },
   {
    "who": "narrator",
@@ -4776,11 +4786,11 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H06_13_9": [
   {
    "who": "narrator",
-   "text": "一棟樸素的房子，招牌寫著「工坊」。"
+   "text": "門前的木牌寫著「香蕉絲工坊」。"
   },
   {
    "who": "narrator",
-   "text": "新社的族人在這裡工作。"
+   "text": "新社的族人，就在這棟房子裡工作。"
   }
  ],
  "D_C05_DRAFT_NOTE_H06_10_32": [
@@ -4816,11 +4826,15 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_H06_44_14": [
   {
    "who": "narrator",
-   "text": "遠遠的海邊，聚著好多人。"
+   "text": "前面是一片石頭海灘，海浪一陣一陣。"
   },
   {
    "who": "narrator",
-   "text": "族人在忙，我們遠遠看就好。"
+   "text": "豐年祭的時候，族人都會回來。"
+  },
+  {
+   "who": "narrator",
+   "text": "看到族人在忙，遠遠看就好，不要打擾。"
   }
  ],
  "D_C05_DRAFT_NOTE_H06_47_4": [
@@ -4898,7 +4912,7 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_HI1_4_4": [
   {
    "who": "narrator",
-   "text": "牆上的火車時刻表，只寫了站名："
+   "text": "牆上的火車路線圖，畫了四個車站："
   },
   {
    "who": "narrator",
@@ -4930,7 +4944,7 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_HI2_21_6": [
   {
    "who": "narrator",
-   "text": "牆上掛著扳手形狀的槌子和鐵皮盾。"
+   "text": "牆上掛著槌子和扳手，桌上擺著鐵皮盾。"
   },
   {
    "who": "narrator",
@@ -5022,7 +5036,7 @@ window.DIALOGS_CH05_DRAFT = {
  "D_C05_DRAFT_NOTE_HI4_19_7": [
   {
    "who": "narrator",
-   "text": "牆上都是老照片：種菸葉、晾菸葉。"
+   "text": "屏風上都是老照片：種菸葉、晾菸葉。"
   },
   {
    "who": "narrator",

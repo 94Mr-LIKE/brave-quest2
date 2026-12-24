@@ -48,6 +48,13 @@
     });
   }
 
+  /** 只載入一個資料檔（不算載入那一章；讀檔時補背包裡別章的道具用）。路徑規則和 register 一樣，失敗會 reject */
+  function loadScript(src) {
+    var load = loader || (typeof document !== 'undefined' ? browserLoader : null);
+    if (!safeSrc(src) || !load) return Promise.reject(new Error('no-loader'));
+    return Promise.resolve().then(function () { return load(src); });
+  }
+
   /**
    * 確定第 n 章的資料已載入。回傳 Promise：{ ok:true, chapter } 或 { ok:false, chapter, reason }（不會 reject）
    * 第 1 章（和已經載過的章）立即完成；同一章同時呼叫好幾次共用同一個載入。
@@ -87,7 +94,7 @@
   }
 
   var Content = {
-    ensureChapter: ensureChapter, whenChapter: whenChapter, register: register, isLoaded: isLoaded, ready: ready, chapterOf: chapterOf,
+    ensureChapter: ensureChapter, loadScript: loadScript, whenChapter: whenChapter, register: register, isLoaded: isLoaded, ready: ready, chapterOf: chapterOf,
     /** game.js boot：交 G.data 給登記的 apply 用 */
     setData: function (d) { dataRef = d; },
     /** 測試用：換掉載入 script 的方法、重設狀態 */

@@ -1251,7 +1251,6 @@ window.SHOPS_C02_DRAFT = {
    "c02_candy",
    "c02_smoke",
    "c02_ticket",
-   "c02_headlamp",
    "eraser",
    "guide"
   ],

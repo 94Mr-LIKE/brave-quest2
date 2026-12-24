@@ -187,6 +187,12 @@
       this.placeFoes();
     }
 
+    /** v0.7.11：遊戲畫布縮到手機大小後，畫面上的字至少 20px。base＝原本的字級（遊戲 px），css＝畫面上至少幾 px；只會變大不會變小 */
+    fontPx(base, css) {
+      var cv = this.game.canvas.getBoundingClientRect(), k = cv.width > 0 ? cv.width / this.W : 1;
+      return Math.max(base, Math.ceil((css || 20.5) / k)) + 'px';
+    }
+
     /** 依目前的安全區域擺位置（D-04、D-07：名字、體力條在面板上方） */
     placeFoes() {
       var self = this, list = this.foeList || [], n = list.length; if (!n) return;
@@ -195,10 +201,28 @@
       var cv = this.game.canvas.getBoundingClientRect(), k = cv.width > 0 ? cv.width / this.W : 1;
       var want = portrait ? (n >= 4 ? 22 : 24) : (n >= 4 ? 16 : 18);
       var fs = Math.max(want, Math.ceil(20.5 / k)), fsMin = Math.ceil(20.2 / k);
+      var P, slots = function (lh) { return J.BattleFlow.foeSlots(self.W, self.safe.top, self.safe.bottom, n, boss, lh, boss ? 8 : 30, portrait, MIN_TOUCH, portrait ? 1.35 : 1); };   // 單隻頭目頭上沒有「▼ 目標」，不用留 30px
+      // v0.7.11：小手機上名字縮到最小（畫面 20px）還是會和隔壁互壓 → 同一排隔一隻把名字放低一行，字不再縮小
+      var low = {}, drop = 0;
+      if (n >= 3) {
+        list.forEach(function (f) { var v = self.views[f.slot]; if (v && v.name) v.name.setFontSize(fsMin + 'px'); });
+        P = slots(fsMin + 18);
+        var rows = {}, tight = false;
+        P.forEach(function (p, i) { (rows[p.footY] = rows[p.footY] || []).push(i); });
+        Object.keys(rows).forEach(function (y) {
+          rows[y].sort(function (a, b) { return P[a].x - P[b].x; }).forEach(function (i, j, row) {
+            if (j % 2) low[i] = true;
+            var a = j && self.views[list[row[j - 1]].slot], b = self.views[list[i].slot];
+            if (a && b && (a.name.width + b.name.width) / 2 + 6 > P[i].x - P[row[j - 1]].x) tight = true;
+          });
+        });
+        if (!tight) low = {};
+      }
       list.forEach(function (f) { var v = self.views[f.slot]; if (v && v.name) v.name.setFontSize(fs + 'px'); });
       var v0 = this.views[list[0].slot], nameH = v0 && v0.name ? Math.ceil(v0.name.height) : 24;
-      var labelH = nameH + 18;   // 名字＋體力條
-      var P = J.BattleFlow.foeSlots(this.W, this.safe.top, this.safe.bottom, n, boss, labelH, 30, portrait, MIN_TOUCH, portrait ? 1.35 : 1);
+      if (Object.keys(low).length) drop = nameH;
+      var labelH = nameH + 18 + drop;   // 名字＋體力條（＋放低的那一行名字）
+      P = slots(labelH);
       list.forEach(function (f, i) {
         var v = self.views[f.slot]; if (!v || !v.alive) return;
         var pos = P[i], x = pos.x, img = v.img, footY = pos.footY;
@@ -213,13 +237,13 @@
         var f2 = fs;
         // v0.7.4：3 隻以上時名字之間至少留 16px（直放 390 寬時「發條小麻雀碎碎浪花A」連在一起）；1～2 隻照舊
         var gap = n >= 3 ? 16 : 6;
-        while (v.name.width > pos.w - gap && f2 > fsMin) { f2 -= 1; v.name.setFontSize(f2 + 'px'); }
+        while (!drop && v.name.width > pos.w - gap && f2 > fsMin) { f2 -= 1; v.name.setFontSize(f2 + 'px'); }
         var barW = Math.min(140, Math.max(70, pos.w - 20));
-        v.name.setPosition(x, footY + 4);
+        v.name.setPosition(x, low[i] ? footY + nameH + 16 : footY + 4);
         v.barBg.setPosition(x - barW / 2, footY + nameH + 6).setSize(barW, 8);
         v.bar.setPosition(x - barW / 2 + 1, footY + nameH + 7);
         v.barW = barW - 2;
-        var hw = Math.max(MIN_TOUCH, Math.min(pos.w, img.displayWidth + 20)), hh = Math.max(MIN_TOUCH, img.displayHeight + 40);
+        var hw = Math.max(MIN_TOUCH, Math.min(pos.w, img.displayWidth + 20)), hh = Math.max(MIN_TOUCH, img.displayHeight + 40 + drop);
         v.hit.setPosition(x, footY + labelH - 2).setSize(hw, hh);
         if (v.hit.input && v.hit.input.hitArea) v.hit.input.hitArea.setTo(0, 0, hw, hh);
         self.setHp(f.slot, v.hp, v.maxHp);
@@ -305,7 +329,7 @@
       if (!this.calm()) v.shakeTw = this.tweens.add({ targets: m, x: v.x + (crit ? 10 : 5), duration: 50, yoyo: true, repeat: 2, onComplete: function () { m.setX(v.x); }, onStop: function () { m.setX(v.x); } });
       if (crit) this.shake(180, 0.012);
       var topY = v.footY - m.displayHeight * 0.6;
-      var t = this.add.text(v.x, topY, String(dmg), { fontFamily: 'sans-serif', fontSize: crit ? '38px' : '30px', fontStyle: 'bold', color: crit ? '#ffd34d' : '#ffffff', stroke: '#2a1e22', strokeThickness: 5 }).setOrigin(0.5).setDepth(55);
+      var t = this.add.text(v.x, topY, String(dmg), { fontFamily: 'sans-serif', fontSize: this.fontPx(crit ? 38 : 30), fontStyle: 'bold', color: crit ? '#ffd34d' : '#ffffff', stroke: '#2a1e22', strokeThickness: 5 }).setOrigin(0.5).setDepth(55);
       this.tweens.add({ targets: t, y: t.y - 30, alpha: 0, duration: 1100, delay: 200, onComplete: function () { t.destroy(); } });
       var tags = [];
       if (crit) tags.push('💫 爆擊！');
@@ -313,11 +337,11 @@
       if (extra.chain) tags.push('🔗 相生連攻！');
       if (tags.length) {
         var weak = extra.elem && extra.elem.kind === 'weak', resist = extra.elem && extra.elem.kind === 'resist';
-        var tg = this.floatText(v.x, topY - 40, tags.join('\n'), { fontSize: '20px', color: weak ? '#ffe066' : resist ? '#cfd8e8' : '#ffffff', backgroundColor: weak ? '#a8321e' : resist ? '#3a4a66' : null, padding: { x: 8, y: 4 } }, 24);
+        var tg = this.floatText(v.x, topY - 40, tags.join('\n'), { fontSize: this.fontPx(20), color: weak ? '#ffe066' : resist ? '#cfd8e8' : '#ffffff', backgroundColor: weak ? '#a8321e' : resist ? '#3a4a66' : null, padding: { x: 8, y: 4 } }, 24);
         tg.setDepth(58);
         if (weak) { this.flash(120, 255, 220, 120); }
       }
-      if (extra.lvd) this.floatText(v.x, topY + 28, extra.lvd, { fontSize: '15px', color: '#ffd0d0' }, 12);
+      if (extra.lvd) this.floatText(v.x, topY + 28, extra.lvd, { fontSize: this.fontPx(15), color: '#ffd0d0' }, 12);
       var tint = { 金: 0xffd34d, 木: 0x78c864, 水: 0x62bfff, 火: 0xff702f, 土: 0xc8913a, 風: 0x91e2b6, 光: 0xfff5aa, 闇: 0xa180dd }[extra.enchant];
       var em = this.add.particles(v.x, v.footY - m.displayHeight / 2, 'ui:spark', { speed: { min: 70, max: 200 }, lifespan: 420, scale: { start: 2.6, end: 0 }, tint: tint || (crit ? 0xffd34d : 0xffffff), emitting: false });
       em.setDepth(40);
@@ -380,7 +404,7 @@
         self.time.delayedCall(260 + i * 120, function () {
           if (!v.alive) return;
           if (!self.calm()) self.tweens.add({ targets: v.img, x: v.x - 24, duration: 140, yoyo: true, ease: 'Sine.out', onComplete: function () { v.img.setX(v.x); } });
-          self.floatText(v.x, v.footY - v.img.displayHeight * 0.6 - 10, '💨 閃開了！', { fontSize: '24px', color: '#bff0ff' }, 30);
+          self.floatText(v.x, v.footY - v.img.displayHeight * 0.6 - 10, '💨 閃開了！', { fontSize: self.fontPx(24), color: '#bff0ff' }, 30);
         });
       });
     }
@@ -395,11 +419,11 @@
       if (this.tierBox) { this.tierBox.destroy(); this.tierBox = null; }
       var maxW = Math.min(W - 24, 640);
       var title = this.add.text(0, 0, info.icon + ' ' + info.title + '（' + info.spec + '）', {
-        fontFamily: 'sans-serif', fontSize: W < 700 ? '36px' : '34px', fontStyle: 'bold', align: 'center', color: '#ffffff', stroke: '#000000', strokeThickness: 6,
+        fontFamily: 'sans-serif', fontSize: this.fontPx(W < 700 ? 36 : 34, 24), fontStyle: 'bold', align: 'center', color: '#ffffff', stroke: '#000000', strokeThickness: 6,
         wordWrap: { width: maxW - 28, useAdvancedWrap: true } }).setOrigin(0.5, 0);
       var detail = (info.lines || []).join('　') + (info.total ? '\n合計 ' + info.total + ' 點' : '');
       var lines = detail ? this.add.text(0, title.height + 6, detail, {
-        fontFamily: 'sans-serif', fontSize: W < 700 ? '27px' : '21px', fontStyle: 'bold', align: 'center', color: '#fff6d8', stroke: '#000000', strokeThickness: 4,
+        fontFamily: 'sans-serif', fontSize: this.fontPx(W < 700 ? 27 : 21), fontStyle: 'bold', align: 'center', color: '#fff6d8', stroke: '#000000', strokeThickness: 4,
         wordWrap: { width: maxW - 28, useAdvancedWrap: true } }).setOrigin(0.5, 0) : null;
       var h = title.height + (lines ? lines.height + 6 : 0) + 20;
       var bg = this.add.rectangle(0, -10, maxW, h, 0x0d0a24, 0.94).setOrigin(0.5, 0).setStrokeStyle(4, BORDER[info.cls] || 0xffffff);

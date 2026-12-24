@@ -294,8 +294,17 @@
       return { subject: s, nodes: by[s], labels: by[s].map(function (n) { var x = nodeInfo(n); return x ? x.label : n; }) };
     });
   }
-  /** 「嘟嘟號會考：國語 第 1 課〈美麗島〉、…；數學 1-1 …」 */
+  /**
+   * 「嘟嘟號會考：國語 第 1 課〈美麗島〉、…；數學 1-1 …」
+   * v0.7.11：開放的單元會一章一章累積（第 9 章有四十幾個），全部念孩子聽不完。
+   * 超過 EXAM_LIST_MAX 個（第 1 章最多 11 個，照舊全列）就只點出這一章新學的，再補一句「以前學過的也會考」；單元名後面括號裡的細目不念。
+   */
+  var EXAM_LIST_MAX = 12;
   function examText(mapId, who) {
+    if (poolList(mapId).length > EXAM_LIST_MAX) {
+      var cur = tiersFor(mapId).cur;
+      if (cur.length) return (who || '頭目') + '會考這一章新學的：' + cur.map(function (n) { return subjectOfNode(n) + ' ' + nodeInfo(n).label.replace(/（[^（）]*）$/, ''); }).join('；') + '。以前學過的也會考喔！';
+    }
     var parts = examList(mapId).map(function (g) { return g.subject + ' ' + g.labels.join('、'); });
     return (who || '頭目') + '會考：' + (parts.length ? parts.join('；') : '（這裡沒有開放的單元）');
   }

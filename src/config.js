@@ -17,7 +17,7 @@
     MAP_MONSTER_H: 60,     // 一般怪物在地圖上的高度
     MAP_BOSS_H: 96,        // 頭目在地圖上的高度
     STEP_MS: 210,          // 走一格的時間（毫秒）；斜走 ×√2（systems/move8.js）
-    HUD_SEE_NPC: { RANGE: 1, OPACITY: 0.3 },   // 左上狀態卡蓋到主角旁邊（RANGE 格內，含斜角）的人物時變半透明；OPACITY＝那時的不透明度
+    HUD_SEE_NPC: { RANGE: 1, OBJ_RANGE: 7, OPACITY: 0.3 },   // 左上狀態卡蓋到主角旁邊（RANGE 格內，含斜角）的人物時變半透明；OBJ_RANGE＝頭目、小亮點、水草槽、軌道（小地圖蓋到也算）；OPACITY＝那時的不透明度
 
     // 戰鬥
     BOSS_DAMAGE_MULT: 1.3,

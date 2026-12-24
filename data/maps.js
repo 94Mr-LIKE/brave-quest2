@@ -3014,8 +3014,8 @@ window.MAPS = {
   ],
   "notes": [
    {
-    "x": 4,
-    "y": 7,
+    "x": 5,
+    "y": 5,
     "label": "老碗攤",
     "kind": "landmark",
     "dialog": "D_C01_AUTO_NOTE_TI3_4_7",
@@ -3023,7 +3023,7 @@ window.MAPS = {
    },
    {
     "x": 16,
-    "y": 7,
+    "y": 5,
     "label": "老藥鋪櫃",
     "kind": "landmark",
     "dialog": "D_C01_AUTO_NOTE_TI3_16_7",
@@ -3809,7 +3809,7 @@ window.MAPS = {
    {
     "x": 24,
     "y": 12,
-    "label": "地板的字：北",
+    "label": "地上的刻痕：北",
     "kind": "clue",
     "block": false,
     "sign": false,
@@ -3818,7 +3818,7 @@ window.MAPS = {
    {
     "x": 26,
     "y": 13,
-    "label": "地板的字：東北",
+    "label": "地上的刻痕：東北",
     "kind": "clue",
     "block": false,
     "sign": false,
@@ -3827,7 +3827,7 @@ window.MAPS = {
    {
     "x": 27,
     "y": 15,
-    "label": "地板的字：東",
+    "label": "地上的刻痕：東",
     "kind": "clue",
     "block": false,
     "sign": false,
@@ -3836,7 +3836,7 @@ window.MAPS = {
    {
     "x": 26,
     "y": 17,
-    "label": "地板的字：東南",
+    "label": "地上的刻痕：東南",
     "kind": "clue",
     "block": false,
     "sign": false,
@@ -3845,7 +3845,7 @@ window.MAPS = {
    {
     "x": 24,
     "y": 18,
-    "label": "地板的字：南",
+    "label": "地上的刻痕：南",
     "kind": "clue",
     "block": false,
     "sign": false,
@@ -3854,7 +3854,7 @@ window.MAPS = {
    {
     "x": 22,
     "y": 17,
-    "label": "地板的字：西南",
+    "label": "地上的刻痕：西南",
     "kind": "clue",
     "block": false,
     "sign": false,
@@ -3863,7 +3863,7 @@ window.MAPS = {
    {
     "x": 21,
     "y": 15,
-    "label": "地板的字：西",
+    "label": "地上的刻痕：西",
     "kind": "clue",
     "block": false,
     "sign": false,
@@ -3872,7 +3872,7 @@ window.MAPS = {
    {
     "x": 22,
     "y": 13,
-    "label": "地板的字：西北",
+    "label": "地上的刻痕：西北",
     "kind": "clue",
     "block": false,
     "sign": false,

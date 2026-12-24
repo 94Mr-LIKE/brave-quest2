@@ -286,7 +286,7 @@
           if (targets.length) {
             var mapSel = h('select.testmode-map', { 'aria-label': '測試模式：選擇要前往的地圖', style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' } });   // 手機也點得到、看得清楚
             var chOf = function (id) { return CHL && CHL.mapChapter ? CHL.mapChapter(G, id) || 1 : 1; };
-            var CH_NAME = { 1: '台北', 2: '新北', 3: '基隆', 4: '宜蘭', 5: '花蓮' }, groups = {};
+            var CH_NAME = { 1: '台北', 2: '新北', 3: '基隆', 4: '宜蘭', 5: '花蓮', 6: '台東', 7: '屏東', 8: '高雄', 9: '台南' }, groups = {};
             targets.forEach(function (t) {
               var n = chOf(t.id);
               if (!groups[n]) groups[n] = h('optgroup', { label: '第 ' + n + ' 章 ' + (CH_NAME[n] || '') });

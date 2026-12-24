@@ -634,6 +634,19 @@ window.MAPS_CH04_DRAFT = {
     "label": "維修小門",
     "dialog": "D_C04_DRAFT_NOTE_Y02_28_10",
     "draft_label": "維修小門（裡面打開才能走）",
+    "dialog_after": {
+     "when": {
+      "all": [
+       {
+        "flag": "PZ_C04_C"
+       },
+       {
+        "flag": "PZ_C04_SIDE_LEVER"
+       }
+      ]
+     },
+     "dialog": "D_C04_DRAFT_NOTE_Y02_28_10_AFTER"
+    },
     "block": false,
     "sign": false
    }
@@ -2471,7 +2484,7 @@ window.MAPS_CH04_DRAFT = {
     "x": 16,
     "y": 9,
     "kind": "landmark",
-    "label": "空的展示櫃",
+    "label": "放萬民衣的展示櫃",
     "dialog": "D_C04_DRAFT_NOTE_YI2_16_9",
     "draft_label": "空的寄存展示櫃（萬民衣被借走的地方）",
     "block": false,
@@ -2490,8 +2503,9 @@ window.MAPS_CH04_DRAFT = {
     "x": 26,
     "y": 4,
     "kind": "landmark",
-    "label": "「噶瑪蘭」地名解說板",
+    "label": "介紹噶瑪蘭的小卡片",
     "dialog": "D_C04_DRAFT_NOTE_YI2_26_4",
+    "draft_label": "「噶瑪蘭」地名解說板",
     "block": false,
     "sign": false
    }
@@ -2867,7 +2881,7 @@ window.MAPS_CH04_DRAFT = {
     "x": 20,
     "y": 15,
     "kind": "landmark",
-    "label": "里程牌「南口 500 公尺」",
+    "label": "牆上的里程牌",
     "dialog": "D_C04_DRAFT_NOTE_YD1_20_15",
     "draft_label": "里程牌「南口 500 公尺」（虛構放大的里程）",
     "block": false,
@@ -4707,7 +4721,7 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y01_6_9": [
   {
    "who": "narrator",
-   "text": "宜蘭車站到了，招牌上大大的寫著「宜蘭」。"
+   "text": "這裡就是宜蘭車站，前面是站前廣場。"
   },
   {
    "who": "narrator",
@@ -4745,7 +4759,7 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y01_30_18": [
   {
    "who": "narrator",
-   "text": "灰白色的大樓，門口掛著「宜蘭縣史館」的牌子。"
+   "text": "灰白色的大樓，這裡就是宜蘭縣史館。"
   },
   {
    "who": "narrator",
@@ -4953,7 +4967,7 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_Y03_10_37": [
   {
    "who": "narrator",
-   "text": "三棟黑瓦木屋，招牌寫著「森活」「森產」「森動」。"
+   "text": "前面三棟黑瓦木屋，叫「森活」「森產」「森動」。"
   },
   {
    "who": "narrator",
@@ -5283,7 +5297,7 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_YI1_3_3": [
   {
    "who": "narrator",
-   "text": "門邊的車架上，停著好幾台腳踏車。"
+   "text": "門邊的車架上，停著一台腳踏車。"
   },
   {
    "who": "narrator",
@@ -5305,11 +5319,11 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_YI2_16_9": [
   {
    "who": "narrator",
-   "text": "玻璃櫃前的小牌子，寫著「寄存品」。"
+   "text": "這個玻璃櫃，是放萬民衣的地方。"
   },
   {
    "who": "narrator",
-   "text": "寄存，就是主人把東西放在這裡，請館方保管。"
+   "text": "萬民衣是寄存品：主人放在這裡，請館方保管。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI2_6_4": [
@@ -5319,17 +5333,17 @@ window.DIALOGS_CH04_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "看地圖時，先看角落的圖例，才知道符號的意思。"
+   "text": "看地圖時，先找圖例，才知道符號的意思。"
   }
  ],
  "D_C04_DRAFT_NOTE_YI2_26_4": [
   {
    "who": "narrator",
-   "text": "解說板：噶瑪蘭族自稱 kavalan，意思是「平原的人類」。"
+   "text": "玻璃櫃裡有一張小卡片，介紹噶瑪蘭族。"
   },
   {
    "who": "narrator",
-   "text": "清朝時，宜蘭這一帶叫做「噶瑪蘭」。"
+   "text": "噶瑪蘭族叫自己 kavalan，意思是「平原的人類」。"
   },
   {
    "who": "narrator",
@@ -5443,7 +5457,7 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_YD1_20_15": [
   {
    "who": "narrator",
-   "text": "里程牌：離南口 500 公尺。"
+   "text": "里程牌上的字磨掉了，看不清楚。"
   },
   {
    "who": "narrator",

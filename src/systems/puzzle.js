@@ -104,13 +104,16 @@
     if (lamp.order <= lit) return { result: 'already', lit: lit, wasLit: lit };
     if (lamp.order !== lit + 1) {
       if (pz.wrong === 'keep') return lampWrongKeep(F, pz, lit);
-      F['_pzp:' + pz.id] = 0; return { result: 'wrong', lit: 0, wasLit: lit };
+      F['_pzp:' + pz.id] = 0;
+      if (!pz.dialog_reset_hints) return { result: 'wrong', lit: 0, wasLit: lit };
+      F['_pzn:' + pz.id] = (Number(F['_pzn:' + pz.id]) || 0) + 1;   // v0.7.11：累計踩錯幾次（走對不清，解開才清），照次數多給提示
+      return { result: 'wrong', lit: 0, wasLit: lit, wrongN: F['_pzn:' + pz.id] };
     }
     if (lamp.requires && !cond(state, o.quests || {}, lamp.requires)) return { result: 'locked', lit: lit, wasLit: lit };
     lit++;
     delete F['_pzw:' + pz.id];
     lampCountVar(state, pz, lit);
-    if (lit >= n) { delete F['_pzp:' + pz.id]; F[pz.id] = true; return { result: 'solved', lit: lit, wasLit: lit - 1 }; }
+    if (lit >= n) { delete F['_pzp:' + pz.id]; delete F['_pzn:' + pz.id]; F[pz.id] = true; return { result: 'solved', lit: lit, wasLit: lit - 1 }; }
     F['_pzp:' + pz.id] = lit;
     return { result: 'lit', lit: lit, wasLit: lit - 1 };
   }
@@ -620,8 +623,10 @@
   function hintNext(state, quests, map) {
     var g = hintGroup(state, quests, map);
     if (!g) return { level: 0, ids: [], group: null };
-    var F = flags(state), key = '_hint:' + g.group;
-    var lv = Math.min(2, (Number(F[key]) || 0) + 1);
+    // v0.7.11：層數分章記（鍵帶 prefix）——以前只用組名，第 1 章 M1 按過兩次，第 6 章 M1 第一次按就跳第 2 層。
+    // 舊存檔的層數（'_hint:'＋組名）是第 1～5 章留下的：第 1～5 章照舊讀得到，第 6 章起不吃舊鍵
+    var F = flags(state), key = '_hint:' + g.prefix + g.group, old = /^D_C0[1-5]_/.test(g.prefix) ? F['_hint:' + g.group] : 0;
+    var lv = Math.min(2, (Number(F[key]) || Number(old) || 0) + 1);
     F[key] = lv;
     return { level: lv, ids: [g.prefix + g.group + '_' + lv], group: g.group, quest: g.quest };
   }
