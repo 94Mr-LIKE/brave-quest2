@@ -1436,7 +1436,8 @@ window.MAPS_CH05_DRAFT = {
      ]
     },
     "draft_label": "隧道口柵欄（迷宮委託接下後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "art_closed": "gate_h04_tunnel_L_closed"
    },
    {
     "x": 43,
@@ -1453,7 +1454,8 @@ window.MAPS_CH05_DRAFT = {
       }
      ]
     },
-    "open_hide": true
+    "open_hide": true,
+    "art_closed": "gate_h04_tunnel_R_closed"
    }
   ],
   "hidden": [
@@ -2103,7 +2105,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_47_4",
     "draft_label": "海灘垃圾 1（S3）",
     "flag": "C05_TRASH_1",
-    "sparkle": true,
+    "art": "obj_h06_trash_bottle",
+    "art_off": [
+     0,
+     -6
+    ],
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2118,8 +2124,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TRASH_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
     "x": 49,
@@ -2129,7 +2134,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_49_12",
     "draft_label": "海灘垃圾 2（S3）",
     "flag": "C05_TRASH_2",
-    "sparkle": true,
+    "art": "obj_h06_trash_bag",
+    "art_off": [
+     0,
+     -6
+    ],
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2144,8 +2153,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TRASH_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
     "x": 47,
@@ -2155,7 +2163,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_47_19",
     "draft_label": "海灘垃圾 3（S3）",
     "flag": "C05_TRASH_3",
-    "sparkle": true,
+    "art": "obj_h06_trash_net",
+    "art_off": [
+     0,
+     -6
+    ],
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2170,8 +2182,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TRASH_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
     "x": 50,
@@ -2181,7 +2192,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_50_27",
     "draft_label": "海灘垃圾 4（S3）",
     "flag": "C05_TRASH_4",
-    "sparkle": true,
+    "art": "obj_h06_trash_lunchbox",
+    "art_off": [
+     0,
+     -6
+    ],
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2196,8 +2211,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TRASH_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    },
    {
     "x": 48,
@@ -2207,7 +2221,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_H06_48_35",
     "draft_label": "海灘垃圾 5（S3）",
     "flag": "C05_TRASH_5",
-    "sparkle": true,
+    "art": "obj_h06_trash_can",
+    "art_off": [
+     0,
+     -6
+    ],
     "flag_when": {
      "active": "Q4_C05_S3"
     },
@@ -2222,8 +2240,7 @@ window.MAPS_CH05_DRAFT = {
       "C05_TRASH_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "block": false
    }
   ],
   "chests": [
@@ -3233,7 +3250,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_HD1_4_31",
     "draft_label": "動物卡片架（4 張卡）",
     "flag": "C05_CARDS_GOT",
-    "sparkle": true,
+    "art": "obj_hd1_card_rack",
+    "art_off": [
+     8,
+     -4
+    ],
     "block": false,
     "sign": false
    },
@@ -3289,7 +3310,11 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_HD1_25_2",
     "draft_label": "古地圖 A（怪盜掉的半張）",
     "flag": "C05_MAPA_GOT",
-    "sparkle": true,
+    "art": "obj_hd1_map_half",
+    "art_off": [
+     0,
+     -2
+    ],
     "block": false,
     "sign": false
    }
@@ -3520,24 +3545,28 @@ window.MAPS_CH05_DRAFT = {
     "cards": [
      {
       "id": "strider",
+      "art": "ui_hd1_card_strider",
       "name": "水黽",
       "text": "腳細細長長，停在水面上滑來滑去",
       "lamp": 1
      },
      {
       "id": "fish",
+      "art": "ui_hd1_card_fish",
       "name": "小魚",
       "text": "擺動尾巴在水中游",
       "lamp": 2
      },
      {
       "id": "snail",
+      "art": "ui_hd1_card_snail",
       "name": "田螺",
       "text": "背著殼，在水底慢慢爬",
       "lamp": 3
      },
      {
       "id": "bottle",
+      "art": "ui_hd1_card_bottle",
       "name": "塑膠瓶",
       "text": "不是動物，丟進水裡會弄髒水",
       "lamp": 4
@@ -3851,7 +3880,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "刻痕不完整的磚",
     "dialog": "D_C05_DRAFT_NOTE_HD2_4_22",
     "draft_label": "誘答：刻痕不完整的磚",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 43,
@@ -3860,7 +3890,8 @@ window.MAPS_CH05_DRAFT = {
     "label": "補過的磚",
     "dialog": "D_C05_DRAFT_NOTE_HD2_43_22",
     "draft_label": "誘答：普通的補過的磚",
-    "block": false
+    "block": false,
+    "sign": false
    },
    {
     "x": 19,
@@ -3903,6 +3934,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_HD2_18_1",
     "draft_label": "牆上的古地圖 B（缺一角）",
     "flag": "C05_MAPB_GOT",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -3914,6 +3946,7 @@ window.MAPS_CH05_DRAFT = {
     "dialog": "D_C05_DRAFT_NOTE_HD2_40_2",
     "draft_label": "古地圖 B 缺的那一角（打倒捲捲號後）",
     "flag": "C05_MAPB_CORNER",
+    "sparkle": true,
     "block": false,
     "sign": false
    },
@@ -3924,6 +3957,7 @@ window.MAPS_CH05_DRAFT = {
     "label": "怪盜的工作檯",
     "dialog": "D_C05_DRAFT_NOTE_HD2_20_31",
     "draft_label": "怪盜的工作檯（紙條＋啾啾三兄弟藍圖）",
+    "sparkle": true,
     "block": false,
     "sign": false
    }
@@ -3980,6 +4014,7 @@ window.MAPS_CH05_DRAFT = {
     "hidden": "HD_C05_HD2_1"
    }
   ],
+  "light_baked": true,
   "draft_name": "掃叭隧道 第 2 層（隧道深處，虛構）",
   "no_minimap": true,
   "places": [
@@ -4155,7 +4190,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 B",
-    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_l_top"
    },
    {
     "x": 23,
@@ -4165,7 +4202,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 B",
-    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_r_top"
    },
    {
     "x": 22,
@@ -4175,7 +4214,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 B",
-    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_l_low"
    },
    {
     "x": 23,
@@ -4185,7 +4226,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 B",
-    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_r_low"
    },
    {
     "x": 22,
@@ -4195,7 +4238,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 B",
-    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_l_low"
    },
    {
     "x": 23,
@@ -4205,7 +4250,9 @@ window.MAPS_CH05_DRAFT = {
     },
     "kind": "bars",
     "label": "暗門 B",
-    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）"
+    "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
+    "open_hide": true,
+    "art_closed": "gate_hd1_bars_r_low"
    }
   ],
   "hidden": [
@@ -4244,6 +4291,14 @@ window.MAPS_CH05_DRAFT = {
     ],
     "chests": [
      "C_HD2_H"
+    ],
+    "covers": [
+     "obj_hd_cover_HD2_0",
+     "obj_hd_cover_HD2_1",
+     "obj_hd_cover_HD2_2",
+     "obj_hd_cover_HD2_3",
+     "obj_hd_cover_HD2_4",
+     "obj_hd_cover_HD2_5"
     ]
    }
   ],

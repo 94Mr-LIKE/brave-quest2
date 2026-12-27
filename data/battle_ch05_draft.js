@@ -9,7 +9,7 @@ window.MONSTERS_C05_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "滾滾七星石",
-  "sprite": "mon_compass",
+  "sprite": "mon_c05_pebble",
   "cat": "在地自然系",
   "elem": "土",
   "tpl": "硬殼",
@@ -48,8 +48,6 @@ window.MONSTERS_C05_DRAFT = {
   ],
   "desc": "七星潭的黑色圓礫石，長了一雙小眼睛",
   "wake": "滾滾七星石滾回礫石灘，變回一顆普通的石頭。",
-  "draft_art": true,
-  "draft_art_from": "mon_compass",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -62,7 +60,7 @@ window.MONSTERS_C05_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "碎碎浪花",
-  "sprite": "mon_steam",
+  "sprite": "mon_c05_wave",
   "cat": "在地自然系",
   "elem": "水",
   "tpl": "均衡",
@@ -101,8 +99,6 @@ window.MONSTERS_C05_DRAFT = {
   ],
   "desc": "一小團白色浪花",
   "wake": "碎碎浪花退回海裡，變成一圈泡泡。",
-  "draft_art": true,
-  "draft_art_from": "mon_steam",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -115,7 +111,7 @@ window.MONSTERS_C05_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "飄飄山嵐",
-  "sprite": "mon_strap",
+  "sprite": "mon_c05_mist",
   "cat": "在地自然系",
   "elem": "風",
   "tpl": "飄浮",
@@ -154,8 +150,6 @@ window.MONSTERS_C05_DRAFT = {
   ],
   "desc": "一條長長的白色霧帶",
   "wake": "飄飄山嵐被風吹散，飄回山頭。",
-  "draft_art": true,
-  "draft_art_from": "mon_strap",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -168,7 +162,7 @@ window.MONSTERS_C05_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "發條小麻雀",
-  "sprite": "mon_clockbug",
+  "sprite": "mon_c05_sparrow",
   "cat": "發條機關",
   "elem": "金",
   "tpl": "發條機關",
@@ -207,8 +201,6 @@ window.MONSTERS_C05_DRAFT = {
   ],
   "desc": "背上有發條鑰匙的小麻雀",
   "wake": "發條小麻雀的翅膀拍不動，輕輕落到地上。",
-  "draft_art": true,
-  "draft_art_from": "mon_clockbug",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -221,7 +213,7 @@ window.MONSTERS_C05_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "稻穗毛毛蟲",
-  "sprite": "mon_bookworm",
+  "sprite": "mon_c05_ricebug",
   "cat": "在地自然系",
   "elem": "木",
   "tpl": "均衡",
@@ -260,8 +252,6 @@ window.MONSTERS_C05_DRAFT = {
   ],
   "desc": "身體一節一節像稻穗的毛毛蟲",
   "wake": "稻穗毛毛蟲縮成一束稻穗，躺回田埂邊。",
-  "draft_art": true,
-  "draft_art_from": "mon_bookworm",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -272,7 +262,7 @@ window.MONSTERS_C05_DRAFT = {
  "c05_e_survey": {
   "name": "發條測量儀瞄瞄號（精英）",
   "short_name": "瞄瞄號",
-  "sprite": "mon_e_minecart",
+  "sprite": "mon_c05_e_survey",
   "kind": "elite",
   "boss": false,
   "subject": null,
@@ -319,8 +309,6 @@ window.MONSTERS_C05_DRAFT = {
   ],
   "desc": "三腳架上的發條測量望遠鏡",
   "wake": "瞄瞄號轉不動了，鏡片蓋掉下來。",
-  "draft_art": true,
-  "draft_art_from": "mon_e_minecart",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -347,7 +335,7 @@ window.MONSTERS_C05_DRAFT = {
   "drops": [],
   "name": "發條地圖捲捲號（迷宮小頭目）",
   "short_name": "捲捲號",
-  "sprite": "boss_dudu",
+  "sprite": "boss_c05_mapscroll",
   "kind": "mboss",
   "cat": "發條機關",
   "elem": "土",
@@ -382,8 +370,6 @@ window.MONSTERS_C05_DRAFT = {
   },
   "desc": "會自己捲起來的發條古地圖卷軸",
   "wake": "捲捲號的卷軸攤平，露出古地圖缺的那一塊。",
-  "draft_art": true,
-  "draft_art_from": "boss_dudu",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -410,7 +396,7 @@ window.MONSTERS_C05_DRAFT = {
   "drops": [],
   "name": "稻草人農夫（怪盜變裝）",
   "short_name": "稻草人農夫",
-  "sprite": "boss_b01_appraiser",
+  "sprite": "boss_b05_scarecrow",
   "kind": "tboss1",
   "cat": "怪盜",
   "elem": "木",
@@ -448,8 +434,6 @@ window.MONSTERS_C05_DRAFT = {
   },
   "desc": "稻草人農夫是怪盜的變裝。",
   "wake": "稻草人農夫被識破了！原來是怪盜變裝的！",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_appraiser",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -476,7 +460,7 @@ window.MONSTERS_C05_DRAFT = {
   "drops": [],
   "name": "啾啾三兄弟",
   "short_name": "啾啾",
-  "sprite": "boss_b01_bengbeng",
+  "sprite": "boss_b05_jiujiu",
   "kind": "tboss2",
   "cat": "發條機關",
   "elem": "火",
@@ -522,8 +506,6 @@ window.MONSTERS_C05_DRAFT = {
   },
   "desc": "怪盜在後面指揮的三隻發條麻雀（大啾、二啾、小啾）。",
   "wake": "啾啾三兄弟落下來了；怪盜被稻草害得打噴嚏、逃走。",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [
    "國語-1031",
    "數學-1050",
@@ -1088,7 +1070,7 @@ window.SAFE_ZONES_C05_DRAFT = {
 window.MAP_PATCH_C05_DRAFT = {
  "H01": {
   "chapter": 5,
-  "battle_bg": "town",
+  "battle_bg": "c01_shilin",
   "shop": {
    "x": 26,
    "y": 8,
@@ -1102,15 +1084,15 @@ window.MAP_PATCH_C05_DRAFT = {
  },
  "H03": {
   "chapter": 5,
-  "battle_bg": "forest"
+  "battle_bg": "c01_yuanshan"
  },
  "H04": {
   "chapter": 5,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "grass"
  },
  "H05": {
   "chapter": 5,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "grass"
  },
  "H06": {
   "chapter": 5,
@@ -1152,7 +1134,7 @@ window.MAP_PATCH_C05_DRAFT = {
  },
  "HI4": {
   "chapter": 5,
-  "battle_bg": "town"
+  "battle_bg": "c01_museum"
  },
  "HD1": {
   "chapter": 5,

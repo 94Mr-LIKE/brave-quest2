@@ -836,7 +836,7 @@ window.ITEMS_C07_DRAFT = {
   "desc": "回復 35 點體力。"
  },
  "c07_cinavu": {
-  "name": "吉拿富",
+  "name": "祈那福",
   "sprite": "item_c01_cake",
   "price": 0,
   "kind": "consumable",

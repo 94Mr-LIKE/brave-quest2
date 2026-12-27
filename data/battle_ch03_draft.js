@@ -8,7 +8,7 @@ window.MONSTERS_C03_DRAFT = {
   "kind": "wild",
   "boss": false,
   "name": "晃晃繫船繩",
-  "sprite": "mon_strap",
+  "sprite": "mon_c03_mooring",
   "cat": "在地自然系",
   "elem": "風",
   "tpl": "快腳",
@@ -53,8 +53,6 @@ window.MONSTERS_C03_DRAFT = {
   ],
   "desc": "港邊繫船的粗麻繩圈，被海風吹得甩來甩去。",
   "wake": "晃晃繫船繩鬆開，捲回繫船柱上。",
-  "draft_art": true,
-  "draft_art_from": "mon_strap",
   "q_nodes": [
    "國語-1022",
    "數學-1030",
@@ -122,7 +120,7 @@ window.MONSTERS_C03_DRAFT = {
   "kind": "wild",
   "boss": false,
   "name": "捲捲海帶蟲",
-  "sprite": "mon_bookworm",
+  "sprite": "mon_c03_seaweed",
   "cat": "在地自然系",
   "elem": "木",
   "tpl": "均衡",
@@ -161,8 +159,6 @@ window.MONSTERS_C03_DRAFT = {
   ],
   "desc": "書籤毛毛蟲的親戚，披著墨綠色的海帶。",
   "wake": "捲捲海帶蟲縮成一團，滾回海邊。",
-  "draft_art": true,
-  "draft_art_from": "mon_bookworm",
   "q_nodes": [
    "國語-1022",
    "數學-1030",
@@ -224,7 +220,7 @@ window.MONSTERS_C03_DRAFT = {
   "kind": "wild",
   "boss": false,
   "name": "躲躲影子",
-  "sprite": "mon_steam",
+  "sprite": "mon_c03_shadow",
   "cat": "在地自然系",
   "elem": "闇",
   "tpl": "飄浮",
@@ -263,8 +259,6 @@ window.MONSTERS_C03_DRAFT = {
   ],
   "desc": "隧道裡一團會飄的軟影子，眼睛是兩個小亮點。",
   "wake": "躲躲影子變小，躲回石頭後面。",
-  "draft_art": true,
-  "draft_art_from": "mon_steam",
   "q_nodes": [
    "國語-1022",
    "數學-1030",
@@ -410,7 +404,7 @@ window.MONSTERS_C03_DRAFT = {
   "phases": 1,
   "name": "燈塔看守人（怪盜變裝）",
   "short_name": "燈塔看守人",
-  "sprite": "boss_b01_appraiser",
+  "sprite": "boss_b03_keeper",
   "kind": "tboss1",
   "cat": "怪盜",
   "elem": "土",
@@ -448,8 +442,6 @@ window.MONSTERS_C03_DRAFT = {
   "dialog_after": "D_C03_BOSS_1A",
   "desc": "穿著深藍色制服、拿著大手電筒的看守人，好像有些古怪。",
   "wake": "燈塔看守人被識破了！",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_appraiser",
   "q_nodes": [
    "國語-1022",
    "數學-1030",
@@ -474,7 +466,7 @@ window.MONSTERS_C03_DRAFT = {
   "phases": 1,
   "name": "發條燈塔蟹閃閃號",
   "short_name": "閃閃號",
-  "sprite": "boss_b01_bengbeng",
+  "sprite": "boss_b03_shanshan",
   "kind": "tboss2",
   "cat": "發條機關",
   "elem": "金",
@@ -512,8 +504,6 @@ window.MONSTERS_C03_DRAFT = {
   "dialog_after": "D_C03_BOSS_2_WIN",
   "desc": "背上裝了小燈塔的發條蟹，怪盜在旁邊指揮。",
   "wake": "閃閃號的大鉗子垂下來。怪盜被光照得撞到欄杆，轉身逃走。",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [
    "國語-1022",
    "數學-1030",
@@ -1140,7 +1130,7 @@ window.MAP_PATCH_C03_DRAFT = {
  },
  "K02": {
   "chapter": 3,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "castle"
  },
  "K03": {
   "chapter": 3,
@@ -1152,7 +1142,7 @@ window.MAP_PATCH_C03_DRAFT = {
  },
  "K05": {
   "chapter": 3,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "forest"
  },
  "K06": {
   "chapter": 3,

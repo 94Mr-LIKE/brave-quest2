@@ -1,7 +1,7 @@
 /*
  * 勇者大冒險II — 第 2 章（新北市）色塊可玩版地圖：14 張（N01、N02、N03、N04、N05、N06、NI1、NI2、NI3、NI4、ND1、ND2、WL1、WL2）
  * 由工具產生（tools/build_ch02_draft.py），請勿手動修改：改來源 json 再重跑 python tools/build_ch02_draft.py
- * 來源：企劃/03_第2期/D_第2到9章細規格/ch02_新北市/圖/ch02_maps_draft.json（SHA1 55f5e289080474ed4118a43048b51c2c91bb3bd6）、WL1.json（定案原檔 SHA1 a633ef5950b8dc33768b170fec4e4729ef152e18）、WL2.json（定案原檔 SHA1 c18969521924834a1968a6d17beea0f82eeaa9bd）
+ * 來源：企劃/03_第2期/D_第2到9章細規格/ch02_新北市/圖/ch02_maps_draft.json（SHA1 cae10e263604db77593d946f99db86f529353820）、WL1.json（定案原檔 SHA1 a633ef5950b8dc33768b170fec4e4729ef152e18）、WL2.json（定案原檔 SHA1 c18969521924834a1968a6d17beea0f82eeaa9bd）
  * 除錯專用：不在 index.html 的 script 清單裡；只有本機 ?debug=1 的 JQ.Game.debug.loadCh02Draft() 會載入。白模地圖不寫正式存檔。
  */
 window.CH02_DRAFT_START = {"map": "NI1", "x": 11, "y": 18};
@@ -3040,22 +3040,22 @@ window.MAPS_CH02_DRAFT = {
    "########################",
    "########################",
    "########################",
-   "#cccKKKKKKccccccKKKKccc#",
-   "#cccKKKKKKccccccccccccc#",
+   "#KKKKKKKKKKKKccKKKKKKKK#",
+   "#KKKKKKKKKcccccccccKKKK#",
+   "#KKKKKKKKKccccccccccccc#",
+   "#KKKccccccccKKccccccccc#",
+   "#KKKccccccccKKccKKKKKKK#",
+   "#KKKKKKKKKccKKccKKKKKKK#",
+   "#KKKKKKKKKccccccccccccc#",
    "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccKKKKKKccccccKKKKKKcc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#ccKKKKKKccccccKKKKKKcc#",
-   "#cccccccccccccccccccccc#",
-   "#ccccccccccccccccccc####",
-   "#cccccccccccccccccccUcc#",
-   "#ccccccccccccccccccc####",
-   "#ccccccccc====ccccccccc#",
-   "##########====######...#",
+   "#ccccccccccccKKKKKKKKKK#",
+   "#KccKKKKKKcccKKKKKKKKKK#",
+   "#KccKKKKKKccccKKKKKcccc#",
+   "#cccccccccccccccccKKcKK#",
+   "#cccccccccccccccccKKUKK#",
+   "#ccKKKKKKKKccKcccccccKK#",
+   "#ccKKKKKKKK==KcccccccKK#",
+   "###########==###########",
    "###########==###########"
   ],
   "start": {
@@ -3069,7 +3069,7 @@ window.MAPS_CH02_DRAFT = {
     "x": 4,
     "y": 3,
     "w": 6,
-    "h": 2
+    "h": 3
    }
   ],
   "exits": [
@@ -3175,7 +3175,7 @@ window.MAPS_CH02_DRAFT = {
   "notes": [
    {
     "x": 5,
-    "y": 4,
+    "y": 5,
     "label": "售票口",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI1_4_6",
@@ -3213,12 +3213,12 @@ window.MAPS_CH02_DRAFT = {
      ]
     ],
     "area": [
-     21,
-     15,
-     2,
+     19,
+     13,
+     4,
      1
     ],
-    "trigger": "調查 (19,15) 的木門縫",
+    "trigger": "調查 (20,16) 前面的小木門縫",
     "chests": [],
     "obstacle": "obj_hd_door_NI1",
     "content": "隱藏知識卡：菁桐站名由來",
@@ -5057,6 +5057,7 @@ window.MAPS_CH02_DRAFT = {
     "draft_quest": "PZ_C02_MAIN",
     "kind": "mine",
     "open_hide": true,
+    "art_closed": "gate_nd2_bars_top_closed",
     "dialog": "D_C02_GATE_ND2_INNER",
     "draft_label": "出口鐵門內柵（三板全亮後可拉拉桿打開）"
    },
@@ -5070,6 +5071,7 @@ window.MAPS_CH02_DRAFT = {
     "draft_quest": "PZ_C02_MAIN",
     "kind": "mine",
     "open_hide": true,
+    "art_closed": "gate_nd2_bars_bottom_closed",
     "dialog": "D_C02_GATE_ND2_INNER"
    }
   ]
@@ -5503,7 +5505,11 @@ window.MAPS_CH02_DRAFT = {
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_WL1_44_17",
     "sign": false,
-    "sparkle": true,
+    "art": "obj_wl_lantern_1",
+    "art_off": [
+     0,
+     -4
+    ],
     "block": false,
     "draft_label": "天燈殘骸 1（S10）"
    },
@@ -5514,7 +5520,11 @@ window.MAPS_CH02_DRAFT = {
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_WL1_1_6",
     "sign": false,
-    "sparkle": true,
+    "art": "obj_wl_lantern_2",
+    "art_off": [
+     0,
+     -4
+    ],
     "block": false,
     "draft_label": "天燈殘骸 2（S10）"
    }
@@ -5747,9 +5757,10 @@ window.MAPS_CH02_DRAFT = {
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_WL2_6_6",
     "sign": false,
-    "sparkle": [
+    "art": "obj_wl_lantern_3",
+    "art_off": [
      0,
-     1
+     12
     ],
     "draft_label": "天燈殘骸 3（S10）"
    }

@@ -29,6 +29,10 @@ window.ART = {
    "bg": "bg_HD1.webp",
    "fg": "fg_HD1.webp"
   },
+  "HD2": {
+   "bg": "bg_HD2.webp",
+   "fg": "fg_HD2.webp"
+  },
   "HI1": {
    "bg": "bg_HI1.webp",
    "fg": "fg_HI1.webp"
@@ -218,7 +222,8 @@ window.ART = {
    "fg": "fg_Y02.webp"
   },
   "Y03": {
-   "bg": "bg_Y03.webp"
+   "bg": "bg_Y03.webp",
+   "fg": "fg_Y03.webp"
   },
   "Y04": {
    "bg": "bg_Y04.webp",
@@ -244,6 +249,9 @@ window.ART = {
   },
   "YI2": {
    "bg": "bg_YI2.webp"
+  },
+  "YI2_lit": {
+   "bg": "bg_YI2_lit.webp"
   },
   "YI3": {
    "bg": "bg_YI3.webp",
@@ -300,6 +308,8 @@ window.ART = {
   "gate_code_open": "assets/ui/gate_code_open.png",
   "gate_fence_closed": "assets/ui/gate_fence_closed.png",
   "gate_fence_open": "assets/ui/gate_fence_open.png",
+  "gate_h04_tunnel_L_closed": "assets/ui/gate_h04_tunnel_L_closed.png",
+  "gate_h04_tunnel_R_closed": "assets/ui/gate_h04_tunnel_R_closed.png",
   "gate_h05_mouth_l_closed": "assets/ui/gate_h05_mouth_l_closed.png",
   "gate_h05_mouth_r_closed": "assets/ui/gate_h05_mouth_r_closed.png",
   "gate_hd1_bars_l_low": "assets/ui/gate_hd1_bars_l_low.png",
@@ -310,8 +320,12 @@ window.ART = {
   "gate_iron_open": "assets/ui/gate_iron_open.png",
   "gate_kd1_code_l_closed": "assets/ui/gate_kd1_code_l_closed.png",
   "gate_kd1_code_r_closed": "assets/ui/gate_kd1_code_r_closed.png",
+  "gate_kd2_main_bottom_closed": "assets/ui/gate_kd2_main_bottom_closed.png",
+  "gate_kd2_main_top_closed": "assets/ui/gate_kd2_main_top_closed.png",
   "gate_mine_bars_closed": "assets/ui/gate_mine_bars_closed.png",
   "gate_mine_bars_open": "assets/ui/gate_mine_bars_open.png",
+  "gate_nd2_bars_bottom_closed": "assets/ui/gate_nd2_bars_bottom_closed.png",
+  "gate_nd2_bars_top_closed": "assets/ui/gate_nd2_bars_top_closed.png",
   "gate_t06_east_n": "assets/ui/gate_t06_east_n.png",
   "gate_t06_east_s": "assets/ui/gate_t06_east_s.png",
   "gate_t06_mouth_l": "assets/ui/gate_t06_mouth_l.png",
@@ -383,12 +397,25 @@ window.ART = {
   "obj_c05_stool": "assets/ui/obj_c05_stool.png",
   "obj_crack_bush": "assets/ui/obj_crack_bush.png",
   "obj_crack_wall": "assets/ui/obj_crack_wall.png",
+  "obj_h06_trash_bag": "assets/ui/obj_h06_trash_bag.png",
+  "obj_h06_trash_bottle": "assets/ui/obj_h06_trash_bottle.png",
+  "obj_h06_trash_can": "assets/ui/obj_h06_trash_can.png",
+  "obj_h06_trash_lunchbox": "assets/ui/obj_h06_trash_lunchbox.png",
+  "obj_h06_trash_net": "assets/ui/obj_h06_trash_net.png",
+  "obj_hd1_card_rack": "assets/ui/obj_hd1_card_rack.png",
+  "obj_hd1_map_half": "assets/ui/obj_hd1_map_half.png",
   "obj_hd_blind": "assets/ui/obj_hd_blind.png",
   "obj_hd_bush": "assets/ui/obj_hd_bush.png",
   "obj_hd_cloth": "assets/ui/obj_hd_cloth.png",
   "obj_hd_cover_HD1_0": "assets/ui/obj_hd_cover_HD1_0.png",
   "obj_hd_cover_HD1_1": "assets/ui/obj_hd_cover_HD1_1.png",
   "obj_hd_cover_HD1_2": "assets/ui/obj_hd_cover_HD1_2.png",
+  "obj_hd_cover_HD2_0": "assets/ui/obj_hd_cover_HD2_0.png",
+  "obj_hd_cover_HD2_1": "assets/ui/obj_hd_cover_HD2_1.png",
+  "obj_hd_cover_HD2_2": "assets/ui/obj_hd_cover_HD2_2.png",
+  "obj_hd_cover_HD2_3": "assets/ui/obj_hd_cover_HD2_3.png",
+  "obj_hd_cover_HD2_4": "assets/ui/obj_hd_cover_HD2_4.png",
+  "obj_hd_cover_HD2_5": "assets/ui/obj_hd_cover_HD2_5.png",
   "obj_hd_cover_KD2_0": "assets/ui/obj_hd_cover_KD2_0.png",
   "obj_hd_cover_KD2_1": "assets/ui/obj_hd_cover_KD2_1.png",
   "obj_hd_cover_KD2_2": "assets/ui/obj_hd_cover_KD2_2.png",
@@ -438,6 +465,7 @@ window.ART = {
   "obj_switch3_left": "assets/ui/obj_switch3_left.png",
   "obj_switch3_mid": "assets/ui/obj_switch3_mid.png",
   "obj_switch3_right": "assets/ui/obj_switch3_right.png",
+  "obj_td1_lock": "assets/ui/obj_td1_lock.png",
   "obj_valve_off": "assets/ui/obj_valve_off.png",
   "obj_valve_on": "assets/ui/obj_valve_on.png",
   "obj_wl1_gate_locked": "assets/ui/obj_wl1_gate_locked.png",
@@ -445,12 +473,41 @@ window.ART = {
   "obj_wl2_boulder_gone": "assets/ui/obj_wl2_boulder_gone.png",
   "obj_wl2_stone_push_a": "assets/ui/obj_wl2_stone_push_a.png",
   "obj_wl2_stone_push_b": "assets/ui/obj_wl2_stone_push_b.png",
+  "obj_wl_lantern_1": "assets/ui/obj_wl_lantern_1.png",
+  "obj_wl_lantern_2": "assets/ui/obj_wl_lantern_2.png",
+  "obj_wl_lantern_3": "assets/ui/obj_wl_lantern_3.png",
+  "obj_y03_bush_58_35": "assets/ui/obj_y03_bush_58_35.png",
+  "obj_y03_bush_58_36": "assets/ui/obj_y03_bush_58_36.png",
+  "obj_y03_photo_family": "assets/ui/obj_y03_photo_family.png",
+  "obj_y03_photo_forest": "assets/ui/obj_y03_photo_forest.png",
+  "obj_y03_photo_pond": "assets/ui/obj_y03_photo_pond.png",
+  "obj_y03_photo_station": "assets/ui/obj_y03_photo_station.png",
+  "obj_y03_photo_train": "assets/ui/obj_y03_photo_train.png",
+  "obj_yd2_blueprint": "assets/ui/obj_yd2_blueprint.png",
+  "obj_yk1_shard_1": "assets/ui/obj_yk1_shard_1.png",
+  "obj_yk1_shard_2": "assets/ui/obj_yk1_shard_2.png",
+  "obj_yk1_shard_3": "assets/ui/obj_yk1_shard_3.png",
+  "obj_yk1_shard_4": "assets/ui/obj_yk1_shard_4.png",
   "sign_armor": "assets/ui/sign_armor.png",
   "sign_general": "assets/ui/sign_general.png",
   "sign_inn": "assets/ui/sign_inn.png",
   "sign_item": "assets/ui/sign_item.png",
   "sign_weapon": "assets/ui/sign_weapon.png",
   "title_bg": "assets/ui/title_bg.webp",
+  "ui_hd1_card_bottle": "assets/ui/ui_hd1_card_bottle.png",
+  "ui_hd1_card_fish": "assets/ui/ui_hd1_card_fish.png",
+  "ui_hd1_card_snail": "assets/ui/ui_hd1_card_snail.png",
+  "ui_hd1_card_strider": "assets/ui/ui_hd1_card_strider.png",
+  "ui_hd1_shadow_basket": "assets/ui/ui_hd1_shadow_basket.png",
+  "ui_hd1_shadow_clip": "assets/ui/ui_hd1_shadow_clip.png",
+  "ui_hd1_shadow_hat": "assets/ui/ui_hd1_shadow_hat.png",
+  "ui_hd1_shadow_rope": "assets/ui/ui_hd1_shadow_rope.png",
+  "ui_hd1_shadow_stool": "assets/ui/ui_hd1_shadow_stool.png",
+  "ui_hd1_tool_basket": "assets/ui/ui_hd1_tool_basket.png",
+  "ui_hd1_tool_clip": "assets/ui/ui_hd1_tool_clip.png",
+  "ui_hd1_tool_hat": "assets/ui/ui_hd1_tool_hat.png",
+  "ui_hd1_tool_rope": "assets/ui/ui_hd1_tool_rope.png",
+  "ui_hd1_tool_stool": "assets/ui/ui_hd1_tool_stool.png",
   "world_taiwan": "assets/ui/world_taiwan.png"
  }
 };

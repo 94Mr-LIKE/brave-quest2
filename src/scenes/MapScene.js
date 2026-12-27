@@ -35,7 +35,7 @@
    * 只畫「長在水的哪裡」，不寫名字。look：float 整株浮在水面、根垂在水裡碰不到底；leaf 根在泥裡、圓葉平貼水面；
    * sink 整株在水裡；emerge 根在泥裡、莖和大葉子伸出水面。
    */
-  /** v0.7.4 第 5 章 M2 工具與影子（佔位圖，程式畫）：shadow＝true 畫成黑色剪影 */
+  /** v0.7.4 第 5 章 M2 工具與影子（佔位圖，程式畫）：shadow＝true 畫成黑色剪影。v0.7.12 起有正式圖 ui_hd1_tool_／ui_hd1_shadow_，這張只在圖沒載到時留著 */
   function drawToolPic(ctx, shape, w, h, shadow) {
     ctx.fillStyle = shadow ? '#f3ead8' : '#efe3c8'; ctx.fillRect(0, 0, w, h);
     var c = shadow ? '#222' : { hat: '#d9b25a', basket: '#a8743a', rope: '#c9a06a', clip: '#8fae5a', stool: '#8a5a32' }[shape] || '#999';
@@ -896,8 +896,8 @@
           : hd ? self.add.image(n.x * T + T / 2, n.y * T + T, 'ui:note48').setOrigin(0.5, 1).setDepth((n.y + 1) * T)
           : self.add.image(n.x * T, n.y * T + T, self.tex, self.frameOf('banner')).setOrigin(0, 1).setScale(S).setDepth((n.y + 1) * T);
         if (J.MapInfo.noteSignHidden(mechAt, n, hd)) img.setVisible(false);   // v0.7.3：同格有拉桿，或 sign:false 的地上東西（有正式背景時）
-        if (own) img.setVisible(true);   // 上一行只管木牌；自己的圖照畫
-        self.notes.push({ data: n, img: img, spark: hd && n.sparkle ? self.addSparkle(n) : null });   // v0.7.10：背景看不到東西的調查點，地上一個小亮點
+        if (own) img.setVisible(!n.flag_when);   // 有條件的圖等同一幀的 refreshMarkers 判斷
+        self.notes.push({ data: n, img: img, own: own, spark: hd && n.sparkle ? self.addSparkle(n) : null });
       });
       (this.map.gates || []).forEach(function (gt) {
         var gk = self.gateKey(gt, true);
@@ -1213,9 +1213,9 @@
       (map.puzzles || []).forEach(function (pz) {
         (pz.lamps || []).forEach(function (l) {
           var rec = add(l, self.lampKey(pz, false), { kind: 'lamp', pz: pz });
-          // v0.7.4 KD1 閘門甲：背景的鐵底板不在格子正中，物件圖位移 lamps[].art_off [dx,dy]（只在用正式圖時；佔位圖照舊站格子中）
+          // v0.7.4 KD1 低處的出口閘門：背景的鐵底板不在格子正中，物件圖位移 lamps[].art_off [dx,dy]（只在用正式圖時；佔位圖照舊站格子中）
           if (l.art_off && self.hasArt(self.lampArt(pz) + '_off')) rec.img.setPosition(rec.img.x + l.art_off[0], rec.img.y + l.art_off[1]);
-          // 第 3 章：燈座有名字（puzzles[].lamps[].label，例 KD1「閘門甲」「閘門乙」，排水說明板靠這兩個字對應）→ 頭上放站名小牌同款的白底藍字牌；沒寫 label 的燈座照舊
+          // 第 3 章：燈座有名字（puzzles[].lamps[].label，例 KD1「低處的出口閘門」「高處的水源閘門」，排水說明板用同樣的名字）→ 頭上放站名小牌同款的白底藍字牌；沒寫 label 的燈座照舊
           if (l.label) {
             // v0.7.10：放卡片的池子（pz.cards）四座燈座只隔 1 格，全名會疊在一起 → 牌子用短名（dir），池子的名字只在中間那一座上面放一次；放在牆頂上緣再上面的地面（牆頂在前景圖裡，會蓋住名牌）
             var pool = pz.cards ? pz.lamps.filter(function (o) { return String(o.label || '').indexOf(pz.title) === 0; }) : [];
@@ -1613,7 +1613,11 @@
         self.cartPlace(o, p.x, p.y);
       });
     }
-    cartPlace(o, x, y) { o.img.setPosition(x, y).setDepth(y + 1); o.tag.setPosition(x, y - o.img.displayHeight + 6); }
+    cartPlace(o, x, y) {
+      o.img.setPosition(x, y).setDepth(y + 1);
+      o.tag.labelY = y - o.img.displayHeight + 6;
+      o.tag.setPosition(x, o.tag.labelY);
+    }
     plantRefresh() { this.mechRefresh(); }
     cartRefresh() { this.mechRefresh(); }
     /** 推台車：從停的地方到軌道起點、往上推到終點；推錯再滑回原來的地方。回傳 Promise */
@@ -1677,6 +1681,13 @@
         var pick = function (v) { done = true; handle.close(); resolve(v); };
         var pic = function (shape, shadow) {
           var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; drawToolPic(cv.getContext('2d'), shape, 96, 96, shadow);
+          // v0.7.12：正式圖載到就蓋掉佔位圖（底色留淺色紙，黑影子才看得清楚）
+          var ak = (shadow ? 'ui_hd1_shadow_' : 'ui_hd1_tool_') + shape, url = J.Assets.has(ak) ? J.Assets.resolveUrl(J.Assets.info(ak).file) : null;
+          if (url) {
+            var im = document.createElement('img');
+            im.onload = function () { var c2 = cv.getContext('2d'); c2.fillStyle = '#f3ead8'; c2.fillRect(0, 0, 96, 96); c2.drawImage(im, 0, 0, 96, 96); };
+            im.src = url;
+          }
           cv.setAttribute('aria-hidden', 'true'); return cv;
         };
         var tools = bag.map(function (t) { return h('button.plant-pot', { onclick: function () { pick(t.id); }, 'aria-label': t.name }, plain ? [h('span', { text: t.name })] : [pic(t.id, false), h('span', { text: t.name })]); });
@@ -2546,13 +2557,16 @@
       this.petMarkOn = !!am;
       if (this.petMark) { this.petMark.setVisible(!!am); if (am) this.petMark.setTexture(am === 'ready' ? 'ui:ready' : 'ui:bang'); }
       if (this.gates && this.gates.length) this.refreshGates();
-      // v0.7.10：有自己的圖的調查點，旗標立了（撿走）就收起來，也不再能調查
-      (this.notes || []).forEach(function (o) { if (o.data.art && o.data.flag && g.flags()[o.data.flag]) { o.gone = true; o.img.setVisible(false); } });
-      // v0.7.10：地上的小亮點，看過（有現成旗標）就收掉；flag_when（接了委託才撿得到）還沒成立也不亮。調查照舊
+      // 調查點的圖和亮點共用出現條件。撿走才停用調查，沒有正式圖時保留原本的木牌規則。
+      var self = this;
       (this.notes || []).forEach(function (o) {
-        if (!o.spark) return;
-        var can = !o.data.flag_when || J.Puzzle.cond(g.state, g.data.quests, o.data.flag_when);
-        o.spark.setVisible(!!can && !J.MapInfo.sparkleSeen(o.data, g.flags()));
+        if (!o.data.art && !o.spark) return;
+        var can = self.noteReady(o.data);
+        if (o.data.art) {
+          o.gone = !!(o.data.flag && g.flags()[o.data.flag]);
+          if (o.own || o.gone) o.img.setVisible(!!can && !o.gone);
+        }
+        if (o.spark) o.spark.setVisible(!!can && !J.MapInfo.sparkleSeen(o.data, g.flags()));
       });
     }
 
@@ -2634,6 +2648,9 @@
         var inf = J.Assets.info(mob.mon.sprite) || {};
         var target = inf.mapH || (mob.boss ? C.MAP_BOSS_H : C.MAP_MONSTER_H);
         mob.sprite.setScale(target / Math.max(mob.sprite.height, 1));
+        if (((window.SPRITES || {})[mob.mon.sprite] || {}).float === true) {
+          mob.noBob = true; mob.baseScale = mob.sprite.scaleX;   // 用 mobFx 飄動，不再同時伸縮
+        }
       }
       this.monsterShadow(mob);
       mob.sprite.setPosition(mob.tx * T + T / 2, mob.ty * T + T).setAlpha(first ? 1 : 0).setVisible(mob.inView !== false);
@@ -3167,13 +3184,19 @@
       else if (t.kind === 'animal') { t.animal.nextMove = Math.max(t.animal.nextMove, this.time.now + 2500); g.animalTalk(t.animal.spec); }   // 說話時先站著不動
     }
 
+    /** 調查點的東西出現了沒：有 flag_when（例如接了委託）就看條件；圖、亮點、互動提示共用。沒有圖也沒有亮點的木牌一直都在 */
+    noteReady(n) {
+      if (!n.flag_when || !(n.art || n.sparkle) || !J.Puzzle) return true;
+      return J.Puzzle.cond(G().state, G().data.quests, n.flag_when);
+    }
+
     promptText(t) {
       if (t.kind === 'npc') return '和' + G().speaker(t.npc.id).name + '說話';
       if (t.kind === 'animal') return '摸摸' + t.animal.spec.name;
       if (t.kind === 'chest') return G().state.chests[t.chest.id] ? '看看寶箱' : '打開寶箱';
       if (t.kind === 'station') return '在' + (t.station.name || '車站') + '搭車';
       if (t.kind === 'shrine') return '在神像前轉職';
-      if (t.kind === 'note') return '看看' + (t.note.label || '告示牌');
+      if (t.kind === 'note') return this.noteReady(t.note) ? '看看' + (t.note.label || '告示牌') : '看看這裡';   // v0.7.12：東西還沒出現（還沒接委託）就不要先說出名字
       if (t.kind === 'gate') return '看看' + (t.gate.label || '柵門');
       if (t.kind === 'agu') return '和阿咕說話';
       if (t.kind === 'follower') return '和' + G().speaker(t.id).name + '說話';
@@ -3230,7 +3253,6 @@
       if (this.followers && this.followers.length) this.updateFollowers();
       if (this.petMark && this.petMarkOn) this.petMark.setPosition(this.pet.x + T * (this.petShift < 0 ? -0.45 : 0.45) + (this.petShift || 0), this.pet.y - this.pet.displayHeight + 6);   // 阿咕比主角矮：記號放在阿咕右上（阿咕移到左肩後時放左上），不要疊在主角身上
       this.updateGhost();
-      if (time >= (this.seeAt || 0)) { this.seeAt = time + 120; this.hudSeeThrough(false); }
 
       this.shrineCamera();
       this.pushCamera();
@@ -3245,9 +3267,16 @@
       if (!blocked && !p.moving && !J.UI.isOpen()) {
         var near = this.nearbyInteractable();
         var self = this;
-        if (near) J.HUD.prompt(this.promptText(near.t), function () { self.face(near.x, near.y); self.interact(near.t); });
+        if (near) {
+          var text = this.promptText(near.t);
+          J.HUD.prompt(text, function () { self.face(near.x, near.y); self.interact(near.t); });
+        }
         else J.HUD.prompt(null);
       } else if (p.moving || J.UI.isOpen()) J.HUD.prompt(null);
+      // 提示剛出現或換字就量一次；鏡頭移動、縮放時沿用狀態列的檢查頻率。
+      if (text !== this.lastPrompt || time >= (this.seeAt || 0)) {
+        this.lastPrompt = text; this.seeAt = time + 120; this.hudSeeThrough(false);
+      }
     }
 
     /**
@@ -3326,13 +3355,13 @@
       if (img.scaleY !== sy) img.setScale(img.scaleX, sy);
       this.charShadow(f, img, 1, 0);
     }
-    /** 怪物（走路圖）：有腳的站著呼吸（走路時播走路圖）；沒腳的走或站都飄，影子留在地上、飄高時略縮小（syncMonsterShadows 用 shadowK） */
+    /** 有走路圖的怪物及指定飄動的單張圖共用動作與地面影子。其他單張圖沒有 baseScale，沿用原本的伸縮。 */
     mobFx(mob, now, rm) {
       var MS = J.MapSheet, s = mob.sprite;
-      if (!s || !s.scene || !mob.sheet || !mob.baseScale) return;
+      if (!s || !s.scene || !mob.baseScale) return;
       if (!mob.motion) {
         var ix = mob.idx || 0;
-        mob.motion = MS.motionOf(mob.mon.sprite); mob.gnd = MS.grounded(mob.mon.sprite);
+        mob.motion = mob.sheet ? MS.motionOf(mob.mon.sprite) : 'float'; mob.gnd = MS.grounded(mob.mon.sprite);
         mob.bP = MS.mobPeriod(ix); mob.bPh = MS.mobPhase(ix, mob.bP); mob.fP = MS.floatPeriod(ix); mob.fPh = MS.floatPhase(ix, mob.fP);
       }
       var lift = mob.lift || 0, br = 0;
@@ -3446,6 +3475,75 @@
       }
     }
 
+    /** 名牌從原位算起，先排上面的，再讓下面的小牌避開移過的牌子。只移文字，不移機關或碰撞格。 */
+    placeMapLabels(box, card, z) {
+      var labels = [], moved = [], hit = J.BattleFlow.rectsOverlap;
+      function add(s, group) {
+        if (!s || !s.visible) return;
+        if (s.labelY === undefined) s.labelY = s.y;
+        if (s.labelDepth === undefined) s.labelDepth = s.depth;
+        s.y = s.labelY;
+        labels.push({ img: s, rect: box(s), group: group });
+      }
+      add(this.stationLabel);
+      (this.v06Objs || []).forEach(function (o) { add(o.title, o.pz); add(o.label, o.pz); });
+      (this.switchObjs || []).forEach(function (o) { add(o.txt); });
+      (this.signs || []).forEach(function (o) { add(o.img); });
+      if (this.mechObjs) this.mechObjs.carts.forEach(function (o) { add(o.tag); });
+      labels.sort(function (a, b) { return a.rect.top - b.rect.top; }).forEach(function (o) {
+        var s = o.img, r = o.rect, top = r.top;
+        function below(b, sameGroup) {
+          if (!hit(r, b) && !(sameGroup && r.top < b.bottom + 4)) return;
+          r.bottom += b.bottom + 4 - r.top;
+          r.top = b.bottom + 4;
+        }
+        below(card);
+        moved.forEach(function (prev) {
+          // 池名下方的一排短牌一起讓位，保持各欄對齊。
+          below(prev.rect, o.group && o.group === prev.group && s.labelY > prev.img.labelY);
+        });
+        if (r.top > top) {
+          s.y += (r.top - top) / z;
+          moved.push(o);
+        }
+        // 移到牆頂時仍要看得見，回原位就還原圖層。
+        var depth = r.top > top ? FG_IMG_DEPTH + 2 : s.labelDepth;
+        if (s.depth !== depth) s.setDepth(depth);
+      });
+    }
+
+    /** 用和狀態列相同的螢幕座標檢查完整踏板、燈座（含里程樁、記號磚）和名牌。 */
+    placePuzzlePrompt(box, panels, heroes) {
+      var el = document.getElementById('prompt');
+      if (!el || el.hidden) return;
+      var avoid = [], hit = J.BattleFlow.rectsOverlap, room = this.rhythmHere();
+      if (room) room.pads.forEach(function (r) {
+        avoid.push(box({ visible: true, x: r.pad.x * T, y: r.pad.y * T, originX: 0, originY: 0, displayWidth: 2 * T, displayHeight: 2 * T }));
+      });
+      (this.v06Objs || []).forEach(function (o) {
+        if (o.kind === 'lamp' || o.kind === 'rhythm') avoid.push(box(o.img), box(o.label), box(o.title));
+      });
+      if (!avoid.length) { el.style.translate = ''; return; }
+      // offsetTop 不含上次的位移，每次都從 CSS 原位試放，避免兩個位置來回跳。
+      var W = window.innerWidth, H = window.innerHeight, w = el.offsetWidth, h = el.offsetHeight, x = (W - w) / 2, y = el.offsetTop;
+      function fits(left, top) {
+        var r = { left: left, top: top, right: left + w, bottom: top + h };
+        return left >= 0 && top >= 0 && r.right <= W && r.bottom <= H && !avoid.some(function (b) { return hit(r, b); });
+      }
+      if (fits(x, y)) { el.style.translate = ''; return; }
+      avoid = avoid.concat(heroes, [panels.buttons, panels.minimap]);
+      document.querySelectorAll('#rhythm-hud, #pad .joystick, #pad button').forEach(function (e) {
+        if (e.offsetParent !== null) avoid.push(e.getBoundingClientRect());
+      });
+      var top = Math.max((panels.card || {}).bottom || 0, (panels.buttons || {}).bottom || 0) + 6;
+      var right = W - w - 8, mid = (H - h) / 2;
+      // 優先靠邊；直式譜板和搖桿之間放不下時，比照地名提示借用狀態卡的位置。
+      var spots = [[right, y], [8, y], [x, top], [right, mid], [8, mid], [right, top], [8, top]];
+      if (panels.card) spots.push([panels.card.left + (panels.card.width - w) / 2, panels.card.top + (panels.card.height - h) / 2]);
+      var spot = spots.find(function (p) { return fits(p[0], p[1]); });
+      el.style.translate = spot ? (spot[0] - x) + 'px ' + (spot[1] - y) + 'px' : '';
+    }
+
     /**
      * 5-3 D-06：主角（和緊跟的阿咕）在畫面上和 HUD 面板（狀態卡、上排按鈕、小地圖）重疊時，那個面板變半透明（CSS .hud-see），
      * 離開就恢復。只改透明度：按鈕照樣可以點；淡入淡出 0.15 秒，「減少動態」時直接切換（style.css）。off＝全部恢復（戰鬥、換圖）
@@ -3471,6 +3569,10 @@
         }
         var panels = {};
         Object.keys(els).forEach(function (n) { var e = els[n]; panels[n] = e && e.offsetParent !== null ? e.getBoundingClientRect() : null; });
+        if (this.map && z > 0) {
+          this.placeMapLabels(box, panels.card, z);
+          this.placePuzzlePrompt(box, panels, heroes);
+        }
         on = J.BattleFlow.panelsOverHero(heroes, panels);
         // v0.7.9：狀態卡蓋到主角旁邊（可以說話的距離）的人物也要看得到；只管狀態卡，距離和透明度在 config.js HUD_SEE_NPC
         var SN = J.CONFIG.HUD_SEE_NPC, me = this.player, far = (SN.RANGE + 0.5) * J.CONFIG.TILE;

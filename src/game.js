@@ -1492,7 +1492,7 @@
     if (pz.cards && !G._lampCard && !J.Puzzle.lampOn(G.state, pz, lamp) && !(lamp.requires && !J.Puzzle.cond(G.state, G.data.quests, lamp.requires))) {
       var left = J.Puzzle.lampCardsLeft(G.state, pz);
       if (!left.length) return Promise.resolve();
-      return J.UI.choose((lamp.label || '') + '：' + (pz.card_ask || '要放哪一張卡？'), left.map(function (c) { return { value: c.id, text: c.name + '：' + c.text }; }).concat([{ value: null, text: '等一下' }]), { cancel: false }).then(function (v) {
+      return J.UI.choose((lamp.label || '') + '：' + (pz.card_ask || '要放哪一張卡？'), left.map(function (c) { return { value: c.id, text: c.name + '：' + c.text, img: c.art && J.Assets && J.Assets.has(c.art) ? J.Assets.resolveUrl(J.Assets.info(c.art).file) : null }; }).concat([{ value: null, text: '等一下' }]), { cancel: false }).then(function (v) {
         if (!v) return null;
         G._lampCard = v;
         return G.lampTouch(pz, lamp, scene);
@@ -2224,7 +2224,8 @@
     } else ctx.el.top.hidden = true;
     ctx.el.status.innerHTML = '';
     var guard = J.SpecialItems ? J.SpecialItems.guardMult(st) : 1;   // v0.7.11：吃了加防禦的食物 → 顯示加成後的數字和「↑」（傷害也是用這個算）
-    var heroLine = h('div', { html: '<b style="color:#ffd34d">' + J.UI.esc(st.player.name) + '</b>　等級 ' + st.player.level + '<span class="small bq2-stat">　攻擊 ' + s6.ATK + '　防禦 ' + (guard > 1 ? Math.round(s6.PDEF * guard) + '↑' : Math.round(s6.PDEF)) + '</span>' });
+    var heroLine = h('div', { html: '<b style="color:#ffd34d">' + J.UI.esc(st.player.name) + '</b>　等級 ' + st.player.level + '<span class="small bq2-stat">　攻擊 ' + s6.ATK
+      + '<span class="bq2-defense">' + '　防禦 ' + (guard > 1 ? Math.round(s6.PDEF * guard) + '↑' : Math.round(s6.PDEF)) + '</span>' + '</span>' });
     var enchant = ctx.ob.fx.enchant;
     if (enchant) heroLine.appendChild(h('span.small', { text: '　附魔 ' + ELEM_ICON[enchant.elem] + enchant.elem + ' ×' + enchant.left }));
     ctx.el.status.appendChild(heroLine);
@@ -2596,13 +2597,13 @@
     ctx.scene.hurtEffect(plan.attackers.map(function (a) { return a.slot; }), hurt.dodgedAll ? 'miss' : hurt.tier);
     var dodgedSlots = hurt.hits.filter(function (x) { return x.dodged; }).map(function (x) { return x.slot; });
     if (dodgedSlots.length && ctx.scene.dodgeEffect) ctx.scene.dodgeEffect(dodgedSlots);   // v0.7.6：閃過的那幾隻頭上跳「閃開了！」
-    ctx.scene.tierBanner(txt);
     G.brender(); G.refreshHud();
     var h = J.UI.h;
-    var node = h('div.bq2-tier.' + txt.cls, {}, [h('b', { text: txt.icon + ' ' + txt.title }), h('span.small', { text: '（' + txt.spec + '）' }),
+    var node = h('div.bq2-tier.' + txt.cls + (txt.lines.length >= 5 ? '.bq2-tier-group' : ''), {}, [h('b', { text: txt.icon + ' ' + txt.title }), h('span.small', { text: '（' + txt.spec + '）' }),
       h('div.small', { text: txt.lines.join('　') + (hurt.total ? '　合計受到 ' + hurt.total + ' 點傷害' : '') + (guardM < 1 && hurt.total ? '（防護擋住了一半）' : '') })]);
     G.bmsg('', node);
     if (revived) { ctx.scene.healEffect(); node.appendChild(h('div.small', { text: '不倒祈願！又站起來了（體力 ' + revived + '）！' })); }
+    ctx.scene.tierBanner(txt);
     if (hh.ko && !revived) { setTimeout(G.bko, 1400); return; }
     setTimeout(G.bstep, 1500);
   };

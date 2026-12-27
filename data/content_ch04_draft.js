@@ -902,12 +902,12 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "hero",
    "emotion": "驚訝",
-   "text": "這裡是怪盜的工作檯！"
+   "text": "這是怪盜留下來的！"
   },
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "桌上有一張大藍圖：鑼和鼓組成的機器人。"
+   "text": "地上有一張大藍圖：鑼和鼓組成的機器人。"
   },
   {
    "who": "narrator",
@@ -2724,7 +2724,7 @@ window.QUESTS_C04_CONTENT = {
    },
    {
     "id": "WORKBENCH",
-    "goal": "查看怪盜的工作檯，拉下側坑拉桿。",
+    "goal": "查看怪盜的藍圖，拉下側坑拉桿。",
     "done": {
      "all": [
       {

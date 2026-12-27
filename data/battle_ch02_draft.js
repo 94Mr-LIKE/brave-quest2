@@ -1162,6 +1162,7 @@ window.SAFE_ZONES_C02_DRAFT = {
 window.MAP_PATCH_C02_DRAFT = {
  "N01": {
   "chapter": 2,
+  "battle_bg": "c01_wanhua",
   "inn": {
    "x": 17,
    "y": 11,
@@ -1187,11 +1188,11 @@ window.MAP_PATCH_C02_DRAFT = {
  },
  "N02": {
   "chapter": 2,
-  "battle_bg": "c01_shilin"
+  "battle_bg": "c01_wanhua"
  },
  "N03": {
   "chapter": 2,
-  "battle_bg": "c01_shilin"
+  "battle_bg": "c01_wanhua"
  },
  "N04": {
   "chapter": 2,
@@ -1211,19 +1212,23 @@ window.MAP_PATCH_C02_DRAFT = {
  },
  "N06": {
   "chapter": 2,
-  "battle_bg": "c01_shilin"
+  "battle_bg": "cave"
  },
  "NI1": {
-  "chapter": 2
+  "chapter": 2,
+  "battle_bg": "town"
  },
  "NI2": {
-  "chapter": 2
+  "chapter": 2,
+  "battle_bg": "town"
  },
  "NI3": {
-  "chapter": 2
+  "chapter": 2,
+  "battle_bg": "town"
  },
  "NI4": {
-  "chapter": 2
+  "chapter": 2,
+  "battle_bg": "c01_museum"
  },
  "ND1": {
   "chapter": 2,
@@ -1235,11 +1240,11 @@ window.MAP_PATCH_C02_DRAFT = {
  },
  "WL1": {
   "chapter": 2,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "forest"
  },
  "WL2": {
   "chapter": 2,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "forest"
  }
 };
 window.SHOPS_C02_DRAFT = {

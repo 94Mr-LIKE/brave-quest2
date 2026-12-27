@@ -9,7 +9,7 @@ window.MONSTERS_C04_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "發條木屑蟲",
-  "sprite": "mon_clockbug",
+  "sprite": "mon_c04_sawdust",
   "cat": "發條機關",
   "elem": "金",
   "tpl": "發條機關",
@@ -48,8 +48,6 @@ window.MONSTERS_C04_DRAFT = {
   ],
   "desc": "發條小蟲改成檜木色、背上沾木屑、頭上一片鈍的小鋸齒",
   "wake": "發條木屑蟲的發條鬆了，趴在地上不動了。",
-  "draft_art": true,
-  "draft_art_from": "mon_clockbug",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -62,7 +60,7 @@ window.MONSTERS_C04_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "蘭陽東北風",
-  "sprite": "mon_strap",
+  "sprite": "mon_c04_northwind",
   "cat": "在地自然系",
   "elem": "風",
   "tpl": "快腳",
@@ -101,8 +99,6 @@ window.MONSTERS_C04_DRAFT = {
   ],
   "desc": "捲捲海風改成灰藍色、帶著冬天細雨絲",
   "wake": "蘭陽東北風停了，散成一陣微風飄走了。",
-  "draft_art": true,
-  "draft_art_from": "mon_strap",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -115,7 +111,7 @@ window.MONSTERS_C04_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "綿綿雨滴",
-  "sprite": "mon_steam",
+  "sprite": "mon_c04_drizzle",
   "cat": "在地自然系",
   "elem": "水",
   "tpl": "飄浮",
@@ -163,8 +159,6 @@ window.MONSTERS_C04_DRAFT = {
   ],
   "desc": "一顆大水滴，頭上頂一小片烏雲，一直下毛毛雨",
   "wake": "綿綿雨滴頭上的烏雲散開，水滴縮小滲進土裡。",
-  "draft_art": true,
-  "draft_art_from": "mon_steam",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -177,7 +171,7 @@ window.MONSTERS_C04_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "跳跳溫泉蛋",
-  "sprite": "mon_compass",
+  "sprite": "mon_c04_onsen_egg",
   "cat": "在地自然系",
   "elem": "火",
   "tpl": "大塊頭",
@@ -225,8 +219,6 @@ window.MONSTERS_C04_DRAFT = {
   ],
   "desc": "裝在竹籃網袋裡的溫泉蛋，冒白煙一跳一跳",
   "wake": "跳跳溫泉蛋冷下來，滾回竹籃裡。",
-  "draft_art": true,
-  "draft_art_from": "mon_compass",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -239,7 +231,7 @@ window.MONSTERS_C04_DRAFT = {
   "boss": false,
   "subject": null,
   "name": "發條小燈籠",
-  "sprite": "mon_bookworm",
+  "sprite": "mon_c04_lantern",
   "cat": "發條機關",
   "elem": "光",
   "tpl": "發條機關",
@@ -278,8 +270,6 @@ window.MONSTERS_C04_DRAFT = {
   ],
   "desc": "小天燈改成紅色圓燈籠＋發條鑰匙，裡面是小燈泡",
   "wake": "發條小燈籠的燈泡熄掉，安靜地掛回隧道牆上。",
-  "draft_art": true,
-  "draft_art_from": "mon_bookworm",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -290,7 +280,7 @@ window.MONSTERS_C04_DRAFT = {
  "c04_e_trolley": {
   "name": "發條台車軋軋號（精英）",
   "short_name": "軋軋號",
-  "sprite": "mon_e_minecart",
+  "sprite": "mon_c04_e_trolley",
   "kind": "elite",
   "boss": false,
   "subject": null,
@@ -337,8 +327,6 @@ window.MONSTERS_C04_DRAFT = {
   ],
   "desc": "舊鐵道手壓台車裝上發條和兩個大輪子",
   "wake": "軋軋號喀噠喀噠慢下來，輪子掉下一顆螺絲。",
-  "draft_art": true,
-  "draft_art_from": "mon_e_minecart",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -365,7 +353,7 @@ window.MONSTERS_C04_DRAFT = {
   "drops": [],
   "name": "發條節拍器滴答號（迷宮小頭目）",
   "short_name": "滴答號",
-  "sprite": "boss_dudu",
+  "sprite": "boss_c04_tick",
   "kind": "mboss",
   "cat": "發條機關",
   "elem": "闇",
@@ -403,8 +391,6 @@ window.MONSTERS_C04_DRAFT = {
   },
   "desc": "三角形大節拍器，擺錘每擺一下就把一盞燈籠撥暗",
   "wake": "滴答號的擺錘停下，燈籠亮起，節奏地板 C 的拍子出現了。",
-  "draft_art": true,
-  "draft_art_from": "boss_dudu",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -431,7 +417,7 @@ window.MONSTERS_C04_DRAFT = {
   "drops": [],
   "name": "歌仔戲小生（怪盜變裝）",
   "short_name": "歌仔戲小生",
-  "sprite": "boss_b01_appraiser",
+  "sprite": "boss_b04_xiaosheng",
   "kind": "tboss1",
   "cat": "怪盜",
   "elem": "金",
@@ -469,8 +455,6 @@ window.MONSTERS_C04_DRAFT = {
   },
   "desc": "歌仔戲小生是怪盜的變裝。",
   "wake": "歌仔戲小生的水袖被咚鏘號捲進去，露出斗篷藍邊。",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_appraiser",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -497,7 +481,7 @@ window.MONSTERS_C04_DRAFT = {
   "drops": [],
   "name": "發條鑼鼓咚鏘號",
   "short_name": "咚鏘號",
-  "sprite": "boss_b01_bengbeng",
+  "sprite": "boss_b04_dongqiang",
   "kind": "tboss2",
   "cat": "發條機關",
   "elem": "水",
@@ -533,8 +517,6 @@ window.MONSTERS_C04_DRAFT = {
   },
   "desc": "怪盜在旁指揮的發條鑼鼓。",
   "wake": "咚鏘號敲不動了，鼓棒掉下來；怪盜被自己的機關絆倒後逃走。",
-  "draft_art": true,
-  "draft_art_from": "boss_b01_bengbeng",
   "q_nodes": [
    "國語-1023",
    "數學-1040",
@@ -1133,7 +1115,7 @@ window.SAFE_ZONES_C04_DRAFT = {
 window.MAP_PATCH_C04_DRAFT = {
  "Y01": {
   "chapter": 4,
-  "battle_bg": "town",
+  "battle_bg": "c01_wanhua",
   "shop": {
    "x": 26,
    "y": 8,
@@ -1159,7 +1141,7 @@ window.MAP_PATCH_C04_DRAFT = {
  },
  "Y06": {
   "chapter": 4,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "volcano"
  },
  "YI1": {
   "chapter": 4,
@@ -1175,7 +1157,7 @@ window.MAP_PATCH_C04_DRAFT = {
  },
  "YI2": {
   "chapter": 4,
-  "battle_bg": "town"
+  "battle_bg": "c01_museum"
  },
  "YI3": {
   "chapter": 4,

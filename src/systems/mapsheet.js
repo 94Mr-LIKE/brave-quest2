@@ -76,7 +76,7 @@
   var NPC_STAND_COL = 0;
   /** 沒腳的怪（地圖圖像 key）：蒸氣團、吊環＝上下飄；礦車＝貼地微浮（一代 GROUNDED 的做法） */
   var FLOAT_SPRITES = { mon_steam: 1, mon_strap: 1, mon_e_minecart: 1 };
-  var GROUNDED_SPRITES = { mon_e_minecart: 1 };
+  var GROUNDED_SPRITES = { mon_e_minecart: 1, mon_c04_e_trolley: 1 };
 
   function cycle(t, period, phase) { return (((t + (phase || 0)) % period) + period) % period / period; }
   // 像素圖最近鄰縮放：高度只取整數像素，避免每幀換一列造成整列閃爍

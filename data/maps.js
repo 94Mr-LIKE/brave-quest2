@@ -39,12 +39,12 @@ window.MAPS = {
    "TT..T.=.....T...T...T.........====..........T...T...T...T.....TT",
    "TT==============================================================",
    "TT==============================================================",
-   "TT..T...T...T...T...T.........====..........T...T...T...T.....TT",
-   "TT...........KKKK........KKK..====......K...K..KKKKKKKKKK...**TT",
-   "TT..KKKKKKKKKK................====.............RRRRRRRRRR....*TT",
-   "TT..RRRRRRRRRR................====...........TTRRRRRRRRRR..*..TT",
-   "TT..RRRRRRRRRR................====..........*TTHHHHHDHHHH..*..TT",
-   "TT..HHHHHDHHHH......FFFFFFFFFF==FFFFFFFFFFFFF..==========.....TT",
+   "TT..T...T...T...T...T.........====..........T...T...T...T......T",
+   "TT...........KKKK........KKK..====......K...K..KKKKKKKKKK...**.T",
+   "TT..KKKKKKKKKK................====.............RRRRRRRRRR....*.T",
+   "TT..RRRRRRRRRR................====...........TTRRRRRRRRRR..*...T",
+   "TT..RRRRRRRRRR................====..........*TTHHHHHDHHHH..*...T",
+   "TT..HHHHHDHHHH......FFFFFFFFFF==FFFFFFFFFFFFF..==========......T",
    "TT..==========......F.....KK..====......TT..F.......=.........TT",
    "TT.......=..........F.........====......TT..F..KKK............TT",
    "TT..KKKKKKKKKKKKK...F.........====..........F.................TT",
@@ -3408,6 +3408,11 @@ window.MAPS = {
      "sprite": "bgpatch_TD1_gate_open",
      "px": 2628,
      "py": 960
+    },
+    "locked_art": {
+     "sprite": "obj_td1_lock",
+     "px": 2643,
+     "py": 985
     }
    },
    {
@@ -3424,6 +3429,11 @@ window.MAPS = {
      "sprite": "bgpatch_TD1_gate_open",
      "px": 2628,
      "py": 960
+    },
+    "locked_art": {
+     "sprite": "obj_td1_lock",
+     "px": 2643,
+     "py": 985
     }
    },
    {

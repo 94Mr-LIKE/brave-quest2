@@ -147,6 +147,9 @@
     setTimeout(tick, ms || 2600);
   }
 
+  /** 切進戰鬥時收掉上一個場景留下的提示。 */
+  function clearToasts() { while (toasts.firstChild) toasts.removeChild(toasts.firstChild); }
+
   function banner(text, cls) {
     var n = h('div.win.' + (cls || 'big-banner'), { text: text, 'aria-hidden': 'true' });
     document.getElementById('ui').appendChild(n);
@@ -258,13 +261,14 @@
    * v0.9.6 多個選項（47 號 B02：有委託的旅店、商店老闆可以選「住宿／買東西」或「委託」）。
    * options = [{ value, text, primary }]；回傳 Promise<value>，按 Esc 或關閉回傳 null（什麼都不做）
    */
-  /** opts.cancel === false：不加「等一下」（整合4 D-13，選項自己有取消鍵時） */
+  /** opts.cancel === false：不加「等一下」（整合4 D-13，選項自己有取消鍵時）。v0.7.12：選項可帶 img（圖的網址），畫在字的左邊；圖載不到就只剩字 */
   function choose(message, options) {
     var opts = arguments[2];   // 第三個參數選填（舊呼叫照舊）
     return new Promise(function (resolve) {
       var done = false, handle, first = null;
       var btns = window.JQ.DialogText.chooseOptions(options, opts).map(function (o) {
-        var b = h('button' + (o.primary ? '.primary' : o.ghost ? '.ghost' : ''), { onclick: function () { done = true; handle.close(); resolve(o.value); } }, [o.text]);
+        var b = h('button' + (o.primary ? '.primary' : o.ghost ? '.ghost' : ''), { onclick: function () { done = true; handle.close(); resolve(o.value); } }, o.img ? [h('img.choose-pic', { src: o.img, alt: '', onerror: function () { this.remove(); } }), h('span', { text: o.text })] : [o.text]);
+        if (o.img) b.classList.add('with-pic');
         if (o.primary && !first) first = b;
         return b;
       });
@@ -274,5 +278,5 @@
   }
 
   window.JQ = window.JQ || {};
-  window.JQ.UI = { choose: choose, init: init, h: h, esc: esc, open: open, closeAll: closeAll, isOpen: isOpen, blocksMove: blocksMove, closePassMove: closePassMove, toast: toast, progress: progress, closeLoadBars: closeLoadBars, banner: banner, clearBanners: clearBanners, announce: announce, dialog: dialog, fill: fill, confirm: confirmBox };
+  window.JQ.UI = { choose: choose, init: init, h: h, esc: esc, open: open, closeAll: closeAll, isOpen: isOpen, blocksMove: blocksMove, closePassMove: closePassMove, toast: toast, clearToasts: clearToasts, progress: progress, closeLoadBars: closeLoadBars, banner: banner, clearBanners: clearBanners, announce: announce, dialog: dialog, fill: fill, confirm: confirmBox };
 })();

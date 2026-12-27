@@ -510,7 +510,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，看看羅盤，剛剛往哪個方向走？"
+   "text": "咕，看看古地圖說明板，剛剛往哪個方向走？"
   }
  ],
  "D_C05_HD_POST_WRONG2": [
@@ -2075,7 +2075,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_ht_elder",
    "emotion": "開心",
-   "text": "embiyax su hug！小米的事我聽說了。"
+   "text": "embiyax su hug？小米的事我聽說了。"
   },
   {
    "who": "c05_truku_youth",
@@ -2265,7 +2265,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "c05_ht_elder",
    "emotion": "開心",
-   "text": "embiyax su hug！溪邊石頭滑，慢慢走。"
+   "text": "embiyax su hug？溪邊石頭滑，慢慢走。"
   }
  ],
  "D_C05_HT_ELDER_WAIT": [
@@ -2574,7 +2574,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "喀！木牌彈回去了。字母好像不一樣。"
+   "text": "喀！木牌彈回去了。這是別的字喔。"
   }
  ],
  "D_C05_HC2_DOOR": [
@@ -2936,7 +2936,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，先看羅盤：上北下南、左西右東。"
+   "text": "咕，先看古地圖說明板：上北下南、左西右東。"
   }
  ],
  "D_C05_HINT_MAPA_2": [
@@ -2999,7 +2999,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，先看羅盤：上北下南、左西右東。"
+   "text": "咕，先看古地圖說明板：上北下南、左西右東。"
   }
  ],
  "D_C05_HINT_MAPB_2": [

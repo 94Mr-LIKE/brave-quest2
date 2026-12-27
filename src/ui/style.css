@@ -26,6 +26,9 @@ body { font-family: var(--font); font-size: 20px; color: var(--text); -webkit-te
 #ui > * { pointer-events: auto; }
 #layer { pointer-events: none; position: absolute; inset: 0; }
 #layer > * { pointer-events: auto; }
+/* v0.7.12 直放手機的「轉成橫的」小橫條：left／top 由 main.js 照實際元素找空位；疊在面板（#layer 10）下面，面板一開就蓋住它。不加任何動畫 */
+#rotate-hint { position: absolute; left: 0; top: 0; box-sizing: border-box; width: max-content; max-width: calc(100vw - 24px); z-index: 9; pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px; font-size: 20px; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
+#rotate-hint button { pointer-events: auto; flex: none; min-width: 44px; min-height: 48px; padding: 4px 8px; font-size: 20px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .noscript { color: #fff; padding: 24px; }
 [hidden] { display: none !important; }
@@ -290,6 +293,7 @@ body.modal-open #pad .bbtn { position: fixed; top: max(8px, env(safe-area-inset-
 /* ---------- 戰鬥 ---------- */
 .battle-ui { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .battle-ui .status { min-width: 230px; }
+.bq2-battle .bq2-defense { display: inline-block; white-space: nowrap; font-size: 20px; }
 .battle-ui .msg { flex: 1; min-width: 260px; font-size: 23px; min-height: 96px; line-height: 1.5; }
 .battle-ui .cmds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 240px; }
 .battle-top { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top)); transform: translateX(-50%); text-align: center; padding: 6px 16px; }
@@ -375,6 +379,15 @@ body:has(#pad:not([hidden])) .rhythm-hud .rh-snd { display: none; }   /* 手機�
 .minimap-panel { width: auto; max-width: min(1000px, 97vw); }
 /* v0.9.6（47 號 B13、B14）放大地圖：面板依內容寬度、靠左放 → 右邊露出遊戲畫面（平板橫向也點得到），右上角的小地圖按鈕也點得到（再點一次＝關掉）；直向時人物清單排到地圖下面、面板留出下方的搖桿 */
 .modal-back.pass.mm-wrap { justify-content: flex-start; }
+/* 放大地圖橫放：整張地圖不用捲就要看得到，「✕ 關閉」也不可以疊到上排按鈕（背包）。
+   高度夠（520 以上）→ 整個面板排在上排按鈕下方；矮螢幕（橫放手機 844×390）往下移會切掉地圖 → 面板不動，只把「✕ 關閉」換到左上角 */
+@media (orientation: landscape) and (max-height: 519px) {
+  .minimap-panel > .close { float: left; margin-right: 12px; }
+}
+@media (orientation: landscape) and (min-height: 520px) {
+  .modal-back.pass.mm-wrap { top: calc(max(6px, env(safe-area-inset-top)) + 64px); }
+  .mm-wrap > .minimap-panel { max-height: 100%; }
+}
 .minimap-panel .mm-side { flex: 0 1 280px; }
 @media (orientation: portrait) {
   .modal-back.pass.mm-wrap { justify-content: center; align-items: flex-start; padding-top: calc(var(--hud-h, 88px) + 4px); }
@@ -532,6 +545,9 @@ li.cant-use { opacity: .6; }
 .bq2-tier.tier-graze, .bq2-tier.tier-light { border-style: solid; border-color: #9fd3ff; }
 .bq2-tier.tier-hit { border-style: dashed; border-color: #ffb38a; }
 .bq2-tier.tier-crit { border-style: dotted; border-width: 4px; border-color: #ff6a5a; }
+@media (orientation: landscape) {
+  .bq2-battle > .msg:has(.bq2-tier-group) { max-height: 160px; overflow-y: auto; }
+}
 .bq2-victory { display: block; }
 .bq2-victory > b { font-size: 26px; color: #ffd34d; display: block; }
 .bq2-victory > div { font-size: 19px; line-height: 1.45; }
@@ -1111,6 +1127,8 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
 
 /* v0.7.11 節奏地板（有搖桿的手機、平板）：房間裡先收起「迷宮裡看不到地圖」那一框；直式把標題和譜板排成一行，多讓一點高度給踏板 */
 body:has(#pad:not([hidden])):has(#rhythm-hud) #hud .minimap[data-off="true"] { display: none; }
+/* 縮短踏板旁的提示，直放時也能靠右排在搖桿上方。 */
+body:has(#pad:not([hidden])):has(#rhythm-hud) #prompt button { padding: 5px 3px; font-size: 20px; }
 @media (orientation: portrait) and (max-width: 700px) {
   body:has(#pad:not([hidden])) .rhythm-hud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; max-width: calc(100vw - 12px); }
   .rhythm-hud .rh-cap { flex: 1 1 100%; }
@@ -1170,6 +1188,10 @@ body:has(#pad:not([hidden])) .big-banner { top: max(8px, env(safe-area-inset-top
 .choose-box:has(> .row.many) { width: min(880px, 96vw); max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); }
 .choose-box > .row.many { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px; }
 .choose-box > .row.many > button { min-width: 0; min-height: 44px; }
+/* v0.7.12 選卡片：圖在左、字在右（第 5 章動物卡） */
+.choose-box button.with-pic { display: flex; align-items: center; gap: 10px; text-align: left; }
+.choose-box .choose-pic { flex: none; width: 72px; height: 72px; border-radius: 6px; }
+@media (max-height: 620px), (orientation: portrait) and (max-width: 420px) { .choose-box .choose-pic { width: 52px; height: 52px; } }
 @media (max-height: 620px), (orientation: portrait) and (max-width: 420px) {
   .choose-box:has(> .row.many) { padding-top: 8px; padding-bottom: 8px; }
   .choose-box:has(> .row.many) > p { margin: 2px 0 8px; }

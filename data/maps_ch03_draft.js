@@ -2892,6 +2892,7 @@ window.MAPS_CH03_DRAFT = {
     "dialog_intro": "D_C03_KD_PUMP_DOWN",
     "dialog_reset": "D_C03_KD_DRAIN_NG",
     "dialog_done": "D_C03_KD_DRAIN_OK",
+    "prompt": "轉動{label}",
     "lamp_art": "obj_valve",
     "lamps": [
      {
@@ -2902,14 +2903,14 @@ window.MAPS_CH03_DRAFT = {
        -20
       ],
       "dir": "甲",
-      "label": "閘門甲",
+      "label": "低處的出口閘門",
       "order": 1
      },
      {
       "x": 41,
       "y": 19,
       "dir": "乙",
-      "label": "閘門乙",
+      "label": "高處的水源閘門",
       "order": 2
      }
     ],
@@ -3393,7 +3394,8 @@ window.MAPS_CH03_DRAFT = {
     "draft_label": "主門 C（角度轉盤＋水域；上）",
     "puzzle": "PZ_C03_C",
     "title": "主門 C",
-    "open_hide": true
+    "open_hide": true,
+    "art_closed": "gate_kd2_main_top_closed"
    },
    {
     "x": 12,
@@ -3406,7 +3408,8 @@ window.MAPS_CH03_DRAFT = {
     "draft_label": "主門 C（下）",
     "puzzle": "PZ_C03_C",
     "title": "主門 C",
-    "open_hide": true
+    "open_hide": true,
+    "art_closed": "gate_kd2_main_bottom_closed"
    }
   ],
   "hidden": [
@@ -4205,7 +4208,11 @@ window.DIALOGS_CH03_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "閘門甲靠出口，在低處；閘門乙靠水源，在高處。"
+   "text": "出口閘門在右下方，比較低。"
+  },
+  {
+   "who": "narrator",
+   "text": "水源閘門在左邊，比較高。"
   },
   {
    "who": "narrator",

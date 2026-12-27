@@ -1481,18 +1481,49 @@ window.SPRITES = {
  },
  // v0.7.4 第 3 批：第 2 章 9 隻怪物戰鬥圖（沒有 map_sheet：地圖上用單張待機圖縮到 mapH）
  "mon_c02_lantern_bug": {"file": "assets/monsters/mon_c02_lantern_bug.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_lantern_bug_battle.png", "cols": 8, "idle": 4, "attack": 8}},
- "mon_c02_seabreeze": {"file": "assets/monsters/mon_c02_seabreeze.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_seabreeze_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c02_seabreeze": {"float": true, "file": "assets/monsters/mon_c02_seabreeze.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_seabreeze_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c02_clay_compass": {"file": "assets/monsters/mon_c02_clay_compass.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_clay_compass_battle.png", "cols": 8, "idle": 4, "attack": 8}},
- "mon_c02_fog_steam": {"file": "assets/monsters/mon_c02_fog_steam.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_fog_steam_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c02_fog_steam": {"float": true, "file": "assets/monsters/mon_c02_fog_steam.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_fog_steam_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c02_coal_bug": {"file": "assets/monsters/mon_c02_coal_bug.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c02_coal_bug_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c02_e_drill": {"file": "assets/monsters/mon_c02_e_drill.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c02_e_drill_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_c02_mb_blower": {"file": "assets/monsters/boss_c02_mb_blower.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c02_mb_blower_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_b02_lanternmaster": {"file": "assets/monsters/boss_b02_lanternmaster.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 108, "battle_sheet": {"file": "assets/monsters/boss_b02_lanternmaster_battle.png", "cols": 8, "idle": 4, "attack": 8}},
- "boss_b02_piaopiao": {"file": "assets/monsters/boss_b02_piaopiao.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b02_piaopiao_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b02_piaopiao": {"float": true, "file": "assets/monsters/boss_b02_piaopiao.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b02_piaopiao_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c03_buoy": {"file": "assets/monsters/mon_c03_buoy.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_buoy_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c03_umbrella": {"file": "assets/monsters/mon_c03_umbrella.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_umbrella_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c03_e_pump": {"file": "assets/monsters/mon_c03_e_pump.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c03_e_pump_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_c03_kala": {"file": "assets/monsters/boss_c03_kala.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c03_kala_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c03_mooring": {"file": "assets/monsters/mon_c03_mooring.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_mooring_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c03_seaweed": {"file": "assets/monsters/mon_c03_seaweed.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_seaweed_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c03_shadow": {"float": true, "file": "assets/monsters/mon_c03_shadow.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c03_shadow_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b03_keeper": {"file": "assets/monsters/boss_b03_keeper.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 112, "battle_sheet": {"file": "assets/monsters/boss_b03_keeper_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b03_shanshan": {"file": "assets/monsters/boss_b03_shanshan.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b03_shanshan_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c04_sawdust": {"file": "assets/monsters/mon_c04_sawdust.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c04_sawdust_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c04_northwind": {"float": true, "file": "assets/monsters/mon_c04_northwind.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c04_northwind_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c04_drizzle": {"float": true, "file": "assets/monsters/mon_c04_drizzle.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c04_drizzle_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c04_onsen_egg": {"file": "assets/monsters/mon_c04_onsen_egg.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c04_onsen_egg_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c04_lantern": {"float": true, "file": "assets/monsters/mon_c04_lantern.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c04_lantern_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c04_e_trolley": {"float": true, "file": "assets/monsters/mon_c04_e_trolley.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c04_e_trolley_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_c04_tick": {"file": "assets/monsters/boss_c04_tick.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c04_tick_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b04_xiaosheng": {"file": "assets/monsters/boss_b04_xiaosheng.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 99, "battle_sheet": {"file": "assets/monsters/boss_b04_xiaosheng_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b04_dongqiang": {"file": "assets/monsters/boss_b04_dongqiang.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b04_dongqiang_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b05_scarecrow": {"file": "assets/monsters/boss_b05_scarecrow.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 97, "battle_sheet": {"file": "assets/monsters/boss_b05_scarecrow_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b05_jiujiu": {"file": "assets/monsters/boss_b05_jiujiu.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b05_jiujiu_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_c05_mapscroll": {"file": "assets/monsters/boss_c05_mapscroll.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c05_mapscroll_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c05_e_survey": {"file": "assets/monsters/mon_c05_e_survey.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c05_e_survey_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c05_sparrow": {"file": "assets/monsters/mon_c05_sparrow.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c05_sparrow_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c05_wave": {"float": true, "file": "assets/monsters/mon_c05_wave.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c05_wave_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c05_mist": {"float": true, "file": "assets/monsters/mon_c05_mist.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c05_mist_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c05_pebble": {"file": "assets/monsters/mon_c05_pebble.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c05_pebble_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c05_ricebug": {"file": "assets/monsters/mon_c05_ricebug.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c05_ricebug_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b06_surfer": {"file": "assets/monsters/boss_b06_surfer.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 101, "battle_sheet": {"file": "assets/monsters/boss_b06_surfer_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b06_cici": {"file": "assets/monsters/boss_b06_cici.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b06_cici_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_c06_moonclock": {"file": "assets/monsters/boss_c06_moonclock.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c06_moonclock_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c06_newmoon": {"file": "assets/monsters/mon_c06_newmoon.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c06_newmoon_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c06_moonlamp": {"file": "assets/monsters/mon_c06_moonlamp.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_moonlamp_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c06_ricewave": {"file": "assets/monsters/mon_c06_ricewave.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_ricewave_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c06_reefrock": {"file": "assets/monsters/mon_c06_reefrock.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_reefrock_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c06_windsock": {"file": "assets/monsters/mon_c06_windsock.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_windsock_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_e_minecart": {
   "file": "assets/monsters/mon_e_minecart.png",
   "type": "single",
@@ -1638,7 +1669,7 @@ window.SPRITES = {
   "file": "assets/ui/obj_hd_door_NI1.png",
   "type": "single",
   "frameW": 48,
-  "frameH": 48
+  "frameH": 72
  },
  "obj_hd_crates": {
   "file": "assets/ui/obj_hd_crates.png",
@@ -2443,6 +2474,300 @@ window.SPRITES = {
   "type": "single",
   "frameW": 48,
   "frameH": 46
+ },
+ "obj_hd_cover_HD2_0": {
+  "file": "assets/ui/obj_hd_cover_HD2_0.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 96
+ },
+ "obj_hd_cover_HD2_1": {
+  "file": "assets/ui/obj_hd_cover_HD2_1.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_HD2_2": {
+  "file": "assets/ui/obj_hd_cover_HD2_2.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 96
+ },
+ "obj_hd_cover_HD2_3": {
+  "file": "assets/ui/obj_hd_cover_HD2_3.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "obj_hd_cover_HD2_4": {
+  "file": "assets/ui/obj_hd_cover_HD2_4.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 144
+ },
+ "obj_hd_cover_HD2_5": {
+  "file": "assets/ui/obj_hd_cover_HD2_5.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "gate_h04_tunnel_L_closed": {
+  "file": "assets/ui/gate_h04_tunnel_L_closed.png",
+  "type": "single",
+  "frameW": 68,
+  "frameH": 60
+ },
+ "gate_h04_tunnel_R_closed": {
+  "file": "assets/ui/gate_h04_tunnel_R_closed.png",
+  "type": "single",
+  "frameW": 68,
+  "frameH": 60
+ },
+ "gate_kd2_main_bottom_closed": {
+  "file": "assets/ui/gate_kd2_main_bottom_closed.png",
+  "type": "single",
+  "frameW": 38,
+  "frameH": 48
+ },
+ "gate_kd2_main_top_closed": {
+  "file": "assets/ui/gate_kd2_main_top_closed.png",
+  "type": "single",
+  "frameW": 38,
+  "frameH": 78
+ },
+ "gate_nd2_bars_bottom_closed": {
+  "file": "assets/ui/gate_nd2_bars_bottom_closed.png",
+  "type": "single",
+  "frameW": 38,
+  "frameH": 48
+ },
+ "gate_nd2_bars_top_closed": {
+  "file": "assets/ui/gate_nd2_bars_top_closed.png",
+  "type": "single",
+  "frameW": 38,
+  "frameH": 74
+ },
+ "obj_y03_bush_58_35": {
+  "file": "assets/ui/obj_y03_bush_58_35.png",
+  "type": "single",
+  "frameW": 86,
+  "frameH": 64
+ },
+ "obj_y03_bush_58_36": {
+  "file": "assets/ui/obj_y03_bush_58_36.png",
+  "type": "single",
+  "frameW": 80,
+  "frameH": 66
+ },
+ "obj_td1_lock": {
+  "file": "assets/ui/obj_td1_lock.png",
+  "type": "single",
+  "frameW": 34,
+  "frameH": 30
+ },
+ "obj_h06_trash_bag": {
+  "file": "assets/ui/obj_h06_trash_bag.png",
+  "type": "single",
+  "frameW": 40,
+  "frameH": 34
+ },
+ "obj_h06_trash_bottle": {
+  "file": "assets/ui/obj_h06_trash_bottle.png",
+  "type": "single",
+  "frameW": 40,
+  "frameH": 30
+ },
+ "obj_h06_trash_can": {
+  "file": "assets/ui/obj_h06_trash_can.png",
+  "type": "single",
+  "frameW": 40,
+  "frameH": 32
+ },
+ "obj_h06_trash_lunchbox": {
+  "file": "assets/ui/obj_h06_trash_lunchbox.png",
+  "type": "single",
+  "frameW": 40,
+  "frameH": 35
+ },
+ "obj_h06_trash_net": {
+  "file": "assets/ui/obj_h06_trash_net.png",
+  "type": "single",
+  "frameW": 40,
+  "frameH": 32
+ },
+ "obj_hd1_card_rack": {
+  "file": "assets/ui/obj_hd1_card_rack.png",
+  "type": "single",
+  "frameW": 66,
+  "frameH": 25
+ },
+ "obj_hd1_map_half": {
+  "file": "assets/ui/obj_hd1_map_half.png",
+  "type": "single",
+  "frameW": 38,
+  "frameH": 44
+ },
+ "obj_wl_lantern_1": {
+  "file": "assets/ui/obj_wl_lantern_1.png",
+  "type": "single",
+  "frameW": 42,
+  "frameH": 37
+ },
+ "obj_wl_lantern_2": {
+  "file": "assets/ui/obj_wl_lantern_2.png",
+  "type": "single",
+  "frameW": 42,
+  "frameH": 32
+ },
+ "obj_wl_lantern_3": {
+  "file": "assets/ui/obj_wl_lantern_3.png",
+  "type": "single",
+  "frameW": 42,
+  "frameH": 37
+ },
+ "obj_y03_photo_family": {
+  "file": "assets/ui/obj_y03_photo_family.png",
+  "type": "single",
+  "frameW": 46,
+  "frameH": 38
+ },
+ "obj_y03_photo_forest": {
+  "file": "assets/ui/obj_y03_photo_forest.png",
+  "type": "single",
+  "frameW": 46,
+  "frameH": 38
+ },
+ "obj_y03_photo_pond": {
+  "file": "assets/ui/obj_y03_photo_pond.png",
+  "type": "single",
+  "frameW": 46,
+  "frameH": 38
+ },
+ "obj_y03_photo_station": {
+  "file": "assets/ui/obj_y03_photo_station.png",
+  "type": "single",
+  "frameW": 46,
+  "frameH": 38
+ },
+ "obj_y03_photo_train": {
+  "file": "assets/ui/obj_y03_photo_train.png",
+  "type": "single",
+  "frameW": 46,
+  "frameH": 38
+ },
+ "obj_yd2_blueprint": {
+  "file": "assets/ui/obj_yd2_blueprint.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 45
+ },
+ "obj_yk1_shard_1": {
+  "file": "assets/ui/obj_yk1_shard_1.png",
+  "type": "single",
+  "frameW": 32,
+  "frameH": 27
+ },
+ "obj_yk1_shard_2": {
+  "file": "assets/ui/obj_yk1_shard_2.png",
+  "type": "single",
+  "frameW": 31,
+  "frameH": 28
+ },
+ "obj_yk1_shard_3": {
+  "file": "assets/ui/obj_yk1_shard_3.png",
+  "type": "single",
+  "frameW": 30,
+  "frameH": 28
+ },
+ "obj_yk1_shard_4": {
+  "file": "assets/ui/obj_yk1_shard_4.png",
+  "type": "single",
+  "frameW": 32,
+  "frameH": 25
+ },
+ "ui_hd1_card_bottle": {
+  "file": "assets/ui/ui_hd1_card_bottle.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 144
+ },
+ "ui_hd1_card_fish": {
+  "file": "assets/ui/ui_hd1_card_fish.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 144
+ },
+ "ui_hd1_card_snail": {
+  "file": "assets/ui/ui_hd1_card_snail.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 144
+ },
+ "ui_hd1_card_strider": {
+  "file": "assets/ui/ui_hd1_card_strider.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 144
+ },
+ "ui_hd1_shadow_basket": {
+  "file": "assets/ui/ui_hd1_shadow_basket.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_shadow_clip": {
+  "file": "assets/ui/ui_hd1_shadow_clip.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_shadow_hat": {
+  "file": "assets/ui/ui_hd1_shadow_hat.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_shadow_rope": {
+  "file": "assets/ui/ui_hd1_shadow_rope.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_shadow_stool": {
+  "file": "assets/ui/ui_hd1_shadow_stool.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_tool_basket": {
+  "file": "assets/ui/ui_hd1_tool_basket.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_tool_clip": {
+  "file": "assets/ui/ui_hd1_tool_clip.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_tool_hat": {
+  "file": "assets/ui/ui_hd1_tool_hat.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_tool_rope": {
+  "file": "assets/ui/ui_hd1_tool_rope.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
+ },
+ "ui_hd1_tool_stool": {
+  "file": "assets/ui/ui_hd1_tool_stool.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 96
  },
  "obj_hd_cover_HD1_0": {
   "file": "assets/ui/obj_hd_cover_HD1_0.png",

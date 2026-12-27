@@ -19,6 +19,8 @@
     constructor() { super('Battle'); }
 
     init(data) {
+      J.UI.clearToasts();
+      J.UI.clearBanners();
       this.data_ = data;
       // 舊呼叫（單一 mon）也能開
       if (!data.foes && data.mon) data.foes = [{ slot: 1, mon: data.mon, label: data.mon.name, hp: data.mon.hp, maxHp: data.mon.hp }];
@@ -414,10 +416,11 @@
      * 外框顏色與樣式依程度不同；底下列出每隻扣多少。停留 TIER_HOLD_MS（2.4 秒），點一下可以提早關掉
      */
     tierBanner(info) {
-      var self = this, W = this.W, safe = this.safe || { top: 8, bottom: this.H - 160 };
+      var self = this, W = this.W, wide = W >= this.H && info.lines && info.lines.length >= 5;
+      var safe = wide ? this.safeArea() : (this.safe || { top: 8, bottom: this.H - 160 });
       var BORDER = { 'tier-miss': 0xffe066, 'tier-graze': 0x9fd3ff, 'tier-light': 0x9fd3ff, 'tier-hit': 0xffb38a, 'tier-crit': 0xff6a5a };
       if (this.tierBox) { this.tierBox.destroy(); this.tierBox = null; }
-      var maxW = Math.min(W - 24, 640);
+      var maxW = Math.min(W - 24, wide ? 880 : 640);
       var title = this.add.text(0, 0, info.icon + ' ' + info.title + '（' + info.spec + '）', {
         fontFamily: 'sans-serif', fontSize: this.fontPx(W < 700 ? 36 : 34, 24), fontStyle: 'bold', align: 'center', color: '#ffffff', stroke: '#000000', strokeThickness: 6,
         wordWrap: { width: maxW - 28, useAdvancedWrap: true } }).setOrigin(0.5, 0);
@@ -427,7 +430,10 @@
         wordWrap: { width: maxW - 28, useAdvancedWrap: true } }).setOrigin(0.5, 0) : null;
       var h = title.height + (lines ? lines.height + 6 : 0) + 20;
       var bg = this.add.rectangle(0, -10, maxW, h, 0x0d0a24, 0.94).setOrigin(0.5, 0).setStrokeStyle(4, BORDER[info.cls] || 0xffffff);
-      var box = this.add.container(W / 2, Math.max(safe.top + 6, Math.round(safe.top + (safe.bottom - safe.top) * 0.18)), [bg, title].concat(lines ? [lines] : [])).setDepth(70);
+      var y = Math.max(safe.top + 6, Math.round(safe.top + (safe.bottom - safe.top) * 0.18));
+      // 五隻怪出手時，結果框要在剛更新的訊息框上方，讓最下面的合計看得見。
+      if (wide) y = Math.max(safe.top + 10, Math.min(y, safe.bottom - h + 10));
+      var box = this.add.container(W / 2, y, [bg, title].concat(lines ? [lines] : [])).setDepth(70);
       box.setSize(maxW, h);
       box.setInteractive(new Phaser.Geom.Rectangle(-maxW / 2, -10, maxW, h), Phaser.Geom.Rectangle.Contains);
       var close = function () { if (self.tierBox !== box) return; self.tierBox = null; self.tweens.add({ targets: box, alpha: 0, duration: 250, onComplete: function () { box.destroy(); } }); };

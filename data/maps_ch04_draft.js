@@ -1004,38 +1004,38 @@ window.MAPS_CH04_DRAFT = {
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TT.........TTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTHHHHHHHHHHTTTT",
    "TT.........TTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTHHHHHHHHHHTTTT",
-   "TT.........TTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTHHHHHHHHHHTTTT",
-   "TT.........======================================THHHHHHHHHHTTTT",
+   "TTKKKK...KKTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTHHHHHHHHHHTTTT",
+   "TTKKKK...KK======================================THHHHHHHHHHTTTT",
    "TT.........======================================.............TT",
    "TT.........======================================.............TT",
-   "TT.........===~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~===.............TT",
-   "TT.........===~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~===%%KKKKK%%%%%%TT",
-   "TT.........===~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~===%%KKKKK%%%%%%TT",
-   "TT.........===~~~~~~BBBB~~~~~~~~~~*~~~~~~~~~~~===TTTTTTTTTTTTTTT",
-   "TT.........===~~~~*~BBBB~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
+   "TTKKK....KK===~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~===.............TT",
+   "TTKKK....KK===~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~===%%KKKKK%%%%%%TT",
+   "TT.......TT===~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~===%%KKKKK%%%%%%TT",
+   "TT.......TT===~~~~~~BBBB~~~~~~~~~~*~~~~~~~~~~~===TTTTTTTTTTTTTTT",
+   "TTKKKK...TT===~~~~*~BBBB~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
+   "TTKKKK...TT===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
    "TT.........===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
    "TT.........===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
-   "TT.........===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
-   "TT.........===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
-   "TT.........===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
+   "TT.......TT===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
+   "TT.......TT===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===TTTTTTTTTTTTTTT",
    "==============~~~~~~~~~~~~~*~~~~~~~~~~~~~~~~~~==================",
    "==============~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~==================",
-   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===............TTT",
-   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===............TTT",
-   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~~~~~~*~~~~===............TTT",
-   "TTTTTTTTTTT===~~~~~~~~*~~~~~~~~~~~~~BBBB~~~~~~===............TTT",
+   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===..........TTTTT",
+   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~===..........TTTTT",
+   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~~~~~~*~~~~===.KKKKKK...TTTTT",
+   "TTTTTTTTTTT===~~~~~~~~*~~~~~~~~~~~~~BBBB~~~~~~===.KKKKKK...TTTTT",
    "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~BBBB~~~~~~===............TTT",
    "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~BBBB~~~~~~===............TTT",
-   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~BBBB~~~~~~===............TTT",
-   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~BBBB~~~~~~===............TTT",
-   "TTTTTTTTTTT======================================............TTT",
-   "TTTTTTTTTTT======================================............TTT",
-   "TTTTTTTTTTT======================================............TTT",
-   "TTT..........................TTTTTTTTTT....................KKTTT",
-   "TTT..........................TTTTTTTTTT....................KKTTT",
-   "TTT..RRRRR..RRRRR..RRRRR.....TTTTTTTTTT......................TTT",
-   "TTT..RRRRR..RRRRR..RRRRR.....TTTTTTTTTTTTTTTTTTTT............TTT",
-   "TTT..RRRRR..RRRRR..RRRRR.....TTTTTTTTTTTTTTTTTTTT............TTT",
+   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~BBBB~~~~~~===.........TTTTTT",
+   "TTTTTTTTTTT===~~~~~~~~~~~~~~~~~~~~~~BBBB~~~~~~===.TTTTTT..TTTTTT",
+   "TTTTTTTTTTT======================================.TTTTTT.....TTT",
+   "TTTTTTTTTTT======================================.TTTTTT.....TTT",
+   "TTTTTTTTTTT======================================.TTTTTT.....TTT",
+   "TTT..........................TTTTTTTTTT...........TTTTTT...KKTTT",
+   "TTT.........................TTTTTTTTTTTTTTTTTTTTTTTTTTTT...KKTTT",
+   "TTT..RRRRR..RRRRR..RRRRR...TTTTTTTTTTTTTTTTTTTTTTT...........TTT",
+   "TTT..RRRRR..RRRRR..RRRRR...TTTTTTTTTTTTTTTTTTTTTT............TTT",
+   "TTT..RRRRR..RRRRR..RRRRR...TTTTTTTTTTTTTTTTTTTTTT............TTT",
    "TTT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTTTTUTTTTT",
    "TTT..........................TTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....TTTT",
@@ -1149,7 +1149,15 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：山上的檜木",
     "dialog": "D_C04_DRAFT_NOTE_Y03_11_14",
     "draft_label": "老照片（山上的檜木）",
-    "sparkle": true,
+    "art": "obj_y03_photo_forest",
+    "art_off": [
+     0,
+     -4
+    ],
+    "flag": "_dlg:D_C04_PHOTO_1",
+    "flag_when": {
+     "active": "Q4_C04_M2"
+    },
     "block": false,
     "sign": false
    },
@@ -1160,7 +1168,15 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：運材火車",
     "dialog": "D_C04_DRAFT_NOTE_Y03_25_5",
     "draft_label": "老照片（運材火車）",
-    "sparkle": true,
+    "art": "obj_y03_photo_train",
+    "art_off": [
+     0,
+     -4
+    ],
+    "flag": "_dlg:D_C04_PHOTO_2",
+    "flag_when": {
+     "active": "Q4_C04_M2"
+    },
     "block": false,
     "sign": false
    },
@@ -1171,7 +1187,15 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：貯木池放木頭",
     "dialog": "D_C04_DRAFT_NOTE_Y03_23_12",
     "draft_label": "老照片（貯木池放木頭）",
-    "sparkle": true,
+    "art": "obj_y03_photo_pond",
+    "art_off": [
+     0,
+     -4
+    ],
+    "flag": "_dlg:D_C04_PHOTO_3",
+    "flag_when": {
+     "active": "Q4_C04_M2"
+    },
     "block": false,
     "sign": false
    },
@@ -1182,7 +1206,15 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：竹林車站",
     "dialog": "D_C04_DRAFT_NOTE_Y03_48_14",
     "draft_label": "老照片（竹林車站）",
-    "sparkle": true,
+    "art": "obj_y03_photo_station",
+    "art_off": [
+     0,
+     -4
+    ],
+    "flag": "_dlg:D_C04_PHOTO_4",
+    "flag_when": {
+     "active": "Q4_C04_M2"
+    },
     "block": false,
     "sign": false
    },
@@ -1193,7 +1225,15 @@ window.MAPS_CH04_DRAFT = {
     "label": "老照片：宿舍前的全家福",
     "dialog": "D_C04_DRAFT_NOTE_Y03_30_30",
     "draft_label": "老照片（宿舍前的全家福）",
-    "sparkle": true,
+    "art": "obj_y03_photo_family",
+    "art_off": [
+     0,
+     -4
+    ],
+    "flag": "_dlg:D_C04_PHOTO_5",
+    "flag_when": {
+     "active": "Q4_C04_M2"
+    },
     "block": false,
     "sign": false
    }
@@ -1307,6 +1347,10 @@ window.MAPS_CH04_DRAFT = {
     ],
     "chests": [
      "C_Y03_H"
+    ],
+    "covers": [
+     "obj_y03_bush_58_35",
+     "obj_y03_bush_58_36"
     ]
    }
   ],
@@ -2525,6 +2569,9 @@ window.MAPS_CH04_DRAFT = {
     "star": 2
    }
   ],
+  "lit_when": {
+   "quest": "Q4_C04_M6"
+  },
   "draft_name": "宜蘭縣史館 展示室（內部虛構）",
   "places": [],
   "safe": [],
@@ -3705,7 +3752,11 @@ window.MAPS_CH04_DRAFT = {
     "label": "怪盜的藍圖與紙條「今晚，戲棚外見」",
     "dialog": "D_C04_DRAFT_NOTE_YD2_40_2",
     "flag": "_note:YD2:WORKBENCH",
-    "sparkle": true,
+    "art": "obj_yd2_blueprint",
+    "art_off": [
+     0,
+     -2
+    ],
     "block": false,
     "sign": false
    }
@@ -4383,7 +4434,11 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_31_16",
     "draft_label": "陶片 1（J2 平台）",
     "flag": "IT_C04_SHARD_1",
-    "sparkle": true,
+    "art": "obj_yk1_shard_1",
+    "art_off": [
+     0,
+     -6
+    ],
     "block": false,
     "sign": false
    },
@@ -4395,7 +4450,11 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_6_16",
     "draft_label": "陶片 2（J3 平台）",
     "flag": "IT_C04_SHARD_2",
-    "sparkle": true,
+    "art": "obj_yk1_shard_2",
+    "art_off": [
+     0,
+     -6
+    ],
     "block": false,
     "sign": false
    },
@@ -4407,7 +4466,11 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_21_7",
     "draft_label": "陶片 3（J4 平台）",
     "flag": "IT_C04_SHARD_3",
-    "sparkle": true,
+    "art": "obj_yk1_shard_3",
+    "art_off": [
+     0,
+     -6
+    ],
     "block": false,
     "sign": false
    },
@@ -4419,7 +4482,11 @@ window.MAPS_CH04_DRAFT = {
     "dialog": "D_C04_DRAFT_NOTE_YK1_24_1",
     "draft_label": "陶片 4（老社的小島）",
     "flag": "IT_C04_SHARD_4",
-    "sparkle": true,
+    "art": "obj_yk1_shard_4",
+    "art_off": [
+     0,
+     -6
+    ],
     "block": false,
     "sign": false
    },
@@ -5527,7 +5594,7 @@ window.DIALOGS_CH04_DRAFT = {
  "D_C04_DRAFT_NOTE_YD2_40_2": [
   {
    "who": "narrator",
-   "text": "工作檯上攤著一張大藍圖，還壓著一張紙條。"
+   "text": "地上攤著一張大藍圖，還壓著一張紙條。"
   },
   {
    "who": "narrator",
@@ -5535,7 +5602,7 @@ window.DIALOGS_CH04_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "工作檯旁邊的牆上，有一根拉桿。"
+   "text": "旁邊的牆上，有一根拉桿。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_26_31": [

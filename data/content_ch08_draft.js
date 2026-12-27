@@ -1439,7 +1439,7 @@ window.DIALOGS_C08_CONTENT = {
   {
    "who": "c08_rukai_bro",
    "emotion": "平靜",
-   "text": "黑米祭是感謝黑米、分享收成的日子。"
+   "text": "黑米祭是慶祝豐收、分享收成的日子。"
   },
   {
    "who": "c08_rukai_bro",
@@ -1524,7 +1524,7 @@ window.DIALOGS_C08_CONTENT = {
   {
    "who": "c08_hlaalua_sis",
    "emotion": "開心",
-   "text": "mavacangiu i？你們好嗎？"
+   "text": "mavacangiu i？你好嗎？"
   },
   {
    "who": "c08_hlaalua_sis",
@@ -4179,19 +4179,19 @@ window.DIALOGS_C08_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "茂林的多納、萬山、茂林部落是魯凱族的「下三社群」，"
+   "text": "茂林的多納、萬山、茂林部落，合起來叫「下三社」。"
   },
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "說的話和腔調，和其他魯凱族差別很大。"
+   "text": "三個部落說的話不太一樣，和別的魯凱族也不同。"
   }
  ],
  "D_C08_CARD_G06_BLACKRICE": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "多納部落很重視黑米祭，感謝黑米種子、分享收成。"
+   "text": "多納部落很重視黑米祭，會感謝神明、慶祝豐收。"
   },
   {
    "who": "narrator",

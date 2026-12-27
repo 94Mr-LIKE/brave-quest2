@@ -4374,14 +4374,14 @@ window.QUESTIONS_C08_DRAFT = [
    "社會 2b-Ⅱ-2"
   ],
   "explain_status": "verified",
-  "explain_source": "教育部臺灣客語辭典「恁仔細」：謝謝。向對方道謝的用語 https://hakkadict.moe.edu.tw/search_result/?id=5627 （2026-11-20 查詢）",
+  "explain_source": "教育部臺灣客語辭典「承蒙你」：表示感謝的口頭語 https://hakkadict.moe.edu.tw/search_result/?id=14752 （2026-12-25 查詢）",
   "beyond_curriculum": false,
   "concept": "SO4-lang-greet",
   "variant_group": "SO4-lang-greet",
   "level": 1,
   "type": "choice",
-  "scene": "阿咕幫客家奶奶提菜，奶奶笑著說：「恁仔細。」",
-  "stem": "「恁仔細」是什麼意思？",
+  "scene": "阿咕幫客家奶奶提菜，奶奶笑著說：「承蒙你。」",
+  "stem": "「承蒙你」是什麼意思？",
   "options": [
    "謝謝",
    "再見",
@@ -4406,7 +4406,7 @@ window.QUESTIONS_C08_DRAFT = [
    "第2層：別人幫忙以後，我們會說什麼？",
    "第3層：先刪掉一個：奶奶是在和阿咕說再見嗎？"
   ],
-  "explanation": "教育部臺灣客語辭典：「恁仔細」是向對方道謝的用語，意思是謝謝。",
+  "explanation": "教育部臺灣客語辭典：「承蒙你」是表示感謝的話，意思是謝謝你。",
   "read_aloud": "full",
   "uses_math": [],
   "exp": 10,
@@ -4461,7 +4461,7 @@ window.QUESTIONS_C08_DRAFT = [
    "第2層：這兩句都收在教育部的一本語言辭典裡。",
    "第3層：先刪掉一個：手語是用手勢，還是用寫的字？"
   ],
-  "explanation": "「恁仔細」和「承蒙你」都收在教育部臺灣客語辭典，意思都是謝謝，是客語的道謝說法。",
+  "explanation": "「恁仔細」和「承蒙你」都收在教育部臺灣客語辭典，意思都是謝謝，是客語的道謝說法。不同腔調的說法不一樣。",
   "read_aloud": "full",
   "uses_math": [],
   "exp": 20,

@@ -2504,7 +2504,23 @@ window.DIALOGS_C07_CONTENT = {
  "D_C07_X_HIDDEN_PI3": [
   {
    "who": "narrator",
-   "text": "老照片框後面，有一個小小的角落。"
+   "text": "老照片框後面，夾著一張小卡片。"
+  },
+  {
+   "who": "narrator",
+   "text": "【六堆是什麼意思】"
+  },
+  {
+   "who": "narrator",
+   "text": "三百多年前，客家人自己組隊，保衛家園。"
+  },
+  {
+   "who": "narrator",
+   "text": "分成前、後、左、右、中、先鋒六堆。"
+  },
+  {
+   "who": "narrator",
+   "text": "現在，高雄、屏東一帶的客家庄合稱六堆。"
   }
  ],
  "D_C07_X_TEACHER_GO": [
@@ -4052,12 +4068,12 @@ window.DIALOGS_C07_CONTENT = {
   {
    "who": "c07_paiwan_sis",
    "emotion": "開心",
-   "text": "這是我們做的吉拿富，帶在路上吃。"
+   "text": "這是我們做的祈那福，帶在路上吃。"
   },
   {
    "who": "narrator",
    "emotion": "開心",
-   "text": "拿到吉拿富 ×3、知識卡「琉璃珠為什麼珍貴」。"
+   "text": "拿到祈那福 ×3、知識卡「琉璃珠為什麼珍貴」。"
   }
  ],
  "D_C07_PL_AFTER": [
@@ -4071,7 +4087,7 @@ window.DIALOGS_C07_CONTENT = {
   {
    "who": "c07_paiwan_sis",
    "emotion": "開心",
-   "text": "吉拿富是用葉子一層一層包起來的，很香喔。"
+   "text": "祈那福是用葉子一層一層包起來的，很香喔。"
   }
  ],
  "D_C07_HINT_PL_FEATHER_1": [

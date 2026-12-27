@@ -3490,13 +3490,28 @@ window.DIALOGS_C09_CONTENT = {
  "D_C09_HIDDEN_AI3": [
   {
    "who": "narrator",
-   "emotion": "平靜",
-   "text": "老照片框後面，"
+   "emotion": "驚訝",
+   "text": "老照片框後面，夾著一張小卡。"
   },
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "是一個小小的空角落。"
+   "text": "【交趾陶為什麼叫交趾陶】"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "「交趾」是古時候的地名，在中國南方到越南一帶。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "以前的日本人用這個地名，取了「交趾燒」的名字。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "從前臺灣的老師傅，不叫它「交趾陶」喔。"
   }
  ],
  "D_C09_HIDDEN_AI4": [

@@ -48,8 +48,6 @@ window.MONSTERS_C06_DRAFT = {
   ],
   "desc": "一小片會自己搖來搖去的稻穗",
   "wake": "沙沙稻浪的稻穗站直，安靜地回到田裡。",
-  "draft_art": true,
-  "draft_art_from": "mon_c06_ricewave",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -101,8 +99,6 @@ window.MONSTERS_C06_DRAFT = {
   ],
   "desc": "被海風吹得鼓鼓的風向袋",
   "wake": "風停了，鼓鼓風向袋垂下來，掛回桿子上。",
-  "draft_art": true,
-  "draft_art_from": "mon_c06_windsock",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -213,8 +209,6 @@ window.MONSTERS_C06_DRAFT = {
   ],
   "desc": "頂著海草的圓圓礁岩",
   "wake": "滾滾礁岩停下來，變回岸邊一顆普通的石頭。",
-  "draft_art": true,
-  "draft_art_from": "mon_c06_reefrock",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -266,8 +260,6 @@ window.MONSTERS_C06_DRAFT = {
   ],
   "desc": "會變換月亮形狀的發條燈",
   "wake": "發條月亮燈的發條鬆了，燈泡熄掉，掉出一顆小齒輪。",
-  "draft_art": true,
-  "draft_art_from": "mon_c06_moonlamp",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -325,8 +317,6 @@ window.MONSTERS_C06_DRAFT = {
   ],
   "desc": "蓋住月亮燈的發條大黑蓋",
   "wake": "遮遮號的蓋子掀開，月亮燈重新亮起來。",
-  "draft_art": true,
-  "draft_art_from": "mon_c06_newmoon",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -389,8 +379,6 @@ window.MONSTERS_C06_DRAFT = {
   },
   "desc": "鐘面上畫著月相的發條大鐘",
   "wake": "圓缺號的發條轉完，指針停在正確的月相。",
-  "draft_art": true,
-  "draft_art_from": "boss_c06_moonclock",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -456,8 +444,6 @@ window.MONSTERS_C06_DRAFT = {
   },
   "desc": "抱著長板子、愛看浪的衝浪手",
   "wake": "衝浪手被識破了！原來是怪盜變裝的！",
-  "draft_art": true,
-  "draft_art_from": "boss_b06_surfer",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -520,8 +506,6 @@ window.MONSTERS_C06_DRAFT = {
   },
   "desc": "用木頭做的發條大旗魚",
   "wake": "刺刺號的發條鬆了，趴在海灘上不動了。",
-  "draft_art": true,
-  "draft_art_from": "boss_b06_cici",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
