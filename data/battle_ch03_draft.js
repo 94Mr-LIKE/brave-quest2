@@ -1112,7 +1112,7 @@ window.SAFE_ZONES_C03_DRAFT = {
 window.MAP_PATCH_C03_DRAFT = {
  "K01": {
   "chapter": 3,
-  "battle_bg": "c01_dadaocheng_day",
+  "battle_bg": "c03_harbor_day",
   "shop": {
    "x": 29,
    "y": 21,
@@ -1134,7 +1134,7 @@ window.MAP_PATCH_C03_DRAFT = {
  },
  "K03": {
   "chapter": 3,
-  "battle_bg": "harbor"
+  "battle_bg": "c06_coast_day"
  },
  "K04": {
   "chapter": 3,

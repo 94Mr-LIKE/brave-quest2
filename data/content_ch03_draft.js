@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 3 章內容草稿：劇本對話 163 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 3 章內容草稿：劇本對話 168 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 3 第二遍，讀 content/ch03/*.json；那些檔由 node tools/build_chapter_content.js --ch 3 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1983,6 +1983,66 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "narrator",
    "text": "鐵柵鎖著，現在還過不去。"
+  }
+ ],
+ "D_C03_LOCK_K01_BUS": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "往海邊的公車，現在還不能坐。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先幫林大哥，再去找港邊的阿福伯。"
+  }
+ ],
+ "D_C03_LOCK_K02_CAR": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "停車處的柵門關著，過不去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，林大哥會開巡邏車，去問問他吧。"
+  }
+ ],
+ "D_C03_LOCK_K05_TUNNEL": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "隧道口的鐵柵關著。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，案子查清楚，再去問旁邊的阿伯。"
+  }
+ ],
+ "D_C03_LOCK_KD1_WATER": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "通道積滿了水，走不過去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，附近的說明板，寫著水往哪裡流。"
+  }
+ ],
+ "D_C03_LOCK_KD2_NORTH": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "北口的鐵柵鎖著，出不去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，這裡是裡面，附近找找看吧。"
   }
  ],
  "D_C03_KD_DOOR_C_LOCKED": [

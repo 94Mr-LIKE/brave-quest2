@@ -73,9 +73,16 @@
     if (!state.vars || typeof state.vars !== 'object') state.vars = {};
     if (!(Number(state.vars[pz.count_var]) >= n)) state.vars[pz.count_var] = n;
   }
-  function lampWrongKeep(F, pz, lit) {
-    var n = (Number(F['_pzw:' + pz.id]) || 0) + 1;
-    F['_pzw:' + pz.id] = n;
+  /** v0.7.13 月相轉盤（pz.ui==='moondial'）：每盞燈分開算錯幾次 _pzw:<id>:<order>；其他機關照舊整個共用 _pzw:<id> */
+  function lampWrongKey(pz, lamp) { return '_pzw:' + pz.id + (pz.ui === 'moondial' && lamp ? ':' + lamp.order : ''); }
+  function lampWrongN(state, pz, lamp) { return Number(flags(state)[lampWrongKey(pz, lamp)]) || 0; }
+  function lampWrongClear(F, pz) {
+    delete F['_pzw:' + pz.id];
+    if (pz.ui === 'moondial') (pz.lamps || []).forEach(function (l) { delete F[lampWrongKey(pz, l)]; });
+  }
+  function lampWrongKeep(F, pz, lit, lamp) {
+    var k = lampWrongKey(pz, lamp), n = (Number(F[k]) || 0) + 1;
+    F[k] = n;
     return { result: 'wrong', lit: lit, wasLit: lit, keep: true, wrongN: n };
   }
   /**
@@ -93,12 +100,12 @@
       if (pz.cards) {
         var card = (pz.cards || []).filter(function (c) { return c.id === o.card; })[0];
         if (!card) return { result: 'pick', lit: lit, wasLit: lit };
-        if (card.lamp !== lamp.order) return pz.wrong === 'keep' ? lampWrongKeep(F, pz, lit) : { result: 'wrong', lit: lit, wasLit: lit, keep: true };
+        if (card.lamp !== lamp.order) return pz.wrong === 'keep' ? lampWrongKeep(F, pz, lit, lamp) : { result: 'wrong', lit: lit, wasLit: lit, keep: true };
       }
       F['_pzm:' + pz.id] = lampMask(state, pz) | lampBit(lamp);
       lit++;
       lampCountVar(state, pz, lit);
-      if (lit >= n) { delete F['_pzm:' + pz.id]; delete F['_pzw:' + pz.id]; F[pz.id] = true; return { result: 'solved', lit: lit, wasLit: lit - 1 }; }
+      if (lit >= n) { delete F['_pzm:' + pz.id]; lampWrongClear(F, pz); F[pz.id] = true; return { result: 'solved', lit: lit, wasLit: lit - 1 }; }
       return { result: 'lit', lit: lit, wasLit: lit - 1 };
     }
     if (lamp.order <= lit) return { result: 'already', lit: lit, wasLit: lit };
@@ -125,12 +132,22 @@
     var i = Math.min(r.wrongN || 1, max, ids.length) - 1;
     return { id: ids[i], vars: i > 0 && h ? { dir: h.dir, meters: h.meters } : null };
   }
+  /** v0.7.13 月相轉盤：這盞燈的石刻牌台詞（clue_when 還沒成立＝太暗，只給 clue_dark，不露出內容） */
+  function lampClue(state, quests, lamp) {
+    var dark = !!(lamp.clue_when && !cond(state, quests || {}, lamp.clue_when));
+    return { id: dark ? lamp.clue_dark : lamp.clue, dark: dark };
+  }
+  /** v0.7.13 月相轉盤：這盞燈第 n 次錯的提示（1＝先讀石刻牌、2＝這盞燈自己的、3 起＝並排大畫面那句） */
+  function dialHint(pz, lamp, n) {
+    if (!(n > 0)) return null;
+    return n === 1 ? (pz.dialog_wrong || [])[1] || null : n === 2 ? lamp.hint2 || null : pz.dialog_big || null;
+  }
   /** 重來拉桿：全部熄掉（解開以後不能重來） */
   function lampReset(state, pz) {
     if (solved(state, pz.id)) return { result: 'done', wasLit: (pz.lamps || []).length };
     var was = lampsLit(state, pz);
     flags(state)['_pzp:' + pz.id] = 0;
-    delete flags(state)['_pzm:' + pz.id]; delete flags(state)['_pzw:' + pz.id];
+    delete flags(state)['_pzm:' + pz.id]; lampWrongClear(flags(state), pz);
     return { result: 'reset', wasLit: was };
   }
 
@@ -733,7 +750,7 @@
 
   var Puzzle = {
     flags: flags, qstatus: qstatus, cond: cond, passageOpen: passageOpen, mapKind: mapKind, noMinimap: noMinimap, v06: v06,
-    puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset, lampWrongLine: lampWrongLine, lampCardsLeft: lampCardsLeft,
+    puzzle: puzzle, solved: solved, lampsLit: lampsLit, lampSorted: lampSorted, lampOn: lampOn, lampPress: lampPress, lampReset: lampReset, lampWrongLine: lampWrongLine, lampWrongN: lampWrongN, lampClue: lampClue, dialHint: dialHint, lampCardsLeft: lampCardsLeft,
     codeDigits: codeDigits, codeLabels: codeLabels, codeSegments: codeSegments, puzzleReady: puzzleReady, codeTry: codeTry, codeWrongDialog: codeWrongDialog, dialStep: dialStep, leverPull: leverPull, reward: reward,
     RHYTHM_SOUND: RHYTHM_SOUND, rhythmPads: rhythmPads, rhythmPadAt: rhythmPadAt, rhythmAt: rhythmAt, rhythmSteps: rhythmSteps, rhythmSegments: rhythmSegments,
     rhythmSound: rhythmSound, rhythmCaption: rhythmCaption, rhythmStep: rhythmStep, rhythmReplay: rhythmReplay,

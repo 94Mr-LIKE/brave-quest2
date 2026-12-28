@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 7 章內容草稿：劇本對話 364 段、說話者、委託 16 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 7 章內容草稿：劇本對話 365 段、說話者、委託 16 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 7 第二遍，讀 content/ch07/*.json；那些檔由 node tools/build_chapter_content.js --ch 7 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -2645,6 +2645,18 @@ window.DIALOGS_C07_CONTENT = {
    "who": "agu",
    "emotion": "think",
    "text": "咕，打開偵探筆記的委託頁，看看要找誰。"
+  }
+ ],
+ "D_C07_LOCK_RK1_SHORTCUT": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這條近路，還不能從這裡上去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先跟著雲豹的腳印，從山上那邊走。"
   }
  ],
  "D_C07_STATION_IDLE_M0": [

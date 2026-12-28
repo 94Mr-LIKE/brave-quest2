@@ -4297,6 +4297,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "PZ_C02_A",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_front_l_closed",
     "dialog": "D_C02_GATE_ND1_CART",
     "draft_label": "教學室 A 北門（壓力板亮＝開）"
    },
@@ -4309,6 +4311,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "PZ_C02_A",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_front_r_closed",
     "dialog": "D_C02_GATE_ND1_CART"
    },
    {
@@ -4321,6 +4325,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "SW_C02_HILL",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_front_l_closed",
     "dialog": "D_C02_GATE_ND1_SWITCH",
     "draft_label": "丘陵坑道柵（轉轍拉桿在「丘陵」時開）"
    },
@@ -4334,6 +4340,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "SW_C02_HILL",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_front_r_closed",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4346,6 +4354,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "SW_C02_PLAIN",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_side_top_closed",
     "dialog": "D_C02_GATE_ND1_SWITCH",
     "draft_label": "平原坑道柵（拉桿在「平原」時開）"
    },
@@ -4359,6 +4369,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "SW_C02_PLAIN",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_side_bottom_closed",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4371,6 +4383,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "SW_C02_MOUNTAIN",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_side_top_closed",
     "dialog": "D_C02_GATE_ND1_SWITCH",
     "draft_label": "山地坑道柵（拉桿在「山地」時開；正解）"
    },
@@ -4384,6 +4398,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "SW_C02_MOUNTAIN",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_side_bottom_closed",
     "dialog": "D_C02_GATE_ND1_SWITCH"
    },
    {
@@ -4395,6 +4411,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "PZ_C02_B",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_front_l_closed",
     "dialog": "D_C02_GATE_ND1_CART",
     "draft_label": "教學室 B 北門（壓力板亮＝開）"
    },
@@ -4407,6 +4425,8 @@ window.MAPS_CH02_DRAFT = {
     },
     "draft_quest": "PZ_C02_B",
     "kind": "mine",
+    "open_hide": true,
+    "art_closed": "gate_nd1_front_r_closed",
     "dialog": "D_C02_GATE_ND1_CART"
    }
   ]
@@ -4441,8 +4461,8 @@ window.MAPS_CH02_DRAFT = {
    "###########*###########################..#######",
    "#########.....K...K...K...K...K...K.......K..###",
    "#########....................................###",
-   "##########..........................K........###",
-   "##########........##................K.....KKK###",
+   "###########.........................K........###",
+   "###########.......##................K.....KKK###",
    "..................##.....................KKKK###",
    "................................KKK......K...###",
    "##########......................KKK......K...###",
@@ -5549,10 +5569,10 @@ window.MAPS_CH02_DRAFT = {
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T.....T........TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T.....T........TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T.....T........TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
-   "T.....T........TTT#######..######TTTTTTTTTTTTTTT",
+   "T.....TT.......TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T.....TT.......TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T.....TT.......TTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+   "T.....TT.......TTT#######..######TTTTTTTTTTTTTTT",
    "T*U***.........TTT#######..######TTTTTTTTTTTTTTT",
    "T..............TTT*.....K........TTTTTTTTTTTTTTT",
    "T..............TTT*.....K........TTTTTTTTTTTTTTT",
@@ -5560,8 +5580,8 @@ window.MAPS_CH02_DRAFT = {
    "T..............TTT*.....K........TTTTTTTTTTTTTTT",
    "T.....TT.......TTT*.....K........TTTTTTTTTTTTTTT",
    "T.....TT.......TTT*.....K........TTTTTTTTTTTTTTT",
-   "T..............TTT*.....K........TTTTTTTTTTTTTTT",
-   "T.........TT...TTT...............TTTTTTTTTTTTTTT",
+   "T.............TTTT*.....K........TTTTTTTTTTTTTTT",
+   "T.........TT..TTTT...............TTTTTTTTTTTTTTT",
    "T.........TT...===...............TTTTTTTTTTTTTTT",
    "T..............===...............TTTTTTTTTTTTTTT",
    "T..............===...............TTTTTTTTTTTTTTT",

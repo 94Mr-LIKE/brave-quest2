@@ -3589,7 +3589,7 @@ window.QUESTS_C06_CONTENT = {
    },
    {
     "id": "MOON",
-    "goal": "讀石刻牌，替 3 盞燈選出對的月亮。",
+    "goal": "轉動月相轉盤，點亮 3 盞燈。",
     "done": {
      "flag": "PZ_C06_MOON"
     },
@@ -5323,8 +5323,8 @@ window.CH06_CONTENT_OVERLAY = {
      ]
     },
     "to": "EI3",
-    "tx": 12,
-    "ty": 8
+    "tx": 11,
+    "ty": 6
    }
   ],
   "E01": [
@@ -5380,9 +5380,9 @@ window.CH06_CONTENT_OVERLAY = {
    {
     "id": "TR_C06_EI4_HALL",
     "area": [
-     14,
-     16,
-     5,
+     11,
+     13,
+     4,
      1
     ],
     "dialog": "D_C06_CARD_EI4_HALL",

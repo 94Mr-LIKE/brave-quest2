@@ -25,6 +25,16 @@
   - NPC：`assets/npcs/pet_zhe.png`（阿哲）、`npc_director_c01.png`（陳館長）、`npc_c01_cloth_aunt.png`（布攤阿姨，日治服裝是推論、未考據，待決 NPC-1）、`npc_c01_appraiser.png`（開場的鑑定師）。
   - 機關物件、門、寶箱、光圈：`assets/ui/obj_*.png`、`gate_*.png`、`chest_{normal,hidden,prank,puzzle}_*.png`、`fx_warp_ring_0–3.png`。
   - 戰鬥背景：`assets/battle/bb_c01_*.png`（士林、萬華、圓山、坑道、大稻埕、碼頭夜、室內；960×540）。
+  - 戰鬥背景 v0.7.13（960×540，GPT 繪製）：
+    - `assets/battle/bb_c02_jiufen_dusk.png`：九份山城黃昏
+    - `assets/battle/bb_c03_harbor_day.png`：基隆正濱漁港白天
+    - `assets/battle/bb_c06_taitung.png`：臺東市區廣場
+    - `assets/battle/bb_expo_lawn.png`：臺北花博草坪
+    - `assets/battle/bb_c06_ricefield.png`：池上稻田
+    - `assets/battle/bb_c06_coast_day.png`：臺東海岸白天
+    - `assets/battle/bb_c06_beach_night.png`：臺東海灘夜景
+    - `assets/battle/bb_c06_seacave.png`：海蝕洞
+  - 第 6 章小圖 v0.7.13（GPT 繪製＋美術同仁後製）：`assets/ui/obj_c06_seedjar_v0713.png`（稻種罐）、`obj_lamp_base_b_on.png`、`obj_lamp_base_w_on.png`（藍燈、白燈亮起）、`ui_moon_wall_960x540.webp`（月相轉盤的石牆背景）
 - **BQ2 v0.6 台北章第 2 批（整合9 接進遊戲）**：同樣是 GPT 繪製＋美術同仁程式後製，`tools/c01_art_import.py` 匯入。
   - 道具圖示 23 張：`assets/items/item_c01_*.png`、`item_starter_stick.png`、`item_cloth.png`、`item_star_gear.png`、`item_herb_leaf.png`（高 32px；`item_c01_bamboo_alt` 是美術備用版，沒有放進遊戲）。
   - 地圖背景 6 張：`assets/maps/bg_TD1.webp`、`bg_TD2.webp`、`bg_TI1.webp`–`bg_TI4.webp`——美術同仁的程式依地圖格子鋪 GPT 畫的地面、牆、模組素材後轉 webp（有損 q85）；故宮展場是虛構化的展間、展櫃與畫框不畫真實文物細節與文字。

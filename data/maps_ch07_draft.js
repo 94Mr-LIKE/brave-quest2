@@ -5680,7 +5680,8 @@ window.MAPS_CH07_DRAFT = {
     "label": "觀景台捷徑小路",
     "requires": {
      "flag": "PZ_C07_RK_REST"
-    }
+    },
+    "locked_dialog": "D_C07_LOCK_RK1_SHORTCUT"
    },
    {
     "x": 36,
@@ -5691,7 +5692,8 @@ window.MAPS_CH07_DRAFT = {
     "label": "觀景台捷徑小路",
     "requires": {
      "flag": "PZ_C07_RK_REST"
-    }
+    },
+    "locked_dialog": "D_C07_LOCK_RK1_SHORTCUT"
    },
    {
     "x": 55,

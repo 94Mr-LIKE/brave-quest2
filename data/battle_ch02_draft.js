@@ -1208,7 +1208,7 @@ window.MAP_PATCH_C02_DRAFT = {
  },
  "N05": {
   "chapter": 2,
-  "battle_bg": "c01_shilin"
+  "battle_bg": "c02_jiufen_dusk"
  },
  "N06": {
   "chapter": 2,

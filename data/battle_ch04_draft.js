@@ -1125,7 +1125,7 @@ window.MAP_PATCH_C04_DRAFT = {
  },
  "Y02": {
   "chapter": 4,
-  "battle_bg": "harbor"
+  "battle_bg": "c06_coast_day"
  },
  "Y03": {
   "chapter": 4,

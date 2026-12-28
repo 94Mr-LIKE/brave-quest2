@@ -1488,6 +1488,8 @@
     var pg = J.Puzzle.solved(G.state, pz.id) ? {} : G.puzzleGate(pz);
     if (pg.locked) return pg.locked;
     if (pg.intro) return pg.intro.then(function () { return G.lampTouch(pz, lamp, scene); });
+    // v0.7.13 月相轉盤：資料寫 ui:'moondial' 才開轉盤；沒寫的照舊選卡
+    if (pz.ui === 'moondial' && J.MoonDial && !J.Puzzle.solved(G.state, pz.id) && !J.Puzzle.lampOn(G.state, pz, lamp)) return G.moonDial(pz, lamp, scene);
     // v0.7.4 水生動物池（pz.cards）：先選要放哪張卡（已放好的不列出；「等一下」不動）
     if (pz.cards && !G._lampCard && !J.Puzzle.lampOn(G.state, pz, lamp) && !(lamp.requires && !J.Puzzle.cond(G.state, G.data.quests, lamp.requires))) {
       var left = J.Puzzle.lampCardsLeft(G.state, pz);
@@ -1513,6 +1515,36 @@
     if (r.result === 'solved') { scene.refreshV06(); return G.puzzleSolved(pz, scene); }
     J.UI.toast(pz.toast_already || '這座燈已經亮著了。', 2000);   // v0.7.11：不是燈座的機關寫自己的句子
     return Promise.resolve();
+  };
+  /** v0.7.13 月相轉盤（第 6 章八仙洞）：畫面在 ui/moondial.js；進度、旗標、台詞和選卡同一套（Puzzle.lampPress → puzzleSolved） */
+  G.moonDial = function (pz, lamp, scene) {
+    var P = J.Puzzle, D = G.data.dialogs || {};
+    function lines(id) { return (id && D[id]) || []; }
+    G.busy = true;   // 開著時主角不能走；台詞播完 G.say 會放開，要再鎖回去
+    return J.MoonDial.open({
+      pz: pz, lamp: lamp, lines: lines,
+      settings: G.state.settings,
+      isLit: function (l) { return P.lampOn(G.state, pz, l); },
+      wrongN: function (l) { return P.lampWrongN(G.state, pz, l); },
+      clue: function (l) { return P.lampClue(G.state, G.data.quests, l); },
+      press: function (l, cardId) {
+        var r = P.lampPress(G.state, pz, l, { quests: G.data.quests, card: cardId });
+        G.lampLog = (G.lampLog || []).concat([l.dir + ':' + r.result]);   // 測試用
+        G.save();
+        if (r.result === 'wrong') J.Audio.play('wrong');
+        if (r.result === 'lit') J.Audio.play('select');
+        if (r.result === 'lit' || r.result === 'solved') scene.refreshV06();
+        return r;
+      },
+      say: function (id) { return G.say(id, [{ who: 'narrator', text: '燈座亮起來了。' }]).then(function () { G.busy = true; }); },
+      voice: function (id) {
+        var line = lines(id)[0], s = G.state.settings, pl = G.state.player;
+        if (line && J.Voice && s.tts !== false && s.voiceAuto !== false) J.Voice.sayLine({ line: line, dialogId: id, index: 0, who: line.who, name: G.speaker(line.who).name, playerGender: pl.gender, playerName: pl.name });
+      }
+    }).then(function (r) {
+      G.busy = false;
+      return r === 'solved' ? G.puzzleSolved(pz, scene) : r;
+    }, function (e) { G.busy = false; throw e; });
   };
   G.lampReset = function (pz, scene) {
     if (G.blocked()) return Promise.resolve();

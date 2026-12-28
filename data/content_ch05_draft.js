@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 5 章內容草稿：劇本對話 298 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 5 章內容草稿：劇本對話 303 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 5 第二遍，讀 content/ch05/*.json；那些檔由 node tools/build_chapter_content.js --ch 5 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1899,6 +1899,66 @@ window.DIALOGS_C05_CONTENT = {
    "who": "classmate",
    "emotion": "開心",
    "text": "附註說停了，一定還在打啦！"
+  }
+ ],
+ "D_C05_LOCK_H04_TUNNEL": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "隧道口的柵欄關著。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，案子查清楚，再去問旁邊的阿伯。"
+  }
+ ],
+ "D_C05_LOCK_H05_SOUTH": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "鐵門從裡面鎖住了，打不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，隧道的另一頭，進得去嗎？"
+  }
+ ],
+ "D_C05_LOCK_HD1_DOOR": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這扇門推不動，也沒有鑰匙孔。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，古地圖會告訴我們怎麼走嗎？"
+  }
+ ],
+ "D_C05_LOCK_HD1_POOL": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "池子裡都是水，走不過去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，旁邊的說明板，在講水裡的動物。"
+  }
+ ],
+ "D_C05_LOCK_HD2_DOOR": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這扇門也推不動，沒有鑰匙孔。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，這一層的古地圖，仔細看看吧。"
   }
  ],
  "D_C05_M2_PICK": [

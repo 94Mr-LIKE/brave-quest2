@@ -476,6 +476,11 @@ window.MONSTERS_C05_DRAFT = {
    "二啾",
    "小啾"
   ],
+  "group_sprites": [
+   "boss_b05_jiujiu",
+   "boss_b05_jiujiu2",
+   "boss_b05_jiujiu3"
+  ],
   "dialog_after": "D_C05_BOSS_2_WIN",
   "level": 21,
   "hp": 126,
@@ -1080,7 +1085,7 @@ window.MAP_PATCH_C05_DRAFT = {
  },
  "H02": {
   "chapter": 5,
-  "battle_bg": "harbor"
+  "battle_bg": "c06_coast_day"
  },
  "H03": {
   "chapter": 5,
@@ -1096,7 +1101,7 @@ window.MAP_PATCH_C05_DRAFT = {
  },
  "H06": {
   "chapter": 5,
-  "battle_bg": "harbor"
+  "battle_bg": "c06_coast_day"
  },
  "HI1": {
   "chapter": 5,

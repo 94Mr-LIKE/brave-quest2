@@ -1509,6 +1509,8 @@ window.SPRITES = {
  "boss_b04_dongqiang": {"file": "assets/monsters/boss_b04_dongqiang.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b04_dongqiang_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_b05_scarecrow": {"file": "assets/monsters/boss_b05_scarecrow.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 97, "battle_sheet": {"file": "assets/monsters/boss_b05_scarecrow_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_b05_jiujiu": {"file": "assets/monsters/boss_b05_jiujiu.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b05_jiujiu_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b05_jiujiu2": {"file": "assets/monsters/boss_b05_jiujiu2.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b05_jiujiu2_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b05_jiujiu3": {"file": "assets/monsters/boss_b05_jiujiu3.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b05_jiujiu3_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "boss_c05_mapscroll": {"file": "assets/monsters/boss_c05_mapscroll.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c05_mapscroll_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c05_e_survey": {"file": "assets/monsters/mon_c05_e_survey.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c05_e_survey_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c05_sparrow": {"file": "assets/monsters/mon_c05_sparrow.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c05_sparrow_battle.png", "cols": 8, "idle": 4, "attack": 8}},
@@ -1523,7 +1525,17 @@ window.SPRITES = {
  "mon_c06_moonlamp": {"file": "assets/monsters/mon_c06_moonlamp.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_moonlamp_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c06_ricewave": {"file": "assets/monsters/mon_c06_ricewave.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_ricewave_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c06_reefrock": {"file": "assets/monsters/mon_c06_reefrock.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_reefrock_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c06_heatwave": {"file": "assets/monsters/mon_c06_heatwave.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "float": true, "battle_sheet": {"file": "assets/monsters/mon_c06_heatwave_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_c06_windsock": {"file": "assets/monsters/mon_c06_windsock.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c06_windsock_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b07_huabu": {"file": "assets/monsters/boss_b07_huabu.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 84, "battle_sheet": {"file": "assets/monsters/boss_b07_huabu_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_b07_paipai": {"file": "assets/monsters/boss_b07_paipai.png", "type": "single", "frameW": 512, "frameH": 512, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_b07_paipai_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "boss_c07_switch": {"file": "assets/monsters/boss_c07_switch.png", "type": "single", "frameW": 448, "frameH": 448, "mapH": 120, "battle_sheet": {"file": "assets/monsters/boss_c07_switch_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c07_fusebox": {"file": "assets/monsters/mon_c07_fusebox.png", "type": "single", "frameW": 320, "frameH": 320, "mapH": 96, "battle_sheet": {"file": "assets/monsters/mon_c07_fusebox_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c07_wirebug": {"file": "assets/monsters/mon_c07_wirebug.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c07_wirebug_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c07_palmshade": {"file": "assets/monsters/mon_c07_palmshade.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "battle_sheet": {"file": "assets/monsters/mon_c07_palmshade_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c07_downslope": {"file": "assets/monsters/mon_c07_downslope.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "float": true, "battle_sheet": {"file": "assets/monsters/mon_c07_downslope_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c07_tropicrain": {"file": "assets/monsters/mon_c07_tropicrain.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "float": true, "battle_sheet": {"file": "assets/monsters/mon_c07_tropicrain_battle.png", "cols": 8, "idle": 4, "attack": 8}},
+ "mon_c07_hotgust": {"file": "assets/monsters/mon_c07_hotgust.png", "type": "single", "frameW": 256, "frameH": 256, "mapH": 64, "float": true, "battle_sheet": {"file": "assets/monsters/mon_c07_hotgust_battle.png", "cols": 8, "idle": 4, "attack": 8}},
  "mon_e_minecart": {
   "file": "assets/monsters/mon_e_minecart.png",
   "type": "single",
@@ -1629,6 +1641,8 @@ window.SPRITES = {
   "frameW": 48,
   "frameH": 72
  },
+ "obj_lamp_base_b_on": { "file": "assets/ui/obj_lamp_base_b_on.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_lamp_base_w_on": { "file": "assets/ui/obj_lamp_base_w_on.png", "type": "single", "frameW": 48, "frameH": 72 },
  "obj_lamp_base_empty": {
   "file": "assets/ui/obj_lamp_base_empty.png",
   "type": "single",
@@ -2534,6 +2548,381 @@ window.SPRITES = {
   "type": "single",
   "frameW": 38,
   "frameH": 78
+ },
+ "obj_ed2_moon_dais": { "file": "assets/ui/obj_ed2_moon_dais.png", "type": "single", "frameW": 288, "frameH": 108 },
+ "ui_moon_0": { "file": "assets/ui/ui_moon_0.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_0_88": { "file": "assets/ui/ui_moon_0_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_1": { "file": "assets/ui/ui_moon_1.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_1_88": { "file": "assets/ui/ui_moon_1_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_2": { "file": "assets/ui/ui_moon_2.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_2_88": { "file": "assets/ui/ui_moon_2_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_3": { "file": "assets/ui/ui_moon_3.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_3_88": { "file": "assets/ui/ui_moon_3_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_4": { "file": "assets/ui/ui_moon_4.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_4_88": { "file": "assets/ui/ui_moon_4_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_5": { "file": "assets/ui/ui_moon_5.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_5_88": { "file": "assets/ui/ui_moon_5_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_6": { "file": "assets/ui/ui_moon_6.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_6_88": { "file": "assets/ui/ui_moon_6_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_7": { "file": "assets/ui/ui_moon_7.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_moon_7_88": { "file": "assets/ui/ui_moon_7_88.png", "type": "single", "frameW": 88, "frameH": 88 },
+ "ui_moon_dial_320": { "file": "assets/ui/ui_moon_dial_320.png", "type": "single", "frameW": 320, "frameH": 320 },
+ "ui_moon_dial_424": { "file": "assets/ui/ui_moon_dial_424.png", "type": "single", "frameW": 424, "frameH": 424 },
+ "ui_moon_window_on_320": { "file": "assets/ui/ui_moon_window_on_320.png", "type": "single", "frameW": 76, "frameH": 76 },
+ "ui_moon_window_on_424": { "file": "assets/ui/ui_moon_window_on_424.png", "type": "single", "frameW": 100, "frameH": 100 },
+ "ui_c06_moon_wall": { "file": "assets/ui/ui_moon_wall_960x540.webp", "type": "single", "frameW": 960, "frameH": 540 },
+ "obj_c06_seedjar_v0713": { "file": "assets/ui/obj_c06_seedjar_v0713.png", "type": "single", "frameW": 60, "frameH": 44 },
+ "obj_c06_driftwood_1": { "file": "assets/ui/obj_c06_driftwood_1.png", "type": "single", "frameW": 60, "frameH": 37 },
+ "obj_c06_driftwood_2": { "file": "assets/ui/obj_c06_driftwood_2.png", "type": "single", "frameW": 60, "frameH": 42 },
+ "obj_c06_driftwood_3": { "file": "assets/ui/obj_c06_driftwood_3.png", "type": "single", "frameW": 57, "frameH": 52 },
+ "obj_c06_driftwood_4": { "file": "assets/ui/obj_c06_driftwood_4.png", "type": "single", "frameW": 48, "frameH": 52 },
+ "obj_c06_driftwood_5": { "file": "assets/ui/obj_c06_driftwood_5.png", "type": "single", "frameW": 60, "frameH": 45 },
+ "ui_c06_gull_gear": { "file": "assets/ui/ui_c06_gull_gear.png", "type": "single", "frameW": 40, "frameH": 40 },
+ "ui_c06_wood_1": { "file": "assets/ui/ui_c06_wood_1.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_wood_1_96": { "file": "assets/ui/ui_c06_wood_1_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_wood_2": { "file": "assets/ui/ui_c06_wood_2.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_wood_2_96": { "file": "assets/ui/ui_c06_wood_2_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_wood_3": { "file": "assets/ui/ui_c06_wood_3.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_wood_3_96": { "file": "assets/ui/ui_c06_wood_3_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_wood_4": { "file": "assets/ui/ui_c06_wood_4.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_wood_4_96": { "file": "assets/ui/ui_c06_wood_4_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_wood_5": { "file": "assets/ui/ui_c06_wood_5.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_wood_5_96": { "file": "assets/ui/ui_c06_wood_5_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_woodshadow_1": { "file": "assets/ui/ui_c06_woodshadow_1.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_woodshadow_1_96": { "file": "assets/ui/ui_c06_woodshadow_1_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_woodshadow_2": { "file": "assets/ui/ui_c06_woodshadow_2.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_woodshadow_2_96": { "file": "assets/ui/ui_c06_woodshadow_2_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_woodshadow_3": { "file": "assets/ui/ui_c06_woodshadow_3.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_woodshadow_3_96": { "file": "assets/ui/ui_c06_woodshadow_3_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_woodshadow_4": { "file": "assets/ui/ui_c06_woodshadow_4.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_woodshadow_4_96": { "file": "assets/ui/ui_c06_woodshadow_4_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "ui_c06_woodshadow_5": { "file": "assets/ui/ui_c06_woodshadow_5.png", "type": "single", "frameW": 64, "frameH": 64 },
+ "ui_c06_woodshadow_5_96": { "file": "assets/ui/ui_c06_woodshadow_5_96.png", "type": "single", "frameW": 96, "frameH": 96 },
+ "gate_e03_cave_closed": { "file": "assets/ui/gate_e03_cave_closed.png", "type": "single", "frameW": 112, "frameH": 99 },
+ "gate_e03_cave_closed_L": { "file": "assets/ui/gate_e03_cave_closed_L.png", "type": "single", "frameW": 64, "frameH": 99 },
+ "gate_e03_cave_closed_R": { "file": "assets/ui/gate_e03_cave_closed_R.png", "type": "single", "frameW": 64, "frameH": 99 },
+ "gate_e03_cave_open": { "file": "assets/ui/gate_e03_cave_open.png", "type": "single", "frameW": 112, "frameH": 99 },
+ "gate_e03_cave_open_L": { "file": "assets/ui/gate_e03_cave_open_L.png", "type": "single", "frameW": 64, "frameH": 99 },
+ "gate_e03_cave_open_R": { "file": "assets/ui/gate_e03_cave_open_R.png", "type": "single", "frameW": 64, "frameH": 99 },
+ "gate_e03_yongan_closed": { "file": "assets/ui/gate_e03_yongan_closed.png", "type": "single", "frameW": 104, "frameH": 94 },
+ "gate_e03_yongan_closed_L": { "file": "assets/ui/gate_e03_yongan_closed_L.png", "type": "single", "frameW": 56, "frameH": 94 },
+ "gate_e03_yongan_closed_R": { "file": "assets/ui/gate_e03_yongan_closed_R.png", "type": "single", "frameW": 56, "frameH": 94 },
+ "gate_e03_yongan_open": { "file": "assets/ui/gate_e03_yongan_open.png", "type": "single", "frameW": 104, "frameH": 94 },
+ "gate_e03_yongan_open_L": { "file": "assets/ui/gate_e03_yongan_open_L.png", "type": "single", "frameW": 56, "frameH": 94 },
+ "gate_e03_yongan_open_R": { "file": "assets/ui/gate_e03_yongan_open_R.png", "type": "single", "frameW": 56, "frameH": 94 },
+ "gate_lampdoor_closed_0": { "file": "assets/ui/gate_lampdoor_closed_0.png", "type": "single", "frameW": 132, "frameH": 92 },
+ "gate_lampdoor_closed_0_L": { "file": "assets/ui/gate_lampdoor_closed_0_L.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_closed_0_R": { "file": "assets/ui/gate_lampdoor_closed_0_R.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_closed_1": { "file": "assets/ui/gate_lampdoor_closed_1.png", "type": "single", "frameW": 132, "frameH": 92 },
+ "gate_lampdoor_closed_1_L": { "file": "assets/ui/gate_lampdoor_closed_1_L.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_closed_1_R": { "file": "assets/ui/gate_lampdoor_closed_1_R.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_closed_2": { "file": "assets/ui/gate_lampdoor_closed_2.png", "type": "single", "frameW": 132, "frameH": 92 },
+ "gate_lampdoor_closed_2_L": { "file": "assets/ui/gate_lampdoor_closed_2_L.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_closed_2_R": { "file": "assets/ui/gate_lampdoor_closed_2_R.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_closed_3": { "file": "assets/ui/gate_lampdoor_closed_3.png", "type": "single", "frameW": 132, "frameH": 92 },
+ "gate_lampdoor_closed_3_L": { "file": "assets/ui/gate_lampdoor_closed_3_L.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_closed_3_R": { "file": "assets/ui/gate_lampdoor_closed_3_R.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_open": { "file": "assets/ui/gate_lampdoor_open.png", "type": "single", "frameW": 132, "frameH": 92 },
+ "gate_lampdoor_open_L": { "file": "assets/ui/gate_lampdoor_open_L.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_lampdoor_open_R": { "file": "assets/ui/gate_lampdoor_open_R.png", "type": "single", "frameW": 84, "frameH": 92 },
+ "gate_moondoor_closed": { "file": "assets/ui/gate_moondoor_closed.png", "type": "single", "frameW": 132, "frameH": 93 },
+ "gate_moondoor_closed_L": { "file": "assets/ui/gate_moondoor_closed_L.png", "type": "single", "frameW": 84, "frameH": 93 },
+ "gate_moondoor_closed_R": { "file": "assets/ui/gate_moondoor_closed_R.png", "type": "single", "frameW": 84, "frameH": 93 },
+ "gate_moondoor_open": { "file": "assets/ui/gate_moondoor_open.png", "type": "single", "frameW": 132, "frameH": 93 },
+ "gate_moondoor_open_L": { "file": "assets/ui/gate_moondoor_open_L.png", "type": "single", "frameW": 84, "frameH": 93 },
+ "gate_moondoor_open_R": { "file": "assets/ui/gate_moondoor_open_R.png", "type": "single", "frameW": 84, "frameH": 93 },
+ "gate_stonebars_closed": { "file": "assets/ui/gate_stonebars_closed.png", "type": "single", "frameW": 116, "frameH": 103 },
+ "gate_stonebars_closed_L": { "file": "assets/ui/gate_stonebars_closed_L.png", "type": "single", "frameW": 68, "frameH": 103 },
+ "gate_stonebars_closed_R": { "file": "assets/ui/gate_stonebars_closed_R.png", "type": "single", "frameW": 68, "frameH": 103 },
+ "gate_stonebars_open": { "file": "assets/ui/gate_stonebars_open.png", "type": "single", "frameW": 116, "frameH": 103 },
+ "gate_stonebars_open_L": { "file": "assets/ui/gate_stonebars_open_L.png", "type": "single", "frameW": 68, "frameH": 103 },
+ "gate_stonebars_open_R": { "file": "assets/ui/gate_stonebars_open_R.png", "type": "single", "frameW": 68, "frameH": 103 },
+ "obj_lampdoor_b_on": { "file": "assets/ui/obj_lampdoor_b_on.png", "type": "single", "frameW": 29, "frameH": 30 },
+ "obj_lampdoor_w_on": { "file": "assets/ui/obj_lampdoor_w_on.png", "type": "single", "frameW": 29, "frameH": 32 },
+ "obj_lampdoor_y_on": { "file": "assets/ui/obj_lampdoor_y_on.png", "type": "single", "frameW": 28, "frameH": 32 },
+ "fx_beam_h_0": { "file": "assets/ui/fx_beam_h_0.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_h_1": { "file": "assets/ui/fx_beam_h_1.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_ne_0": { "file": "assets/ui/fx_beam_turn_ne_0.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_ne_1": { "file": "assets/ui/fx_beam_turn_ne_1.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_nw_0": { "file": "assets/ui/fx_beam_turn_nw_0.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_nw_1": { "file": "assets/ui/fx_beam_turn_nw_1.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_se_0": { "file": "assets/ui/fx_beam_turn_se_0.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_se_1": { "file": "assets/ui/fx_beam_turn_se_1.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_sw_0": { "file": "assets/ui/fx_beam_turn_sw_0.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_turn_sw_1": { "file": "assets/ui/fx_beam_turn_sw_1.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_v_0": { "file": "assets/ui/fx_beam_v_0.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "fx_beam_v_1": { "file": "assets/ui/fx_beam_v_1.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_c06_busstop_off": { "file": "assets/ui/obj_c06_busstop_off.png", "type": "single", "frameW": 48, "frameH": 96 },
+ "obj_c06_busstop_on": { "file": "assets/ui/obj_c06_busstop_on.png", "type": "single", "frameW": 48, "frameH": 96 },
+ "obj_c06_stepplate_first_off": { "file": "assets/ui/obj_c06_stepplate_first_off.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_c06_stepplate_first_on": { "file": "assets/ui/obj_c06_stepplate_first_on.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_c06_stepplate_full_off": { "file": "assets/ui/obj_c06_stepplate_full_off.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_c06_stepplate_full_on": { "file": "assets/ui/obj_c06_stepplate_full_on.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_c06_stepplate_last_off": { "file": "assets/ui/obj_c06_stepplate_last_off.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_c06_stepplate_last_on": { "file": "assets/ui/obj_c06_stepplate_last_on.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_c06_stepplate_new_off": { "file": "assets/ui/obj_c06_stepplate_new_off.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_c06_stepplate_new_on": { "file": "assets/ui/obj_c06_stepplate_new_on.png", "type": "single", "frameW": 56, "frameH": 48 },
+ "obj_e01_shuttle_bus_off": { "file": "assets/ui/obj_e01_shuttle_bus_off.png", "type": "single", "frameW": 160, "frameH": 93 },
+ "obj_e01_shuttle_bus_off_96": { "file": "assets/ui/obj_e01_shuttle_bus_off_96.png", "type": "single", "frameW": 96, "frameH": 56 },
+ "obj_e01_shuttle_bus_on": { "file": "assets/ui/obj_e01_shuttle_bus_on.png", "type": "single", "frameW": 160, "frameH": 93 },
+ "obj_e01_shuttle_bus_on_96": { "file": "assets/ui/obj_e01_shuttle_bus_on_96.png", "type": "single", "frameW": 96, "frameH": 56 },
+ "obj_mirror_e": { "file": "assets/ui/obj_mirror_e.png", "type": "single", "frameW": 56, "frameH": 72 },
+ "obj_mirror_n": { "file": "assets/ui/obj_mirror_n.png", "type": "single", "frameW": 56, "frameH": 72 },
+ "obj_mirror_s": { "file": "assets/ui/obj_mirror_s.png", "type": "single", "frameW": 56, "frameH": 72 },
+ "obj_mirror_w": { "file": "assets/ui/obj_mirror_w.png", "type": "single", "frameW": 56, "frameH": 72 },
+ "obj_moonstone_off": { "file": "assets/ui/obj_moonstone_off.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_moonstone_on": { "file": "assets/ui/obj_moonstone_on.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "gate_t01_path_top_closed": {
+  "file": "assets/ui/gate_t01_path_top_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 90
+ },
+ "gate_t01_path_bottom_closed": {
+  "file": "assets/ui/gate_t01_path_bottom_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_k02_park_top_closed": {
+  "file": "assets/ui/gate_k02_park_top_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 92
+ },
+ "gate_k02_park_bottom_closed": {
+  "file": "assets/ui/gate_k02_park_bottom_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_k05_tunnel_l_closed": {
+  "file": "assets/ui/gate_k05_tunnel_l_closed.png",
+  "type": "single",
+  "frameW": 76,
+  "frameH": 70
+ },
+ "gate_k05_tunnel_r_closed": {
+  "file": "assets/ui/gate_k05_tunnel_r_closed.png",
+  "type": "single",
+  "frameW": 76,
+  "frameH": 70
+ },
+ "gate_y02_arch_l_closed": {
+  "file": "assets/ui/gate_y02_arch_l_closed.png",
+  "type": "single",
+  "frameW": 74,
+  "frameH": 100
+ },
+ "gate_y02_arch_r_closed": {
+  "file": "assets/ui/gate_y02_arch_r_closed.png",
+  "type": "single",
+  "frameW": 70,
+  "frameH": 100
+ },
+ "gate_y04_tidy_l_closed": {
+  "file": "assets/ui/gate_y04_tidy_l_closed.png",
+  "type": "single",
+  "frameW": 74,
+  "frameH": 64
+ },
+ "gate_y04_tidy_r_closed": {
+  "file": "assets/ui/gate_y04_tidy_r_closed.png",
+  "type": "single",
+  "frameW": 78,
+  "frameH": 64
+ },
+ "gate_yd1_wind_l0_closed": {
+  "file": "assets/ui/gate_yd1_wind_l0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 33
+ },
+ "gate_yd1_wind_r0_closed": {
+  "file": "assets/ui/gate_yd1_wind_r0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 110
+ },
+ "gate_yd1_wind_l1_closed": {
+  "file": "assets/ui/gate_yd1_wind_l1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd1_wind_r1_closed": {
+  "file": "assets/ui/gate_yd1_wind_r1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd1_wind_l2_closed": {
+  "file": "assets/ui/gate_yd1_wind_l2_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd1_wind_r2_closed": {
+  "file": "assets/ui/gate_yd1_wind_r2_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd1_wind_l3_closed": {
+  "file": "assets/ui/gate_yd1_wind_l3_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd1_wind_r3_closed": {
+  "file": "assets/ui/gate_yd1_wind_r3_closed.png",
+  "type": "single",
+  "frameW": 96,
+  "frameH": 48
+ },
+ "gate_yd2_service_top_closed": {
+  "file": "assets/ui/gate_yd2_service_top_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 84
+ },
+ "gate_yd2_service_bottom_closed": {
+  "file": "assets/ui/gate_yd2_service_bottom_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd2_roomb_l0_closed": {
+  "file": "assets/ui/gate_yd2_roomb_l0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 67
+ },
+ "gate_yd2_roomb_r0_closed": {
+  "file": "assets/ui/gate_yd2_roomb_r0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 90
+ },
+ "gate_yd2_roomb_l1_closed": {
+  "file": "assets/ui/gate_yd2_roomb_l1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd2_roomb_r1_closed": {
+  "file": "assets/ui/gate_yd2_roomb_r1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd2_track_l0_closed": {
+  "file": "assets/ui/gate_yd2_track_l0_closed.png",
+  "type": "single",
+  "frameW": 58,
+  "frameH": 64
+ },
+ "gate_yd2_track_r0_closed": {
+  "file": "assets/ui/gate_yd2_track_r0_closed.png",
+  "type": "single",
+  "frameW": 50,
+  "frameH": 64
+ },
+ "gate_yd2_track_l1_closed": {
+  "file": "assets/ui/gate_yd2_track_l1_closed.png",
+  "type": "single",
+  "frameW": 58,
+  "frameH": 48
+ },
+ "gate_yd2_track_r1_closed": {
+  "file": "assets/ui/gate_yd2_track_r1_closed.png",
+  "type": "single",
+  "frameW": 50,
+  "frameH": 48
+ },
+ "gate_yd2_mainc_l0_closed": {
+  "file": "assets/ui/gate_yd2_mainc_l0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 77
+ },
+ "gate_yd2_mainc_r0_closed": {
+  "file": "assets/ui/gate_yd2_mainc_r0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 104
+ },
+ "gate_yd2_mainc_l1_closed": {
+  "file": "assets/ui/gate_yd2_mainc_l1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_yd2_mainc_r1_closed": {
+  "file": "assets/ui/gate_yd2_mainc_r1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_hd2_secret_l0_closed": {
+  "file": "assets/ui/gate_hd2_secret_l0_closed.png",
+  "type": "single",
+  "frameW": 62,
+  "frameH": 46
+ },
+ "gate_hd2_secret_r0_closed": {
+  "file": "assets/ui/gate_hd2_secret_r0_closed.png",
+  "type": "single",
+  "frameW": 58,
+  "frameH": 46
+ },
+ "gate_hd2_secret_l1_closed": {
+  "file": "assets/ui/gate_hd2_secret_l1_closed.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 48
+ },
+ "gate_hd2_secret_r1_closed": {
+  "file": "assets/ui/gate_hd2_secret_r1_closed.png",
+  "type": "single",
+  "frameW": 56,
+  "frameH": 48
+ },
+ "gate_hd2_secret_l2_closed": {
+  "file": "assets/ui/gate_hd2_secret_l2_closed.png",
+  "type": "single",
+  "frameW": 62,
+  "frameH": 48
+ },
+ "gate_hd2_secret_r2_closed": {
+  "file": "assets/ui/gate_hd2_secret_r2_closed.png",
+  "type": "single",
+  "frameW": 58,
+  "frameH": 48
+ },
+ "gate_nd1_front_l_closed": {
+  "file": "assets/ui/gate_nd1_front_l_closed.png",
+  "type": "single",
+  "frameW": 52,
+  "frameH": 66
+ },
+ "gate_nd1_front_r_closed": {
+  "file": "assets/ui/gate_nd1_front_r_closed.png",
+  "type": "single",
+  "frameW": 52,
+  "frameH": 66
+ },
+ "gate_nd1_side_top_closed": {
+  "file": "assets/ui/gate_nd1_side_top_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 86
+ },
+ "gate_nd1_side_bottom_closed": {
+  "file": "assets/ui/gate_nd1_side_bottom_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
  },
  "gate_nd2_bars_bottom_closed": {
   "file": "assets/ui/gate_nd2_bars_bottom_closed.png",
@@ -3576,7 +3965,40 @@ window.SPRITES = {
 "npc_c05_truku_youth": { "file": "assets/npcs/npc_c05_truku_youth.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
 "npc_c05_tunnel_uncle": { "file": "assets/npcs/npc_c05_tunnel_uncle.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
 "npc_c05_yl_station": { "file": "assets/npcs/npc_c05_yl_station.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
-"npc_c05_yuli_farmer": { "file": "assets/npcs/npc_c05_yuli_farmer.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] }
+"npc_c05_yuli_farmer": { "file": "assets/npcs/npc_c05_yuli_farmer.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_station_vol": { "file": "assets/npcs/npc_c06_station_vol.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_artist": { "file": "assets/npcs/npc_c06_artist.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_snack": { "file": "assets/npcs/npc_c06_snack.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_mob_grandma": { "file": "assets/npcs/npc_c06_mob_grandma.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_mob_kid": { "file": "assets/npcs/npc_c06_mob_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_mob_musician": { "file": "assets/npcs/npc_c06_mob_musician.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_mob_cyclist": { "file": "assets/npcs/npc_c06_mob_cyclist.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_puyuma_aunt": { "file": "assets/npcs/npc_c06_puyuma_aunt.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_puyuma_sis": { "file": "assets/npcs/npc_c06_puyuma_sis.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_ferry_staff": { "file": "assets/npcs/npc_c06_ferry_staff.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_farmer": { "file": "assets/npcs/npc_c06_farmer.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_fisher": { "file": "assets/npcs/npc_c06_fisher.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_sxt_guide": { "file": "assets/npcs/npc_c06_sxt_guide.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_cave_staff": { "file": "assets/npcs/npc_c06_cave_staff.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_beach_kid": { "file": "assets/npcs/npc_c06_beach_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_mob_hiker": { "file": "assets/npcs/npc_c06_mob_hiker.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_night_patrol": { "file": "assets/npcs/npc_c06_night_patrol.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_tao_uncle": { "file": "assets/npcs/npc_c06_tao_uncle.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_tao_kid": { "file": "assets/npcs/npc_c06_tao_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_lanyu_sis": { "file": "assets/npcs/npc_c06_lanyu_sis.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_museum_vol": { "file": "assets/npcs/npc_c06_museum_vol.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_inn": { "file": "assets/npcs/npc_c06_inn.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_smith": { "file": "assets/npcs/npc_c06_smith.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_airport_ly": { "file": "assets/npcs/npc_c06_airport_ly.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_guild": { "file": "assets/npcs/npc_c01_guild.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_station_staff": { "file": "assets/npcs/npc_c05_station_staff.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_shop": { "file": "assets/npcs/npc_c06_shop.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_paddy_sis": { "file": "assets/npcs/npc_c06_paddy_sis.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_mill_uncle": { "file": "assets/npcs/npc_c06_mill_uncle.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_bike_aunt": { "file": "assets/npcs/npc_c06_bike_aunt.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_hakka_kid": { "file": "assets/npcs/npc_c06_hakka_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_bunun_bro": { "file": "assets/npcs/npc_c06_bunun_bro.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] },
+"npc_c06_bunun_kid": { "file": "assets/npcs/npc_c06_bunun_kid.png", "type": "walk", "frameW": 64, "frameH": 80, "rows": ["down", "downleft", "left", "upleft", "up", "upright", "right", "downright"] }
  // B4 整合3：NPC 第二批（美術\NPC_v2比例統一）——npc_grandpa／npc_sage／npc_traveler 和切片舊檔同名，file 改指 <鍵>_c01.png
  // B4 整合1：NPC 比例統一重畫（美術\NPC_v2比例統一）——npc_desk／npc_mrt_staff／npc_shop／npc_inn 和切片舊檔同名，file 改指 <鍵>_c01.png（比照館長），切片舊檔不覆蓋
  // BQ2 v0.6 整合：台北章怪物美術（美術\怪物\ M1、M2 交件）。battle_sheet＝戰鬥 2 列（待機 4、攻擊 8，格寬＝圖寬÷8）；

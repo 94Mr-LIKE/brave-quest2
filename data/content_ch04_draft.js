@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 4 章內容草稿：劇本對話 182 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 4 章內容草稿：劇本對話 193 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 4 第二遍，讀 content/ch04/*.json；那些檔由 node tools/build_chapter_content.js --ch 4 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -1984,6 +1984,128 @@ window.DIALOGS_C04_CONTENT = {
    "who": "classmate",
    "emotion": "開心",
    "text": "附註說還聽得到，一定很吵啦！"
+  }
+ ],
+ "D_C04_LOCK_Y02_TUNNEL": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "隧道口的柵欄關著。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，案子查清楚，再問旁邊的管理阿姨。"
+  }
+ ],
+ "D_C04_LOCK_Y02_SERVICE": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "小鐵門鎖著，從外面打不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，也許隧道裡面，有辦法打開。"
+  }
+ ],
+ "D_C04_LOCK_Y04_FENCE": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "圍欄上寫著「整理中」。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，案子查完，再去找划船區的姊姊。"
+  }
+ ],
+ "D_C04_LOCK_YD1_FENCE": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "發條柵欄關著，抬不起來。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，有人在咚咚鏘鏘，去聽聽看吧。"
+  }
+ ],
+ "D_C04_LOCK_YD1_POOL": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "池子裡都是水，走不過去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，池子旁邊有說明板，先讀讀看吧。"
+  }
+ ],
+ "D_C04_LOCK_YD2_SIDE": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "小鐵門鎖著，推不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，怪盜好像在房間裡留了東西。"
+  }
+ ],
+ "D_C04_LOCK_YD2_WEST": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "門關得緊緊的，推不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，小咚鏘又在打拍子，去聽聽看吧。"
+  }
+ ],
+ "D_C04_LOCK_YD2_TRACK": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "軌道前面的門，還關著。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，台車旁邊有說明板，先讀讀看吧。"
+  }
+ ],
+ "D_C04_LOCK_YD2_MAIN": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "主門關得緊緊的，推不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，要聽清楚拍子，太吵可不行喔。"
+  }
+ ],
+ "D_C04_LOCK_YD2_LEVER": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，地上那張大藍圖，先看看吧。"
+  }
+ ],
+ "D_C04_HID_YI1_STORE": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，裡面放著布和籃子，後面沒有路。"
   }
  ],
  "D_C04_HINT_M1_1": [

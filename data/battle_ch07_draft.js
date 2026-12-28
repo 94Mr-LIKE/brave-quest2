@@ -48,8 +48,6 @@ window.MONSTERS_C07_DRAFT = {
   ],
   "desc": "在草地上搖來搖去的椰子樹影",
   "wake": "影子縮回樹下，安靜地跟著樹葉搖。",
-  "draft_art": true,
-  "draft_art_from": "mon_c07_palmshade",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -101,8 +99,6 @@ window.MONSTERS_C07_DRAFT = {
   ],
   "desc": "從山上往海邊衝的強風",
   "wake": "風停了，細沙落回地上。",
-  "draft_art": true,
-  "draft_art_from": "mon_c07_downslope",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -160,8 +156,6 @@ window.MONSTERS_C07_DRAFT = {
   ],
   "desc": "頂著積雨雲的一陣大雨",
   "wake": "雨停了，散成幾滴小水珠，出了一點太陽。",
-  "draft_art": true,
-  "draft_art_from": "mon_c07_tropicrain",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -213,8 +207,6 @@ window.MONSTERS_C07_DRAFT = {
   ],
   "desc": "沙灘上晃來晃去的一大片熱空氣",
   "wake": "涼下來了，變成一陣海風吹走。",
-  "draft_art": true,
-  "draft_art_from": "mon_c07_hotgust",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -266,8 +258,6 @@ window.MONSTERS_C07_DRAFT = {
   ],
   "desc": "尾巴是插頭的發條小蟲",
   "wake": "發條鬆了，插頭鬆脫，掉出一顆小齒輪。",
-  "draft_art": true,
-  "draft_art_from": "mon_c07_wirebug",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -325,8 +315,6 @@ window.MONSTERS_C07_DRAFT = {
   ],
   "desc": "裝滿小燈泡的發條配電箱",
   "wake": "發條鬆了，箱門打開，露出保險絲。",
-  "draft_art": true,
-  "draft_art_from": "mon_c07_fusebox",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -389,8 +377,6 @@ window.MONSTERS_C07_DRAFT = {
   },
   "desc": "會自己扳來扳去的發條大開關",
   "wake": "發條轉完，開關卡在「開」，牆上的電路圖亮起來。",
-  "draft_art": true,
-  "draft_art_from": "boss_c07_switch",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -456,8 +442,6 @@ window.MONSTERS_C07_DRAFT = {
   },
   "desc": "披著大花布、自稱俠客的人",
   "wake": "花布俠一轉身，大花布披風飄了起來。",
-  "draft_art": true,
-  "draft_art_from": "boss_b07_huabu",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -520,8 +504,6 @@ window.MONSTERS_C07_DRAFT = {
   },
   "desc": "鐵皮做的發條大鮪魚",
   "wake": "發條快轉完了，拍拍號的動作越來越慢。",
-  "draft_art": true,
-  "draft_art_from": "boss_b07_paipai",
   "q_nodes": [
    "數學-1060",
    "自然-1032",
@@ -1481,7 +1463,7 @@ window.MAP_PATCH_C07_DRAFT = {
  },
  "P05": {
   "chapter": 7,
-  "battle_bg": "harbor"
+  "battle_bg": "c01_yuanshan"
  },
  "P06": {
   "chapter": 7,

@@ -267,6 +267,7 @@ window.MAPS_CH06_DRAFT = {
     "kind": "sign",
     "label": "接駁車站牌",
     "dialog": "D_C06_DRAFT_NOTE_E01_5_27",
+    "art": "obj_c06_busstop_off",
     "block": false
    },
    {
@@ -288,27 +289,37 @@ window.MAPS_CH06_DRAFT = {
       {
        "id": "fish",
        "name": "魚形漂流木",
-       "flag": "C06_WOOD_1"
+       "flag": "C06_WOOD_1",
+       "art": "ui_c06_wood_1_96",
+       "art_shadow": "ui_c06_woodshadow_1_96"
       },
       {
        "id": "bird",
        "name": "海鷗漂流木",
-       "flag": "C06_WOOD_2"
+       "flag": "C06_WOOD_2",
+       "art": "ui_c06_wood_2_96",
+       "art_shadow": "ui_c06_woodshadow_2_96"
       },
       {
        "id": "boat",
        "name": "小船漂流木",
-       "flag": "C06_WOOD_3"
+       "flag": "C06_WOOD_3",
+       "art": "ui_c06_wood_3_96",
+       "art_shadow": "ui_c06_woodshadow_3_96"
       },
       {
        "id": "moon",
        "name": "月亮漂流木",
-       "flag": "C06_WOOD_4"
+       "flag": "C06_WOOD_4",
+       "art": "ui_c06_wood_4_96",
+       "art_shadow": "ui_c06_woodshadow_4_96"
       },
       {
        "id": "wave",
        "name": "捲浪漂流木",
-       "flag": "C06_WOOD_5"
+       "flag": "C06_WOOD_5",
+       "art": "ui_c06_wood_5_96",
+       "art_shadow": "ui_c06_woodshadow_5_96"
       }
      ],
      "hooks": [
@@ -590,6 +601,43 @@ window.MAPS_CH06_DRAFT = {
     "dialog": "D_C06_HIDDEN_E01"
    }
   ],
+  "props": [
+   {
+    "x": 5,
+    "y": 27,
+    "art": "obj_c06_busstop_on",
+    "when": {
+     "quest": "Q4_C06_M3"
+    },
+    "dz": -1
+   },
+   {
+    "x": 6,
+    "y": 27,
+    "art": "obj_e01_shuttle_bus_off",
+    "off": [
+     24,
+     0
+    ],
+    "when": {
+     "not": {
+      "quest": "Q4_C06_M3"
+     }
+    }
+   },
+   {
+    "x": 6,
+    "y": 27,
+    "art": "obj_e01_shuttle_bus_on",
+    "off": [
+     24,
+     0
+    ],
+    "when": {
+     "quest": "Q4_C06_M3"
+    }
+   }
+  ],
   "exits": [
    {
     "x": 34,
@@ -627,48 +675,48 @@ window.MAPS_CH06_DRAFT = {
     "x": 12,
     "y": 7,
     "to": "EI4",
-    "tx": 15,
-    "ty": 18,
+    "tx": 12,
+    "ty": 14,
     "label": "史前館"
    },
    {
     "x": 13,
     "y": 7,
     "to": "EI4",
-    "tx": 16,
-    "ty": 18,
+    "tx": 13,
+    "ty": 14,
     "label": "史前館"
    },
    {
     "x": 6,
     "y": 19,
     "to": "EI1",
-    "tx": 11,
-    "ty": 18,
+    "tx": 9,
+    "ty": 14,
     "label": "鐵花路旅店"
    },
    {
     "x": 7,
     "y": 19,
     "to": "EI1",
-    "tx": 12,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "鐵花路旅店"
    },
    {
     "x": 28,
     "y": 19,
     "to": "EI2",
-    "tx": 15,
-    "ty": 18,
+    "tx": 12,
+    "ty": 14,
     "label": "舊站旁商店"
    },
    {
     "x": 29,
     "y": 19,
     "to": "EI2",
-    "tx": 16,
-    "ty": 18,
+    "tx": 13,
+    "ty": 14,
     "label": "舊站旁商店"
    },
    {
@@ -1086,6 +1134,54 @@ window.MAPS_CH06_DRAFT = {
     "dialog": "D_C06_HIDDEN_E02"
    }
   ],
+  "props": [
+   {
+    "x": 58,
+    "y": 6,
+    "art": "obj_c06_busstop_off",
+    "when": {
+     "not": {
+      "quest": "Q4_C06_M3"
+     }
+    },
+    "dz": -1
+   },
+   {
+    "x": 58,
+    "y": 6,
+    "art": "obj_c06_busstop_on",
+    "when": {
+     "quest": "Q4_C06_M3"
+    },
+    "dz": -1
+   },
+   {
+    "x": 60,
+    "y": 6,
+    "art": "obj_e01_shuttle_bus_off",
+    "off": [
+     24,
+     0
+    ],
+    "when": {
+     "not": {
+      "quest": "Q4_C06_M3"
+     }
+    }
+   },
+   {
+    "x": 60,
+    "y": 6,
+    "art": "obj_e01_shuttle_bus_on",
+    "off": [
+     24,
+     0
+    ],
+    "when": {
+     "quest": "Q4_C06_M3"
+    }
+   }
+  ],
   "exits": [
    {
     "x": 33,
@@ -1115,16 +1211,16 @@ window.MAPS_CH06_DRAFT = {
     "x": 43,
     "y": 18,
     "to": "EI3",
-    "tx": 11,
-    "ty": 18,
+    "tx": 9,
+    "ty": 14,
     "label": "黃阿公的穀倉"
    },
    {
     "x": 44,
     "y": 18,
     "to": "EI3",
-    "tx": 12,
-    "ty": 18,
+    "tx": 10,
+    "ty": 14,
     "label": "黃阿公的穀倉"
    },
    {
@@ -1349,7 +1445,6 @@ window.MAPS_CH06_DRAFT = {
     "label": "魚形漂流木",
     "dialog": "D_C06_DRAFT_NOTE_E03_47_24",
     "flag": "C06_WOOD_1",
-    "sparkle": true,
     "flag_when": {
      "active": "Q4_C06_M2"
     },
@@ -1364,8 +1459,12 @@ window.MAPS_CH06_DRAFT = {
       "C06_WOOD_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "art": "obj_c06_driftwood_1",
+    "art_off": [
+     0,
+     -2
+    ],
+    "block": false
    },
    {
     "x": 54,
@@ -1374,7 +1473,6 @@ window.MAPS_CH06_DRAFT = {
     "label": "海鷗漂流木",
     "dialog": "D_C06_DRAFT_NOTE_E03_54_20",
     "flag": "C06_WOOD_2",
-    "sparkle": true,
     "flag_when": {
      "active": "Q4_C06_M2"
     },
@@ -1389,8 +1487,12 @@ window.MAPS_CH06_DRAFT = {
       "C06_WOOD_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "art": "obj_c06_driftwood_2",
+    "art_off": [
+     0,
+     -2
+    ],
+    "block": false
    },
    {
     "x": 51,
@@ -1399,7 +1501,6 @@ window.MAPS_CH06_DRAFT = {
     "label": "小船漂流木",
     "dialog": "D_C06_DRAFT_NOTE_E03_51_27",
     "flag": "C06_WOOD_3",
-    "sparkle": true,
     "flag_when": {
      "active": "Q4_C06_M2"
     },
@@ -1414,8 +1515,12 @@ window.MAPS_CH06_DRAFT = {
       "C06_WOOD_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "art": "obj_c06_driftwood_3",
+    "art_off": [
+     0,
+     -2
+    ],
+    "block": false
    },
    {
     "x": 56,
@@ -1424,7 +1529,6 @@ window.MAPS_CH06_DRAFT = {
     "label": "月亮漂流木",
     "dialog": "D_C06_DRAFT_NOTE_E03_56_27",
     "flag": "C06_WOOD_4",
-    "sparkle": true,
     "flag_when": {
      "active": "Q4_C06_M2"
     },
@@ -1439,8 +1543,12 @@ window.MAPS_CH06_DRAFT = {
       "C06_WOOD_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "art": "obj_c06_driftwood_4",
+    "art_off": [
+     0,
+     -2
+    ],
+    "block": false
    },
    {
     "x": 50,
@@ -1449,7 +1557,6 @@ window.MAPS_CH06_DRAFT = {
     "label": "捲浪漂流木",
     "dialog": "D_C06_DRAFT_NOTE_E03_50_31",
     "flag": "C06_WOOD_5",
-    "sparkle": true,
     "flag_when": {
      "active": "Q4_C06_M2"
     },
@@ -1464,8 +1571,12 @@ window.MAPS_CH06_DRAFT = {
       "C06_WOOD_5"
      ]
     },
-    "block": false,
-    "sign": false
+    "art": "obj_c06_driftwood_5",
+    "art_off": [
+     0,
+     -2
+    ],
+    "block": false
    }
   ],
   "chests": [
@@ -1590,8 +1701,9 @@ window.MAPS_CH06_DRAFT = {
       }
      ]
     },
-    "open_hide": true,
-    "dialog": "D_C06_M5L"
+    "dialog": "D_C06_M5L",
+    "art_closed": "gate_e03_cave_closed_L",
+    "art_open": "gate_e03_cave_open_L"
    },
    {
     "x": 21,
@@ -1608,8 +1720,9 @@ window.MAPS_CH06_DRAFT = {
       }
      ]
     },
-    "open_hide": true,
-    "dialog": "D_C06_M5L"
+    "dialog": "D_C06_M5L",
+    "art_closed": "gate_e03_cave_closed_R",
+    "art_open": "gate_e03_cave_open_R"
    },
    {
     "x": 4,
@@ -1619,8 +1732,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "flag": "PZ_C06_MOON"
     },
-    "open_hide": true,
-    "dialog": "D_C06_YONGAN_LOCKED"
+    "dialog": "D_C06_YONGAN_LOCKED",
+    "art_closed": "gate_e03_yongan_closed_L",
+    "art_open": "gate_e03_yongan_open_L"
    },
    {
     "x": 5,
@@ -1630,8 +1744,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "flag": "PZ_C06_MOON"
     },
-    "open_hide": true,
-    "dialog": "D_C06_YONGAN_LOCKED"
+    "dialog": "D_C06_YONGAN_LOCKED",
+    "art_closed": "gate_e03_yongan_closed_R",
+    "art_open": "gate_e03_yongan_open_R"
    }
   ],
   "hidden": [
@@ -2331,8 +2446,8 @@ window.MAPS_CH06_DRAFT = {
   "real_ref": "虛構旅店（無真實對應）",
   "art_note": "木頭櫃台、牆上掛著光華號老照片、窗外看得到舊站的迴車道；門口有單車架（台東單車旅人多）。床鋪在東側。**不畫**：族群服飾或圖紋的裝飾品、真實旅店招牌。【NPC 服裝】一律現代便服、不畫傳統圖紋。",
   "start": {
-   "x": 11,
-   "y": 18
+   "x": 9,
+   "y": 14
   },
   "chapter": 6,
   "kind": "interior",
@@ -2343,31 +2458,27 @@ window.MAPS_CH06_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "########################",
-   "########################",
-   "#ccccccccccccKKKcccKKKK#",
-   "#ccccccccccccKKKcccKKKK#",
-   "#ccKKKKKKKcccKKKcccKKKK#",
-   "#ccccccccccccKKKcccKKKK#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "###########==###########"
+   "####################",
+   "####################",
+   "#KccccccccKKKccKKKK#",
+   "#KccccccccKKKccKKKK#",
+   "#KKKKKKKccKKKccKKKK#",
+   "#cccccccccccccccccc#",
+   "#cccccccccccccccccc#",
+   "#ccccKKKKccKKKKccKK#",
+   "#KKccKKKKccKKKKccKK#",
+   "#KKccccccccccccccKK#",
+   "#KKccccccccccccccKK#",
+   "#KKccKKKKccKKKKccKK#",
+   "#KKccKKKKccKKKKccKK#",
+   "#cccccccccccccccccc#",
+   "#cccccccccccccccccc#",
+   "#########==#########"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 6,
+    "x": 4,
     "y": 3,
     "id": "c06_inn",
     "sprite": "npc_c06_inn",
@@ -2380,7 +2491,7 @@ window.MAPS_CH06_DRAFT = {
   ],
   "notes": [
    {
-    "x": 12,
+    "x": 9,
     "y": 2,
     "kind": "landmark",
     "label": "看得到舊站的窗",
@@ -2389,7 +2500,7 @@ window.MAPS_CH06_DRAFT = {
    },
    {
     "x": 3,
-    "y": 11,
+    "y": 10,
     "kind": "landmark",
     "label": "單車架",
     "dialog": "D_C06_DRAFT_NOTE_EI1_3_11",
@@ -2398,8 +2509,8 @@ window.MAPS_CH06_DRAFT = {
   ],
   "chests": [
    {
-    "x": 21,
-    "y": 16,
+    "x": 18,
+    "y": 13,
     "id": "C_EI1_1",
     "kind": "normal",
     "level": 1,
@@ -2417,7 +2528,7 @@ window.MAPS_CH06_DRAFT = {
    "shop_id": "c06_inn",
    "type": "旅店",
    "npc": "c06_inn",
-   "x": 6,
+   "x": 4,
    "y": 3
   },
   "extra_shops": [],
@@ -2426,16 +2537,16 @@ window.MAPS_CH06_DRAFT = {
   "hidden": [],
   "exits": [
    {
-    "x": 11,
-    "y": 19,
+    "x": 9,
+    "y": 15,
     "to": "E01",
     "tx": 6,
     "ty": 20,
     "label": "出門"
    },
    {
-    "x": 12,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "E01",
     "tx": 7,
     "ty": 20,
@@ -2452,8 +2563,8 @@ window.MAPS_CH06_DRAFT = {
   "real_ref": "虛構商店（無真實對應）",
   "art_note": "一間店分兩半：西邊道具店（藥罐、便當盒造型的補給品），東邊武器防具店（以前修漁船的工具牆、浮球、帆布）。中間櫃上擺一台光華號模型。**不畫**：任何原住民族圖紋、編織、雕刻當商品或裝飾；真實品牌。【NPC 服裝】一律現代便服、不畫傳統圖紋。",
   "start": {
-   "x": 15,
-   "y": 18
+   "x": 12,
+   "y": 14
   },
   "chapter": 6,
   "kind": "interior",
@@ -2464,31 +2575,27 @@ window.MAPS_CH06_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "################################",
-   "################################",
-   "#cccccccccccccKKKKccccccccccccc#",
-   "#cccccccccccccKKKKccccccccccccc#",
-   "#ccKKKKKKKKKccKKKKccKKKKKKKKccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#KccccccccccccccccccccccccccccK#",
-   "#KccccccccccccccccccccccccccccK#",
-   "#KccccccccccccccccccccccccccccK#",
-   "#KccccccccccccccccccccccccccccK#",
-   "#KccccccccccccccccccccccccccccK#",
-   "#KccccccccccccccccccccccccccccK#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "###############==###############"
+   "##########################",
+   "##########################",
+   "#ccccccccccKKKKcccccccccc#",
+   "#ccccccccccKKKKcccccccccc#",
+   "#ccKKKKKKKKKKKKKKKKKKKKcc#",
+   "#cccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccc#",
+   "#KKKKccKKKKKccKKKKKccKKKK#",
+   "#KKKKccKKKKKccKKKKKccKKKK#",
+   "#cccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccc#",
+   "#KKKKccKKKKKccKKKKKccKKKK#",
+   "#KKKKccKKKKKccKKKKKccKKKK#",
+   "#cccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccc#",
+   "############==############"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 7,
+    "x": 6,
     "y": 3,
     "id": "c06_shop",
     "sprite": "npc_c06_shop",
@@ -2499,7 +2606,7 @@ window.MAPS_CH06_DRAFT = {
     "counter": "down"
    },
    {
-    "x": 23,
+    "x": 17,
     "y": 3,
     "id": "c06_smith",
     "sprite": "npc_c06_smith",
@@ -2512,7 +2619,7 @@ window.MAPS_CH06_DRAFT = {
   ],
   "notes": [
    {
-    "x": 16,
+    "x": 13,
     "y": 5,
     "kind": "landmark",
     "label": "光華號模型",
@@ -2520,8 +2627,8 @@ window.MAPS_CH06_DRAFT = {
     "block": false
    },
    {
-    "x": 28,
-    "y": 5,
+    "x": 23,
+    "y": 2,
     "kind": "landmark",
     "label": "修船工具牆",
     "dialog": "D_C06_DRAFT_NOTE_EI2_28_5",
@@ -2530,8 +2637,8 @@ window.MAPS_CH06_DRAFT = {
   ],
   "chests": [
    {
-    "x": 3,
-    "y": 16,
+    "x": 2,
+    "y": 13,
     "id": "C_EI2_1",
     "kind": "normal",
     "level": 1,
@@ -2550,7 +2657,7 @@ window.MAPS_CH06_DRAFT = {
    "shop_id": "c06_item",
    "type": "道具店",
    "npc": "c06_shop",
-   "x": 7,
+   "x": 6,
    "y": 3
   },
   "extra_shops": [
@@ -2558,7 +2665,7 @@ window.MAPS_CH06_DRAFT = {
     "shop_id": "c06_gear",
     "type": "武器防具店",
     "npc": "c06_smith",
-    "x": 23,
+    "x": 17,
     "y": 3
    }
   ],
@@ -2567,16 +2674,16 @@ window.MAPS_CH06_DRAFT = {
   "hidden": [],
   "exits": [
    {
-    "x": 15,
-    "y": 19,
+    "x": 12,
+    "y": 15,
     "to": "E01",
     "tx": 28,
     "ty": 20,
     "label": "出門"
    },
    {
-    "x": 16,
-    "y": 19,
+    "x": 13,
+    "y": 15,
     "to": "E01",
     "tx": 29,
     "ty": 20,
@@ -2593,8 +2700,8 @@ window.MAPS_CH06_DRAFT = {
   "real_ref": "虛構（台東米原種種子是虛構文物，不是任何真實機構典藏；底稿 6.1）",
   "art_note": "木造穀倉，屋樑掛著一束束稻穗。北牆是一排木架，正中一格空著（原本放稻種罐：玻璃防潮罐＋木塞＋手寫標籤），空格裡貼著一張發藍光的借條。西邊一台木製風鼓（脫殼後揚掉穀殼用）、牆上掛曬穀耙。**畫稻米，不畫小米；不畫祭儀用的籃、甕**（底稿 6.1）。【NPC 服裝】一律現代便服、不畫傳統圖紋。",
   "start": {
-   "x": 11,
-   "y": 18
+   "x": 9,
+   "y": 14
   },
   "chapter": 6,
   "kind": "interior",
@@ -2605,26 +2712,22 @@ window.MAPS_CH06_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "########################",
-   "########################",
-   "#cccKKKKKKKKKKKKKKKKccc#",
-   "#cccKKKKKKKKKKKKKKKKccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccKcc#",
-   "#ccKKKccccccccccccccKcc#",
-   "#ccKKKccccccccccccccKcc#",
-   "#ccKKKccccccccccccccKcc#",
-   "#cccccccccccccccccccKcc#",
-   "#cccccccccccccccccccKcc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "#cccccccccccccccccccccc#",
-   "###########==###########"
+   "####################",
+   "####################",
+   "#KKKKKKKKKKKKKKKKKK#",
+   "#KKKKKKKKKKKKKKKKKK#",
+   "#cccccccccccccccccc#",
+   "#cccccccccccccccccc#",
+   "#KKKccKKKcccccccKKK#",
+   "#KKKccKKKccKKKccKKK#",
+   "#KKKccKKKccKKKccKKK#",
+   "#cccccccccccccccccc#",
+   "#cccccccccccccccccc#",
+   "#KKKccKKKccKKKccKKK#",
+   "#KKKccKKKccKKKccKKK#",
+   "#cccccccccccccccccc#",
+   "#cccccccccccccccccc#",
+   "#########==#########"
   ],
   "spawns": [],
   "npcs": [
@@ -2641,7 +2744,7 @@ window.MAPS_CH06_DRAFT = {
   ],
   "notes": [
    {
-    "x": 12,
+    "x": 10,
     "y": 4,
     "kind": "landmark",
     "label": "空空的稻種罐架",
@@ -2649,16 +2752,16 @@ window.MAPS_CH06_DRAFT = {
     "block": false
    },
    {
-    "x": 6,
-    "y": 10,
+    "x": 4,
+    "y": 7,
     "kind": "landmark",
     "label": "木製風鼓",
     "dialog": "D_C06_DRAFT_NOTE_EI3_6_10",
     "block": false
    },
    {
-    "x": 19,
-    "y": 10,
+    "x": 17,
+    "y": 9,
     "kind": "landmark",
     "label": "曬穀耙",
     "dialog": "D_C06_DRAFT_NOTE_EI3_19_10",
@@ -2668,7 +2771,7 @@ window.MAPS_CH06_DRAFT = {
   "chests": [
    {
     "x": 2,
-    "y": 16,
+    "y": 13,
     "id": "C_EI3_1",
     "kind": "normal",
     "level": 1,
@@ -2686,18 +2789,32 @@ window.MAPS_CH06_DRAFT = {
   "puzzles": [],
   "gates": [],
   "hidden": [],
+  "props": [
+   {
+    "x": 10,
+    "y": 3,
+    "art": "obj_c06_seedjar_v0713",
+    "when": {
+     "quest": "Q4_C06_M6"
+    },
+    "off": [
+     7,
+     -12
+    ]
+   }
+  ],
   "exits": [
    {
-    "x": 11,
-    "y": 19,
+    "x": 9,
+    "y": 15,
     "to": "E02",
     "tx": 43,
     "ty": 19,
     "label": "出門"
    },
    {
-    "x": 12,
-    "y": 19,
+    "x": 10,
+    "y": 15,
     "to": "E02",
     "tx": 44,
     "ty": 19,
@@ -2714,8 +2831,8 @@ window.MAPS_CH06_DRAFT = {
   "real_ref": "國立臺灣史前文化博物館官網公告常設展尚未開放 https://www.nmp.gov.tw/ （查詢 2026-11-20）；本廳是虛構，不代表真實展覽",
   "art_note": "虛構的小型特展廳「洞穴與月亮」：西牆是「海邊洞穴的生活」插畫展板（只畫海浪、洞口、星空，**不畫真實出土物、石器、骨骸**），北牆是一面「月相變化」展示牆（8 個月相的圖＋名稱＋農曆日期，和迷宮 ED2 月相輪壁畫同一套內容，讓玩家先看過），東邊是海階地形模型（說明海蝕洞為什麼會在高處）。志工伯伯是虛構人物，不代表真實館員。【NPC 服裝】一律現代便服、不畫傳統圖紋。",
   "start": {
-   "x": 15,
-   "y": 18
+   "x": 12,
+   "y": 14
   },
   "chapter": 6,
   "kind": "interior",
@@ -2726,32 +2843,28 @@ window.MAPS_CH06_DRAFT = {
   "blockout": true,
   "draft": true,
   "grid": [
-   "################################",
-   "################################",
-   "#cccccccKKKKKKKKKKKKKKKKccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccccccccccc#",
-   "#KccccccccccccccccccccccccKKKcc#",
-   "#KccccccccccccccccccccccccKKKcc#",
-   "#KccccccccccccccccccccccccKKKcc#",
-   "#KccccccccccKKKKKKKKccccccKKKcc#",
-   "#KccccccccccKKKKKKKKccccccccccc#",
-   "#Kccccccccccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccccccccccc#",
-   "#Kccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "###############==###############"
+   "##########################",
+   "##########################",
+   "#KKKKKKKKKKKKKKKKKKKKKKKK#",
+   "#cccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccc#",
+   "#KKKKKccKKKKKKKKKKccKKKKK#",
+   "#KKKKKccKKKKKKKKKKccKKKKK#",
+   "#KKKKKccKKKKKKKKKKccKKKKK#",
+   "#cccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccc#",
+   "#KKKKccKKKKKccKKKKKccKKKK#",
+   "#KKKKccKKKKKccKKKKKccKKKK#",
+   "#KKKKccKKKKKccKKKKKccKKKK#",
+   "#cccccccccccccccccccccccc#",
+   "#cccccccccccccccccccccccc#",
+   "############==############"
   ],
   "spawns": [],
   "npcs": [
    {
-    "x": 16,
-    "y": 13,
+    "x": 14,
+    "y": 9,
     "id": "c06_museum_vol",
     "sprite": "npc_c06_museum_vol",
     "name": "史前館志工伯伯",
@@ -2773,7 +2886,7 @@ window.MAPS_CH06_DRAFT = {
     "block": false
    },
    {
-    "x": 16,
+    "x": 13,
     "y": 3,
     "kind": "clue",
     "label": "月相變化展示牆",
@@ -2784,7 +2897,7 @@ window.MAPS_CH06_DRAFT = {
     "block": false
    },
    {
-    "x": 25,
+    "x": 22,
     "y": 8,
     "kind": "landmark",
     "label": "海階地形模型",
@@ -2797,8 +2910,8 @@ window.MAPS_CH06_DRAFT = {
   ],
   "chests": [
    {
-    "x": 29,
-    "y": 16,
+    "x": 23,
+    "y": 13,
     "id": "C_EI4_1",
     "kind": "normal",
     "level": 1,
@@ -2816,18 +2929,80 @@ window.MAPS_CH06_DRAFT = {
   "puzzles": [],
   "gates": [],
   "hidden": [],
+  "props": [
+   {
+    "x": 8,
+    "y": 5,
+    "art": "obj_c06_driftwood_4",
+    "when": {
+     "quest": "Q4_C06_M2"
+    },
+    "off": [
+     22,
+     7
+    ]
+   },
+   {
+    "x": 10,
+    "y": 5,
+    "art": "obj_c06_driftwood_1",
+    "when": {
+     "quest": "Q4_C06_M2"
+    },
+    "off": [
+     24,
+     0
+    ]
+   },
+   {
+    "x": 12,
+    "y": 5,
+    "art": "obj_c06_driftwood_5",
+    "when": {
+     "quest": "Q4_C06_M2"
+    },
+    "off": [
+     24,
+     3
+    ]
+   },
+   {
+    "x": 14,
+    "y": 5,
+    "art": "obj_c06_driftwood_3",
+    "when": {
+     "quest": "Q4_C06_M2"
+    },
+    "off": [
+     24,
+     7
+    ]
+   },
+   {
+    "x": 16,
+    "y": 5,
+    "art": "obj_c06_driftwood_2",
+    "when": {
+     "quest": "Q4_C06_M2"
+    },
+    "off": [
+     25,
+     2
+    ]
+   }
+  ],
   "exits": [
    {
-    "x": 15,
-    "y": 19,
+    "x": 12,
+    "y": 15,
     "to": "E01",
     "tx": 12,
     "ty": 8,
     "label": "出門"
    },
    {
-    "x": 16,
-    "y": 19,
+    "x": 13,
+    "y": 15,
     "to": "E01",
     "tx": 13,
     "ty": 8,
@@ -3094,28 +3269,40 @@ window.MAPS_CH06_DRAFT = {
       "y": 18,
       "dir": "新月",
       "label": "踏板：新月",
-      "order": 1
+      "order": 1,
+      "art_dark": "obj_c06_stepplate_new_off",
+      "art_lit": "obj_c06_stepplate_new_on",
+      "art_flat": true
      },
      {
       "x": 36,
       "y": 18,
       "dir": "上弦月",
       "label": "踏板：上弦月",
-      "order": 2
+      "order": 2,
+      "art_dark": "obj_c06_stepplate_first_off",
+      "art_lit": "obj_c06_stepplate_first_on",
+      "art_flat": true
      },
      {
       "x": 19,
       "y": 18,
       "dir": "滿月",
       "label": "踏板：滿月",
-      "order": 3
+      "order": 3,
+      "art_dark": "obj_c06_stepplate_full_off",
+      "art_lit": "obj_c06_stepplate_full_on",
+      "art_flat": true
      },
      {
       "x": 32,
       "y": 18,
       "dir": "下弦月",
       "label": "踏板：下弦月",
-      "order": 4
+      "order": 4,
+      "art_dark": "obj_c06_stepplate_last_off",
+      "art_lit": "obj_c06_stepplate_last_on",
+      "art_flat": true
      }
     ],
     "prompt": "踩一下踏板",
@@ -3132,8 +3319,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "flag": "PZ_C06_STEP"
     },
-    "open_hide": true,
-    "dialog": "D_C06_KD_STEP_DOOR"
+    "dialog": "D_C06_KD_STEP_DOOR",
+    "art_closed": "gate_moondoor_closed_L",
+    "art_open": "gate_moondoor_open_L"
    },
    {
     "x": 28,
@@ -3143,8 +3331,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "flag": "PZ_C06_STEP"
     },
-    "open_hide": true,
-    "dialog": "D_C06_KD_STEP_DOOR"
+    "dialog": "D_C06_KD_STEP_DOOR",
+    "art_closed": "gate_moondoor_closed_R",
+    "art_open": "gate_moondoor_open_R"
    }
   ],
   "hidden": [
@@ -3242,7 +3431,7 @@ window.MAPS_CH06_DRAFT = {
    "################................##########U#####",
    "################.....KKKKKK.....##########U#####",
    "##..........####.....KKKKKK.....####..........##",
-   "##..........####................####..........##",
+   "##.......#..####................####..........##",
    "##..........####................####..........##",
    "##..........####................####..........##",
    "##..........###########BB###########..........##",
@@ -3482,7 +3671,9 @@ window.MAPS_CH06_DRAFT = {
       "order": 1,
       "hint": {
        "dir": "東"
-      }
+      },
+      "art_dark": "obj_mirror_s",
+      "art_lit": "obj_mirror_e"
      },
      {
       "x": 9,
@@ -3492,7 +3683,9 @@ window.MAPS_CH06_DRAFT = {
       "order": 2,
       "hint": {
        "dir": "北"
-      }
+      },
+      "art_dark": "obj_mirror_s",
+      "art_lit": "obj_mirror_n"
      }
     ],
     "prompt": "看看{label}",
@@ -3503,7 +3696,8 @@ window.MAPS_CH06_DRAFT = {
     "id": "PZ_C06_MOON",
     "type": "lamps",
     "title": "月相轉盤",
-    "_note": "缺「轉盤畫面、錯 3 次並排放大」模組，先用選月相頂著；三盞燈順序不限、轉錯不熄",
+    "ui": "moondial",
+    "_note": "ui:moondial＝轉盤畫面（src/ui/moondial.js）；三盞燈順序不限、轉錯不熄、每盞分開計次；沒有轉盤模組時退回選卡",
     "order": "any",
     "wrong": "keep",
     "card_ask": "要轉到哪一個月亮？",
@@ -3513,6 +3707,7 @@ window.MAPS_CH06_DRAFT = {
      "D_C06_KD_DIAL_NG",
      "D_C06_HINT_DIAL_1"
     ],
+    "dialog_big": "D_C06_HINT_DIAL_2",
     "dialog_done": "D_C06_KD_DIAL_OK",
     "reward": {
      "chest": "C_ED2_G2"
@@ -3522,49 +3717,57 @@ window.MAPS_CH06_DRAFT = {
       "id": "p0",
       "name": "新月",
       "text": "整個都暗暗的",
-      "lamp": 3
+      "lamp": 3,
+      "date": "初一"
      },
      {
       "id": "p1",
       "name": "眉月",
       "text": "右邊細細彎彎的",
-      "lamp": 0
+      "lamp": 0,
+      "date": "初三到初五"
      },
      {
       "id": "p2",
       "name": "上弦月",
       "text": "右半邊亮",
-      "lamp": 1
+      "lamp": 1,
+      "date": "初七、初八"
      },
      {
       "id": "p3",
       "name": "盈凸月",
       "text": "快要圓了，右邊比較亮",
-      "lamp": 0
+      "lamp": 0,
+      "date": "初十到十二"
      },
      {
       "id": "p4",
       "name": "滿月",
       "text": "整個圓都亮",
-      "lamp": 0
+      "lamp": 0,
+      "date": "十五前後"
      },
      {
       "id": "p5",
       "name": "虧凸月",
       "text": "開始變瘦，左邊比較亮",
-      "lamp": 0
+      "lamp": 0,
+      "date": "二十前後"
      },
      {
       "id": "p6",
       "name": "下弦月",
       "text": "左半邊亮",
-      "lamp": 2
+      "lamp": 2,
+      "date": "二十二、二十三"
      },
      {
       "id": "p7",
       "name": "殘月",
       "text": "左邊細細彎彎的",
-      "lamp": 0
+      "lamp": 0,
+      "date": "二十五前後"
      }
     ],
     "lamps": [
@@ -3576,7 +3779,9 @@ window.MAPS_CH06_DRAFT = {
       "order": 1,
       "hint": {
        "dir": "黃"
-      }
+      },
+      "clue": "D_C06_KD_LAMP_Y",
+      "hint2": "D_C06_HINT_DIAL_Y2"
      },
      {
       "x": 24,
@@ -3586,7 +3791,15 @@ window.MAPS_CH06_DRAFT = {
       "order": 2,
       "hint": {
        "dir": "藍"
-      }
+      },
+      "art_dark": "obj_lamp_base_off",
+      "art_lit": "obj_lamp_base_b_on",
+      "clue": "D_C06_KD_LAMP_B",
+      "clue_when": {
+       "flag": "PZ_C06_MIRROR"
+      },
+      "clue_dark": "D_C06_KD_LAMP_B_DARK",
+      "hint2": "D_C06_HINT_DIAL_B2"
      },
      {
       "x": 26,
@@ -3596,10 +3809,58 @@ window.MAPS_CH06_DRAFT = {
       "order": 3,
       "hint": {
        "dir": "白"
-      }
+      },
+      "art_dark": "obj_lamp_base_off",
+      "art_lit": "obj_lamp_base_w_on",
+      "clue": "D_C06_KD_LAMP_W",
+      "hint2": "D_C06_HINT_DIAL_W2"
      }
     ],
-    "prompt": "替{label}選月亮"
+    "prompt": "轉石盤，點亮{label}",
+    "map_art": [
+     {
+      "art": "obj_ed2_moon_dais",
+      "x": 23,
+      "y": 6,
+      "off": [
+       24,
+       0
+      ]
+     },
+     {
+      "art": "obj_lampdoor_y_on",
+      "lamp": 1,
+      "x": 23,
+      "y": 2,
+      "off": [
+       -10,
+       -55
+      ],
+      "dz": 1
+     },
+     {
+      "art": "obj_lampdoor_b_on",
+      "lamp": 2,
+      "x": 23,
+      "y": 2,
+      "off": [
+       24.5,
+       -56
+      ],
+      "dz": 1
+     },
+     {
+      "art": "obj_lampdoor_w_on",
+      "lamp": 3,
+      "x": 24,
+      "y": 2,
+      "off": [
+       11.5,
+       -56
+      ],
+      "dz": 1
+     }
+    ]
    }
   ],
   "gates": [
@@ -3611,8 +3872,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "flag": "PZ_C06_MOON"
     },
-    "open_hide": true,
-    "dialog": "D_C06_KD_DIAL_DOOR"
+    "dialog": "D_C06_KD_DIAL_DOOR",
+    "art_closed": "gate_lampdoor_closed_0_L",
+    "art_open": "gate_lampdoor_open_L"
    },
    {
     "x": 24,
@@ -3622,8 +3884,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "flag": "PZ_C06_MOON"
     },
-    "open_hide": true,
-    "dialog": "D_C06_KD_DIAL_DOOR"
+    "dialog": "D_C06_KD_DIAL_DOOR",
+    "art_closed": "gate_lampdoor_closed_0_R",
+    "art_open": "gate_lampdoor_open_R"
    },
    {
     "x": 23,
@@ -3633,8 +3896,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "boss": "c06_m_moonclock"
     },
-    "open_hide": true,
-    "dialog": "D_C06_MINIBOSS_A"
+    "dialog": "D_C06_MINIBOSS_A",
+    "art_closed": "gate_stonebars_closed_L",
+    "art_open": "gate_stonebars_open_L"
    },
    {
     "x": 24,
@@ -3644,8 +3908,9 @@ window.MAPS_CH06_DRAFT = {
     "open": {
      "boss": "c06_m_moonclock"
     },
-    "open_hide": true,
-    "dialog": "D_C06_MINIBOSS_A"
+    "dialog": "D_C06_MINIBOSS_A",
+    "art_closed": "gate_stonebars_closed_R",
+    "art_open": "gate_stonebars_open_R"
    }
   ],
   "hidden": [
@@ -3674,6 +3939,170 @@ window.MAPS_CH06_DRAFT = {
      "C_ED2_H"
     ],
     "dialog": "D_C06_HIDDEN_ED2"
+   }
+  ],
+  "props": [
+   {
+    "x": 9,
+    "y": 7,
+    "art": "obj_moonstone_off",
+    "when": {
+     "not": {
+      "flag": "PZ_C06_MIRROR"
+     }
+    }
+   },
+   {
+    "x": 9,
+    "y": 7,
+    "art": "obj_moonstone_on",
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    }
+   },
+   {
+    "x": 5,
+    "y": 9,
+    "art": [
+     "fx_beam_v_0",
+     "fx_beam_v_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
+   },
+   {
+    "x": 5,
+    "y": 10,
+    "art": [
+     "fx_beam_turn_ne_0",
+     "fx_beam_turn_ne_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
+   },
+   {
+    "x": 6,
+    "y": 10,
+    "art": [
+     "fx_beam_h_0",
+     "fx_beam_h_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
+   },
+   {
+    "x": 7,
+    "y": 10,
+    "art": [
+     "fx_beam_h_0",
+     "fx_beam_h_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
+   },
+   {
+    "x": 8,
+    "y": 10,
+    "art": [
+     "fx_beam_h_0",
+     "fx_beam_h_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
+   },
+   {
+    "x": 9,
+    "y": 10,
+    "art": [
+     "fx_beam_turn_nw_0",
+     "fx_beam_turn_nw_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
+   },
+   {
+    "x": 9,
+    "y": 9,
+    "art": [
+     "fx_beam_v_0",
+     "fx_beam_v_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
+   },
+   {
+    "x": 9,
+    "y": 8,
+    "art": [
+     "fx_beam_v_0",
+     "fx_beam_v_1"
+    ],
+    "ms": 250,
+    "off": [
+     0,
+     -22
+    ],
+    "add": true,
+    "when": {
+     "flag": "PZ_C06_MIRROR"
+    },
+    "dz": -3
    }
   ],
   "exits": [

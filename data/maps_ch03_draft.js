@@ -571,6 +571,7 @@ window.MAPS_CH03_DRAFT = {
       }
      ]
     },
+    "locked_dialog": "D_C03_LOCK_K01_BUS",
     "mrt": true,
     "station": "基隆港公車站",
     "mrt_stations": [
@@ -861,7 +862,9 @@ window.MAPS_CH03_DRAFT = {
      "quest": "Q4_C03_M3"
     },
     "draft_label": "巡邏車停車處柵門（捷徑②）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C03_LOCK_K02_CAR",
+    "art_closed": "gate_k02_park_top_closed"
    },
    {
     "x": 52,
@@ -872,7 +875,9 @@ window.MAPS_CH03_DRAFT = {
      "quest": "Q4_C03_M3"
     },
     "draft_label": "巡邏車停車處柵門（捷徑②）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C03_LOCK_K02_CAR",
+    "art_closed": "gate_k02_park_bottom_closed"
    }
   ],
   "hidden": [
@@ -1734,7 +1739,9 @@ window.MAPS_CH03_DRAFT = {
      ]
     },
     "draft_label": "隧道口鐵柵（左）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C03_LOCK_K05_TUNNEL",
+    "art_closed": "gate_k05_tunnel_l_closed"
    },
    {
     "x": 28,
@@ -1752,7 +1759,9 @@ window.MAPS_CH03_DRAFT = {
      ]
     },
     "draft_label": "隧道口鐵柵（右）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C03_LOCK_K05_TUNNEL",
+    "art_closed": "gate_k05_tunnel_r_closed"
    }
   ],
   "hidden": [
@@ -2201,8 +2210,8 @@ window.MAPS_CH03_DRAFT = {
    "#Kccccccccccccccccc#",
    "#Kccccccccccccccccc#",
    "#KcccKKKKccKKKcc####",
-   "#KcccKKKKcccccccUcc#",
-   "#ccccKKKKcccKKcc#cc#",
+   "#KcccKKKKccccccc####",
+   "#ccccKKKKcccKKcc####",
    "#ccccccccccccccc####",
    "#KKccccccccccccKKKc#",
    "#ccccccc====ccccccc#",
@@ -2959,7 +2968,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "water",
     "label": "積水",
     "draft_label": "積水（排水閘門照順序打開後退水）",
-    "art": "gate_water_kd1_0"
+    "art": "gate_water_kd1_0",
+    "dialog": "D_C03_LOCK_KD1_WATER"
    },
    {
     "x": 47,
@@ -2970,7 +2980,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "water",
     "label": "積水",
     "draft_label": "積水（排水閘門照順序打開後退水）",
-    "art": "gate_water_kd1_1"
+    "art": "gate_water_kd1_1",
+    "dialog": "D_C03_LOCK_KD1_WATER"
    },
    {
     "x": 46,
@@ -2981,7 +2992,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "water",
     "label": "積水",
     "draft_label": "積水（排水閘門照順序打開後退水）",
-    "art": "gate_water_kd1_2"
+    "art": "gate_water_kd1_2",
+    "dialog": "D_C03_LOCK_KD1_WATER"
    },
    {
     "x": 47,
@@ -2992,7 +3004,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "water",
     "label": "積水",
     "draft_label": "積水（排水閘門照順序打開後退水）",
-    "art": "gate_water_kd1_3"
+    "art": "gate_water_kd1_3",
+    "dialog": "D_C03_LOCK_KD1_WATER"
    },
    {
     "x": 46,
@@ -3003,7 +3016,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "water",
     "label": "積水",
     "draft_label": "積水（排水閘門照順序打開後退水）",
-    "art": "gate_water_kd1_4"
+    "art": "gate_water_kd1_4",
+    "dialog": "D_C03_LOCK_KD1_WATER"
    },
    {
     "x": 47,
@@ -3014,7 +3028,8 @@ window.MAPS_CH03_DRAFT = {
     "kind": "water",
     "label": "積水",
     "draft_label": "積水（排水閘門照順序打開後退水）",
-    "art": "gate_water_kd1_5"
+    "art": "gate_water_kd1_5",
+    "dialog": "D_C03_LOCK_KD1_WATER"
    }
   ],
   "hidden": [
@@ -3489,6 +3504,7 @@ window.MAPS_CH03_DRAFT = {
      "flag": "PZ_C03_NORTH_LEVER"
     },
     "teleport": true,
+    "locked_dialog": "D_C03_LOCK_KD2_NORTH",
     "locked_art": {
      "sprite": "obj_kd2_north_gate_locked",
      "px": -2,
@@ -3506,6 +3522,7 @@ window.MAPS_CH03_DRAFT = {
      "flag": "PZ_C03_NORTH_LEVER"
     },
     "teleport": true,
+    "locked_dialog": "D_C03_LOCK_KD2_NORTH",
     "locked_art": {
      "sprite": "obj_kd2_north_gate_locked",
      "px": -2,

@@ -150,8 +150,6 @@ window.MONSTERS_C06_DRAFT = {
   ],
   "desc": "頭上頂著小太陽的一團熱風",
   "wake": "熱烘烘焚風團涼下來，散成一陣微風。",
-  "draft_art": true,
-  "draft_art_from": "mon_c06_heatwave",
   "q_nodes": [
    "國語-1032",
    "自然-1031",
@@ -1036,7 +1034,7 @@ window.SAFE_ZONES_C06_DRAFT = {};
 window.MAP_PATCH_C06_DRAFT = {
  "E01": {
   "chapter": 6,
-  "battle_bg": "town",
+  "battle_bg": "c06_taitung",
   "shop": {
    "x": 17,
    "y": 19,
@@ -1046,25 +1044,25 @@ window.MAP_PATCH_C06_DRAFT = {
  },
  "E02": {
   "chapter": 6,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "c06_ricefield"
  },
  "E03": {
   "chapter": 6,
-  "battle_bg": "harbor"
+  "battle_bg": "c06_coast_day"
  },
  "E04": {
   "chapter": 6,
-  "battle_bg": "harbor"
+  "battle_bg": "c06_beach_night"
  },
  "E05": {
   "chapter": 6,
-  "battle_bg": "harbor"
+  "battle_bg": "c06_coast_day"
  },
  "EI1": {
   "chapter": 6,
   "battle_bg": "town",
   "inn": {
-   "x": 6,
+   "x": 4,
    "y": 3,
    "npc": "c06_inn",
    "name": "鐵花路旅店",
@@ -1076,14 +1074,14 @@ window.MAP_PATCH_C06_DRAFT = {
   "chapter": 6,
   "battle_bg": "town",
   "shop": {
-   "x": 7,
+   "x": 6,
    "y": 3,
    "npc": "c06_shop",
    "shop_id": "c06_item_tt"
   },
   "extra_shops": [
    {
-    "x": 23,
+    "x": 17,
     "y": 3,
     "npc": "c06_smith",
     "shop_id": "c06_gear_tt"
@@ -1100,11 +1098,11 @@ window.MAP_PATCH_C06_DRAFT = {
  },
  "ED1": {
   "chapter": 6,
-  "battle_bg": "c01_tunnel"
+  "battle_bg": "c06_seacave"
  },
  "ED2": {
   "chapter": 6,
-  "battle_bg": "c01_tunnel"
+  "battle_bg": "c06_seacave"
  }
 };
 window.SHOPS_C06_DRAFT = {

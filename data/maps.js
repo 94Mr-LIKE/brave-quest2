@@ -32,14 +32,14 @@ window.MAPS = {
    "TT..........HH...HH....==KKKKK=====KKK===.......RR............TT",
    "TT.RRRRRRRR..........**==================.......HH....FFFFFFF.TT",
    "TT.RRRRRRRRK...........==================.............F*****F.TT",
-   "TT.HHHHHHHHK..TT...**..==================.RR......RR..F*****F.TT",
+   "TT.HHHHHHHHK.TTT...**..==================.RR......RR..F*****F.TT",
    "TT.HHHHHHHH...TT...**..==================.HH......HH..FFFFFFF.TT",
    "TT.HHHDHHHH............==================.....................TT",
    "TT....=................==================......T.......T......TT",
    "TT..T.=.....T...T...T.........====..........T...T...T...T.....TT",
    "TT==============================================================",
    "TT==============================================================",
-   "TT..T...T...T...T...T.........====..........T...T...T...T......T",
+   "TT..T...T...T..KT...T.........====..........T...T...T...T......T",
    "TT...........KKKK........KKK..====......K...K..KKKKKKKKKK...**.T",
    "TT..KKKKKKKKKK................====.............RRRRRRRRRR....*.T",
    "TT..RRRRRRRRRR................====...........TTRRRRRRRRRR..*...T",
@@ -47,13 +47,13 @@ window.MAPS = {
    "TT..HHHHHDHHHH......FFFFFFFFFF==FFFFFFFFFFFFF..==========......T",
    "TT..==========......F.....KK..====......TT..F.......=.........TT",
    "TT.......=..........F.........====......TT..F..KKK............TT",
-   "TT..KKKKKKKKKKKKK...F.........====..........F.................TT",
-   "TT.,................F.........====K.........F*................TT",
-   "TT..................FTT.......====..........F*....~~~~BB~~~...TT",
+   "TT..KKKKKKKKKKKKK...F.........====..........F................TTT",
+   "TT.,................F.........====K.........F*...............TTT",
+   "TT..................FTT.......====..........F*....~~~~BB~~~..TTT",
    "TT..................F.........====.**.......F.....~~~~BB~~~..*TT",
    "TT...KKKKKK..T......F...KKKK..====.**....*..F..*..~~~~BB~~~..*TT",
    "TT..TKKKKKK......T..F.........====..........F..*..~~~~BB~~~...TT",
-   "TT..................F.........====...**.....F.....~~~~BB~~~...TT",
+   "TT..................F.........====...**.....F.....~~~~BB~~~..TTT",
    "TT..................F.........====...**.....F.................TT",
    "TT******************FFFFFFFFFFFFFFFFFFFFFFFFF*****************TT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -355,6 +355,7 @@ window.MAPS = {
     "kind": "fence",
     "quest": "Q4_C01_S1",
     "open_hide": true,
+    "art_closed": "gate_t01_path_top_closed",
     "dialog": "D_C01_AUTO_GATE_T01_61_9"
    },
    {
@@ -365,6 +366,7 @@ window.MAPS = {
     "kind": "fence",
     "quest": "Q4_C01_S1",
     "open_hide": true,
+    "art_closed": "gate_t01_path_bottom_closed",
     "dialog": "D_C01_AUTO_GATE_T01_61_10"
    }
   ],
@@ -3120,7 +3122,7 @@ window.MAPS = {
    "#ccKKKccKKKKccKKKccKKKKccKKKKcc#",
    "#cccccccccccccKKKcccccccccccccc#",
    "####cKKKKKccccccccKKKKKKccccccc#",
-   "#ccUcKKKKKccccccccKKKKKKccccccc#",
+   "####cKKKKKccccccccKKKKKKccccccc#",
    "####cKKKKKKKKcccccKKKKKKccccccc#",
    "#cccccccccKKKcccccccccccccccccc#",
    "#ccccccccccccK====Kcccccccccccc#",
@@ -3404,6 +3406,7 @@ window.MAPS = {
     "requires": {
      "flag": "PZ_C01_LEVER_E"
     },
+    "locked_dialog": "D_C01_LOCK_TD1_EAST",
     "open_art": {
      "sprite": "bgpatch_TD1_gate_open",
      "px": 2628,
@@ -3425,6 +3428,7 @@ window.MAPS = {
     "requires": {
      "flag": "PZ_C01_LEVER_E"
     },
+    "locked_dialog": "D_C01_LOCK_TD1_EAST",
     "open_art": {
      "sprite": "bgpatch_TD1_gate_open",
      "px": 2628,

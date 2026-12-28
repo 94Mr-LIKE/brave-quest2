@@ -207,7 +207,10 @@
         (map.puzzles || []).forEach(function (pz) {
           if (pz.type === 'rhythm') more = more.concat(DRUM_ART);
           if (pz.lamp_art) more.push(pz.lamp_art + '_off', pz.lamp_art + '_on');
+          (pz.lamps || []).forEach(function (l) { if (l.art_dark) more.push(l.art_dark, l.art_lit || l.art_dark); });   // v0.7.13：每一座指定自己的圖（第 6 章踏板、鏡子）
         });
+        (map.puzzles || []).forEach(function (pz) { (pz.map_art || []).forEach(function (a) { more.push(a.art); }); });   // v0.7.13：機關自己的地圖圖（月相轉盤的石盤、木門上的燈）
+        (map.props || []).forEach(function (pr) { more = more.concat(pr.art); });   // v0.7.13：看條件顯示的擺設（第 6 章接駁車、月光石、光束）
         (map.notes || []).forEach(function (n) { if (n.art) more.push(n.art); });   // v0.7.10：調查點自己的圖（第 5 章撿拾工具）
         (map.gates || []).forEach(function (gt) { if (gt.art) more.push(gt.art + '_closed', gt.art + '_open'); if (gt.art_closed) more.push(gt.art_closed); if (gt.art_open) more.push(gt.art_open); });
         more.forEach(function (k) { if (A.has(k)) A.queue(self, k); });
@@ -278,7 +281,7 @@
       // v0.8 同一個 MapScene 物件換地圖時會重跑 create：上一張地圖的拉桿字、白模圖已經跟著場景銷毀，要清掉，
       // 不然 fitView → refreshSwitches 對銷毀的 Text 設字級（Phaser 內部 drawImage 讀到 null），refreshV06 也會在一般地圖上重畫白模
       this.switchObjs = null; this.blockoutGfx = null; this.blockoutSig = null; this.blockoutLocked = null;
-      this.lockArts = [];
+      this.lockArts = []; this.props = [];
       this.chests = [];
       this.lamps = [];
       this.transitioning = false;
@@ -917,6 +920,8 @@
     buildLockArts() {
       var self = this;
       this.lockArts = [];
+      this.buildProps();
+      this.buildPuzzleArts();
       // v0.7.4：open_art＝出口打開後才顯示的補片（例 K01 隧道口：背景畫的是關著的鐵柵，打開後疊拱內暗洞）；深度＝圖的上緣（洞在牆上，主角走在前面）
       // 同一張圖、同一位置只建一次（兩格寬的出口兩格都寫了同一張）
       var seenArt = {};
@@ -941,12 +946,54 @@
       });
     }
 
+    /**
+     * v0.7.13 看條件顯示的擺設 map.props[]：{x, y, art, when, off:[dx,dy], ms, add, dz}
+     * art＝圖鍵，寫成陣列就每 ms 毫秒輪播；底邊中央對齊格子底邊中央再加 off；when＝Cond 條件，沒寫＝一直在；
+     * add＝疊亮（光束）；dz＝深度微調（預設 -2：同一格的人和物件都畫在它前面）。只是圖，不擋路（要擋路就改地形格）
+     */
+    buildProps() {
+      var self = this;
+      this.props = [];
+      if (!this.map.kind) return;
+      (this.map.props || []).forEach(function (pr) {
+        var keys = [].concat(pr.art), off = pr.off || [0, 0];
+        if (!keys.every(function (k) { return self.hasArt(k); })) return;
+        var img = self.add.image(pr.x * T + T / 2 + off[0], pr.y * T + T + off[1], J.Assets.texKey(keys[0])).setOrigin(0.5, 1).setDepth((pr.y + 1) * T + (pr.dz === undefined ? -2 : pr.dz)).setVisible(false);
+        if (pr.add) img.setBlendMode(Phaser.BlendModes.ADD);
+        if (keys.length > 1) {
+          var f = 0;
+          self.time.addEvent({ delay: pr.ms || 250, loop: true, callback: function () { f = (f + 1) % keys.length; if (img.active && img.visible) img.setTexture(J.Assets.texKey(keys[f])); } });
+        }
+        self.props.push({ data: pr, img: img });
+      });
+    }
+
+    /** v0.7.13 機關自己的地圖圖 puzzles[].map_art[]：{art, x, y, off, dz, lamp}；擺法和 props 一樣；有 lamp＝那盞燈亮了、整個機關還沒解開才顯示（解開後換成開門的圖） */
+    buildPuzzleArts() {
+      var self = this;
+      this.puzzleArts = [];
+      if (!this.map.kind) return;
+      (this.map.puzzles || []).forEach(function (pz) {
+        (pz.map_art || []).forEach(function (a) {
+          if (!self.hasArt(a.art)) return;
+          var off = a.off || [0, 0];
+          var img = self.add.image(a.x * T + T / 2 + off[0], a.y * T + T + off[1], J.Assets.texKey(a.art)).setOrigin(0.5, 1).setDepth((a.y + 1) * T + (a.dz === undefined ? -2 : a.dz)).setVisible(false);
+          self.puzzleArts.push({ pz: pz, data: a, img: img });
+        });
+      });
+    }
+
     /** 擋門圖／補片的顯示：出口看 exitOpen、隱藏區看 hiddenOpen（refreshGates、refreshV06 都會呼叫） */
     refreshLockArts() {
       var g = G(), st = g.state;
       (this.lockArts || []).forEach(function (o) {
         var open = o.hidden ? !!J.Puzzle.hiddenOpen(st, o.hidden) : !!g.exitOpen(o.exit);
         o.img.setVisible(o.whenOpen ? open : !open);
+      });
+      (this.props || []).forEach(function (o) { o.img.setVisible(!o.data.when || !!(J.Puzzle && J.Puzzle.cond(st, g.data.quests, o.data.when))); });
+      (this.puzzleArts || []).forEach(function (o) {
+        var l = (o.pz.lamps || []).filter(function (x) { return x.order === o.data.lamp; })[0];
+        o.img.setVisible(!o.data.lamp || !!(l && !J.Puzzle.solved(st, o.pz.id) && J.Puzzle.lampOn(st, o.pz, l)));
       });
       this.refreshExitRings();
     }
@@ -1204,7 +1251,8 @@
       this.v06Textures();
       this.v06Objs = [];
       var add = function (o, key, extra) {
-        var img = self.add.image(o.x * T + T / 2, o.y * T + T, key).setOrigin(0.5, 1).setDepth((o.y + 1) * T);
+        var flat = o.art_flat && o.art_dark && self.hasArt(o.art_dark);   // v0.7.13 平放在地上的圖（踏板）：深度用格子上緣，人走過下緣時不會被蓋住腳
+        var img = self.add.image(o.x * T + T / 2, o.y * T + T, key).setOrigin(0.5, 1).setDepth((flat ? o.y : o.y + 1) * T);
         var rec = Object.assign({ data: o, img: img }, extra || {});
         self.v06Objs.push(rec);
         return rec;
@@ -1212,7 +1260,7 @@
       (map.rests || []).forEach(function (r) { add(r, self.artOr('obj_rest_lamp_bench', 'ui:rest48'), { kind: 'rest' }); });
       (map.puzzles || []).forEach(function (pz) {
         (pz.lamps || []).forEach(function (l) {
-          var rec = add(l, self.lampKey(pz, false), { kind: 'lamp', pz: pz });
+          var rec = add(l, self.lampKey(pz, false, l), { kind: 'lamp', pz: pz });
           // v0.7.4 KD1 低處的出口閘門：背景的鐵底板不在格子正中，物件圖位移 lamps[].art_off [dx,dy]（只在用正式圖時；佔位圖照舊站格子中）
           if (l.art_off && self.hasArt(self.lampArt(pz) + '_off')) rec.img.setPosition(rec.img.x + l.art_off[0], rec.img.y + l.art_off[1]);
           // 第 3 章：燈座有名字（puzzles[].lamps[].label，例 KD1「低處的出口閘門」「高處的水源閘門」，排水說明板用同樣的名字）→ 頭上放站名小牌同款的白底藍字牌；沒寫 label 的燈座照舊
@@ -1277,9 +1325,9 @@
       this.v06Objs.forEach(function (o) {
         if (o.kind === 'lamp' && !o.fading) {
           var lit = J.Puzzle.lampOn(st, o.pz, o.data);
-          o.img.setTexture(self.lampKey(o.pz, lit));
+          o.img.setTexture(self.lampKey(o.pz, lit, o.data));
           // 正式圖的光暈已畫在圖裡（美術說明 3-4）：只有佔位圖才另外加光暈
-          if (lit && !o.glow && (o.pz.lamp_art ? !self.hasArt(o.pz.lamp_art + '_on') : !self.hasArt('obj_lamp_base_on'))) o.glow = self.addGlow(o.img.x, o.img.y - T * 1.1, 0.9);
+          if (lit && !o.glow && !(o.data.art_dark && self.hasArt(o.data.art_lit || o.data.art_dark)) && (o.pz.lamp_art ? !self.hasArt(o.pz.lamp_art + '_on') : !self.hasArt('obj_lamp_base_on'))) o.glow = self.addGlow(o.img.x, o.img.y - T * 1.1, 0.9);
           if (!lit && o.glow) { self.removeGlow(o.glow); o.glow = null; }
         }
         if (o.kind === 'reset' || o.kind === 'lever') o.img.setTexture(self.leverKey(J.Puzzle.solved(st, o.pz.id)));
@@ -1537,10 +1585,10 @@
       var self = this;
       (this.v06Objs || []).forEach(function (o) {
         if (o.kind !== 'lamp' || o.pz !== pz) return;
-        if (o.img.texture.key !== self.lampKey(o.pz, true)) return;
+        if (o.img.texture.key !== self.lampKey(o.pz, true, o.data)) return;
         o.fading = true;
         if (o.glow) { self.removeGlow(o.glow); o.glow = null; }
-        self.tweens.add({ targets: o.img, alpha: 0.35, duration: 1200, ease: 'Sine.in', onComplete: function () { o.img.setTexture(self.lampKey(o.pz, false)).setAlpha(1); o.fading = false; } });
+        self.tweens.add({ targets: o.img, alpha: 0.35, duration: 1200, ease: 'Sine.in', onComplete: function () { o.img.setTexture(self.lampKey(o.pz, false, o.data)).setAlpha(1); o.fading = false; } });
       });
       this.lampFadeCount = (this.lampFadeCount || 0) + 1;   // 測試用
     }
@@ -1679,10 +1727,14 @@
       return new Promise(function (resolve) {
         var done = false, handle;
         var pick = function (v) { done = true; handle.close(); resolve(v); };
+        var artOf = function (id, shadow) {   // v0.7.13 hang.tools[].art／art_shadow＝這件自己的圖鍵（第 6 章漂流木）；沒寫照舊 ui_hd1_*
+          var tl = (hw.tools || []).filter(function (t) { return t.id === id; })[0] || {};
+          return (shadow ? tl.art_shadow : tl.art) || (shadow ? 'ui_hd1_shadow_' : 'ui_hd1_tool_') + id;
+        };
         var pic = function (shape, shadow) {
           var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; drawToolPic(cv.getContext('2d'), shape, 96, 96, shadow);
           // v0.7.12：正式圖載到就蓋掉佔位圖（底色留淺色紙，黑影子才看得清楚）
-          var ak = (shadow ? 'ui_hd1_shadow_' : 'ui_hd1_tool_') + shape, url = J.Assets.has(ak) ? J.Assets.resolveUrl(J.Assets.info(ak).file) : null;
+          var ak = artOf(shape, shadow), url = J.Assets.has(ak) ? J.Assets.resolveUrl(J.Assets.info(ak).file) : null;
           if (url) {
             var im = document.createElement('img');
             im.onload = function () { var c2 = cv.getContext('2d'); c2.fillStyle = '#f3ead8'; c2.fillRect(0, 0, 96, 96); c2.drawImage(im, 0, 0, 96, 96); };
@@ -1884,7 +1936,10 @@
     refreshCover(o) { var cv = this.hiddenCovers(o.hidden); if (cv && cv[o.coverIdx] && o.img.texture.key !== cv[o.coverIdx]) o.img.setTexture(cv[o.coverIdx]); }
     /** v0.7.4 燈座圖鍵前綴：puzzles[].lamp_art（例 KD1 排水閘門 'obj_valve'）；沒寫照舊 obj_lamp_base */
     lampArt(pz) { return (pz && pz.lamp_art) || 'obj_lamp_base'; }
-    lampKey(pz, lit) {
+    lampKey(pz, lit, lamp) {
+      // v0.7.13 lamps[].art_dark／art_lit＝這一座自己的暗、亮圖（第 6 章踏板每塊刻的月亮不同、鏡子轉好後朝向不同）；圖沒載到退回下面的共用圖
+      var own = lamp && lamp.art_dark ? (lit ? lamp.art_lit || lamp.art_dark : lamp.art_dark) : null;
+      if (own && this.hasArt(own)) return J.Assets.texKey(own);
       if (pz && pz.lamp_art) return this.artOr(pz.lamp_art + (lit ? '_on' : '_off'), lit ? 'ui:lamp_on48' : 'ui:lamp_off48');
       return lit ? this.artOr('obj_lamp_base_on', 'ui:lamp_on48') : this.artOr('obj_lamp_base_off', 'ui:lamp_off48');
     }
@@ -3191,6 +3246,7 @@
     }
 
     promptText(t) {
+      if (t.kind === 'pzlamp' && t.pz.ui === 'moondial' && (J.Puzzle.solved(G().state, t.pz.id) || J.Puzzle.lampOn(G().state, t.pz, t.lamp))) return '看看' + t.lamp.label;   // v0.7.13：亮了就不要再叫人點亮
       if (t.kind === 'npc') return '和' + G().speaker(t.npc.id).name + '說話';
       if (t.kind === 'animal') return '摸摸' + t.animal.spec.name;
       if (t.kind === 'chest') return G().state.chests[t.chest.id] ? '看看寶箱' : '打開寶箱';
@@ -3478,12 +3534,16 @@
     /** 名牌從原位算起，先排上面的，再讓下面的小牌避開移過的牌子。只移文字，不移機關或碰撞格。 */
     placeMapLabels(box, card, z) {
       var labels = [], moved = [], hit = J.BattleFlow.rectsOverlap;
+      var heroes = [box(this.player), box(this.pet)];
+      (this.followers || []).forEach(function (f) { heroes.push(box(f.img)); });
       function add(s, group) {
-        if (!s || !s.visible) return;
+        if (!s || !s.scene || (!s.visible && !s.labelHiddenByHud)) return;
         if (s.labelY === undefined) s.labelY = s.y;
         if (s.labelDepth === undefined) s.labelDepth = s.depth;
-        s.y = s.labelY;
-        labels.push({ img: s, rect: box(s), group: group });
+        // 用原位的矩形重算，不必先把暫時隱藏的名牌打開。
+        var rect = box({ visible: true, x: s.x, y: s.labelY, originX: s.originX, originY: s.originY,
+          displayWidth: s.displayWidth, displayHeight: s.displayHeight });
+        labels.push({ img: s, rect: rect, group: group });
       }
       add(this.stationLabel);
       (this.v06Objs || []).forEach(function (o) { add(o.title, o.pz); add(o.label, o.pz); });
@@ -3502,12 +3562,16 @@
           // 池名下方的一排短牌一起讓位，保持各欄對齊。
           below(prev.rect, o.group && o.group === prev.group && s.labelY > prev.img.labelY);
         });
-        if (r.top > top) {
-          s.y += (r.top - top) / z;
-          moved.push(o);
-        }
+        var shift = r.top - top;
+        var hide = shift > 0 && (shift > T * z || heroes.some(function (h) { return hit(r, h); }));
+        var shifted = shift > 0 && !hide;
+        var y = shifted ? s.labelY + shift / z : s.labelY;
+        if (s.y !== y) s.y = y;
+        if (hide || s.labelHiddenByHud) s.labelHiddenByHud = hide;
+        if (s.visible === hide) s.setVisible(!hide);
+        if (shifted) moved.push(o);
         // 移到牆頂時仍要看得見，回原位就還原圖層。
-        var depth = r.top > top ? FG_IMG_DEPTH + 2 : s.labelDepth;
+        var depth = shifted ? FG_IMG_DEPTH + 2 : s.labelDepth;
         if (s.depth !== depth) s.setDepth(depth);
       });
     }

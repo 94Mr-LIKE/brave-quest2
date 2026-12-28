@@ -35,42 +35,42 @@ window.MAPS_CH04_DRAFT = {
    "TTTHHHHHHHDDDHHHHHHHHHHHDHHHDHHHDHH==HHH==HHHHDHHDHHHHDHHH==HHHHDHHDHHTT",
    "TT====================================================================TT",
    "TT====================================================================TT",
-   "TT====================================================================TT",
-   "TT====================================================================TT",
+   "TTTTT========TT==TTTT=================================================TT",
+   "TTTTT========TT==TTTT=============================TT====T======TT=====TT",
+   "TTTTTT==========T=====RRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
    "TT====================RRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
-   "TT====================RRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
-   "TT====================HHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
-   "TT====================HHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
-   "TT====================HHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
-   "TT====================HHHHH==HHDHHH==HHHDHHHHDHHHHDHHHHDHHHHDHHHHDHHHHTT",
-   "TT====================================================================TT",
-   "TT====================================================================TT",
-   "TT====================================================================TT",
-   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,RRRRRRRRRRRRRR,,,TTTT,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,RRRRRRRRRRRRRR,,,TTTT,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,HHHHHHHHHHHHHH,,,TTTT,,,,,TT",
-   "TTTHHHDHHHDHHHDHH==HHHDHHHDHHHDHHT====F,,,,,HHHHHHHHHHHHHH,,,TTTT,,,,,TT",
-   "TTT==============================T====F,,,,,HHHHDHHHHDHHHH,,,,,,,,,,,,TT",
-   "TTT==============================T====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+   "TT=================TTTHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT===========TT====TTTHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TT=================TTTHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
+   "TTTT=============TTTTTHHHHH==HHDHHH==HHHDHHHHDHHHHDHHHHDHHHHDHHHHDHHHHTT",
+   "TTTT==TTTTTT==========================================================TT",
+   "TTTT========TT========================================================TT",
+   "TTTTTT======TTTTT===TT==================T========TT===TT=========TT===TT",
+   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,,TTTTTTTT,,,TT",
+   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,TTTTTTTTTT,,TT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====FTT,,,RRRRRRRRRRRRRRTTTTTTTTTT,,TT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====FTT,,,RRRRRRRRRRRRRR,,,TTTTTTT,,TT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====FTT,,,HHHHHHHHHHHHHH,,,TTTT,,,,,TT",
+   "TTTHHHDHHHDHHHDHH==HHHDHHHDHHHDHHT====FTT,,,HHHHHHHHHHHHHH,,,TTTT,,,,,TT",
+   "TTT==============================T====FTTT,,HHHHDHHHHDHHHH,,,,,,,,,,,,TT",
+   "TTT==============================T====FTTT,,,,,,,,,,,,,TTT,,,,,,,,TTTTTT",
+   "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT====FTTTT,,,,,,,,,,,,,,,,,,,,,,,TTTTTT",
    "TTTRRRRRRRRRRRRRR==RRRRRRRRRRRRRRT=====,,,,,==============,,,,,,,,,,,,TT",
    "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT=====,,,,,==============,,,,,,,,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,TTT,,,,,,,,,,,TT",
-   "TTTHHHDHHHDHHHDHH==HHHDHHHHDHHHHHT====F,,,,,,,,,TTT,,,,,TTT,,,,,,,,,,,TT",
-   "TTT==============================T====F,,,,,,,,,TTT,,,,,TTT,,,,,,,,,,,TT",
-   "TTT==============================T====F,,,,,,,,,TTT,,,,,,,,,,,,,,,,,,,TT",
-   "TTTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRT====F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-   "TTTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRT====F,,TTT,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT====F,,TTT,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT====F,,TTT,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
-   "TTTHHHDHHHHHDHHHHHDHHHHHDHHHHHDHHT====F,,,,,,,,,,,,,,,,,,,,,,,,TTT...TTT",
-   "TT................................====F,,,,,,,,,,,,,,,,,,,,,,,,UUU...TTT",
-   "TT................................====F,,,,,,,,,,,,,,,,,,,,,,,,TTT...TTT",
-   "TT................................====F,,,,,,,,,,,,,,,,,,,,,,,,TTTTTTTTT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,,,,,,,,,TT,,,,TT",
+   "TTTHHHHHHHHHHHHHH==HHHHHHHHHHHHHHT====FTTT,,,,,,TTT,,,,TTTT,,,,,TT,,TTTT",
+   "TTTHHHDHHHDHHHDHH==HHHDHHHHDHHHHHT====FTTT,,,,,,TTT,,,,TTTT,,,,,TT,,TTTT",
+   "TTT==============================T====F,,TTT,,,,TTT,,,,TTTT,,,TT,,TTTTTT",
+   "TTT==============================T====F,,TTT,,,,TTT,,,,,,,,,,,,,,,TTTTTT",
+   "TTTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRT====F,,TTT,,,,,,,,,,,,,,,,,,,,,,TTTTTT",
+   "TTTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRT====F,,TTT,,,,,,,,,,,,TTTT,,,TTTTTTTTT",
+   "TTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT====F,,TTT,,,,,,,,,,,,TTTT,,,TTTTTTTTT",
+   "TTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT====F,,TTT,,,,,,TT,,,,TTTT,,,TTTTTTTTT",
+   "TTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT====F,,,,,,,,,,,,,,,,,TTTT,,,TTTTTTTTT",
+   "TTTHHHDHHHHHDHHHHHDHHHHHDHHHHHDHHT====F,,,,,,TTT,,,,,,,,TTT,,,,TTT...TTT",
+   "TT................................====F,,,,,,TTT,,,,,TTTTTT,,,,UUU...TTT",
+   "TT................................====F,,,,,,TTT,,,,,TTTTTT,,,,TTT...TTT",
+   "TT......TT.....TT......TT.........====F,,,,,,TTT,,,TTTTTTTT,,,,TTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -757,7 +757,10 @@ window.MAPS_CH04_DRAFT = {
      ]
     },
     "draft_label": "隧道口柵欄（迷宮委託接下後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_Y02_TUNNEL",
+    "art_closed": "gate_y02_arch_l_closed",
+    "art_dy": 14
    },
    {
     "x": 21,
@@ -774,7 +777,10 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_Y02_TUNNEL",
+    "art_closed": "gate_y02_arch_r_closed",
+    "art_dy": 14
    },
    {
     "x": 26,
@@ -793,6 +799,7 @@ window.MAPS_CH04_DRAFT = {
     },
     "draft_label": "維修小門（從裡面打開後才能走）",
     "open_hide": true,
+    "dialog": "D_C04_LOCK_Y02_SERVICE",
     "art_closed": "gate_y02_service_l_closed"
    },
    {
@@ -811,6 +818,7 @@ window.MAPS_CH04_DRAFT = {
      ]
     },
     "open_hide": true,
+    "dialog": "D_C04_LOCK_Y02_SERVICE",
     "art_closed": "gate_y02_service_r_closed"
    }
   ],
@@ -1703,7 +1711,9 @@ window.MAPS_CH04_DRAFT = {
      ]
     },
     "draft_label": "「整理中」圍欄（頭目委託接下後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_Y04_FENCE",
+    "art_closed": "gate_y04_tidy_l_closed"
    },
    {
     "x": 41,
@@ -1720,7 +1730,9 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_Y04_FENCE",
+    "art_closed": "gate_y04_tidy_r_closed"
    }
   ],
   "hidden": [
@@ -2337,8 +2349,8 @@ window.MAPS_CH04_DRAFT = {
    "#Kccccccccccccccccc#",
    "#KccKKKKcccKKcccccc#",
    "#cccKKKKcccKKccc####",
-   "#cccKKKKccccccccUcK#",
-   "#cccccccccccKKcc#cK#",
+   "#cccKKKKcccccccc##K#",
+   "#cccccccccccKKcc##K#",
    "#ccccccccccccccc####",
    "#cccccccccccccccKKK#",
    "#KKccccc====ccccKKK#",
@@ -2434,6 +2446,7 @@ window.MAPS_CH04_DRAFT = {
      ]
     ],
     "chests": [],
+    "dialog": "D_C04_HID_YI1_STORE",
     "obstacle": "obj_hd_cloth"
    }
   ],
@@ -3184,7 +3197,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_l0_closed"
    },
    {
     "x": 41,
@@ -3195,7 +3210,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_r0_closed"
    },
    {
     "x": 40,
@@ -3206,7 +3223,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_l1_closed"
    },
    {
     "x": 41,
@@ -3217,7 +3236,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_r1_closed"
    },
    {
     "x": 40,
@@ -3228,7 +3249,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_l2_closed"
    },
    {
     "x": 41,
@@ -3239,7 +3262,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_r2_closed"
    },
    {
     "x": 40,
@@ -3250,7 +3275,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_l3_closed"
    },
    {
     "x": 41,
@@ -3261,7 +3288,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "發條柵欄",
     "draft_label": "發條柵欄（節奏地板 A 解開後升起）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD1_FENCE",
+    "art_closed": "gate_yd1_wind_r3_closed"
    },
    {
     "x": 47,
@@ -3272,7 +3301,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_0"
+    "art": "gate_water_yd1_0",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 48,
@@ -3283,7 +3313,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_1"
+    "art": "gate_water_yd1_1",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 49,
@@ -3294,7 +3325,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_2"
+    "art": "gate_water_yd1_2",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 50,
@@ -3305,7 +3337,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_3"
+    "art": "gate_water_yd1_3",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 51,
@@ -3316,7 +3349,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_4"
+    "art": "gate_water_yd1_4",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 52,
@@ -3327,7 +3361,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_5"
+    "art": "gate_water_yd1_5",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 47,
@@ -3338,7 +3373,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_6"
+    "art": "gate_water_yd1_6",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 48,
@@ -3349,7 +3385,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_7"
+    "art": "gate_water_yd1_7",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 49,
@@ -3360,7 +3397,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_8"
+    "art": "gate_water_yd1_8",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 50,
@@ -3371,7 +3409,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_9"
+    "art": "gate_water_yd1_9",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 51,
@@ -3382,7 +3421,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_10"
+    "art": "gate_water_yd1_10",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 52,
@@ -3393,7 +3433,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_11"
+    "art": "gate_water_yd1_11",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 47,
@@ -3404,7 +3445,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_12"
+    "art": "gate_water_yd1_12",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 48,
@@ -3415,7 +3457,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_13"
+    "art": "gate_water_yd1_13",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 49,
@@ -3426,7 +3469,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_14"
+    "art": "gate_water_yd1_14",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 50,
@@ -3437,7 +3481,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_15"
+    "art": "gate_water_yd1_15",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 51,
@@ -3448,7 +3493,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_16"
+    "art": "gate_water_yd1_16",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    },
    {
     "x": 52,
@@ -3459,7 +3505,8 @@ window.MAPS_CH04_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水草閘放對後水退掉，露出階梯）",
-    "art": "gate_water_yd1_17"
+    "art": "gate_water_yd1_17",
+    "dialog": "D_C04_LOCK_YD1_POOL"
    }
   ],
   "hidden": [
@@ -4036,6 +4083,7 @@ window.MAPS_CH04_DRAFT = {
     "x": 44,
     "y": 8,
     "label": "側坑拉桿",
+    "dialog_locked": "D_C04_LOCK_YD2_LEVER",
     "requires": {
      "all": [
       {
@@ -4064,7 +4112,9 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_SIDE",
+    "art_closed": "gate_yd2_service_top_closed"
    },
    {
     "x": 46,
@@ -4081,7 +4131,9 @@ window.MAPS_CH04_DRAFT = {
       }
      ]
     },
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_SIDE",
+    "art_closed": "gate_yd2_service_bottom_closed"
    },
    {
     "x": 13,
@@ -4092,7 +4144,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "B 室西門",
     "draft_label": "B 室西門（節奏地板 B 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_WEST",
+    "art_closed": "gate_yd2_roomb_l0_closed"
    },
    {
     "x": 14,
@@ -4103,7 +4157,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "B 室西門",
     "draft_label": "B 室西門（節奏地板 B 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_WEST",
+    "art_closed": "gate_yd2_roomb_r0_closed"
    },
    {
     "x": 13,
@@ -4114,7 +4170,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "B 室西門",
     "draft_label": "B 室西門（節奏地板 B 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_WEST",
+    "art_closed": "gate_yd2_roomb_l1_closed"
    },
    {
     "x": 14,
@@ -4125,7 +4183,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "B 室西門",
     "draft_label": "B 室西門（節奏地板 B 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_WEST",
+    "art_closed": "gate_yd2_roomb_r1_closed"
    },
    {
     "x": 5,
@@ -4136,7 +4196,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "軌道門",
     "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_TRACK",
+    "art_closed": "gate_yd2_track_l0_closed"
    },
    {
     "x": 6,
@@ -4147,7 +4209,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "軌道門",
     "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_TRACK",
+    "art_closed": "gate_yd2_track_r0_closed"
    },
    {
     "x": 5,
@@ -4158,7 +4222,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "軌道門",
     "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_TRACK",
+    "art_closed": "gate_yd2_track_l1_closed"
    },
    {
     "x": 6,
@@ -4169,7 +4235,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "軌道門",
     "draft_label": "軌道門（三台台車都推上對的軌道後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_TRACK",
+    "art_closed": "gate_yd2_track_r1_closed"
    },
    {
     "x": 33,
@@ -4180,7 +4248,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "主門 C",
     "draft_label": "主門 C（節奏地板 C 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_MAIN",
+    "art_closed": "gate_yd2_mainc_l0_closed"
    },
    {
     "x": 34,
@@ -4191,7 +4261,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "主門 C",
     "draft_label": "主門 C（節奏地板 C 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_MAIN",
+    "art_closed": "gate_yd2_mainc_r0_closed"
    },
    {
     "x": 33,
@@ -4202,7 +4274,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "主門 C",
     "draft_label": "主門 C（節奏地板 C 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_MAIN",
+    "art_closed": "gate_yd2_mainc_l1_closed"
    },
    {
     "x": 34,
@@ -4213,7 +4287,9 @@ window.MAPS_CH04_DRAFT = {
     "kind": "bars",
     "label": "主門 C",
     "draft_label": "主門 C（節奏地板 C 解開後打開）",
-    "open_hide": true
+    "open_hide": true,
+    "dialog": "D_C04_LOCK_YD2_MAIN",
+    "art_closed": "gate_yd2_mainc_r1_closed"
    }
   ],
   "hidden": [

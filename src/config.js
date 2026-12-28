@@ -22,7 +22,7 @@
     // 戰鬥
     BOSS_DAMAGE_MULT: 1.3,
     // 戰鬥背景：maps.js 的 battle_bg 若對得到 assets/battle/bb_<名稱>.png 就用它；否則用這張「地圖 ID → 戰鬥背景」對照表
-    // 四年級的戰鬥背景（bb_expo_lawn、bb_beitou、bb_thermal，GDD 6.3）美術還沒交；沒有圖時戰鬥畫面用純色底
+    // bb_expo_lawn（花博草坪）v0.7.13 補上；bb_beitou、bb_thermal（GDD 6.3）美術還沒交，沒有圖時退回草地
     BATTLE_BG_BY_MAP: { T01: 'expo_lawn', T02: 'beitou', T03: 'thermal' },
     BATTLE_BG_ALIAS: {},
     MONSTER_RESPAWN_MS: 30000,

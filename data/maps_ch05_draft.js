@@ -1437,6 +1437,7 @@ window.MAPS_CH05_DRAFT = {
     },
     "draft_label": "隧道口柵欄（迷宮委託接下後打開）",
     "open_hide": true,
+    "dialog": "D_C05_LOCK_H04_TUNNEL",
     "art_closed": "gate_h04_tunnel_L_closed"
    },
    {
@@ -1455,6 +1456,7 @@ window.MAPS_CH05_DRAFT = {
      ]
     },
     "open_hide": true,
+    "dialog": "D_C05_LOCK_H04_TUNNEL",
     "art_closed": "gate_h04_tunnel_R_closed"
    }
   ],
@@ -1839,6 +1841,7 @@ window.MAPS_CH05_DRAFT = {
     },
     "draft_label": "南口鐵門（從隧道裡拉下拉桿後才能走）",
     "open_hide": true,
+    "dialog": "D_C05_LOCK_H05_SOUTH",
     "art_closed": "gate_h05_mouth_l_closed"
    },
    {
@@ -1850,6 +1853,7 @@ window.MAPS_CH05_DRAFT = {
      "flag": "PZ_C05_EXIT"
     },
     "open_hide": true,
+    "dialog": "D_C05_LOCK_H05_SOUTH",
     "art_closed": "gate_h05_mouth_r_closed"
    }
   ],
@@ -1980,42 +1984,42 @@ window.MAPS_CH05_DRAFT = {
   "grid": [
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TT....TTTTTTTTTTTTTTTTTTTTTTTT====............%%%%%%~~~~~~~~~~~~",
-   "TT....RRRRRRRRRRRRRRRRTTTTTTTT====............%%%%%%~~~~~~~~~~~~",
+   "TT....TTTTTTTTTTTTTTTTTTTTTTTT====...TT.......%%%%%%~~~~~~~~~~~~",
+   "TT....RRRRRRRRRRRRRRRRTTTTTTTT====...TT.......%%%%%%~~~~~~~~~~~~",
    "TT....RRRRRRRRRRRRRRRRTTTTTTTT====............%%%%%%~~~~~~~~~~~~",
    "TT....HHHHHHHHHHHHHHHHTTTTTTTT====......**....%%%%%%~~~~~~~~~~~~",
    "TT....HHHHHHHHHHHHHHHHTTTTTTTT====......**....%%%%%%~~~~~~~~~~~~",
    "TT....HHHHHHHHHHHHHHHHTTTTTTTT====............%%%%%%~~~~~~~~~~~~",
-   "TT..UUHHHHDHHHHHHDHHHHTTTTTTTT====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
+   "TT..UUHHHHDHHHHHHDHHHHTTTTTTTT====TT..........%%%%%%~~~~~~~~~~~~",
+   "TTTT......................TTTT====TT..........%%%%%%~~~~~~~~~~~~",
+   "TTTT......................TTTT====.......***..%%%%%%~~~~~~~~~~~~",
+   "TTTT***.............***...TTTT====.......***..%%%%%%~~~~~~~~~~~~",
+   "TTTT***.............***.......====............%%%%%%~~~~~~~~~~~~",
+   "TTTT***.......**..............====.*..........%%%%%%~~~~~~~~~~~~",
+   "TTTT...**.....**..TT........TT====**..........%%%%%%~~~~~~~~~~~~",
+   "TTTT...**.........TT........TT====............%%%%%%~~~~~~~~~~~~",
+   "TTTT........................TT====...****.....%%%%%%~~~~~~~~~~~~",
+   "TTTT....................***...====...****..***%%%%%%~~~~~~~~~~~~",
+   "TTTT..****....******....***...====............%%%%%%~~~~~~~~~~~~",
    "==================================............%%%%%%~~~~~~~~~~~~",
-   "==================================............%%%%%%~~~~~~~~~~~~",
-   "==================================............%%%%%%~~~~~~~~~~~~",
+   "==================================...TT.......%%%%%%~~~~~~~~~~~~",
+   "==================================...TT.......%%%%%%~~~~~~~~~~~~",
    "TTTT==============================............%%%%%%~~~~~~~~~~~~",
-   "TTTT==============================............%%%%%%~~~~~~~~~~~~",
-   "TTTTTTTTTTTTTTTTTTTFFFFFFFFFFF====............%%%%%%~~~~~~~~~~~~",
-   "TTTTTTTTTTTTTTTTTTTFKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
+   "TTTT====***=====***===============........***.%%%%%%~~~~~~~~~~~~",
+   "TTTTTTTTTTTTTTTTTTTFFFFFFFFFFF====........***.%%%%%%~~~~~~~~~~~~",
+   "TTTTTTTTTTTTTTTTTTTFKKKKKKKKKF====....TT......%%%%%%~~~~~~~~~~~~",
+   "TTTTTTTTRRRRRRRRRRTFKKKKKKKKKF====........*...%%%%%%~~~~~~~~~~~~",
+   "TTTTTTTTRRRRRRRRRRTFKKKKKKKKKF====.......**...%%%%%%~~~~~~~~~~~~",
    "TTTTTTTTRRRRRRRRRRTFKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
-   "TTTTTTTTRRRRRRRRRRTFKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
-   "TTTTTTTTRRRRRRRRRRTFKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
-   "TTTTTTTTHHHHHHHHHHTFKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
-   "TTTTTTTTHHHHHHHHHHTFKKKKKKKKKF====..........**%%%%%%~~~~~~~~~~~~",
+   "TTTTTTTTHHHHHHHHHHTFKKKKKKKKKF====.TT.........%%%%%%~~~~~~~~~~~~",
+   "TTTTTTTTHHHHHHHHHHTFKKKKKKKKKF====.TT.......**%%%%%%~~~~~~~~~~~~",
    "TTTTTTTTHHHHDHHHHHTFKKKKKKKKKF====..........**%%%%%%~~~~~~~~~~~~",
    "TTTTTT.............FKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
-   "TTTTTT.............FKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
-   "TTTT...............FKKKKKKKKKF====............%%%%%%~~~~~~~~~~~~",
-   "TTTT...............FFFFFFFFFFF====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
-   "TTTT..........................====............%%%%%%~~~~~~~~~~~~",
+   "TTTTTT.............FKKKKKKKKKF====TT..**......%%%%%%~~~~~~~~~~~~",
+   "TTTT...........**..FKKKKKKKKKF====TT..**......%%%%%%~~~~~~~~~~~~",
+   "TTTT...........**..FFFFFFFFFFF====........***.%%%%%%~~~~~~~~~~~~",
+   "TTTTTTT.......................====............%%%%%%~~~~~~~~~~~~",
+   "TTTTTTT..***..................====............%%%%%%~~~~~~~~~~~~",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -3618,6 +3622,7 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 A",
     "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
+    "dialog": "D_C05_LOCK_HD1_DOOR",
     "art_closed": "gate_hd1_bars_l_top"
    },
    {
@@ -3630,6 +3635,7 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 A",
     "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
+    "dialog": "D_C05_LOCK_HD1_DOOR",
     "art_closed": "gate_hd1_bars_r_top"
    },
    {
@@ -3642,6 +3648,7 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 A",
     "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
+    "dialog": "D_C05_LOCK_HD1_DOOR",
     "art_closed": "gate_hd1_bars_l_low"
    },
    {
@@ -3654,6 +3661,7 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 A",
     "draft_label": "暗門 A（古地圖 A 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
+    "dialog": "D_C05_LOCK_HD1_DOOR",
     "art_closed": "gate_hd1_bars_r_low"
    },
    {
@@ -3665,6 +3673,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_0"
    },
    {
@@ -3676,6 +3685,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_1"
    },
    {
@@ -3687,6 +3697,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_4"
    },
    {
@@ -3698,6 +3709,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_5"
    },
    {
@@ -3709,6 +3721,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_12"
    },
    {
@@ -3720,6 +3733,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_13"
    },
    {
@@ -3731,6 +3745,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_16"
    },
    {
@@ -3742,6 +3757,7 @@ window.MAPS_CH05_DRAFT = {
     "kind": "water",
     "label": "滲水池",
     "draft_label": "滲水池（水生動物池放對後水退掉，露出階梯）",
+    "dialog": "D_C05_LOCK_HD1_POOL",
     "art": "gate_water_yd1_17"
    }
   ],
@@ -4192,7 +4208,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 B",
     "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
-    "art_closed": "gate_hd1_bars_l_top"
+    "dialog": "D_C05_LOCK_HD2_DOOR",
+    "art_closed": "gate_hd2_secret_l0_closed",
+    "art_dy": -9
    },
    {
     "x": 23,
@@ -4204,7 +4222,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 B",
     "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
-    "art_closed": "gate_hd1_bars_r_top"
+    "dialog": "D_C05_LOCK_HD2_DOOR",
+    "art_closed": "gate_hd2_secret_r0_closed",
+    "art_dy": -9
    },
    {
     "x": 22,
@@ -4216,7 +4236,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 B",
     "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
-    "art_closed": "gate_hd1_bars_l_low"
+    "dialog": "D_C05_LOCK_HD2_DOOR",
+    "art_closed": "gate_hd2_secret_l1_closed",
+    "art_dy": -9
    },
    {
     "x": 23,
@@ -4228,7 +4250,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 B",
     "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
-    "art_closed": "gate_hd1_bars_r_low"
+    "dialog": "D_C05_LOCK_HD2_DOOR",
+    "art_closed": "gate_hd2_secret_r1_closed",
+    "art_dy": -9
    },
    {
     "x": 22,
@@ -4240,7 +4264,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 B",
     "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
-    "art_closed": "gate_hd1_bars_l_low"
+    "dialog": "D_C05_LOCK_HD2_DOOR",
+    "art_closed": "gate_hd2_secret_l2_closed",
+    "art_dy": -9
    },
    {
     "x": 23,
@@ -4252,7 +4278,9 @@ window.MAPS_CH05_DRAFT = {
     "label": "暗門 B",
     "draft_label": "暗門 B（古地圖 B 三段都走對、在記號磚前按 Ⓐ 才打開）",
     "open_hide": true,
-    "art_closed": "gate_hd1_bars_r_low"
+    "dialog": "D_C05_LOCK_HD2_DOOR",
+    "art_closed": "gate_hd2_secret_r2_closed",
+    "art_dy": -9
    }
   ],
   "hidden": [

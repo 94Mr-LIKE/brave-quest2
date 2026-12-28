@@ -1258,3 +1258,83 @@ body:has(#pad:not([hidden])) .big-banner { top: max(8px, env(safe-area-inset-top
   body:has(#pad:not([hidden])):not(.panel-open) .toast { max-width: calc(100vw - 390px); }
   body:has(#pad:not([hidden])):not(.panel-open) #toasts .toast:not(:last-child) { display: none; }
 }
+
+/* ---------- v0.7.13 月相轉盤（ui/moondial.js）：位置大小由 JS 的 layout() 寫，這裡只有樣子。月亮不可以旋轉 ---------- */
+.md-root { position: absolute; overflow: hidden auto; top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px); background: #0d1533; font-size: 22px; line-height: 1.35; }
+.modal-back:has(> .md-root) { padding: 0; background: #0d1533; }
+.md-stage { position: absolute; transform-origin: 0 0; }
+.md-stage > * { position: absolute; }
+.md-stage button { padding: 2px 4px; font-size: 22px; font-weight: bold; line-height: 1.2; white-space: nowrap; }
+.md-stage .md-fire, .md-stage .md-back, .md-stage .md-bigbtn { background: #b9561a; border-color: #fff3d6; }
+.md-stage .md-fire { font-size: 26px; }
+.md-stage .md-prev, .md-stage .md-next { font-size: 28px; }
+.md-dial { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.md-dial.md-drag { cursor: grabbing; }
+.md-dial img { position: absolute; display: block; pointer-events: none; image-rendering: pixelated; }
+.md-hub { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; color: #f6eeda; text-shadow: 0 2px 0 #241a14, 0 0 4px #241a14, 0 0 4px #241a14; }
+.md-hub span { font-size: 21px; line-height: 1.2; }
+.md-hub b { font-size: 32px; line-height: 1.25; color: var(--accent); }
+.md-land .md-hub span, .md-port .md-hub span { font-size: 20px; }
+.md-land .md-hub b, .md-port .md-hub b { font-size: 27px; }
+@keyframes md-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.md-shake { animation: md-shake .35s linear 1; }
+.md-left { display: flex; flex-direction: column; gap: 10px; }
+.md-land .md-left { gap: 8px; }
+.md-left > .md-agu { margin-top: auto; }
+.md-chips { display: flex; gap: 8px; }
+.md-chip { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: 60px; border: 3px solid #56659c; border-radius: 10px; background: #18234f; font-size: 22px; white-space: nowrap; }
+.md-chip img { height: 34px; image-rendering: pixelated; filter: grayscale(1) brightness(.5); }
+.md-chip.lit img { filter: none; }
+.md-chip.lit { background: #3a3f5e; }
+.md-chip.now { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.md-slab { background: linear-gradient(180deg, #b9b3aa, #a29b92); border: 4px solid #6d665e; border-radius: 10px; color: #1f1a18; padding: 10px 14px; overflow: hidden auto; }
+.md-slab h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; color: #4a2a10; }
+.md-cluebody { font-size: 24px; line-height: 1.4; }
+.md-agu { display: flex; align-items: center; gap: 8px; background: linear-gradient(180deg, var(--win-bg2), var(--win-bg)); border: 3px solid var(--win-border); border-radius: 10px; padding: 8px 10px; }
+.md-aguface { flex: none; width: 48px; height: 48px; }
+.md-aguside { flex: 1; min-width: 0; }
+.md-say { font-size: 22px; line-height: 1.35; }
+.md-bigbtn { width: 100%; min-height: 48px; margin-top: 6px; }
+.md-ng { display: flex; align-items: center; justify-content: center; text-align: center; background: #fff3d6; color: #5a1a0a; border: 3px solid #b9561a; border-radius: 10px; padding: 4px 6px; font-size: 21px; line-height: 1.3; height: auto; pointer-events: none; text-wrap: balance; }
+.md-land .md-slab, .md-port .md-slab { padding: 6px 10px; }
+.md-land .md-slab h3, .md-port .md-slab h3 { font-size: 20px; margin-bottom: 2px; }
+.md-land .md-cluebody { font-size: 21px; line-height: 1.35; }
+.md-port .md-cluebody { font-size: 20px; line-height: 1.25; }
+.md-land .md-say, .md-port .md-say { font-size: 20px; line-height: 1.3; }
+.md-land .md-chip, .md-port .md-chip { height: 56px; font-size: 20px; gap: 3px; }
+.md-port .md-chip { flex-direction: column; gap: 0; line-height: 1.1; }
+.md-port .md-chip img { height: 26px; }
+.md-port .md-chips { gap: 5px; }
+.md-port .md-agu { padding: 2px 8px; }
+.md-port .md-agu.has-big .md-say { display: none; }
+.md-port .md-bigbtn { margin-top: 0; }
+/* 並排大畫面 */
+.md-desk .md-cluebody { font-size: 25px; }
+.md-big.md-desk .md-cluebody { font-size: 23px; }
+.md-big.md-land .md-cluebody { font-size: 22px; }
+.md-big.md-port .md-cluebody { font-size: 20px; }
+.md-mural { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); background: radial-gradient(circle at 50% 45%, #ecc99c, #d3a673); border: 4px solid #8a5a34; border-radius: 10px; color: #2b190d; }
+.md-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; text-align: center; font-size: 21px; line-height: 1.15; }
+.md-cell img { width: var(--moon, 64px); height: var(--moon, 64px); image-rendering: pixelated; }
+.md-cell b { font-size: 22px; }
+.md-land .md-cell, .md-port .md-cell, .md-land .md-cell b, .md-port .md-cell b { font-size: 20px; }
+.md-arrow { position: absolute; font-style: normal; font-size: 22px; color: #8a3d12; }
+.md-arrow.to-r { right: -11px; top: 28%; }
+.md-arrow.to-l { left: -11px; top: 28%; }
+.md-arrow.to-d { right: 6px; top: 28%; }
+.md-cell span { word-break: keep-all; }
+.md-cluebody div { text-wrap: pretty; }
+.md-arrow.to-u { left: 6px; top: 0; }
+/* 小手機橫放（寬度不到 800）：左邊很窄，燈的圖放字上面、阿咕只留字 */
+.md-narrow .md-chip { flex-direction: column; gap: 0; line-height: 1.1; }
+.md-narrow .md-chip img { height: 26px; }
+.md-narrow .md-chips { gap: 5px; }
+.md-narrow .md-aguface { display: none; }
+.md-narrow .md-agu { padding: 4px 8px; }
+.md-narrow .md-left .md-agu.has-big .md-say { display: none; }
+.md-narrow .md-bigbtn { margin-top: 0; }
+.md-narrow .md-slab { padding: 4px 8px; }
+.md-narrow .md-cluebody, .md-big.md-narrow .md-cluebody { font-size: 20px; line-height: 1.25; }
+.md-narrow .md-say { line-height: 1.25; }
+.md-narrow .md-stage .md-leave, .md-narrow .md-stage .md-reset { font-size: 20px; padding: 0; }
+.md-stage .md-back { font-size: 21px; }

@@ -15,6 +15,9 @@
 
   function sheetOf(key) { var e = (window.SPRITES || {})[key]; return e && e.battle_sheet && e.battle_sheet.file ? e.battle_sheet : null; }
 
+  /** v0.7.13：同一種怪一組多隻、資料有 group_sprites 時，隊伍第 i 隻用第 i 張圖；沒寫就用 mon.sprite */
+  function spriteOf(mon, i) { return (mon.group_sprites && mon.group_sprites[i]) || mon.sprite; }
+
   class BattleScene extends Phaser.Scene {
     constructor() { super('Battle'); }
 
@@ -41,11 +44,14 @@
 
     /** 怪物的圖：舊單張＋新格式 sheet（有寫才載入；載入失敗會退回舊圖） */
     queueMon(mon, seen) {
-      if (!mon || seen[mon.sprite]) return;
-      seen[mon.sprite] = true;
-      J.Assets.queue(this, mon.sprite, mon.name);
-      var sh = sheetOf(mon.sprite), url = sh ? J.Assets.resolveUrl(sh.file) : null;
-      if (url && !this.textures.exists('sheet:' + mon.sprite)) this.load.image('sheet:' + mon.sprite, url);
+      if (!mon) return;
+      [mon.sprite].concat(mon.group_sprites || []).forEach(function (key) {
+        if (seen[key]) return;
+        seen[key] = true;
+        J.Assets.queue(this, key, mon.name);
+        var sh = sheetOf(key), url = sh ? J.Assets.resolveUrl(sh.file) : null;
+        if (url && !this.textures.exists('sheet:' + key)) this.load.image('sheet:' + key, url);
+      }, this);
     }
 
     create() {
@@ -151,11 +157,11 @@
       this.foeList = foes;
       var n = foes.length;
       foes.forEach(function (f, i) {
-        var mon = f.mon, v = { slot: f.slot, mon: mon, alive: f.hp > 0, idx: i };
-        var shKey = 'sheet:' + mon.sprite, img, frames = null, src;
+        var mon = f.mon, key = spriteOf(mon, i), v = { slot: f.slot, mon: mon, alive: f.hp > 0, idx: i };
+        var shKey = 'sheet:' + key, img, frames = null, src;
         if (self.textures.exists(shKey)) {
           src = self.textures.get(shKey).getSourceImage();
-          frames = J.BattleFlow.sheetFrames(sheetOf(mon.sprite), src.width, src.height);
+          frames = J.BattleFlow.sheetFrames(sheetOf(key), src.width, src.height);
         }
         if (frames) {
           var tex = self.textures.get(shKey);
@@ -165,13 +171,13 @@
             tex.__framed = true;
           }
           img = self.add.sprite(0, 0, shKey, frames.idle[0]).setOrigin(0.5, 1);
-          var ik = 'idle:' + mon.sprite, ak = 'atk:' + mon.sprite;
+          var ik = 'idle:' + key, ak = 'atk:' + key;
           if (!self.anims.exists(ik)) self.anims.create({ key: ik, frames: frames.idle.map(function (fr) { return { key: shKey, frame: fr }; }), frameRate: 6, repeat: -1 });
           if (frames.attack.length && !self.anims.exists(ak)) self.anims.create({ key: ak, frames: frames.attack.map(function (fr) { return { key: shKey, frame: fr }; }), frameRate: 12, repeat: 0 });
           img.play(ik);
           v.anim = { idle: ik, attack: frames.attack.length ? ak : null };
         } else {
-          img = self.add.image(0, 0, J.Assets.texKey(mon.sprite)).setOrigin(0.5, 1);
+          img = self.add.image(0, 0, J.Assets.texKey(key)).setOrigin(0.5, 1);
         }
         v.img = img;
         v.shadow = self.add.ellipse(0, 0, 10, 12, 0x000000, 0.25).setDepth(-1);

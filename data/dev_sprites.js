@@ -2048,6 +2048,192 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c06_airport_ly": {
+  "file": "assets/npcs/npc_c06_airport_ly.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_artist": {
+  "file": "assets/npcs/npc_c06_artist.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_beach_kid": {
+  "file": "assets/npcs/npc_c06_beach_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_bike_aunt": {
+  "file": "assets/npcs/npc_c06_bike_aunt.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_bunun_bro": {
+  "file": "assets/npcs/npc_c06_bunun_bro.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_bunun_kid": {
+  "file": "assets/npcs/npc_c06_bunun_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_cave_staff": {
+  "file": "assets/npcs/npc_c06_cave_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_farmer": {
+  "file": "assets/npcs/npc_c06_farmer.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_ferry_staff": {
+  "file": "assets/npcs/npc_c06_ferry_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_fisher": {
+  "file": "assets/npcs/npc_c06_fisher.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_hakka_kid": {
+  "file": "assets/npcs/npc_c06_hakka_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_inn": {
+  "file": "assets/npcs/npc_c06_inn.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_lanyu_sis": {
+  "file": "assets/npcs/npc_c06_lanyu_sis.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_mill_uncle": {
+  "file": "assets/npcs/npc_c06_mill_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_mob_cyclist": {
+  "file": "assets/npcs/npc_c06_mob_cyclist.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_mob_grandma": {
+  "file": "assets/npcs/npc_c06_mob_grandma.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_mob_hiker": {
+  "file": "assets/npcs/npc_c06_mob_hiker.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_mob_kid": {
+  "file": "assets/npcs/npc_c06_mob_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_mob_musician": {
+  "file": "assets/npcs/npc_c06_mob_musician.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_museum_vol": {
+  "file": "assets/npcs/npc_c06_museum_vol.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_night_patrol": {
+  "file": "assets/npcs/npc_c06_night_patrol.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_paddy_sis": {
+  "file": "assets/npcs/npc_c06_paddy_sis.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_puyuma_aunt": {
+  "file": "assets/npcs/npc_c06_puyuma_aunt.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_puyuma_sis": {
+  "file": "assets/npcs/npc_c06_puyuma_sis.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_shop": {
+  "file": "assets/npcs/npc_c06_shop.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_smith": {
+  "file": "assets/npcs/npc_c06_smith.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_snack": {
+  "file": "assets/npcs/npc_c06_snack.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_station_vol": {
+  "file": "assets/npcs/npc_c06_station_vol.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_sxt_guide": {
+  "file": "assets/npcs/npc_c06_sxt_guide.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_tao_kid": {
+  "file": "assets/npcs/npc_c06_tao_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c06_tao_uncle": {
+  "file": "assets/npcs/npc_c06_tao_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_classmate": {
   "file": "assets/npcs/npc_classmate.png",
   "type": "single",
@@ -2324,6 +2510,30 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 512,
   "frameH": 512
  },
+ "boss_b05_jiujiu2": {
+  "file": "assets/monsters/boss_b05_jiujiu2.png",
+  "type": "single",
+  "frameW": 512,
+  "frameH": 512
+ },
+ "boss_b05_jiujiu2_battle": {
+  "file": "assets/monsters/boss_b05_jiujiu2_battle.png",
+  "type": "single",
+  "frameW": 4096,
+  "frameH": 1024
+ },
+ "boss_b05_jiujiu3": {
+  "file": "assets/monsters/boss_b05_jiujiu3.png",
+  "type": "single",
+  "frameW": 512,
+  "frameH": 512
+ },
+ "boss_b05_jiujiu3_battle": {
+  "file": "assets/monsters/boss_b05_jiujiu3_battle.png",
+  "type": "single",
+  "frameW": 4096,
+  "frameH": 1024
+ },
  "boss_b05_jiujiu_battle": {
   "file": "assets/monsters/boss_b05_jiujiu_battle.png",
   "type": "single",
@@ -2365,6 +2575,30 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "type": "single",
   "frameW": 3584,
   "frameH": 896
+ },
+ "boss_b07_huabu": {
+  "file": "assets/monsters/boss_b07_huabu.png",
+  "type": "single",
+  "frameW": 448,
+  "frameH": 448
+ },
+ "boss_b07_huabu_battle": {
+  "file": "assets/monsters/boss_b07_huabu_battle.png",
+  "type": "single",
+  "frameW": 3584,
+  "frameH": 896
+ },
+ "boss_b07_paipai": {
+  "file": "assets/monsters/boss_b07_paipai.png",
+  "type": "single",
+  "frameW": 512,
+  "frameH": 512
+ },
+ "boss_b07_paipai_battle": {
+  "file": "assets/monsters/boss_b07_paipai_battle.png",
+  "type": "single",
+  "frameW": 4096,
+  "frameH": 1024
  },
  "boss_c02_mb_blower": {
   "file": "assets/monsters/boss_c02_mb_blower.png",
@@ -2422,6 +2656,18 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  },
  "boss_c06_moonclock_battle": {
   "file": "assets/monsters/boss_c06_moonclock_battle.png",
+  "type": "single",
+  "frameW": 3584,
+  "frameH": 896
+ },
+ "boss_c07_switch": {
+  "file": "assets/monsters/boss_c07_switch.png",
+  "type": "single",
+  "frameW": 448,
+  "frameH": 448
+ },
+ "boss_c07_switch_battle": {
+  "file": "assets/monsters/boss_c07_switch_battle.png",
   "type": "single",
   "frameW": 3584,
   "frameH": 896
@@ -2750,6 +2996,18 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 2048,
   "frameH": 512
  },
+ "mon_c06_heatwave": {
+  "file": "assets/monsters/mon_c06_heatwave.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c06_heatwave_battle": {
+  "file": "assets/monsters/mon_c06_heatwave_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
  "mon_c06_moonlamp": {
   "file": "assets/monsters/mon_c06_moonlamp.png",
   "type": "single",
@@ -2806,6 +3064,78 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  },
  "mon_c06_windsock_battle": {
   "file": "assets/monsters/mon_c06_windsock_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c07_downslope": {
+  "file": "assets/monsters/mon_c07_downslope.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c07_downslope_battle": {
+  "file": "assets/monsters/mon_c07_downslope_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c07_fusebox": {
+  "file": "assets/monsters/mon_c07_fusebox.png",
+  "type": "single",
+  "frameW": 320,
+  "frameH": 320
+ },
+ "mon_c07_fusebox_battle": {
+  "file": "assets/monsters/mon_c07_fusebox_battle.png",
+  "type": "single",
+  "frameW": 2560,
+  "frameH": 640
+ },
+ "mon_c07_hotgust": {
+  "file": "assets/monsters/mon_c07_hotgust.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c07_hotgust_battle": {
+  "file": "assets/monsters/mon_c07_hotgust_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c07_palmshade": {
+  "file": "assets/monsters/mon_c07_palmshade.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c07_palmshade_battle": {
+  "file": "assets/monsters/mon_c07_palmshade_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c07_tropicrain": {
+  "file": "assets/monsters/mon_c07_tropicrain.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c07_tropicrain_battle": {
+  "file": "assets/monsters/mon_c07_tropicrain_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_c07_wirebug": {
+  "file": "assets/monsters/mon_c07_wirebug.png",
+  "type": "single",
+  "frameW": 256,
+  "frameH": 256
+ },
+ "mon_c07_wirebug_battle": {
+  "file": "assets/monsters/mon_c07_wirebug_battle.png",
   "type": "single",
   "frameW": 2048,
   "frameH": 512
