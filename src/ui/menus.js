@@ -383,7 +383,9 @@
         var j = J.QuestLog.journal(st, D.quests, D);
         body.appendChild(h('h3', { text: '進行中（' + j.active.length + '）' }));
         var a = h('ul.list');
-        if (!j.active.length) a.appendChild(h('li', { text: '目前沒有進行中的委託。找頭上有「！」的人說話吧！' }));
+        var nx = nextItem(G);
+        if (nx) a.appendChild(nx);
+        else if (!j.active.length) a.appendChild(h('li', { text: '目前沒有進行中的委託。找頭上有「！」的人說話吧！' }));
         j.active.forEach(function (q) {
           var mapName = D.maps[q.map] ? D.maps[q.map].name : '';
           a.appendChild(h('li', {}, [h('div.what', {}, [h('b', { text: (q.side ? '【支線】' : '【主線】') + q.title + (mapName ? '（' + mapName + '）' : '') }),
@@ -553,12 +555,19 @@
 
   window.JQ = window.JQ || {};
   // ---------------------------------------------------------------- 任務列表（HUD「任務」按鈕）
+  /** v0.7.14：沒有進行中的主線時，這一章的「下一步」（和偵探筆記同一句）；沒有就回 null，畫面照舊 */
+  function nextItem(G) {
+    var n = G.nextStep ? G.nextStep() : null;
+    return n && h('li', {}, [h('div.what', {}, [h('b', { text: '【主線】' }), h('div', { text: '🎯 ' + n.goal })])]);
+  }
   function questList(G) {
     var st = G.state, D = G.data, handle;
     var j = J.QuestLog.journal(st, D.quests, D);
     var mapName = function (id) { return D.maps[id] ? D.maps[id].name : ''; };
     var act = h('ul.list', { 'aria-label': '進行中的委託' });
-    if (!j.active.length) act.appendChild(h('li', { text: '目前沒有進行中的委託。找頭上有「！」的人說話吧！' }));
+    var nx = nextItem(G);
+    if (nx) act.appendChild(nx);
+    else if (!j.active.length) act.appendChild(h('li', { text: '目前沒有進行中的委託。找頭上有「！」的人說話吧！' }));
     j.active.forEach(function (q) {
       act.appendChild(h('li', {}, [h('div.what', {}, [
         h('b', { text: (q.side ? '【支線】' : '【主線】') + q.title }),

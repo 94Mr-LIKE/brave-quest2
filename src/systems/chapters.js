@@ -41,7 +41,7 @@
   }, 6: {
     // 第 6 章台東（色塊版）：和第 3～5 章同一套，只在測試模式開放；進去才下載
     scripts: ['data/maps_ch06_draft.js', 'data/content_ch06_draft.js', 'data/battle_ch06_draft.js'],
-    arrive: 'D_C06_ARRIVE', start: { map: 'E02', x: 60, y: 9 },
+    arrive: 'D_C06_ARRIVE', start: { map: 'E02', x: 60, y: 10 },
     finalQuest: 'Q4_C06_M6', card: null, from: { quest: 'Q4_C05_M6' }, next: 7,   // 預告卡 D_C06_CARD_NEXT 由 M6 的 after 播，這裡不重播
     // 怎麼進來：第 5 章 M6 打完後問一次要不要出發；之後在花蓮車站站務員（第 5 章的回程選單）多一站「池上」
     station: { name: '池上（第 6 章）', on: 5 }, ask: '要搭火車去台東的池上嗎？（第 6 章試玩版）', stay: '台東',

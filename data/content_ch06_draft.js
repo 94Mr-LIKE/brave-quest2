@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 6 章內容草稿：劇本對話 262 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 6 章內容草稿：劇本對話 287 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 6 第二遍，讀 content/ch06/*.json；那些檔由 node tools/build_chapter_content.js --ch 6 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -85,14 +85,14 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "c06_farmer",
    "emotion": "平靜",
-   "text": "先陪阿公想想，米可以做成什麼？"
+   "text": "先陪阿公動動腦，答幾題家鄉的問題吧。"
   }
  ],
  "D_C06_M1B": [
   {
    "who": "c06_farmer",
    "emotion": "開心",
-   "text": "對！米能做的東西，真的好多。"
+   "text": "答得真好！家鄉的事，你懂好多。"
   },
   {
    "who": "agu",
@@ -267,7 +267,7 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，看看尾巴和翅膀的形狀。"
+   "text": "咕，再看一次影子，想想它最特別的地方。"
   }
  ],
  "D_C06_M2_STORY": [
@@ -460,14 +460,14 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "c06_mill_uncle",
    "emotion": "平靜",
-   "text": "來，我考考你們，米怎麼變成飯？"
+   "text": "來，阿伯考考你們 3 題，動動腦！"
   }
  ],
  "D_C06_M3B": [
   {
    "who": "c06_mill_uncle",
    "emotion": "開心",
-   "text": "答得好！泡水、加熱，米就變了。"
+   "text": "答得好！米泡水、加熱，也會變成飯喔。"
   },
   {
    "who": "c06_mill_uncle",
@@ -569,7 +569,7 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "classmate",
    "emotion": "平靜",
-   "text": "聽說八仙洞晚上會亮起月亮燈耶。"
+   "text": "聽說八仙洞裡，跑出會發光的月亮燈耶。"
   }
  ],
  "D_C06_M5L": [
@@ -582,6 +582,11 @@ window.DIALOGS_C06_CONTENT = {
    "who": "c06_cave_staff",
    "emotion": "平靜",
    "text": "最近洞裡怪怪的，先別進去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先查清楚怪人的事，再找解說員幫忙。"
   }
  ],
  "D_C06_M5A": [
@@ -593,7 +598,7 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "c06_cave_staff",
    "emotion": "擔心",
-   "text": "晚上洞裡會亮起一閃一閃的月亮燈。"
+   "text": "最近洞裡跑出好多發條月亮燈，一閃一閃的。"
   },
   {
    "who": "c06_cave_staff",
@@ -1024,14 +1029,14 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "c06_mob_grandma",
    "emotion": "平靜",
-   "text": "幫阿嬤分一分，好不好？"
+   "text": "幫阿嬤動動腦，答 3 題好不好？"
   }
  ],
  "D_C06_S1B": [
   {
    "who": "c06_mob_grandma",
    "emotion": "開心",
-   "text": "多謝！你分得比阿嬤還清楚。"
+   "text": "多謝！你懂得比阿嬤還多。"
   },
   {
    "who": "classmate",
@@ -1153,7 +1158,7 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "c06_hakka_kid",
    "emotion": "開心",
-   "text": "你猜，哪一盤先乾？"
+   "text": "你猜哪一盤先乾？先幫我答 3 題！"
   }
  ],
  "D_C06_S4B": [
@@ -2274,6 +2279,11 @@ window.DIALOGS_C06_CONTENT = {
    "who": "narrator",
    "emotion": "平靜",
    "text": "木柵從裡面拴住了，推不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，從裡面拴住，就要從裡面打開。"
   }
  ],
  "D_C06_FISHER_M6WAIT": [
@@ -2298,6 +2308,11 @@ window.DIALOGS_C06_CONTENT = {
    "who": "narrator",
    "emotion": "平靜",
    "text": "「晚上請和巡守隊一起進入。」"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，旁邊的漁夫阿伯，也許知道怎麼進去。"
   }
  ],
  "D_C06_BOSS_1_RETRY": [
@@ -2384,6 +2399,11 @@ window.DIALOGS_C06_CONTENT = {
    "who": "narrator",
    "emotion": "平靜",
    "text": "站牌上寫著：「接駁車準備中。」"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，去水車米廠幫阿伯，也許車就開了。"
   }
  ],
  "D_C06_HINT_M1_1": [
@@ -2397,7 +2417,7 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，想想早餐和點心，哪些是米做的？"
+   "text": "咕，題目不用急，先看清楚在問什麼。"
   }
  ],
  "D_C06_HINT_M1_3": [
@@ -2460,7 +2480,7 @@ window.DIALOGS_C06_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，想想家裡煮飯時，米要先做什麼？"
+   "text": "咕，再和碾米廠阿伯說話，他會出題考你。"
   }
  ],
  "D_C06_HINT_M3_3": [
@@ -2657,6 +2677,42 @@ window.DIALOGS_C06_CONTENT = {
    "who": "agu",
    "emotion": "平靜",
    "text": "咕，再問問委託人要找什麼。"
+  }
+ ],
+ "D_C06_DRAFT_NOTE_E01_5_27_AFTER": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "站牌：「接駁車，往池上車站。」"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "車子開了！走到車前的光圈，就能上車。"
+  }
+ ],
+ "D_C06_DRAFT_NOTE_E02_58_7_AFTER": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "站牌：「接駁車，往臺東市。」"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "車子開了！走到車前的光圈，就能上車。"
+  }
+ ],
+ "D_C06_DRAFT_NOTE_EI3_12_4_AFTER": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "稻種罐回來了，穩穩地放在木架正中間。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "明年春天，這些稻種又可以種下去了。"
   }
  ],
  "D_C06_HIDDEN_E01": [
@@ -3235,6 +3291,180 @@ window.DIALOGS_C06_CONTENT = {
    "emotion": "平靜",
    "text": "「附註：我數過了，一顆都沒少。」"
   }
+ ],
+ "D_C06_M4_CALL": [
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "等一下！我的筆記本都快寫滿了。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "過來找我說話，我們一起整理線索！"
+  }
+ ],
+ "D_C06_ED1_ARRIVE": [
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "洞裡好安靜，我們腳步放輕。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，往裡面走，先找石刻牌來讀。"
+  }
+ ],
+ "D_C06_LOCK_ED2_BARS": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "前面的石柵放下來了，推不開。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，旁邊那個大發條鐘，好像在看守石柵。"
+  }
+ ],
+ "D_C06_E04_ARRIVE": [
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "哇，晚上的海灘！大家靠近一點走。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，紙條說的地方，就是這裡。"
+  }
+ ],
+ "D_C06_HINT_CAVEIN_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，柵門打開了，走進八仙洞看看。"
+  }
+ ],
+ "D_C06_HINT_CAVEIN_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，進了洞口，先找石刻牌來讀。"
+  }
+ ],
+ "D_C06_HINT_M6B_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，晚上的海灘上，有人抱著長板子。"
+  }
+ ],
+ "D_C06_HINT_M6B_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，從海灘入口往右上走，沙灘中間找找看。"
+  }
+ ],
+ "D_C06_HINT_NEXT_START_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，稻農姊姊說，穀倉一早就出事了。"
+  }
+ ],
+ "D_C06_HINT_NEXT_START_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，從車站往左下走，門口有曬穀場的就是穀倉。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M23_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，黃阿公說，有兩個人也遇到怪事。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M23_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，水車米廠在池上的右下邊，舊站在臺東市。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，還有一個人的作品，被浪沖走了。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，往南走到臺東市，左下邊就是臺東舊站。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，鹿野有位阿伯，也說看到怪人。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，在池上那張地圖的右下邊，有一間水車米廠。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M4_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，阿哲的筆記本寫得滿滿的，他好像有話說。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M4_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，走到阿哲旁邊，按 Ⓐ 和他說話。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M5_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，阿哲剛才說到一個洞，就在海邊。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M5_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，從臺東市往東走到東海岸，八仙洞在左上邊。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M6_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，要去晚上的海灘，先問問常在海邊的人。"
+  }
+ ],
+ "D_C06_HINT_NEXT_M6_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，成功漁港在東海岸的右下邊，找漁夫阿伯。"
+  }
  ]
 };
 window.SPEAKERS_C06_CONTENT = {
@@ -3281,7 +3511,7 @@ window.QUESTS_C06_CONTENT = {
   "map": "EI3",
   "kind": "help",
   "line": "main",
-  "goal": "幫池上的黃阿公想一想米做的食物，答對 2 題社會。",
+  "goal": "幫池上的黃阿公，答對 2 題家鄉的問題。",
   "log_next": "臺東舊站的森哥、鹿野水車米廠的碾米廠阿伯，好像也遇到怪事。",
   "subject": "社會",
   "units": [],
@@ -3445,13 +3675,13 @@ window.QUESTS_C06_CONTENT = {
   ]
  },
  "Q4_C06_M4": {
-  "title": "誰是衝浪手？",
+  "title": "三位證人的線索",
   "giver": "classmate",
   "map": null,
   "kind": "deduce",
   "line": "main",
   "goal": "問三位看過怪人的大人，再和阿哲一起推理。",
-  "log_next": "推理完成！八仙洞的解說員說，洞裡晚上會亮起月亮燈。",
+  "log_next": "推理完成！去東海岸的八仙洞，找洞口的解說員。",
   "subject": "混合",
   "units": [],
   "count": null,
@@ -3564,6 +3794,21 @@ window.QUESTS_C06_CONTENT = {
   },
   "steps": [
    {
+    "id": "ENTER",
+    "goal": "走進八仙洞，找踏板旁的石刻牌。",
+    "done": {
+     "any": [
+      {
+       "flag": "_dlg:D_C06_ED1_ARRIVE"
+      },
+      {
+       "flag": "PZ_C06_STEP"
+      }
+     ]
+    },
+    "hint": "CAVEIN"
+   },
+   {
     "id": "STEP",
     "goal": "照月亮變化的順序，踩亮 4 塊踏板。",
     "done": {
@@ -3631,7 +3876,7 @@ window.QUESTS_C06_CONTENT = {
   "line": "main",
   "goal": "到三仙台的海灘，和衝浪手對決。",
   "goal_after": "把稻種罐送回池上，交給黃阿公。",
-  "log_next": "第 6 章完成！預告卡指向下一站，偵探筆記可以重看謎題。",
+  "log_next": "第 6 章完成！預告卡的謎題，藏著下一站的名字。",
   "subject": "混合",
   "units": [],
   "count": null,
@@ -3655,16 +3900,31 @@ window.QUESTS_C06_CONTENT = {
   },
   "steps": [
    {
-    "id": "BOSS",
-    "goal": "到晚上的三仙台海灘，找那位衝浪手。",
+    "id": "ENTER",
+    "goal": "從漁夫阿伯旁邊拉繩子的入口，走進晚上的海灘。",
     "done": {
-     "boss": "b06_cici"
+     "any": [
+      {
+       "flag": "_dlg:D_C06_E04_ARRIVE"
+      },
+      {
+       "boss": "b06_cici"
+      }
+     ]
     },
     "hint": "M6"
    },
    {
+    "id": "BOSS",
+    "goal": "在晚上的海灘，找出抱長板子的衝浪手。",
+    "done": {
+     "boss": "b06_cici"
+    },
+    "hint": "M6B"
+   },
+   {
     "id": "FIND",
-    "goal": "找到裝稻種的罐子。",
+    "goal": "走到刺刺號停下來的地方，找裝稻種的罐子。",
     "done": {
      "flag": "_dlg:D_C06_BOSS_ESCAPE"
     },
@@ -3706,7 +3966,7 @@ window.QUESTS_C06_CONTENT = {
   "map": "E01",
   "kind": "help",
   "line": "side",
-  "goal": "幫臺東市的早餐店阿嬤分一分米食，答對 3 題社會。",
+  "goal": "幫臺東市的早餐店阿嬤，答對 3 題社會。",
   "subject": "社會",
   "units": [],
   "count": 3,
@@ -4018,6 +4278,158 @@ window.DIALOG_MENUS_C06_CONTENT = {
   ]
  }
 };
+window.SPEAKER_ART_C06_CONTENT = {
+ "c06_surfer": "boss_b06_surfer",
+ "cici": "boss_b06_cici",
+ "kaito": "npc_kaito"
+};
+window.NEXT_STEPS_C06_CONTENT = [
+ {
+  "id": "NEXT_START",
+  "when": {
+   "not": {
+    "quest": "Q4_C06_M1"
+   }
+  },
+  "goal": "去池上的穀倉，看看黃阿公出了什麼事。",
+  "hint": "NEXT_START",
+  "hint_prefix": "D_C06_HINT_"
+ },
+ {
+  "id": "NEXT_M23",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C06_M1"
+    },
+    {
+     "not": {
+      "quest": "Q4_C06_M2"
+     }
+    },
+    {
+     "not": {
+      "quest": "Q4_C06_M3"
+     }
+    }
+   ]
+  },
+  "goal": "去臺東舊站找森哥，或去水車米廠找碾米廠阿伯。",
+  "hint": "NEXT_M23",
+  "hint_prefix": "D_C06_HINT_"
+ },
+ {
+  "id": "NEXT_M2",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C06_M3"
+    },
+    {
+     "not": {
+      "quest": "Q4_C06_M2"
+     }
+    }
+   ]
+  },
+  "goal": "去臺東市的臺東舊站，找森哥說話。",
+  "hint": "NEXT_M2",
+  "hint_prefix": "D_C06_HINT_"
+ },
+ {
+  "id": "NEXT_M3",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C06_M2"
+    },
+    {
+     "not": {
+      "quest": "Q4_C06_M3"
+     }
+    }
+   ]
+  },
+  "goal": "去鹿野的水車米廠，找碾米廠阿伯說話。",
+  "hint": "NEXT_M3",
+  "hint_prefix": "D_C06_HINT_"
+ },
+ {
+  "id": "NEXT_M4",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C06_M2"
+    },
+    {
+     "quest": "Q4_C06_M3"
+    },
+    {
+     "not": {
+      "quest": "Q4_C06_M4"
+     }
+    }
+   ]
+  },
+  "goal": "和跟在後面的阿哲說話，一起整理線索。",
+  "hint": "NEXT_M4",
+  "hint_prefix": "D_C06_HINT_"
+ },
+ {
+  "id": "NEXT_M5",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C06_M4"
+    },
+    {
+     "not": {
+      "quest": "Q4_C06_M5"
+     }
+    }
+   ]
+  },
+  "goal": "去東海岸的八仙洞，找洞口的解說員。",
+  "hint": "NEXT_M5",
+  "hint_prefix": "D_C06_HINT_"
+ },
+ {
+  "id": "NEXT_M6",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C06_M5"
+    },
+    {
+     "not": {
+      "quest": "Q4_C06_M6"
+     }
+    }
+   ]
+  },
+  "goal": "去成功漁港，找漁夫阿伯打聽海灘的事。",
+  "hint": "NEXT_M6",
+  "hint_prefix": "D_C06_HINT_"
+ },
+ {
+  "id": "CARD",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C06_M6"
+    },
+    {
+     "not": {
+      "flag": "_chIn7"
+     }
+    }
+   ]
+  },
+  "goal": "第 6 章完成了！想想預告卡的謎題，猜猜下一站。",
+  "hint": "CARD",
+  "hint_prefix": "D_C06_HINT_"
+ }
+];
 window.ITEM_ON_GET_C06_CONTENT = {};
 window.CH06_CONTENT_OVERLAY = {
  "npcs": {
@@ -5298,6 +5710,56 @@ window.CH06_CONTENT_OVERLAY = {
       }
      ]
     }
+   },
+   {
+    "id": "TR_C06_BARS",
+    "area": [
+     18,
+     13,
+     12,
+     1
+    ],
+    "dialog": "D_C06_LOCK_ED2_BARS",
+    "requires": {
+     "all": [
+      {
+       "not": {
+        "boss": "c06_m_moonclock"
+       }
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C06_LOCK_ED2_BARS"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "ED1": [
+   {
+    "id": "TR_C06_ARRIVE",
+    "area": [
+     22,
+     37,
+     12,
+     1
+    ],
+    "dialog": "D_C06_ED1_ARRIVE",
+    "requires": {
+     "all": [
+      {
+       "not": {
+        "flag": "PZ_C06_STEP"
+       }
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C06_ED1_ARRIVE"
+       }
+      }
+     ]
+    }
    }
   ],
   "E04": [
@@ -5325,6 +5787,37 @@ window.CH06_CONTENT_OVERLAY = {
     "to": "EI3",
     "tx": 11,
     "ty": 6
+   },
+   {
+    "id": "TR_C06_ARRIVE",
+    "area": [
+     9,
+     32,
+     2,
+     4
+    ],
+    "dialog": "D_C06_E04_ARRIVE",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "active": "Q4_C06_M6"
+        },
+        {
+         "not": {
+          "boss": "b06_cici"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C06_E04_ARRIVE"
+       }
+      }
+     ]
+    }
    }
   ],
   "E01": [
@@ -5341,6 +5834,45 @@ window.CH06_CONTENT_OVERLAY = {
      "not": {
       "flag": "_dlg:D_C06_PUYUMA_IDLE"
      }
+    }
+   },
+   {
+    "id": "TR_C06_M4_CALL",
+    "area": [
+     0,
+     0,
+     72,
+     48
+    ],
+    "dialog": "D_C06_M4_CALL",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "Q4_C06_M2"
+        },
+        {
+         "quest": "Q4_C06_M3"
+        },
+        {
+         "not": {
+          "quest": "Q4_C06_M4"
+         }
+        },
+        {
+         "not": {
+          "active": "Q4_C06_M4"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C06_M4_CALL"
+       }
+      }
+     ]
     }
    }
   ],
@@ -5373,6 +5905,45 @@ window.CH06_CONTENT_OVERLAY = {
      "not": {
       "flag": "_dlg:D_C06_BUNUN_IDLE"
      }
+    }
+   },
+   {
+    "id": "TR_C06_M4_CALL",
+    "area": [
+     0,
+     0,
+     72,
+     48
+    ],
+    "dialog": "D_C06_M4_CALL",
+    "requires": {
+     "all": [
+      {
+       "all": [
+        {
+         "quest": "Q4_C06_M2"
+        },
+        {
+         "quest": "Q4_C06_M3"
+        },
+        {
+         "not": {
+          "quest": "Q4_C06_M4"
+         }
+        },
+        {
+         "not": {
+          "active": "Q4_C06_M4"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "flag": "_dlg:D_C06_M4_CALL"
+       }
+      }
+     ]
     }
    }
   ],

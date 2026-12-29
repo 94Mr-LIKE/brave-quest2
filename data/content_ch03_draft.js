@@ -2909,6 +2909,11 @@ window.DIALOG_FLAGS_C03_CONTENT = {
  "D_C03_M2A": "clue_keeper_2",
  "D_C03_WIT3": "clue_keeper_3"
 };
+window.SPEAKER_ART_C03_CONTENT = {
+ "c03_keeper": "boss_b03_keeper",
+ "shanshan": "boss_b03_shanshan",
+ "kaito": "npc_kaito"
+};
 window.ITEM_ON_GET_C03_CONTENT = {
  "c03_stop_key": {
   "var_count": "C03_STOP_KEY"

@@ -17,7 +17,7 @@
     MAP_MONSTER_H: 60,     // 一般怪物在地圖上的高度
     MAP_BOSS_H: 96,        // 頭目在地圖上的高度
     STEP_MS: 210,          // 走一格的時間（毫秒）；斜走 ×√2（systems/move8.js）
-    HUD_SEE_NPC: { RANGE: 1, OBJ_RANGE: 7, OPACITY: 0.3 },   // 左上狀態卡蓋到主角旁邊（RANGE 格內，含斜角）的人物時變半透明；OBJ_RANGE＝頭目、小亮點、水草槽、軌道（小地圖蓋到也算）；OPACITY＝那時的不透明度
+    HUD_SEE_NPC: { RANGE: 1, OBJ_RANGE: 7, HIDDEN_RANGE: 2, OPACITY: 0.3 },   // 左上狀態卡蓋到主角旁邊（RANGE 格內，含斜角）的人物時變半透明；OBJ_RANGE＝頭目、小亮點、水草槽、軌道（小地圖蓋到也算）；HIDDEN_RANGE＝離隱藏處入口幾格內才讓開；OPACITY＝那時的不透明度
 
     // 戰鬥
     BOSS_DAMAGE_MULT: 1.3,
@@ -25,6 +25,13 @@
     // bb_expo_lawn（花博草坪）v0.7.13 補上；bb_beitou、bb_thermal（GDD 6.3）美術還沒交，沒有圖時退回草地
     BATTLE_BG_BY_MAP: { T01: 'expo_lawn', T02: 'beitou', T03: 'thermal' },
     BATTLE_BG_ALIAS: {},
+    // 直放戰鬥背景的地面後緣 y（以圖高 540 計，未個別量測的新圖用 245）。舊圖沒有明確平地，不列入。
+    BATTLE_BG_GROUND_Y: {
+      c01_museum: 265, c01_yuanshan: 254, c01_pier_night: 283, c01_shilin: 250, c01_wanhua: 250,
+      c01_dadaocheng_day: 245, c01_tunnel: 245, c02_jiufen_dusk: 245, c03_harbor_day: 245,
+      c06_beach_night: 245, c06_coast_day: 245, c06_ricefield: 245, c06_seacave: 245, c06_taitung: 245,
+      expo_lawn: 245
+    },
     MONSTER_RESPAWN_MS: 30000,
 
     // 虛擬搖桿

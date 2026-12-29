@@ -284,7 +284,7 @@
       this.lockArts = []; this.props = [];
       this.chests = [];
       this.lamps = [];
-      this.transitioning = false;
+      this.transitioning = false; this.entering = false;
       this.encounterCooldown = this.time.now + 1500;
       this.blocked = J.World.blockers(Object.assign({}, map, { npcs: (map.npcs || []).filter(function (n) { return !n.placements; }) }));   // 有 placements 的 NPC 只擋現在站的那格（下一行）
       this.npcList().forEach(function (n) { self.blocked[n.x + ',' + n.y] = true; });
@@ -949,7 +949,7 @@
     /**
      * v0.7.13 看條件顯示的擺設 map.props[]：{x, y, art, when, off:[dx,dy], ms, add, dz}
      * art＝圖鍵，寫成陣列就每 ms 毫秒輪播；底邊中央對齊格子底邊中央再加 off；when＝Cond 條件，沒寫＝一直在；
-     * add＝疊亮（光束）；dz＝深度微調（預設 -2：同一格的人和物件都畫在它前面）。只是圖，不擋路（要擋路就改地形格）
+     * see＝狀態卡、小地圖蓋到它時變半透明（hudSeeThrough，接駁車）；add＝疊亮（光束）；dz＝深度微調（預設 -2：同一格的人和物件都畫在它前面）。只是圖，不擋路（要擋路就改地形格）
      */
     buildProps() {
       var self = this;
@@ -1268,10 +1268,11 @@
             // v0.7.10：放卡片的池子（pz.cards）四座燈座只隔 1 格，全名會疊在一起 → 牌子用短名（dir），池子的名字只在中間那一座上面放一次；放在牆頂上緣再上面的地面（牆頂在前景圖裡，會蓋住名牌）
             var pool = pz.cards ? pz.lamps.filter(function (o) { return String(o.label || '').indexOf(pz.title) === 0; }) : [];
             var lab = self.stationLabelTexture(pz.cards ? l.dir : l.label, 20);
-            rec.label = self.add.image(rec.img.x, rec.img.y - rec.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
+            var lo = l.label_off || [0, 0], to = l.title_off || lo;   // v0.7.14：名牌、池名各自的位移 [dx,dy]（ED2 光斑鏡：不壓光束）；沒寫照舊
+            rec.label = self.add.image(rec.img.x + lo[0], rec.img.y - rec.img.displayHeight - 2 + lo[1], lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
             if (pool.length && pool[pool.length >> 1] === l) {
               var top = self.stationLabelTexture(pz.title, 20);
-              rec.title = self.add.image(rec.img.x, rec.label.y - 44, top.key).setOrigin(0.5, 1).setScale(1 / top.res).setDepth(LABEL_DEPTH);
+              rec.title = self.add.image(rec.img.x + to[0], rec.img.y - rec.img.displayHeight - 46 + to[1], top.key).setOrigin(0.5, 1).setScale(1 / top.res).setDepth(LABEL_DEPTH);
             }
           }
         });
@@ -1284,6 +1285,8 @@
           rr.label = self.add.image(rr.img.x, rr.img.y - rr.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
         }
       });
+      // v0.7.14：label_ground＝名牌畫在地面上，站在旁邊的人蓋住牌子，不是牌子蓋住臉（ED1 踏板、ED2 光斑鏡）；沒寫的照舊在最上層
+      this.v06Objs.forEach(function (o) { if (o.kind === 'lamp' && o.data.label_ground) [o.label, o.title].forEach(function (i) { if (i) i.setDepth(o.data.y * T - 1); }); });
       if (this.rhythmPzs) this.rhythmBuild();
       if ((map.puzzles || []).some(function (p) { return p.type === 'plant' || p.type === 'cart'; })) this.mechBuild(add);
       // 可疑的地方（O-1 照 B）：坑道用裂縫牆、戶外與室內用可疑樹叢
@@ -2678,8 +2681,8 @@
     areaTiles(s) {
       if (this.areaCache && this.areaCache.has(s)) return this.areaCache.get(s);
       var a = s.area || [0, 0, this.size.w, this.size.h], out = [];
-      var boss = !!(s.boss || (G().data.monsters[s.monster] || {}).boss);
-      for (var y = a[1]; y < a[1] + a[3]; y++) for (var x = a[0]; x < a[0] + a[2]; x++) if (this.walkable(x, y) && !J.World.exitAt(this.map, x, y) && (boss || !this.safeAt(x, y))) out.push({ x: x, y: y });
+      var boss = !!(s.boss || (G().data.monsters[s.monster] || {}).boss), no = s.except || [];   // v0.7.14 except：範圍內不讓怪物出現、走進去的格子（八仙洞第 2 層的隱藏通道口）
+      for (var y = a[1]; y < a[1] + a[3]; y++) for (var x = a[0]; x < a[0] + a[2]; x++) if (this.walkable(x, y) && no.indexOf(x + ',' + y) < 0 && !J.World.exitAt(this.map, x, y) && (boss || !this.safeAt(x, y))) out.push({ x: x, y: y });
       if (this.areaCache) this.areaCache.set(s, out);
       return out;
     }
@@ -2793,11 +2796,11 @@
         }
         if (mob.boss || mob.fixed || mob.moving || now < mob.nextMove) return;
         // v0.4：spawns 的 area 是遊走範圍。在範圍內隨機挑目標格，用 A* 一格一格慢慢走過去，走到後休息一下再挑下一個
-        var a = mob.spawn.area || [0, 0, self.size.w, self.size.h];
+        var a = mob.spawn.area || [0, 0, self.size.w, self.size.h], no = mob.spawn.except || [];
         var occ = {};
         self.monsters.forEach(function (o) { if (o !== mob && o.active) occ[o.tx + ',' + o.ty] = true; });
         var occupied = function (x, y) { return !!occ[x + ',' + y]; };
-        var inArea = function (x, y) { return x >= a[0] && y >= a[1] && x < a[0] + a[2] && y < a[1] + a[3] && self.walkable(x, y) && !J.World.exitAt(self.map, x, y) && !self.safeAt(x, y); };
+        var inArea = function (x, y) { return x >= a[0] && y >= a[1] && x < a[0] + a[2] && y < a[1] + a[3] && self.walkable(x, y) && no.indexOf(x + ',' + y) < 0 && !J.World.exitAt(self.map, x, y) && !self.safeAt(x, y); };
         if (!mob.path || !mob.path.length) {
           var goal = J.MapInfo.wanderTarget(self.areaTiles(mob.spawn), { x: mob.tx, y: mob.ty });
           mob.path = goal ? (J.Pathfind.findPath(function (x, y) { return inArea(x, y) && !occupied(x, y); }, self.size.w, self.size.h, { c: mob.tx, r: mob.ty }, { c: goal.x, r: goal.y }, 800) || []) : [];
@@ -2946,7 +2949,7 @@
     // ---------------------------------------------------------------- 移動
     onPointer(pointer) {
       // v0.9.5 放大地圖（passMove 視窗）開著時，點面板外露出來的遊戲畫面也能走（只有擋路的視窗才不理會）
-      if (!this.p || J.UI.blocksMove() || this.transitioning || G().busy) return;
+      if (!this.p || J.UI.blocksMove() || this.transitioning || this.entering || G().busy) return;
       var x = Math.floor(pointer.worldX / T), y = Math.floor(pointer.worldY / T);
       // 阿咕被畫到主角肩後（updatePet 的 petShift）時，點到畫面上的阿咕就當作點阿咕所在的那一格
       if (this.petShift && this.pet && this.pet.getBounds().contains(pointer.worldX, pointer.worldY)) {
@@ -3025,7 +3028,7 @@
      */
     walkFromMap(x, y) {
       var p = this.p;
-      if (!p || this.transitioning || G().busy || J.UI.blocksMove()) return null;
+      if (!p || this.transitioning || this.entering || G().busy || J.UI.blocksMove()) return null;
       x = Math.max(0, Math.min(this.size.w - 1, x)); y = Math.max(0, Math.min(this.size.h - 1, y));
       if (!this.walkTo(x, y, null)) return null;
       var last = p.path.length ? p.path[p.path.length - 1] : { c: p.tx, r: p.ty };
@@ -3202,7 +3205,7 @@
     }
 
     actionKey() {
-      if (!this.p || J.UI.isOpen() || this.transitioning || this.p.moving || G().busy) return;   // 地圖背景還在載入時 p 是 null
+      if (!this.p || J.UI.isOpen() || this.transitioning || this.entering || this.p.moving || G().busy) return;   // 地圖背景還在載入時 p 是 null
       var n = this.nearbyInteractable();
       if (n) { this.face(n.x, n.y); this.interact(n.t); }
     }
@@ -3252,7 +3255,12 @@
       if (t.kind === 'chest') return G().state.chests[t.chest.id] ? '看看寶箱' : '打開寶箱';
       if (t.kind === 'station') return '在' + (t.station.name || '車站') + '搭車';
       if (t.kind === 'shrine') return '在神像前轉職';
-      if (t.kind === 'note') return this.noteReady(t.note) ? '看看' + (t.note.label || '告示牌') : '看看這裡';   // v0.7.12：東西還沒出現（還沒接委託）就不要先說出名字
+      if (t.kind === 'note') {
+        if (!this.noteReady(t.note)) return '看看這裡';   // 東西還沒出現就不要先說出名字
+        var after = t.note.dialog_after;   // 選填 label：提示和說明依同一個條件切換
+        if (after && after.label && J.Puzzle && J.Puzzle.cond(G().state, G().data.quests, after.when)) return '看看' + after.label;
+        return '看看' + (t.note.label || '告示牌');
+      }
       if (t.kind === 'gate') return '看看' + (t.gate.label || '柵門');
       if (t.kind === 'agu') return '和阿咕說話';
       if (t.kind === 'follower') return '和' + G().speaker(t.id).name + '說話';
@@ -3278,7 +3286,7 @@
     update(time, delta) {
       var g = G(), p = this.p;
       if (!p || this.transitioning) return;
-      var blocked = J.UI.blocksMove() || g.busy;   // v0.9.3 放大地圖開著時也能走（passMove 視窗不擋）
+      var blocked = J.UI.blocksMove() || g.busy || this.entering;   // v0.9.3 放大地圖開著時也能走（passMove 視窗不擋）
       // talkTo 的服務／答題分支不一定回傳完整 Promise；以實際恢復操作為準。
       // 場景暫停時保留標記，回到地圖的第一個可操作畫格再回復，換圖則隨 npcs 重建。
       if (!blocked && !g.blocked()) this.restoreNpcFacing();
@@ -3644,10 +3652,12 @@
         var near = who.filter(function (s) { return s && Math.abs(s.x - me.x) <= far && Math.abs(s.y - me.y) <= far; }).map(box).filter(Boolean);
         npcOnly = on.indexOf('card') < 0 && J.BattleFlow.panelsOverHero(near, { card: panels.card }).length > 0;
         // v0.7.11：手機上狀態卡、小地圖會蓋住遠一點的頭目、小亮點、水草槽、軌道 → OBJ_RANGE 格內被蓋到也變半透明
-        var reach = (SN.OBJ_RANGE + 0.5) * J.CONFIG.TILE;
+        var reach = (SN.OBJ_RANGE + 0.5) * J.CONFIG.TILE, hid = (SN.HIDDEN_RANGE + 0.5) * J.CONFIG.TILE;
         var things = who.slice((this.npcs || []).length)
           .concat((this.notes || []).filter(function (o) { return (o.spark && o.spark.visible) || (o.data && o.data.art); }).map(function (o) { return o.img.visible ? o.img : o.spark; }))
           .concat((this.v06Objs || []).filter(function (o) { return /^pz(slot|src|track)$/.test(o.kind); }).map(function (o) { return o.img; }))
+          .concat((this.props || []).concat(this.puzzleArts || [], this.v06Objs || [], (this.gates || []).filter(function (o) { return o.closed; })).filter(function (o) { return o.data && o.data.see; }).map(function (o) { return o.img; }))   // v0.7.14：設了 see 的擺設（第 6 章接駁車、月光石）、機關附圖（轉盤）、燈座和還關著的柵門；沒顯示的由 box 略過
+          .concat((this.v06Objs || []).filter(function (o) { return o.kind === 'hidden' && o.hidden && o.hidden.at && Math.abs(o.hidden.at.x * T + T / 2 - me.x) <= hid && Math.abs(o.hidden.at.y * T + T - me.y) <= hid; }).map(function (o) { return o.img; }))   // v0.7.14：走到隱藏處入口旁邊（HIDDEN_RANGE 格內）→ 蓋住的石頭、裂縫也要看得到；離遠了不讓開，免得直接洩漏位置
           .filter(function (s) { return s && Math.abs(s.x - me.x) <= reach && Math.abs(s.y - me.y) <= reach; }).map(box).filter(Boolean);
         seeObj = J.BattleFlow.panelsOverHero(things, { card: panels.card, minimap: panels.minimap }).filter(function (n) { return on.indexOf(n) < 0; });
       }
@@ -3706,6 +3716,8 @@
       }
       J.HUD.prompt(null);
       J.Audio.play('encounter');
+      // v0.7.14：閃白到換成戰鬥畫面這 0.26 秒不能再走。以前按著方向鍵會多走一、兩格，打完回來就不在頭目那一格，後面的劇情接不上（E04 稻種罐）
+      this.entering = true;
       this.cameras.main.flash(250, 255, 255, 255);
       this.time.delayedCall(260, function () { G().startBattle(mob, self); });
     }
@@ -3762,6 +3774,7 @@
     }
 
     onWake(data) {
+      this.entering = false;
       this.cameras.main.fadeIn(250, 0, 0, 0);
       this.checkLit();   // v0.7 ND2：打倒呼呼號（戰鬥）回到地圖時燈亮
       // 5-3 D-05：場景睡著時 this.time.now 停在戰鬥開始那一刻，不能拿來起算；改記「還沒開始算的 2 秒」，update 在可以操作時才起算

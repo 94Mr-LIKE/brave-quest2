@@ -2108,6 +2108,12 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c06_guild": {
+  "file": "assets/npcs/npc_c06_guild.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c06_hakka_kid": {
   "file": "assets/npcs/npc_c06_hakka_kid.png",
   "type": "single",
@@ -2210,6 +2216,12 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 192,
   "frameH": 640
  },
+ "npc_c06_station_staff": {
+  "file": "assets/npcs/npc_c06_station_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
  "npc_c06_station_vol": {
   "file": "assets/npcs/npc_c06_station_vol.png",
   "type": "single",
@@ -2230,6 +2242,222 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
  },
  "npc_c06_tao_uncle": {
   "file": "assets/npcs/npc_c06_tao_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_auctioneer": {
+  "file": "assets/npcs/npc_c07_auctioneer.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_backpacker": {
+  "file": "assets/npcs/npc_c07_backpacker.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_boat_guide": {
+  "file": "assets/npcs/npc_c07_boat_guide.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_book_kid": {
+  "file": "assets/npcs/npc_c07_book_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_bus_driver": {
+  "file": "assets/npcs/npc_c07_bus_driver.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_cafe_clerk": {
+  "file": "assets/npcs/npc_c07_cafe_clerk.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_cyclist": {
+  "file": "assets/npcs/npc_c07_cyclist.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_dye_aunt": {
+  "file": "assets/npcs/npc_c07_dye_aunt.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_fisher": {
+  "file": "assets/npcs/npc_c07_fisher.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_guild": {
+  "file": "assets/npcs/npc_c07_guild.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_hakka_grandma": {
+  "file": "assets/npcs/npc_c07_hakka_grandma.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_hall_staff": {
+  "file": "assets/npcs/npc_c07_hall_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_hiker": {
+  "file": "assets/npcs/npc_c07_hiker.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_ice_uncle": {
+  "file": "assets/npcs/npc_c07_ice_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_inn": {
+  "file": "assets/npcs/npc_c07_inn.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_liudui_guide": {
+  "file": "assets/npcs/npc_c07_liudui_guide.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_mob_grandpa": {
+  "file": "assets/npcs/npc_c07_mob_grandpa.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_mob_kid": {
+  "file": "assets/npcs/npc_c07_mob_kid.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_mob_office": {
+  "file": "assets/npcs/npc_c07_mob_office.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_mob_runner": {
+  "file": "assets/npcs/npc_c07_mob_runner.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_mob_scooter": {
+  "file": "assets/npcs/npc_c07_mob_scooter.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_mob_tourist": {
+  "file": "assets/npcs/npc_c07_mob_tourist.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_night_staff": {
+  "file": "assets/npcs/npc_c07_night_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_paiwan_sis": {
+  "file": "assets/npcs/npc_c07_paiwan_sis.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_park_staff": {
+  "file": "assets/npcs/npc_c07_park_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_patrol": {
+  "file": "assets/npcs/npc_c07_patrol.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_rukai_uncle": {
+  "file": "assets/npcs/npc_c07_rukai_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_school_teacher": {
+  "file": "assets/npcs/npc_c07_school_teacher.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_shop": {
+  "file": "assets/npcs/npc_c07_shop.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_smith": {
+  "file": "assets/npcs/npc_c07_smith.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_snack": {
+  "file": "assets/npcs/npc_c07_snack.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_station_staff": {
+  "file": "assets/npcs/npc_c07_station_staff.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_temple_uncle": {
+  "file": "assets/npcs/npc_c07_temple_uncle.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_village_guide": {
+  "file": "assets/npcs/npc_c07_village_guide.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_wax_aunt": {
+  "file": "assets/npcs/npc_c07_wax_aunt.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 640
+ },
+ "npc_c07_xiao_uncle": {
+  "file": "assets/npcs/npc_c07_xiao_uncle.png",
   "type": "single",
   "frameW": 192,
   "frameH": 640

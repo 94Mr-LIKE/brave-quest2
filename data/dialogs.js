@@ -3801,5 +3801,11 @@ window.DIALOGS = {
   }
  ]
 };
+// v0.7.14：不在地圖、也不是怪物的說話者（頭目、怪盜、播報的導覽員）頭像用的圖鍵，來源 content/ch01/speaker_art.json
+window.SPEAKER_ART = {
+ "guide": "npc_guide",
+ "bengbeng": "boss_b01_bengbeng",
+ "kaito": "npc_kaito"
+};
 // 細規格缺台詞、先用身分描述或名稱代替的對話（之後劇情補上就拿掉）
 window.DIALOGS_PLACEHOLDER_C01 = {};

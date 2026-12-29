@@ -4847,6 +4847,11 @@ window.DIALOG_FLAGS_C05_CONTENT = {
  "D_C05_HC1_STORY": "ST_AMIS_1",
  "D_C05_HC2_STORY": "ST_SAKIZAYA_1"
 };
+window.SPEAKER_ART_C05_CONTENT = {
+ "c05_scarecrow": "boss_b05_scarecrow",
+ "jiujiu": "boss_b05_jiujiu",
+ "kaito": "npc_kaito"
+};
 window.ITEM_ON_GET_C05_CONTENT = {};
 window.CH05_CONTENT_OVERLAY = {
  "npcs": {

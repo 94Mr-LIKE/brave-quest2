@@ -938,12 +938,15 @@ window.SPAWNS_C06_DRAFT = {
    "monster": "c06_moonlamp",
    "count": 2,
    "area": [
-    7,
-    27,
-    9,
-    14
+    2,
+    24,
+    14,
+    17
    ],
-   "note": "西廳"
+   "note": "西廳",
+   "except": [
+    "2,40"
+   ]
   },
   {
    "monster": "c06_reefrock",
@@ -951,10 +954,13 @@ window.SPAWNS_C06_DRAFT = {
    "area": [
     43,
     2,
-    7,
+    12,
     18
    ],
-   "note": "東上廳"
+   "note": "東上廳",
+   "except": [
+    "54,19"
+   ]
   },
   {
    "monster": "c06_moonlamp",
@@ -962,10 +968,13 @@ window.SPAWNS_C06_DRAFT = {
    "area": [
     3,
     8,
-    6,
+    10,
     10
    ],
-   "note": "西上廳"
+   "note": "西上廳",
+   "except": [
+    "5,8"
+   ]
   },
   {
    "monster": "c06_e_newmoon",
@@ -993,12 +1002,15 @@ window.SPAWNS_C06_DRAFT = {
    "monster": "c06_moonlamp",
    "count": 2,
    "area": [
-    36,
-    12,
-    10,
-    13
+    34,
+    6,
+    13,
+    19
    ],
-   "note": "東翼"
+   "note": "東翼",
+   "except": [
+    "42,6"
+   ]
   },
   {
    "monster": "c06_moonlamp",

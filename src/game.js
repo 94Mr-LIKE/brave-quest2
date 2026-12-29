@@ -439,6 +439,7 @@
     else if (/^inn_/.test(who) && !G.npcIndex[who]) { sprite = J.MapInfo.innSpeakerSprite(who, window.VOICES, J.Assets.has); }   // v0.9.4 審查：頭像和地圖上的老闆同性別
     else if (G.npcIndex[who]) { sprite = G.npcIndex[who].npc.sprite; name = name || G.npcIndex[who].npc.name || who; }
     else if (G.data.monsters[who]) { sprite = G.data.monsters[who].sprite; name = name || G.data.monsters[who].name; }
+    if (!sprite) sprite = (window.SPEAKER_ART || {})[who] || null;   // v0.7.14：變裝的頭目、怪盜不在地圖上，圖鍵寫在章節資料 SPEAKER_ART；沒寫的照舊顯示名字第一個字
     if (name === null) name = who;
     if (J.Family && G.state) name = J.Family.fill(name, G.state);   // 整合2：c01_family 的 {family}
     return { name: J.UI.fill(name, G.state && G.state.player.name), sprite: sprite };
@@ -1851,10 +1852,15 @@
       return true;
     }, function () { G.riding = false; return false; });
   };
+  /** v0.7.14：這一章現在的「下一步」（沒有進行中的主線、而且這一章有清單才有；否則 null） */
+  G.nextStep = function () {
+    var ch = G.mapChapter && G.mapScene && G.mapChapter[G.mapScene.mapId];
+    return J.Puzzle.nextStep(G.state, G.data.quests, G.nextSteps && G.nextSteps[ch]);
+  };
   /** 問阿咕：第 1 次＝第 1 層提示，再按＝第 2 層 */
   G.askAgu = function () {
     if (G.blocked() || !G.mapScene || J.UI.isOpen()) return Promise.resolve();
-    var r = J.Puzzle.hintNext(G.state, G.data.quests, G.mapScene.map);
+    var r = J.Puzzle.hintNext(G.state, G.data.quests, G.mapScene.map, G.nextStep());
     G.hintLog = (G.hintLog || []).concat([{ group: r.group, level: r.level }]);   // 測試用
     G.save();
     var id = r.ids[0];
@@ -2852,13 +2858,33 @@
       var q = Q[id];
       return q.boss_after && J.QuestLog.status(st, Q, id) === 'active' && ids.indexOf(J.QuestLog.bossTarget(q)) >= 0;
     })[0];
-    if (!qid) return Promise.resolve();
+    if (!qid) return G.bossTrigger(mons);
     var ba = Q[qid].boss_after;
     G.bossAfterLog = (G.bossAfterLog || []).concat([qid]);   // 測試用
     return new Promise(function (resolve) { setTimeout(resolve, 300); }).then(function () { return G.say(ba.dialog, []); }).then(function () {
       if (Q[qid].goal_after) J.UI.toast('新的目標：' + Q[qid].goal_after, 6000);
       var w = ba.warp;
       if (w && G.mapScene) G.mapScene.leaveBy({ to: w.to, tx: w.tx, ty: w.ty });
+    });
+  };
+
+  /**
+   * v0.7.14：沒有 boss_after 的章（第 3、6～9 章）把頭目戰後的對話放在頭目腳下的觸發區，本來要再走一步才會播。
+   * 打贏頭目回到地圖、畫面上沒有別的對話或視窗時，替主角看腳下的觸發區；播完再看一次（第 8 章 FACE → BOSS_ESCAPE 連兩段）。
+   * 中途走開、換圖就不管（走路本來就會看）。
+   */
+  G.bossTrigger = function (mons) {
+    var s = G.mapScene, p = s && s.p, left = 2000, played = 0;   // 最多等 2000 × 0.3 秒＝10 分鐘（對話慢慢看也接得上）；最多接 3 段
+    if (!p || !s.checkTrigger || !(mons || []).some(function (m) { return m.boss; })) return Promise.resolve(false);
+    var map = s.mapId, x = p.tx, y = p.ty;
+    return new Promise(function (resolve) {
+      var look = function () {
+        if (left-- <= 0 || G.mapScene !== s || s.mapId !== map || s.transitioning || !s.p || s.p.tx !== x || s.p.ty !== y) return resolve(played > 0);
+        if (G.blocked() || J.UI.blocksMove()) return void setTimeout(look, 300);
+        if (played < 3 && s.checkTrigger()) { played++; return void setTimeout(look, 300); }
+        resolve(played > 0);
+      };
+      setTimeout(look, 300);
     });
   };
 
@@ -3174,6 +3200,7 @@
         Object.keys(rest).forEach(function (mid) { var inn = maps[mid] && maps[mid].inn; if (inn && !inn.dialog_rest) inn.dialog_rest = rest[mid]; });
         window.SPEAKERS = Object.assign(window.SPEAKERS || {}, win.SPEAKERS_C02_CONTENT || {});
         window.DIALOG_FLAGS = Object.assign(window.DIALOG_FLAGS || {}, win.DIALOG_FLAGS_C02_CONTENT || {});
+        window.SPEAKER_ART = Object.assign(window.SPEAKER_ART || {}, win.SPEAKER_ART_C02_CONTENT || {});   // v0.7.14：變裝的頭目、怪盜的頭像圖鍵
         // 第 2 章委託條件用到的「播過某段對話」（_dlg:）加進這次開遊戲的記錄清單（WORLD.dialog_flags 只列台北章；白模期間不存檔）
         var keep = window.WORLD && window.WORLD.dialog_flags;
         if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, win.QUESTS_C02_CONTENT || {}], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
@@ -3207,11 +3234,13 @@
       });
       Object.assign(G.data.dialogs, win['DIALOGS_' + CHK + '_DRAFT'] || {}, win['DIALOGS_' + C + '_CONTENT'] || {});
       Object.assign(G.data.quests, quests);
+      (G.nextSteps = G.nextSteps || {})[n] = win['NEXT_STEPS_' + C + '_CONTENT'] || [];   // v0.7.14：沒有進行中的主線時的「下一步」
       window.SPEAKERS = Object.assign(window.SPEAKERS || {}, win['SPEAKERS_' + C + '_CONTENT'] || {});
       window.DIALOG_FLAGS = Object.assign(window.DIALOG_FLAGS || {}, win['DIALOG_FLAGS_' + C + '_CONTENT'] || {});
       window.DIALOG_MENUS = Object.assign(window.DIALOG_MENUS || {}, win['DIALOG_MENUS_' + C + '_CONTENT'] || {});
+      window.SPEAKER_ART = Object.assign(window.SPEAKER_ART || {}, win['SPEAKER_ART_' + C + '_CONTENT'] || {});
       var keep = window.WORLD && window.WORLD.dialog_flags;   // 這一章委託條件用到的 _dlg:（播過某段對話）加進記錄清單
-      if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, quests], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
+      if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, quests, G.nextSteps[n]], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
     } });
   };
 

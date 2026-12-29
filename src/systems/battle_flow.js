@@ -260,6 +260,13 @@
     return { w: w, h: Math.max(Math.round(w * 9 / 16), Math.round(w * avail / vw)), portrait: true };
   }
 
+  /** 直放背景貼底鋪滿，地面後緣至少比前排腳底高 14 遊戲 px。橫放或沒有地面資料時回傳 null，照舊畫。 */
+  function portraitBgScale(W, H, imgW, imgH, groundY, frontFootY) {
+    if (H <= W || typeof groundY !== 'number') return null;
+    var groundH = imgH - groundY * imgH / 540;
+    return Math.max(W / imgW, H / imgH, (H - frontFootY + 14) / groundH);
+  }
+
   /**
    * 每隻敵人的位置（技術長退回意見：直放 4–5 隻排兩排）。回傳 [{ x, footY, imgH, w（這格寬） }]，順序＝slot 順序。
    *  - 一般：一排（layoutFoes＋foeRow）
@@ -380,6 +387,7 @@
     heroStrike: heroStrike, consumeBuffs: consumeBuffs, defenseText: defenseText, showSec: showSec,
     noteAnswer: noteAnswer, endHint: endHint, bossDialogs: bossDialogs, bossStatus: bossStatus, settleVictory: settleVictory,
     sheetFrames: sheetFrames, layoutFoes: layoutFoes, foeRow: foeRow, foeSlots: foeSlots, viewSize: viewSize, rectsOverlap: rectsOverlap, reduceMotion: reduceMotion, systemReducedMotion: systemReducedMotion, scalePlan: scalePlan, applyView: applyView,
+    portraitBgScale: portraitBgScale,
     ENCOUNTER_COOLDOWN_MS: ENCOUNTER_COOLDOWN_MS, wakeCooldown: wakeCooldown, panelsOverHero: panelsOverHero
   };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.BattleFlow = BattleFlow; }

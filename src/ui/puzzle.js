@@ -74,6 +74,8 @@
     var st = G.state, D = G.data, handle;
     var pages = J.Puzzle.notebookPages(st, D.quests, window.NOTEBOOK_PAGES || []);
     var goals = J.Puzzle.activeGoals(st, D.quests);
+    var next = G.nextStep ? G.nextStep() : null;   // v0.7.14：沒有進行中的主線時，這一章的下一步排在支線上面
+    if (next) goals.unshift({ id: next.id, title: '', goal: next.goal, side: false });
     var gl = h('ul.list.nb-goals', { 'aria-label': '現在要做的事' });
     if (!goals.length) gl.appendChild(h('li', { text: '現在沒有進行中的委託。到處找人說說話吧！' }));
     goals.forEach(function (g) { gl.appendChild(h('li', {}, [h('b', { text: (g.side ? '【支線】' : '【主線】') + g.title }), h('div', { text: '🎯 ' + g.goal })])); });

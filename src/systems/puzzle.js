@@ -620,8 +620,17 @@
 
   // ---------------------------------------------------------------- 阿咕兩層提示
   var HINT_FALLBACK = '咕……先跟大家說說話，再打開偵探筆記看看吧。';
-  /** 提示組：未解機關（目前地圖）→ 進行中委託的步驟 → 委託 → 支線 SIDE。回傳 { group, prefix, quest } 或 null */
-  function hintGroup(state, quests, map) {
+  /**
+   * v0.7.14 空檔期「下一步」：這一章的清單 steps（NEXT_STEPS_C0n_CONTENT）由上往下取第一個 when 成立的 { id, goal, hint, hint_prefix }。
+   * 有進行中的主線、或這一章沒有清單時回 null（畫面照舊）。
+   */
+  function nextStep(state, quests, steps) {
+    if (!steps || !steps.length) return null;
+    if (Object.keys(quests || {}).some(function (id) { return !side(id) && qstatus(state, quests, id) === 'active'; })) return null;
+    return steps.filter(function (s) { return cond(state, quests, s.when); })[0] || null;
+  }
+  /** 提示組：未解機關（目前地圖）→ 進行中委託的步驟 → 委託 → 支線 SIDE → 這一章的下一步（next，可不給）。回傳 { group, prefix, quest } 或 null */
+  function hintGroup(state, quests, map, next) {
     var pz = ((map && map.puzzles) || []).filter(function (p) { return p.hint && !solved(state, p.id) && cond(state, quests, p.requires); })[0];
     if (pz) return { group: pz.hint, prefix: pz.hint_prefix || 'D_C01_HINT_', quest: null };
     var act = Object.keys(quests || {}).filter(function (id) { return qstatus(state, quests, id) === 'active'; });
@@ -633,12 +642,12 @@
       if (g) return { group: g, prefix: q.hint_prefix || 'D_C01_HINT_', quest: act[i] };
       if (side(act[i])) return { group: 'SIDE', prefix: q.hint_prefix || 'D_C01_HINT_', quest: act[i] };
     }
-    return null;
+    return next && next.hint ? { group: next.hint, prefix: next.hint_prefix, quest: null } : null;
   }
   function side(id) { return /SIDE|_S\d/.test(id) ? 1 : 0; }
   /** 按一次「問阿咕」：回傳 { level: 1|2, ids: [對話id], group } 或 { level: 0 }（沒有提示組） */
-  function hintNext(state, quests, map) {
-    var g = hintGroup(state, quests, map);
+  function hintNext(state, quests, map, next) {
+    var g = hintGroup(state, quests, map, next);
     if (!g) return { level: 0, ids: [], group: null };
     // v0.7.11：層數分章記（鍵帶 prefix）——以前只用組名，第 1 章 M1 按過兩次，第 6 章 M1 第一次按就跳第 2 層。
     // 舊存檔的層數（'_hint:'＋組名）是第 1～5 章留下的：第 1～5 章照舊讀得到，第 6 章起不吃舊鍵
@@ -764,7 +773,7 @@
     respawnMode: respawnMode, spawnAlive: spawnAlive, spawnSpot: spawnSpot, isFixed: isFixed,
     stepDone: stepDone, currentStep: currentStep, stepsDone: stepsDone, talkStep: talkStep, cluesHave: cluesHave, deduceReady: deduceReady, deducePick: deducePick,
     mazeDone: mazeDone, questProgress: questProgress, allowAuto: allowAuto, followers: followers, onDialog: onDialog,
-    HINT_FALLBACK: HINT_FALLBACK, hintGroup: hintGroup, hintNext: hintNext, notebookPages: notebookPages, activeGoals: activeGoals,
+    HINT_FALLBACK: HINT_FALLBACK, nextStep: nextStep, hintGroup: hintGroup, hintNext: hintNext, notebookPages: notebookPages, activeGoals: activeGoals,
     warpTarget: warpTarget, collectDialogFlags: collectDialogFlags, PROGRAM_DIALOG_FLAGS: PROGRAM_DIALOG_FLAGS, dialogFlagsFrom: dialogFlagsFrom, dialogFlagList: dialogFlagList, pruneDialogFlags: pruneDialogFlags, notebookText: notebookText, solvedDialog: solvedDialog
   };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.Puzzle = Puzzle; }

@@ -6877,7 +6877,7 @@ window.CH07_CONTENT_OVERLAY = {
    },
    "c07_mob_tourist": {
     "dialog": "D_C07_MOB_FAMILY",
-    "name": "來看廟的一家人",
+    "name": "來看廟的爸爸",
     "dialog_done": {
      "quest": "Q4_C07_M6",
      "dialog": "D_C07_MOB_FAMILY_END"

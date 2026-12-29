@@ -4749,6 +4749,11 @@ window.DIALOG_FLAGS_C02_CONTENT = {
  "D_C02_WL_UNCLE_A": "ST_ATAYAL_1",
  "D_C02_WL_GATE_OPEN": "GT_C02_WL_SHORTCUT"
 };
+window.SPEAKER_ART_C02_CONTENT = {
+ "c02_lanternmaster": "boss_b02_lanternmaster",
+ "piaopiao": "boss_b02_piaopiao",
+ "kaito": "npc_kaito"
+};
 window.ITEM_ON_GET_C02_CONTENT = {
  "c02_uncle_hat": {
   "flag": "IT_C02_HAT"

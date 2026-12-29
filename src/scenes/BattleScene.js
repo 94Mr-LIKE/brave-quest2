@@ -25,6 +25,7 @@
       J.UI.clearToasts();
       J.UI.clearBanners();
       this.data_ = data;
+      this.bgImg = null;
       // 舊呼叫（單一 mon）也能開
       if (!data.foes && data.mon) data.foes = [{ slot: 1, mon: data.mon, label: data.mon.name, hp: data.mon.hp, maxHp: data.mon.hp }];
       this.views = {};
@@ -108,7 +109,8 @@
       this.scale.refresh();
       J.BattleFlow.applyView(this.scale, v, J.Game.zoomPlan ? J.Game.zoomPlan() : null, Phaser);   // refresh 之後再對一次畫布 CSS
       this.W = this.scale.width; this.H = this.scale.height; this.bgH = this.H;
-      if (this.bgImg && this.bgImg.type === 'Image') this.bgImg.setPosition(this.W / 2, 0).setScale(Math.max(this.W / this.bgImg.width, this.H / this.bgImg.height));
+      // 轉向或改尺寸時先還原原本的滿版背景，直放再由 placeFoes 依新位置調整。
+      if (this.bgImg && this.bgImg.type === 'Image') this.bgImg.setOrigin(0.5, 0).setPosition(this.W / 2, 0).setScale(Math.max(this.W / this.bgImg.width, this.H / this.bgImg.height));
     }
 
     /**
@@ -231,6 +233,14 @@
       if (Object.keys(low).length) drop = nameH;
       var labelH = nameH + 18 + drop;   // 名字＋體力條（＋放低的那一行名字）
       P = slots(labelH);
+      var bg = this.bgImg;
+      if (portrait && bg && bg.type === 'Image') {
+        // 取前排格子的腳底，避免前排被打倒時改用後排。訊息換行只放大，不縮回。
+        var frontFootY = Math.max.apply(null, P.map(function (p) { return p.footY; }));
+        var groundY = J.CONFIG.BATTLE_BG_GROUND_Y[this.data_.bg];
+        var bgScale = J.BattleFlow.portraitBgScale(this.W, this.H, bg.width, bg.height, groundY, frontFootY);
+        if (bgScale !== null) bg.setOrigin(0.5, 1).setPosition(this.W / 2, this.H).setScale(Math.max(bg.scaleX, bgScale));
+      }
       list.forEach(function (f, i) {
         var v = self.views[f.slot]; if (!v || !v.alive) return;
         var pos = P[i], x = pos.x, img = v.img, footY = pos.footY;

@@ -3248,6 +3248,11 @@ window.DIALOG_FLAGS_C04_CONTENT = {
  "D_C04_WIT3": "clue_xs_3",
  "D_C04_YK_STORY": "ST_KAVALAN_1"
 };
+window.SPEAKER_ART_C04_CONTENT = {
+ "c04_xiaosheng": "boss_b04_xiaosheng",
+ "dongqiang": "boss_b04_dongqiang",
+ "kaito": "npc_kaito"
+};
 window.ITEM_ON_GET_C04_CONTENT = {};
 window.CH04_CONTENT_OVERLAY = {
  "npcs": {
