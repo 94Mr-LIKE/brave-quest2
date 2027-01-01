@@ -235,10 +235,10 @@
       P = slots(labelH);
       var bg = this.bgImg;
       if (portrait && bg && bg.type === 'Image') {
-        // 取前排格子的腳底，避免前排被打倒時改用後排。訊息換行只放大，不縮回。
-        var frontFootY = Math.max.apply(null, P.map(function (p) { return p.footY; }));
+        // 兩排時用後排腳底，讓每隻怪都踩在地面上。訊息換行只放大，不縮回。
+        var footY = Math.min.apply(null, P.map(function (p) { return p.footY; }));
         var groundY = J.CONFIG.BATTLE_BG_GROUND_Y[this.data_.bg];
-        var bgScale = J.BattleFlow.portraitBgScale(this.W, this.H, bg.width, bg.height, groundY, frontFootY);
+        var bgScale = J.BattleFlow.portraitBgScale(this.W, this.H, bg.width, bg.height, groundY, footY);
         if (bgScale !== null) bg.setOrigin(0.5, 1).setPosition(this.W / 2, this.H).setScale(Math.max(bg.scaleX, bgScale));
       }
       list.forEach(function (f, i) {

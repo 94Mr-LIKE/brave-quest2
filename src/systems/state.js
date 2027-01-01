@@ -128,7 +128,8 @@
         voiceAuto: true, voiceVolume: 0.9, voiceRate: 1, voiceLang: 'taigi', voiceCloud: true, music: true, musicVolume: 0.55,
         // v0.9.3（老闆 2026-10-10）：語速預設「稍快」（舊的 1 倍 × 1.15）；音樂、語音音量改成 小／中／大，預設都是「中」；可以選語音（'' = 依角色自動挑）
         voiceSpeed: AUDIO.SPEED_DEFAULT, voiceVol: 'mid', musicVol: 'mid', voiceName: '',
-        reduceMotion: 'auto' },   // v1.0 技能特效：'auto' 跟裝置的 prefers-reduced-motion、'on' 只顯示數字、'off' 一律播放
+        reduceMotion: 'auto',   // v1.0 技能特效：'auto' 跟裝置的 prefers-reduced-motion、'on' 只顯示數字、'off' 一律播放
+        rhythmSpeed: 'normal' },
       ending: false
     };
   }

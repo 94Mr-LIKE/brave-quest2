@@ -69,6 +69,14 @@
     });
   }
 
+  /** 筆記的目標文字：委託有寫 goal_ready 的，後面加現在幾個，找齊後換成 goal_ready */
+  function goalText(G, g) {
+    var q = G.data.quests[g.id];
+    if (!q || !q.goal_ready) return g.goal;
+    var p = J.QuestLog.progress(G.state, G.data.quests, g.id, G.data);
+    return p.have >= p.need ? q.goal_ready : g.goal + '（現在有 ' + p.have + '／' + p.need + '）';
+  }
+
   /** 偵探筆記 */
   function notebook(G) {
     var st = G.state, D = G.data, handle;
@@ -78,7 +86,7 @@
     if (next) goals.unshift({ id: next.id, title: '', goal: next.goal, side: false });
     var gl = h('ul.list.nb-goals', { 'aria-label': '現在要做的事' });
     if (!goals.length) gl.appendChild(h('li', { text: '現在沒有進行中的委託。到處找人說說話吧！' }));
-    goals.forEach(function (g) { gl.appendChild(h('li', {}, [h('b', { text: (g.side ? '【支線】' : '【主線】') + g.title }), h('div', { text: '🎯 ' + g.goal })])); });
+    goals.forEach(function (g) { gl.appendChild(h('li', {}, [h('b', { text: (g.side ? '【支線】' : '【主線】') + g.title }), h('div', { text: '🎯 ' + goalText(G, g) })])); });
     var pl = h('ul.list.nb-pages', { 'aria-label': '筆記內容' });
     if (!pages.length) pl.appendChild(h('li', { text: '筆記還是空的。聽到線索，阿哲會幫忙記下來。' }));
     pages.slice().reverse().forEach(function (p) {
@@ -108,5 +116,64 @@
     return handle;
   }
 
-  window.JQ.PuzzleUI = { codeDoor: codeDoor, notebook: notebook, jokes: jokes };
+  /** 照片排序：回傳 Promise<'ok'｜'wrong'｜null>；排錯時先用 onWrong(n) 告訴呼叫的人，從第 1 張起連續對了幾張；hint＝重開時寫在標題下面的提示（沒有就寫原本的說明）。 */
+  function photoOrder(opts, onWrong, hint) {
+    var title = '把照片照順序排好', order = opts.shuffle || [3, 5, 1, 4, 2];
+    var cards = opts.cards.slice().sort(function (a, b) { return order.indexOf(a.n) - order.indexOf(b.n); });
+    function isAnswer(ids) {
+      return ids.length === opts.answer.length && ids.every(function (n, i) { return n === opts.answer[i]; });
+    }
+    if (cards.length > 1 && isAnswer(cards.map(function (card) { return card.n; }))) cards.push(cards.shift());
+
+    return new Promise(function (resolve) {
+      var picked = [], result = null, handle;
+      function close(value) { result = value; handle.close(); }
+      function paint() {
+        spots.forEach(function (spot) {
+          var pos = picked.indexOf(spot.n);
+          spot.button.setAttribute('aria-pressed', String(pos >= 0));
+          spot.label.textContent = pos < 0 ? '' : '第 ' + (pos + 1) + ' 張';
+        });
+        ok.disabled = picked.length !== cards.length;
+      }
+      var spots = cards.map(function (card) {
+        var label = h('span');
+        var art = card.art, url = art && J.Assets.has(art) ? J.Assets.resolveUrl(J.Assets.info(art).file) : null;
+        var canvas = url ? h('canvas', { width: 96, height: 96, hidden: true, 'aria-hidden': 'true' }) : null;
+        if (canvas) {
+          var img = document.createElement('img');
+          img.onload = function () {
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            ctx.drawImage(img, 0, 0, 96, 96);
+            canvas.hidden = false;
+          };
+          img.src = url;
+        }
+        var button = h('button.plant-pot', { 'data-photo': card.n, 'aria-pressed': 'false', onclick: function () {
+          var pos = picked.indexOf(card.n);
+          if (pos < 0) picked.push(card.n);
+          else picked.splice(pos, 1);
+          paint();
+        } }, [canvas, h('span', { text: card.name }), label]);
+        return { n: card.n, button: button, label: label };
+      });
+      var reset = h('button', { 'data-act': 'reset', onclick: function () { picked.length = 0; paint(); } }, ['重新排']);
+      var ok = h('button.primary', { 'data-act': 'ok', disabled: true, onclick: function () {
+        if (isAnswer(picked)) { close('ok'); return; }
+        if (onWrong) onWrong(picked.findIndex(function (n, i) { return n !== opts.answer[i]; }));
+        close('wrong');
+      } }, ['排好了']);
+      var later = h('button.ghost', { 'data-act': 'later', onclick: function () { close(null); } }, ['等一下']);
+      var box = h('div.win.panel.plant-panel', {}, [
+        h('p.plant-title', { text: title }),
+        h('p.plant-text', { text: hint || '照木頭走的路，一張一張點。' }),
+        h('div.plant-pots', {}, spots.map(function (spot) { return spot.button; })),
+        h('div.row.end', { style: { marginTop: '12px' } }, [reset, ok, later])
+      ]);
+      handle = J.UI.open(box, { label: title, onClose: function () { resolve(result); } });
+    });
+  }
+
+  window.JQ.PuzzleUI = { codeDoor: codeDoor, photoOrder: photoOrder, notebook: notebook, jokes: jokes };
 })();

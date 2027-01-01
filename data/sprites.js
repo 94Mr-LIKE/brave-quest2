@@ -1389,7 +1389,26 @@ window.SPRITES = {
   "type": "single",
   "frameW": 256,
   "frameH": 256,
-  "mapH": 64
+  "mapH": 64,
+  "battle_sheet": {
+   "file": "assets/monsters/mon_sparrow_battle.png",
+   "cols": 8,
+   "idle": 4,
+   "attack": 8
+  },
+  "map_sheet": {
+   "file": "assets/monsters/mon_sparrow_map4x4.png",
+   "frameW": 80,
+   "frameH": 80,
+   "cols": 4,
+   "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+   ],
+   "shadow": false
+  }
  },
  "mon_steam": {
   "file": "assets/monsters/mon_steam.png",
@@ -2015,6 +2034,378 @@ window.SPRITES = {
   "type": "single",
   "frameW": 48,
   "frameH": 72
+ },
+ "obj_yd1_cover_0_v0715": {
+  "file": "assets/ui/obj_yd1_cover_0_v0715.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 58
+ },
+ "obj_yd1_cover_1_v0715": {
+  "file": "assets/ui/obj_yd1_cover_1_v0715.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 58
+ },
+ "obj_yd1_cover_2_v0715": {
+  "file": "assets/ui/obj_yd1_cover_2_v0715.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 48
+ },
+ "obj_yd1_cover_3_v0715": {
+  "file": "assets/ui/obj_yd1_cover_3_v0715.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 48
+ },
+ "obj_yd1_cover_4_v0715": {
+  "file": "assets/ui/obj_yd1_cover_4_v0715.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 48
+ },
+ "obj_yd1_cover_5_v0715": {
+  "file": "assets/ui/obj_yd1_cover_5_v0715.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 48
+ },
+ "obj_hd_cover_YD2_0": {
+  "file": "assets/ui/obj_hd_cover_YD2_0.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 48
+ },
+ "obj_hd_cover_YD2_1": {
+  "file": "assets/ui/obj_hd_cover_YD2_1.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 48
+ },
+ "obj_yd2_cart_a_v0715": {
+  "file": "assets/ui/obj_yd2_cart_a_v0715.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 72
+ },
+ "obj_yd2_cart_b_v0715": {
+  "file": "assets/ui/obj_yd2_cart_b_v0715.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 72
+ },
+ "obj_yd2_cart_c_v0715": {
+  "file": "assets/ui/obj_yd2_cart_c_v0715.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 72
+ },
+ "obj_yd2_track_start_v0715": {
+  "file": "assets/ui/obj_yd2_track_start_v0715.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 26
+ },
+ "obj_yd2_track_end_v0715": {
+  "file": "assets/ui/obj_yd2_track_end_v0715.png",
+  "type": "single",
+  "frameW": 76,
+  "frameH": 18
+ },
+ "obj_yd2_goal_sign_v0715": {
+  "file": "assets/ui/obj_yd2_goal_sign_v0715.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_yd1_trough_v0715": {
+  "file": "assets/ui/obj_yd1_trough_v0715.png",
+  "type": "single",
+  "frameW": 60,
+  "frameH": 72
+ },
+ "obj_yd1_weed_float_v0715": {
+  "file": "assets/ui/obj_yd1_weed_float_v0715.png",
+  "type": "single",
+  "frameW": 52,
+  "frameH": 56
+ },
+ "obj_yd1_weed_leaf_v0715": {
+  "file": "assets/ui/obj_yd1_weed_leaf_v0715.png",
+  "type": "single",
+  "frameW": 52,
+  "frameH": 56
+ },
+ "obj_yd1_weed_sink_v0715": {
+  "file": "assets/ui/obj_yd1_weed_sink_v0715.png",
+  "type": "single",
+  "frameW": 52,
+  "frameH": 56
+ },
+ "obj_yd1_weed_emerge_v0715": {
+  "file": "assets/ui/obj_yd1_weed_emerge_v0715.png",
+  "type": "single",
+  "frameW": 52,
+  "frameH": 56
+ },
+ "obj_yd1_weed_shelf_v0715": {
+  "file": "assets/ui/obj_yd1_weed_shelf_v0715.png",
+  "type": "single",
+  "frameW": 72,
+  "frameH": 72
+ },
+ "ui_yd1_weed_float_v0715": {
+  "file": "assets/ui/ui_yd1_weed_float_v0715.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 192
+ },
+ "ui_yd1_weed_leaf_v0715": {
+  "file": "assets/ui/ui_yd1_weed_leaf_v0715.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 192
+ },
+ "ui_yd1_weed_sink_v0715": {
+  "file": "assets/ui/ui_yd1_weed_sink_v0715.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 192
+ },
+ "ui_yd1_weed_emerge_v0715": {
+  "file": "assets/ui/ui_yd1_weed_emerge_v0715.png",
+  "type": "single",
+  "frameW": 192,
+  "frameH": 192
+ },
+ "obj_y05_costume_box_v0715": {
+  "file": "assets/ui/obj_y05_costume_box_v0715.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 72
+ },
+ "obj_yd1_cover_6_v0715": {
+  "file": "assets/ui/obj_yd1_cover_6_v0715.png",
+  "type": "single",
+  "frameW": 144,
+  "frameH": 48
+ },
+ "gate_water_yd1b_0_closed": {
+  "file": "assets/ui/gate_water_yd1b_0_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_0_open": {
+  "file": "assets/ui/gate_water_yd1b_0_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_1_closed": {
+  "file": "assets/ui/gate_water_yd1b_1_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_1_open": {
+  "file": "assets/ui/gate_water_yd1b_1_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_2_closed": {
+  "file": "assets/ui/gate_water_yd1b_2_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_2_open": {
+  "file": "assets/ui/gate_water_yd1b_2_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_3_closed": {
+  "file": "assets/ui/gate_water_yd1b_3_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_3_open": {
+  "file": "assets/ui/gate_water_yd1b_3_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_4_closed": {
+  "file": "assets/ui/gate_water_yd1b_4_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_4_open": {
+  "file": "assets/ui/gate_water_yd1b_4_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_5_closed": {
+  "file": "assets/ui/gate_water_yd1b_5_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_5_open": {
+  "file": "assets/ui/gate_water_yd1b_5_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_6_closed": {
+  "file": "assets/ui/gate_water_yd1b_6_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_6_open": {
+  "file": "assets/ui/gate_water_yd1b_6_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_7_closed": {
+  "file": "assets/ui/gate_water_yd1b_7_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_7_open": {
+  "file": "assets/ui/gate_water_yd1b_7_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_8_closed": {
+  "file": "assets/ui/gate_water_yd1b_8_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_8_open": {
+  "file": "assets/ui/gate_water_yd1b_8_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_9_closed": {
+  "file": "assets/ui/gate_water_yd1b_9_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_9_open": {
+  "file": "assets/ui/gate_water_yd1b_9_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_10_closed": {
+  "file": "assets/ui/gate_water_yd1b_10_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_10_open": {
+  "file": "assets/ui/gate_water_yd1b_10_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_11_closed": {
+  "file": "assets/ui/gate_water_yd1b_11_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_11_open": {
+  "file": "assets/ui/gate_water_yd1b_11_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_12_closed": {
+  "file": "assets/ui/gate_water_yd1b_12_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_12_open": {
+  "file": "assets/ui/gate_water_yd1b_12_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_13_closed": {
+  "file": "assets/ui/gate_water_yd1b_13_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_13_open": {
+  "file": "assets/ui/gate_water_yd1b_13_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_14_closed": {
+  "file": "assets/ui/gate_water_yd1b_14_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_14_open": {
+  "file": "assets/ui/gate_water_yd1b_14_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_15_closed": {
+  "file": "assets/ui/gate_water_yd1b_15_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_15_open": {
+  "file": "assets/ui/gate_water_yd1b_15_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_16_closed": {
+  "file": "assets/ui/gate_water_yd1b_16_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_16_open": {
+  "file": "assets/ui/gate_water_yd1b_16_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_17_closed": {
+  "file": "assets/ui/gate_water_yd1b_17_closed.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
+ },
+ "gate_water_yd1b_17_open": {
+  "file": "assets/ui/gate_water_yd1b_17_open.png",
+  "type": "single",
+  "frameW": 48,
+  "frameH": 48
  },
  "gate_water_yd1_0_closed": {
   "file": "assets/ui/gate_water_yd1_0_closed.png",
@@ -3104,6 +3495,12 @@ window.SPRITES = {
   "frameW": 46,
   "frameH": 38
  },
+ "obj_c04_robe": {
+  "file": "assets/ui/obj_c04_robe.png",
+  "type": "single",
+  "frameW": 156,
+  "frameH": 66
+ },
  "obj_yd2_blueprint": {
   "file": "assets/ui/obj_yd2_blueprint.png",
   "type": "single",
@@ -3378,6 +3775,132 @@ window.SPRITES = {
   "file": "assets/items/item_c01_bittertea.png",
   "type": "icon",
   "frameW": 25,
+  "frameH": 32
+ },
+ "item_c04_potion": {
+  "file": "assets/items/item_c04_potion.png",
+  "type": "icon",
+  "frameW": 28,
+  "frameH": 32
+ },
+ "item_c04_guide_card": {
+  "file": "assets/items/item_c04_guide_card.png",
+  "type": "icon",
+  "frameW": 26,
+  "frameH": 32
+ },
+ "item_c04_candy": {
+  "file": "assets/items/item_c04_candy.png",
+  "type": "icon",
+  "frameW": 38,
+  "frameH": 32
+ },
+ "item_c04_meibu": {
+  "file": "assets/items/item_c04_meibu.png",
+  "type": "icon",
+  "frameW": 36,
+  "frameH": 32
+ },
+ "item_c04_halfpotion": {
+  "file": "assets/items/item_c04_halfpotion.png",
+  "type": "icon",
+  "frameW": 24,
+  "frameH": 32
+ },
+ "item_c04_smoke": {
+  "file": "assets/items/item_c04_smoke.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_sword": {
+  "file": "assets/items/item_c04_sword.png",
+  "type": "icon",
+  "frameW": 33,
+  "frameH": 32
+ },
+ "item_c04_axe": {
+  "file": "assets/items/item_c04_axe.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_gloves": {
+  "file": "assets/items/item_c04_gloves.png",
+  "type": "icon",
+  "frameW": 27,
+  "frameH": 32
+ },
+ "item_c04_staff": {
+  "file": "assets/items/item_c04_staff.png",
+  "type": "icon",
+  "frameW": 28,
+  "frameH": 32
+ },
+ "item_c04_bow": {
+  "file": "assets/items/item_c04_bow.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_clapper": {
+  "file": "assets/items/item_c04_clapper.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_strawwhip": {
+  "file": "assets/items/item_c04_strawwhip.png",
+  "type": "icon",
+  "frameW": 34,
+  "frameH": 32
+ },
+ "item_c04_dart": {
+  "file": "assets/items/item_c04_dart.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_heavy": {
+  "file": "assets/items/item_c04_heavy.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_light": {
+  "file": "assets/items/item_c04_light.png",
+  "type": "icon",
+  "frameW": 25,
+  "frameH": 32
+ },
+ "item_c04_robe": {
+  "file": "assets/items/item_c04_robe.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_pump": {
+  "file": "assets/items/item_c04_pump.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_hat": {
+  "file": "assets/items/item_c04_hat.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_fine_staff": {
+  "file": "assets/items/item_c04_fine_staff.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_fine_heavy": {
+  "file": "assets/items/item_c04_fine_heavy.png",
+  "type": "icon",
+  "frameW": 32,
   "frameH": 32
  },
  "item_c01_cake": {

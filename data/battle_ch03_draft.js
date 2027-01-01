@@ -724,7 +724,7 @@ window.ITEMS_C03_DRAFT = {
   "def": 5,
   "mdef": 0,
   "mp": 0,
-  "desc": "碼頭防水鎧，物防 +5。"
+  "desc": "碼頭防水鎧，防禦 +5。"
  },
  "c03_light": {
   "name": "防風夾克",
@@ -746,7 +746,7 @@ window.ITEMS_C03_DRAFT = {
   "def": 5,
   "mdef": 0,
   "mp": 0,
-  "desc": "防風夾克，物防 +5。"
+  "desc": "防風夾克，防禦 +5。"
  },
  "c03_robe": {
   "name": "霧色長袍",
@@ -763,7 +763,7 @@ window.ITEMS_C03_DRAFT = {
   "def": 4,
   "mdef": 4,
   "mp": 0,
-  "desc": "霧色長袍，物防 +4、魔防 +4。"
+  "desc": "霧色長袍，防禦 +4、魔防 +4。"
  },
  "c03_oar": {
   "name": "小船槳",
@@ -788,7 +788,7 @@ window.ITEMS_C03_DRAFT = {
   "def": 4,
   "mdef": 0,
   "mp": 0,
-  "desc": "救生背心，物防 +4。"
+  "desc": "救生背心，防禦 +4。"
  },
  "c03_fine_sword": {
   "name": "燈塔銀劍（精良）",
@@ -824,7 +824,7 @@ window.ITEMS_C03_DRAFT = {
   "def": 7,
   "mdef": 0,
   "mp": 0,
-  "desc": "防浪雨衣（精良），物防 +7。"
+  "desc": "防浪雨衣（精良），防禦 +7。"
  }
 };
 window.ITEM_ON_GET_C03_DRAFT = {};

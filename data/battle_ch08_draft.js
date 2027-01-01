@@ -724,7 +724,7 @@ window.ITEMS_C08_DRAFT = {
   "def": 10,
   "mdef": 0,
   "mp": 0,
-  "desc": "碼頭工作鎧，物防 +10。"
+  "desc": "碼頭工作鎧，防禦 +10。"
  },
  "c08_light": {
   "name": "西子灣防風外套",
@@ -746,7 +746,7 @@ window.ITEMS_C08_DRAFT = {
   "def": 10,
   "mdef": 0,
   "mp": 0,
-  "desc": "西子灣防風外套，物防 +10。"
+  "desc": "西子灣防風外套，防禦 +10。"
  },
  "c08_robe": {
   "name": "白袍實驗衣",
@@ -763,7 +763,7 @@ window.ITEMS_C08_DRAFT = {
   "def": 8,
   "mdef": 8,
   "mp": 0,
-  "desc": "白袍實驗衣，物防 +8、魔防 +8。"
+  "desc": "白袍實驗衣，防禦 +8、魔防 +8。"
  },
  "c08_paddle": {
   "name": "帆布團扇",
@@ -788,7 +788,7 @@ window.ITEMS_C08_DRAFT = {
   "def": 8,
   "mdef": 0,
   "mp": 0,
-  "desc": "護目鏡帽，物防 +8。"
+  "desc": "護目鏡帽，防禦 +8。"
  },
  "c08_fine_bell": {
   "name": "交叉光束汽笛哨",
@@ -820,7 +820,7 @@ window.ITEMS_C08_DRAFT = {
   "def": 13,
   "mdef": 0,
   "mp": 0,
-  "desc": "交叉光束工作鎧，物防 +13。"
+  "desc": "交叉光束工作鎧，防禦 +13。"
  },
  "c08_leaf_mark": {
   "name": "紅葉書籤",

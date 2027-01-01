@@ -13,7 +13,7 @@
   // v0.9.6（47 號 B07）小地圖的委託記號：顏色、符號和頭頂的泡泡（MapScene.makeUiTextures 的 ui:bang、ui:ready）一樣
   var MARKS = { 'new': { color: '#ffd34d', sym: '!' }, ready: { color: '#7be08a', sym: '?' } };
   var LOCAL_W = 40, LOCAL_H = 25;   // 大地圖時小地圖顯示的範圍（格）
-  var box = null, canvas = null, caption = null, levelCap = null, timer = 0, gridCache = {}, bigHandle = null;
+  var box = null, canvas = null, caption = null, levelCap = null, timer = 0, mazeTimer = 0, gridCache = {}, bigHandle = null;
   /** 「寶箱：還剩 N 個」（這張地圖還沒打開的寶箱數；沒有寶箱的地圖不顯示） */
   function chestText(info) {
     var cs = info.chests || [];
@@ -195,6 +195,8 @@
     }
     // BQ2 v0.6 前端B：no_minimap（迷宮）——小地圖與放大地圖都不能開，按了說一句
     var off = !!(J.Puzzle && J.Puzzle.noMinimap(scene.map));
+    clearTimeout(mazeTimer);
+    box.hidden = false;
     box.dataset.off = String(off);
     canvas.hidden = off;
     clearInterval(timer);
@@ -202,6 +204,7 @@
       if (bigHandle) bigHandle.close();
       caption.textContent = '🚫 迷宮裡看不到地圖'; caption.hidden = false; levelCap.hidden = true;
       box.setAttribute('aria-label', '迷宮裡看不到地圖');
+      mazeTimer = setTimeout(function () { box.hidden = true; }, 4000);
       return;
     }
     var info = scene.minimapInfo();
@@ -214,7 +217,6 @@
     caption.hidden = !caption.textContent;
     levelCap.textContent = J.MapInfo.levelText(scene.map, scene.mapId) ? '建議 ' + J.MapInfo.levelText(scene.map, scene.mapId) : '';
     levelCap.hidden = !levelCap.textContent;
-    clearInterval(timer);
     timer = setInterval(function () {
       if (!G.mapScene || G.mapScene !== scene || !scene.p || !scene.sys.isActive()) return;
       try { var inf = scene.minimapInfo(); draw(canvas, inf, false, null, viewFor(inf, true)); caption.textContent = chestText(inf); caption.hidden = !caption.textContent; } catch (e) { /* 換圖中 */ }

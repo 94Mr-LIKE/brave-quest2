@@ -706,7 +706,7 @@ window.ITEMS_C06_DRAFT = {
   "def": 8,
   "mdef": 0,
   "mp": 0,
-  "desc": "修船工作鎧，物防 +8。"
+  "desc": "修船工作鎧，防禦 +8。"
  },
  "c06_light": {
   "name": "東海岸防風外套",
@@ -728,7 +728,7 @@ window.ITEMS_C06_DRAFT = {
   "def": 8,
   "mdef": 0,
   "mp": 0,
-  "desc": "東海岸防風外套，物防 +8。"
+  "desc": "東海岸防風外套，防禦 +8。"
  },
  "c06_robe": {
   "name": "晨霧長袍",
@@ -745,7 +745,7 @@ window.ITEMS_C06_DRAFT = {
   "def": 6,
   "mdef": 7,
   "mp": 0,
-  "desc": "晨霧長袍，物防 +6、魔防 +7。"
+  "desc": "晨霧長袍，防禦 +6、魔防 +7。"
  },
  "c06_paddle": {
   "name": "衝浪板槳",
@@ -770,7 +770,7 @@ window.ITEMS_C06_DRAFT = {
   "def": 6,
   "mdef": 0,
   "mp": 0,
-  "desc": "遮陽帽，物防 +6。"
+  "desc": "遮陽帽，防禦 +6。"
  },
  "c06_fine_bow": {
   "name": "浮球彈弓（精良）",
@@ -803,7 +803,7 @@ window.ITEMS_C06_DRAFT = {
   "def": 8,
   "mdef": 9,
   "mp": 0,
-  "desc": "月光長袍（精良），物防 +8、魔防 +9。"
+  "desc": "月光長袍（精良），防禦 +8、魔防 +9。"
  }
 };
 window.ITEM_ON_GET_C06_DRAFT = {};

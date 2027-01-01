@@ -705,7 +705,7 @@ window.ITEMS_C07_DRAFT = {
   "def": 9,
   "mdef": 0,
   "mp": 0,
-  "desc": "漁港工作鎧，物防 +9。"
+  "desc": "漁港工作鎧，防禦 +9。"
  },
  "c07_light": {
   "name": "南國透氣背心",
@@ -727,7 +727,7 @@ window.ITEMS_C07_DRAFT = {
   "def": 9,
   "mdef": 0,
   "mp": 0,
-  "desc": "南國透氣背心，物防 +9。"
+  "desc": "南國透氣背心，防禦 +9。"
  },
  "c07_robe": {
   "name": "藍染長袍",
@@ -744,7 +744,7 @@ window.ITEMS_C07_DRAFT = {
   "def": 7,
   "mdef": 8,
   "mp": 0,
-  "desc": "藍染長袍，物防 +7、魔防 +8。"
+  "desc": "藍染長袍，防禦 +7、魔防 +8。"
  },
  "c07_paddle": {
   "name": "椰子葉扇",
@@ -769,7 +769,7 @@ window.ITEMS_C07_DRAFT = {
   "def": 7,
   "mdef": 0,
   "mp": 0,
-  "desc": "冬夏兩用帽，物防 +7。"
+  "desc": "冬夏兩用帽，防禦 +7。"
  },
  "c07_fine_gloves": {
   "name": "藍染布拳套・精良",
@@ -805,7 +805,7 @@ window.ITEMS_C07_DRAFT = {
   "def": 12,
   "mdef": 0,
   "mp": 0,
-  "desc": "南國透氣背心・精良，物防 +12。"
+  "desc": "南國透氣背心・精良，防禦 +12。"
  },
  "c07_taro_dry": {
   "name": "芋頭乾",

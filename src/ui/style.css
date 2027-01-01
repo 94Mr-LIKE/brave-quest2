@@ -190,6 +190,9 @@ textarea { font-size: 20px; min-height: 120px; }
 #hud.reduce-motion .hud-card, #hud.reduce-motion .hud-buttons, #hud.reduce-motion .minimap { transition: none; }
 .hud-card { padding: 6px 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 20px; border-width: 3px; }
 .hud-card .name { font-weight: bold; color: var(--accent); }
+.hud-card.compact > :is(:nth-child(3), :nth-child(5), :nth-child(6)) { display: none; }
+.rhythm-speed-setting h3, .rhythm-speed-setting .small, .rhythm-speed-setting button { font-size: 20px; }
+.rhythm-speed-setting button { min-width: 44px; min-height: 44px; }
 .bar { position: relative; width: 120px; height: 16px; border: 2px solid #fff; border-radius: 8px; background: #0b1236; overflow: hidden; display: inline-block; vertical-align: middle; }
 .bar > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--good); }
 .bar.hp > i { background: #6be07a; }
@@ -1127,8 +1130,7 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
   .bq2-battle > .msg { grid-column: 1 / -1; grid-row: 1; min-height: 0; padding-top: 4px; padding-bottom: 4px; }
 }
 
-/* v0.7.11 節奏地板（有搖桿的手機、平板）：房間裡先收起「迷宮裡看不到地圖」那一框；直式把標題和譜板排成一行，多讓一點高度給踏板 */
-body:has(#pad:not([hidden])):has(#rhythm-hud) #hud .minimap[data-off="true"] { display: none; }
+/* 節奏地板（有搖桿的手機、平板）：直式把標題和譜板排成一行，多讓一點高度給踏板 */
 /* 縮短踏板旁的提示，直放時也能靠右排在搖桿上方。 */
 body:has(#pad:not([hidden])):has(#rhythm-hud) #prompt button { padding: 5px 3px; font-size: 20px; }
 @media (orientation: portrait) and (max-width: 700px) {
@@ -1260,6 +1262,10 @@ body:has(#pad:not([hidden])) .big-banner { top: max(8px, env(safe-area-inset-top
   body:has(#pad:not([hidden])):not(.panel-open) .toast { max-width: calc(100vw - 390px); }
   body:has(#pad:not([hidden])):not(.panel-open) #toasts .toast:not(:last-child) { display: none; }
 }
+/* v0.7.15 手機橫放鏡頭上移時（MapScene.liftCamera 在 body 加 cam-up）：主角在畫面下半，中下方的提示訊息會整塊蓋住他 → 先放到左上的狀態卡上面 */
+@media (orientation: landscape) and (max-height: 620px) {
+  body.cam-up:has(#pad:not([hidden])):not(.panel-open) #toasts { top: max(8px, env(safe-area-inset-top)); bottom: auto; left: max(8px, env(safe-area-inset-left)); transform: none; align-items: flex-start; }
+}
 
 /* ---------- v0.7.13 月相轉盤（ui/moondial.js）：位置大小由 JS 的 layout() 寫，這裡只有樣子。月亮不可以旋轉 ---------- */
 .md-root { position: absolute; overflow: hidden auto; top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px); background: #0d1533; font-size: 22px; line-height: 1.35; }
@@ -1340,3 +1346,12 @@ body:has(#pad:not([hidden])) .big-banner { top: max(8px, env(safe-area-inset-top
 .md-narrow .md-say { line-height: 1.25; }
 .md-narrow .md-stage .md-leave, .md-narrow .md-stage .md-reset { font-size: 20px; padding: 0; }
 .md-stage .md-back { font-size: 21px; }
+
+/* v0.7.15 平板（直放寬 701 以上、橫放高 621 以上，有搖桿）：提示訊息原本用電腦的位置（右側、狀態卡再往下 130px），兩則時蓋住主角和旁邊的人
+   → 改放左上、按鈕列下面的狀態卡上，一次只顯示最新一則（和手機一樣），寬度讓開右上角的小地圖；同時有大字幕時，大字幕放在提示下面。電腦（沒有搖桿）不變。 */
+@media (orientation: portrait) and (min-width: 701px), (orientation: landscape) and (min-height: 621px) {
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts { top: calc(max(8px, env(safe-area-inset-top)) + 52px); left: max(8px, env(safe-area-inset-left)); right: auto; align-items: flex-start; }
+  body:has(#pad:not([hidden])):not(.panel-open) .toast { max-width: calc(100vw - 206px); }
+  body:has(#pad:not([hidden])):not(.panel-open) #toasts .toast:not(:last-child) { display: none; }
+  body:has(#pad:not([hidden])):has(#toasts .toast) .big-banner { top: 152px; }
+}

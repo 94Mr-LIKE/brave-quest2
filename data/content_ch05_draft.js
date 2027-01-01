@@ -1295,7 +1295,7 @@ window.DIALOGS_C05_CONTENT = {
   {
    "who": "classmate",
    "emotion": "擔心",
-   "text": "麻雀好多隻！{name}加油！"
+   "text": "怪物好多隻！{name}加油！"
   }
  ],
  "D_C05_ZHE_BATTLE_END": [

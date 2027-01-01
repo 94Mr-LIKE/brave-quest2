@@ -966,6 +966,7 @@
         G.save();
         scene.refreshMarkers();
         if (scene.refreshGates) scene.refreshGates();
+        if (scene.refreshPlacements && J.Cond && J.Cond.anyPlacements(G.data.maps)) scene.refreshPlacements();   // v0.7.15：接下後就要離開的人當場離開（Y02 噶瑪蘭族伯伯）
         if (q2.dialog_accept_after) { G.say(q2.dialog_accept_after, []); return; }   // 整合：接下後接著播（M5 鐵柵打開 → 坑道口知識卡）
         if ((q2.kind || 'help') === 'help' && !(q2.hunt && q2.hunt.kill)) G.runHelp(f.id, npc, scene);
         else if (q2.kind === 'boss') { J.UI.toast('目標：' + (q2.goal || ''), 5000); G.respawnBosses(); }
@@ -1346,6 +1347,8 @@
     var st = G.state, Q = G.data.quests, P = J.Puzzle;
     // 時光機關等選單事件（type:talk）：先讓孩子選「說話」或事件
     var evs = P.talkEvents(G.data.maps, st, Q, npc.id);
+    // v0.7.15：同一位 NPC 站在兩張圖（宜蘭的噶瑪蘭族伯伯：冬山河碼頭、蘆葦水道）→ 別張圖的事件，目的地就是現在這張圖的不列
+    if (scene && scene.map) evs = evs.filter(function (e) { return e.to !== scene.mapId || (scene.map.events || []).indexOf(e) >= 0; });
     // 兼派委託的站務員（菁桐）：測試時先選搭車或說話，不必接下或回報委託。
     var ride = npc.mrt_stations && questIds(npc).length && G.testModeOn();
     if ((evs.length || ride) && !opts.noEvents) {
@@ -1649,6 +1652,12 @@
       return G.say(pz.dialog_pick, [{ who: 'narrator', text: '拿起了 {n} 盆水草，手上一共有 {n2} 盆。' }], { n: got.length, n2: hand }).then(function () { return 'picked'; });
     });
   };
+  /** 水草槽、台車做到一半離開地圖會從頭再來（進度只在記憶體）：這一輪第一次做對後，阿咕說一次 */
+  function mechLeaveWarn(run) {
+    if (run.warned) return Promise.resolve();
+    run.warned = true;
+    return G.say(null, [{ who: 'agu', text: '咕，離開的話，這裡要從頭再來喔。' }]);
+  }
   /** 水草槽：選手上的一盆放進去（打倒軋軋號以前鎖住） */
   G.plantSlot = function (pz, slot, scene) {
     if (G.blocked()) return Promise.resolve();
@@ -1677,7 +1686,7 @@
         var left = (pz.slots || []).filter(function (s) { return !J.Puzzle.plantInSlot(pz, run, s); }).length;
         // v0.7.3：定稿台詞 dialog_one（{n}＝還有幾個空槽）。放完最後一盆走 'solved'，只播 dialog_done，不會播「還有 0 個」
         if (!pz.dialog_one) { J.UI.toast('水草穩穩地站在槽裡了。還有 ' + left + ' 個槽是空的。', 3000); return 'ok'; }
-        return G.say(pz.dialog_one, [{ who: 'narrator', text: '放對了！還有 {n} 個槽是空的。' }], { n: left }).then(function () { return 'ok'; });
+        return G.say(pz.dialog_one, [{ who: 'narrator', text: '放對了！還有 {n} 個槽是空的。' }], { n: left }).then(function () { return mechLeaveWarn(run); }).then(function () { return 'ok'; });
       }
       if (r === 'solved') return G.puzzleSolved(pz, scene).then(function () { return 'solved'; });
       return r;
@@ -1710,7 +1719,7 @@
           J.Audio.play('select');
           // v0.7.3：定稿台詞 dialog_one（{n}＝還剩幾台）。推完最後一台走 'solved'，只播 dialog_done
           if (!pz.dialog_one) { J.UI.toast('台車' + cid + '停在軌道 ' + track.n + ' 的終點了！', 3000); return 'ok'; }
-          return G.say(pz.dialog_one, [{ who: 'narrator', text: '台車停在終點了！還剩 {n} 台台車要推。' }], { n: P.cartsLeft(pz, run).length }).then(function () { return 'ok'; });
+          return G.say(pz.dialog_one, [{ who: 'narrator', text: '台車停在終點了！還剩 {n} 台台車要推。' }], { n: P.cartsLeft(pz, run).length }).then(function () { return mechLeaveWarn(run); }).then(function () { return 'ok'; });
         }
         return G.puzzleSolved(pz, scene).then(function () { return 'solved'; });
       });
@@ -1765,7 +1774,7 @@
     return fx.catch(function () {}).then(function () {
       G.busy = false;
       if (scene.sys && scene.sys.isActive()) scene.refreshV06();
-      return G.say(hd.dialog, [{ who: 'agu', text: '牆後面有一條小路！' }]);
+      return G.say(hd.dialog, [{ who: 'agu', text: '這裡藏著一條小路！' }]);
     });
   };
   /** 惡作劇寶箱（冷笑話卡）、機關寶箱：直接開，不出題 */
@@ -1852,10 +1861,11 @@
       return true;
     }, function () { G.riding = false; return false; });
   };
-  /** v0.7.14：這一章現在的「下一步」（沒有進行中的主線、而且這一章有清單才有；否則 null） */
+  /** v0.7.14：這一章現在的「下一步」（沒有進行中的主線、而且這一章有清單才有；否則 null）。寫了 open_chapter 的，那一章進得去才算 */
   G.nextStep = function () {
     var ch = G.mapChapter && G.mapScene && G.mapChapter[G.mapScene.mapId];
-    return J.Puzzle.nextStep(G.state, G.data.quests, G.nextSteps && G.nextSteps[ch]);
+    var steps = ((G.nextSteps && G.nextSteps[ch]) || []).filter(function (s) { return !s.open_chapter || J.Chapters.isOpen(s.open_chapter); });
+    return J.Puzzle.nextStep(G.state, G.data.quests, steps);
   };
   /** 問阿咕：第 1 次＝第 1 層提示，再按＝第 2 層 */
   G.askAgu = function () {
@@ -1865,7 +1875,11 @@
     G.save();
     var id = r.ids[0];
     if (!r.level || !G.data.dialogs[id]) return G.say(null, [{ who: 'agu', text: J.Puzzle.HINT_FALLBACK }]);
-    return G.say(id, []);
+    // 答的是支線時，後面補一句主線的下一步（沒有主線在做、這一章又有「下一步」清單時才有）
+    var next = r.quest && G.nextStep();
+    return G.say(id, []).then(function (v) {
+      return next ? G.say(null, [{ who: 'agu', text: '咕，主線的下一步也別忘了：' }, { who: 'agu', text: next.goal }]) : v;
+    });
   };
   G.openNotebook = function () { if (!G.blocked()) J.PuzzleUI.notebook(G); };
 
@@ -1904,10 +1918,35 @@
 
   G.completeQuest = function (id, scene) {
     var st = G.state, Q = G.data.quests, q = Q[id];
+    if (q && q.photo_order && !G.flags()['_photo:' + id] && J.QuestLog.canComplete(st, Q, id, G.data)) {
+      return G.photoOrder(id, scene);
+    }
     var lvl = st.player.level;
     var r = J.QuestLog.complete(st, Q, id, G.data);
     if (!r.ok) return Promise.resolve();
     return G.questDone(id, r, scene, st.player.level - lvl);
+  };
+
+  var photoOrderRun;
+  G.photoOrder = function (id, scene) {
+    if (photoOrderRun) return photoOrderRun;
+    var photo = G.data.quests[id].photo_order;
+    function arrange(hint) {
+      var right = 0;
+      return J.PuzzleUI.photoOrder(photo, function (n) { right = n; }, hint).then(function (result) {
+        if (result === 'wrong') {
+          return G.say(photo.dialog_wrong, []).then(function () {   // v0.7.15：說出前面排對幾張，不說答案；寫在重開的視窗裡（視窗開著時看不到短訊息）
+            return arrange(right ? '前面 ' + right + ' 張排對了，再看看後面。' : '從第 1 張開始，再想一想。');
+          });
+        }
+        if (result !== 'ok') return;
+        G.flags()['_photo:' + id] = true;
+        G.save();
+        return G.completeQuest(id, scene);
+      });
+    }
+    photoOrderRun = G.say(photo.dialog_ask, []).then(function () { return arrange(); }).finally(function () { photoOrderRun = null; });
+    return photoOrderRun;
   };
 
   /** 委託完成後的共同處理：結束對話、獎勵提示、光、點燈、每日任務、結局 */
@@ -2148,6 +2187,15 @@
     // 第一次遇到這種怪物 → 戰鬥開始前阿咕提醒（dialog_first）；同一場有好幾種時每種各一次
     var F = G.flags(), first = [];
     foes.forEach(function (m) { if (m.dialog_first && !F['met_' + m.id]) { first.push(m.dialog_first); F['met_' + m.id] = Date.now(); } J.Bestiary.seen(G.state, m.id); });
+    var chapter = map.chapter || 1, zheFlag = '_zheBattle:' + chapter;
+    var zhePrefix = 'D_C' + ('0' + chapter).slice(-2) + '_ZHE_BATTLE_';
+    var zheStart = zhePrefix + 'START', zheEnd = zhePrefix + 'END', dialogs = G.data.dialogs || {};
+    if (!b.boss && !foes[0].boss && foes[0].kind !== 'elite' && !(mob.spawn && (mob.spawn.boss || mob.spawn.elite)) && !F[zheFlag] &&
+        dialogs[zheStart] && dialogs[zheEnd] && J.Puzzle.followers(G.state, G.data.quests).indexOf('classmate') >= 0) {
+      first.push(zheStart);
+      F[zheFlag] = true;
+      G.battleCtx.zheBattleEnd = zheEnd;
+    }
     G.battleCtx.firstDialogs = first;
     var bg = G.battleBgFor(foes[0], scene.mapId);
     var firstBgm = J.MapInfo.battleBgm(foes[0], map);
@@ -2921,7 +2969,13 @@
     J.HUD.show(true);
     G.refreshHud();
     // 整合4 S-4：先過家長確認 → 家長畫面（改成寬鬆／先不要）；沒通過或取消就照舊只播阿咕那一句
-    if (hint) setTimeout(function () { J.Settings.suggestRelaxed(G).then(function (r) { if (r === false) G.say(null, [{ who: 'agu', text: J.BattleFlow.HINT_TEXT }]); }); }, 700);
+    function showHint() {
+      if (hint) setTimeout(function () { J.Settings.suggestRelaxed(G).then(function (r) { if (r === false) G.say(null, [{ who: 'agu', text: J.BattleFlow.HINT_TEXT }]); }); }, 700);
+    }
+    if (result === 'win' && ctx.zheBattleEnd && G.mapScene) {
+      // wake 可能排到下一幀才執行，等地圖真的恢復再播；家長提示接在台詞後。
+      G.mapScene.events.once('wake', function () { G.say(ctx.zheBattleEnd, []).then(showHint); });
+    } else showHint();
     var mob = ctx.mob && ctx.mob.sprite ? ctx.mob : null;   // 除錯入口開的戰鬥沒有地圖上的怪物
     if (result === 'ko') {
       G.state.bossLosses = J.BattleV06.recordBossResult(G.state.bossLosses, ctx.b, 'ko');
@@ -3235,12 +3289,14 @@
       Object.assign(G.data.dialogs, win['DIALOGS_' + CHK + '_DRAFT'] || {}, win['DIALOGS_' + C + '_CONTENT'] || {});
       Object.assign(G.data.quests, quests);
       (G.nextSteps = G.nextSteps || {})[n] = win['NEXT_STEPS_' + C + '_CONTENT'] || [];   // v0.7.14：沒有進行中的主線時的「下一步」
+      var pages = win['NOTEBOOK_PAGES_' + C + '_CONTENT'] || [];   // v0.7.15：這一章的偵探筆記接在前面章節後面
+      window.NOTEBOOK_PAGES = (window.NOTEBOOK_PAGES || []).filter(function (p) { return !pages.some(function (np) { return np.id === p.id; }); }).concat(pages);
       window.SPEAKERS = Object.assign(window.SPEAKERS || {}, win['SPEAKERS_' + C + '_CONTENT'] || {});
       window.DIALOG_FLAGS = Object.assign(window.DIALOG_FLAGS || {}, win['DIALOG_FLAGS_' + C + '_CONTENT'] || {});
       window.DIALOG_MENUS = Object.assign(window.DIALOG_MENUS || {}, win['DIALOG_MENUS_' + C + '_CONTENT'] || {});
       window.SPEAKER_ART = Object.assign(window.SPEAKER_ART || {}, win['SPEAKER_ART_' + C + '_CONTENT'] || {});
       var keep = window.WORLD && window.WORLD.dialog_flags;   // 這一章委託條件用到的 _dlg:（播過某段對話）加進記錄清單
-      if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, quests, G.nextSteps[n]], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
+      if (Array.isArray(keep) && J.Puzzle && J.Puzzle.collectDialogFlags) J.Puzzle.collectDialogFlags([maps, quests, G.nextSteps[n], pages], []).forEach(function (f) { if (keep.indexOf(f) < 0) keep.push(f); });
     } });
   };
 

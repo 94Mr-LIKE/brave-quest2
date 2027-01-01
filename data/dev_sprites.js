@@ -3428,6 +3428,18 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 256,
   "frameH": 256
  },
+ "mon_sparrow_battle": {
+  "file": "assets/monsters/mon_sparrow_battle.png",
+  "type": "single",
+  "frameW": 2048,
+  "frameH": 512
+ },
+ "mon_sparrow_map4x4": {
+  "file": "assets/monsters/mon_sparrow_map4x4.png",
+  "type": "single",
+  "frameW": 320,
+  "frameH": 320
+ },
  "mon_steam": {
   "file": "assets/monsters/mon_steam.png",
   "type": "single",
@@ -3600,6 +3612,132 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "file": "assets/items/item_c01_vest.png",
   "type": "icon",
   "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_axe": {
+  "file": "assets/items/item_c04_axe.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_bow": {
+  "file": "assets/items/item_c04_bow.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_candy": {
+  "file": "assets/items/item_c04_candy.png",
+  "type": "icon",
+  "frameW": 38,
+  "frameH": 32
+ },
+ "item_c04_clapper": {
+  "file": "assets/items/item_c04_clapper.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_dart": {
+  "file": "assets/items/item_c04_dart.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_fine_heavy": {
+  "file": "assets/items/item_c04_fine_heavy.png",
+  "type": "icon",
+  "frameW": 32,
+  "frameH": 32
+ },
+ "item_c04_fine_staff": {
+  "file": "assets/items/item_c04_fine_staff.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_gloves": {
+  "file": "assets/items/item_c04_gloves.png",
+  "type": "icon",
+  "frameW": 27,
+  "frameH": 32
+ },
+ "item_c04_guide_card": {
+  "file": "assets/items/item_c04_guide_card.png",
+  "type": "icon",
+  "frameW": 26,
+  "frameH": 32
+ },
+ "item_c04_halfpotion": {
+  "file": "assets/items/item_c04_halfpotion.png",
+  "type": "icon",
+  "frameW": 24,
+  "frameH": 32
+ },
+ "item_c04_hat": {
+  "file": "assets/items/item_c04_hat.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_heavy": {
+  "file": "assets/items/item_c04_heavy.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_light": {
+  "file": "assets/items/item_c04_light.png",
+  "type": "icon",
+  "frameW": 25,
+  "frameH": 32
+ },
+ "item_c04_meibu": {
+  "file": "assets/items/item_c04_meibu.png",
+  "type": "icon",
+  "frameW": 36,
+  "frameH": 32
+ },
+ "item_c04_potion": {
+  "file": "assets/items/item_c04_potion.png",
+  "type": "icon",
+  "frameW": 28,
+  "frameH": 32
+ },
+ "item_c04_pump": {
+  "file": "assets/items/item_c04_pump.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_robe": {
+  "file": "assets/items/item_c04_robe.png",
+  "type": "icon",
+  "frameW": 29,
+  "frameH": 32
+ },
+ "item_c04_smoke": {
+  "file": "assets/items/item_c04_smoke.png",
+  "type": "icon",
+  "frameW": 31,
+  "frameH": 32
+ },
+ "item_c04_staff": {
+  "file": "assets/items/item_c04_staff.png",
+  "type": "icon",
+  "frameW": 28,
+  "frameH": 32
+ },
+ "item_c04_strawwhip": {
+  "file": "assets/items/item_c04_strawwhip.png",
+  "type": "icon",
+  "frameW": 34,
+  "frameH": 32
+ },
+ "item_c04_sword": {
+  "file": "assets/items/item_c04_sword.png",
+  "type": "icon",
+  "frameW": 33,
   "frameH": 32
  },
  "item_card_guide": {

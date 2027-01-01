@@ -34,6 +34,13 @@
     - `assets/battle/bb_c06_coast_day.png`：臺東海岸白天
     - `assets/battle/bb_c06_beach_night.png`：臺東海灘夜景
     - `assets/battle/bb_c06_seacave.png`：海蝕洞
+  - 戰鬥背景 v0.7.15（960×540，GPT 繪製）：
+    - `assets/battle/bb_c04_plaza_night.png`：宜蘭夜市廣場夜景
+    - `assets/battle/bb_c04_tunnel.png`：舊草嶺隧道
+    - `assets/battle/bb_c04_coast.png`：頭城海岸與龜山島
+    - `assets/battle/bb_c04_logpond.png`：羅東林場貯木池
+    - `assets/battle/bb_c04_river.png`：冬山河
+    - `assets/battle/bb_c04_geothermal.png`：清水地熱
   - 第 6 章小圖 v0.7.13（GPT 繪製＋美術同仁後製）：`assets/ui/obj_c06_seedjar_v0713.png`（稻種罐）、`obj_lamp_base_b_on.png`、`obj_lamp_base_w_on.png`（藍燈、白燈亮起）、`ui_moon_wall_960x540.webp`（月相轉盤的石牆背景）
 - **BQ2 v0.6 台北章第 2 批（整合9 接進遊戲）**：同樣是 GPT 繪製＋美術同仁程式後製，`tools/c01_art_import.py` 匯入。
   - 道具圖示 23 張：`assets/items/item_c01_*.png`、`item_starter_stick.png`、`item_cloth.png`、`item_star_gear.png`、`item_herb_leaf.png`（高 32px；`item_c01_bamboo_alt` 是美術備用版，沒有放進遊戲）。

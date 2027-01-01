@@ -137,19 +137,22 @@
   }
 
   // ---------------------------------------------------------------- 招牌
-  var SIGN_KIND = { general: 'general', item: 'item', weapon: 'weapon', armor: 'armor', inn: 'inn' };
+  var SIGN_KIND = { general: 'general', item: 'item', weapon: 'weapon', armor: 'armor', inn: 'inn',
+    c04_item_yilan: 'item', c04_gear_yilan: 'weapon' };   // v0.7.15 第 4 章 YI3 兩家店（原本都退回「雜貨」）
   var SIGN_TEXT = { general: '雜貨', item: '道具', weapon: '武器', armor: '防具', inn: '旅店' };
 
   /**
    * 每間店、旅店的招牌位置：找店主人附近（2 格內）最近的門 'D'，招牌掛在門的上一格；
-   * 找不到門就掛在店主人頭上一格。回傳 [{kind, text, x, y, npcX, npcY}]
+   * 找不到門就掛在店主人頭上一格。v0.7.15：地圖寫 sign_at: { 店主人 id: [x, y] }（可以有小數）就掛在那裡。回傳 [{kind, text, x, y, npcX, npcY}]
    */
   function signSpots(map) {
     var shops = [];
-    if (map.shop) shops.push({ kind: SIGN_KIND[map.shop.shop_id] || 'general', x: map.shop.x, y: map.shop.y });
-    (map.extra_shops || []).forEach(function (s) { shops.push({ kind: SIGN_KIND[s.shop_id] || 'general', x: s.x, y: s.y }); });
-    if (map.inn) shops.push({ kind: 'inn', x: map.inn.x, y: map.inn.y, text: map.inn.sign || null });   // v0.9.3 B14 各地旅店的招牌字
+    if (map.shop) shops.push({ kind: SIGN_KIND[map.shop.shop_id] || 'general', x: map.shop.x, y: map.shop.y, npc: map.shop.npc });
+    (map.extra_shops || []).forEach(function (s) { shops.push({ kind: SIGN_KIND[s.shop_id] || 'general', x: s.x, y: s.y, npc: s.npc }); });
+    if (map.inn) shops.push({ kind: 'inn', x: map.inn.x, y: map.inn.y, npc: map.inn.npc, text: map.inn.sign || null });   // v0.9.3 B14 各地旅店的招牌字
     return shops.map(function (s) {
+      var fix = (map.sign_at || {})[s.npc];
+      if (fix) return { kind: s.kind, text: s.text || SIGN_TEXT[s.kind], custom: !!s.text, x: fix[0], y: fix[1], npcX: s.x, npcY: s.y, onDoor: false };
       var best = null, bestD = 99;
       for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
         if (World.charAt(map, s.x + dx, s.y + dy) !== 'D') continue;

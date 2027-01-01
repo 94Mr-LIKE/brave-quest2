@@ -122,7 +122,7 @@
     K05: { '27,28': [0, -14], '28,28': [0, -14], '39,23': [12, 48], '39,24': [12, 0] },   // v0.7.7 捷徑①側洞：(39,23) 是黑洞本身，光圈移到洞口下方地面 (39,24)，和那格的光圈疊在一起；v0.7.9 再往右 12px 對準洞口中心
     K01: { '20,19': [0, 48], '21,19': [0, 48], '38,19': [0, 48], '39,19': [0, 48], '48,19': [0, 48], '49,19': [0, 48] },
     Y01: { '40,7': [0, 48], '41,7': [0, 48], '58,7': [0, 48], '59,7': [0, 48], '27,17': [0, 48], '28,17': [0, 48] },
-    Y02: { '20,9': [0, 90], '21,9': [0, 90], '26,9': [0, 90], '27,9': [0, 90] },
+    Y02: { '20,10': [0, 42], '21,10': [0, 42], '26,9': [0, 90], '27,9': [0, 90] },
     Y04: { '0,18': [0, 14], '0,19': [0, 8] },   // v0.7.9 上面那圈原本壓到草叢
     H05: { '7,8': [0, 48], '8,8': [0, 48] }   // v0.7.10 掃叭隧道南口：光圈原本浮在黑洞中間，移到門檻下的石板地
   };
@@ -206,6 +206,9 @@
         // v0.7.4 第 3、4 章物件：小咚鏘播放台 4 格、燈座換圖（puzzles[].lamp_art，例 KD1 閘門轉盤）、每格指定圖的門（gates[].art，例 YD1 滲水池）
         (map.puzzles || []).forEach(function (pz) {
           if (pz.type === 'rhythm') more = more.concat(DRUM_ART);
+          // v0.7.15 第 4 章水草槽、台車的正式圖（選單大圖 ui_yd1_weed_* 開選單時才讀）
+          if (pz.type === 'plant') more = more.concat(['obj_yd1_trough_v0715', 'obj_yd1_weed_shelf_v0715'], (pz.pots || []).map(function (p) { return 'obj_yd1_weed_' + p.look + '_v0715'; }));
+          if (pz.type === 'cart') more = more.concat((pz.carts || []).map(function (c) { return c.art; }).filter(Boolean));
           if (pz.lamp_art) more.push(pz.lamp_art + '_off', pz.lamp_art + '_on');
           (pz.lamps || []).forEach(function (l) { if (l.art_dark) more.push(l.art_dark, l.art_lit || l.art_dark); });   // v0.7.13：每一座指定自己的圖（第 6 章踏板、鏡子）
         });
@@ -354,7 +357,7 @@
       var cam = this.cameras.main;
       // 鏡頭：限制在地圖範圍內（地圖至少和畫面一樣大，邊界不會露出黑邊）；大地圖跟得柔和一點，主角在中間一小塊範圍內走動時鏡頭不動
       cam.setBounds(0, 0, this.size.w * T, this.size.h * T);
-      cam.setZoom(1); this.pushCamOn = false;   // v0.7.0 推物謎題拉遠（pushCamera）換地圖時回到 1 倍
+      cam.setZoom(1); this.pushCamOn = false; this.liftCamOn = false; this.liftBody(false);   // v0.7.0 推物謎題拉遠（pushCamera）換地圖時回到 1 倍
       var lerp = this.bigMap ? 0.12 : 0.2;
       cam.startFollow(this.player, true, lerp, lerp);
       if (this.bigMap) cam.setDeadzone(T * 2, T * 1.5);
@@ -364,7 +367,11 @@
       this.fitKey = '';
       this.fitView();
       this.time.addEvent({ delay: 400, loop: true, callback: function () { self.fitView(); } });
-      var onWinResize = function () { if (self.sys && self.sys.isActive()) self.fitView(true); };
+      var onWinResize = function () {
+        if (!self.sys || !self.sys.isActive()) return;
+        if (self.fullHudCard) self.hudSeeThrough(true);   // 尺寸改變時重新量完整狀態卡
+        self.fitView(true);
+      };
       window.addEventListener('resize', onWinResize);
       this.events.once('shutdown', function () { window.removeEventListener('resize', onWinResize); });
 
@@ -759,9 +766,13 @@
      */
     fitView(force) {
       var C = J.CONFIG, hud = document.getElementById('hud'), portrait = window.innerHeight > window.innerWidth * 1.05;
+      var card = hud && !hud.hidden ? hud.querySelector('.hud-card') : null;
+      var rc = card ? card.getBoundingClientRect() : null;
+      // 狀態卡縮小時維持畫布和鏡頭的位置，避免鏡頭移動又讓人物碰到狀態卡。
+      var cardDelta = rc && rc.height > 0 && this.fullHudCard ? this.fullHudCard.height - rc.height : 0;
       var top = 0;
       if (portrait && hud && !hud.hidden) {
-        top = Math.round(hud.getBoundingClientRect().bottom);
+        top = Math.round(hud.getBoundingClientRect().bottom + cardDelta);
         if (top > 0) document.documentElement.style.setProperty('--hud-h', top + 'px');
       }
       var v = J.BattleFlow.viewSize(window.innerWidth, window.innerHeight, top, 480, C.VIEW_W, C.VIEW_H);
@@ -773,13 +784,16 @@
       if (cam.width !== this.scale.width || cam.height !== this.scale.height) cam.setSize(this.scale.width, this.scale.height);
       var padPx = 0, pad = document.getElementById('pad'), joy = pad && !pad.hidden ? pad.querySelector('.joystick') : null;
       var cv = this.game.canvas.getBoundingClientRect();
+      this.padSides = null;
       if (joy && cv.height > 0) {
-        var r = joy.getBoundingClientRect();
+        var r = joy.getBoundingClientRect(), btn = pad.querySelector('.bbtn'), rbt = btn ? btn.getBoundingClientRect() : null, k = cv.height / this.scale.height;
+        // v0.7.15 liftCamera 用：搖桿右緣、B 鍵左緣（畫布像素），主角站在這兩條線中間就不會被按鍵蓋住
+        if (r.height > 0) this.padSides = [(r.right - cv.left) / k, rbt && rbt.height > 0 ? (rbt.left - cv.left) / k : this.scale.width];
         if (r.height > 0) padPx = Math.max(0, Math.min(cv.bottom, window.innerHeight) - r.top + 8) / (cv.height / this.scale.height);
       }
       // HUD 疊在畫布上的高度（橫放、電腦：HUD 蓋在畫面上；直放：畫布在 HUD 下面＝0）
-      var hudPx = 0, card = hud && !hud.hidden ? hud.querySelector('.hud-card') : null;
-      if (card && cv.height > 0) { var rc = card.getBoundingClientRect(); if (rc.height > 0) hudPx = Math.max(0, rc.bottom - cv.top) / (cv.height / this.scale.height); }
+      var hudPx = 0;
+      if (rc && rc.height > 0 && cv.height > 0) hudPx = Math.max(0, rc.bottom + cardDelta - cv.top) / (cv.height / this.scale.height);
       // 第 4 章節奏地板：手機直式的譜板放在 HUD 下面 → 一起算進上方高度（地圖往下讓，地板不被蓋住）；沒有譜板的地圖不受影響
       var rhud = this.rhythmPzs ? document.getElementById('rhythm-hud') : null;
       if (rhud) this.rhythmHudPlace();
@@ -1221,13 +1235,30 @@
       (map.rests || []).forEach(on);
       (map.puzzles || []).forEach(function (pz) { (pz.lamps || []).forEach(on); (pz.bases || []).forEach(on); on(pz.reset); if (pz.type === 'lever' || pz.type === 'rhythm') on(pz); });
       // 第 4 章水草槽、台車軌道起點佔格（水草架、舊工具間的水草盆不佔格，和原本的告示一樣）
-      (map.puzzles || []).forEach(function (pz) { if (pz.type === 'plant') (pz.slots || []).forEach(on); if (pz.type === 'cart') (pz.tracks || []).forEach(on); });
+      (map.puzzles || []).forEach(function (pz) { if (pz.type === 'plant') (pz.slots || []).forEach(on); if (pz.type === 'cart') { (pz.tracks || []).forEach(function (t) { on(t); on({ x: t.x + 1, y: t.y }); }); self.cartBlocks(); } });   // v0.7.15：台車停在軌道的兩格中間，起點右格也擋；停到終點的車底下也擋
       // B4 整合2：調查點只在沒打開時擋（新規則 at 在封鎖格裡，打開後一起解除；以前打開了 at 還是擋 → T04／TD2 隱藏寶箱拿不到）
       (map.hidden || []).forEach(function (hd) { if (!J.Puzzle.hiddenOpen(st, hd)) on(hd.at); });
       (map.notes || []).forEach(function (n) { if (n.block === false) delete b[n.x + ',' + n.y]; });
       this.hiddenCells = J.Puzzle.hiddenBlocked(map, st);
       Object.keys(this.hiddenCells).forEach(function (k) { b[k] = true; });
       self.v06Objs = [];
+    }
+
+    /** v0.7.15：台車停到終點後，車底下那兩格擋路（解開後讀檔也一樣） */
+    cartBlocks() {
+      var self = this;
+      (this.map.puzzles || []).forEach(function (pz) {
+        if (pz.type !== 'cart') return;
+        (pz.carts || []).forEach(function (c) {
+          var t = J.Puzzle.cartTrack(pz, self.cartOn(pz, c));
+          if (t) self.blocked[t.top.x + ',' + (t.top.y + 1)] = self.blocked[(t.top.x + 1) + ',' + (t.top.y + 1)] = true;
+        });
+      });
+    }
+    /** 這台車停在哪條軌道的終點（還沒推上去：空值） */
+    cartOn(pz, cart) {
+      var P = J.Puzzle;
+      return P.solved(G().state, pz.id) ? ((pz.tracks || []).filter(function (t) { return P.cartFits(cart, t); })[0] || {}).n : P.cartPlacedOn(G().cartRun(pz), cart.id);
     }
 
     /** 程式畫的佔位圖（48px）：休息點、燈座（暗／亮）、空基座、拉桿（上／下）、光圈。美術圖到了以後換成 sprites.js 的 obj_*（鍵名見前端B_變更說明.md） */
@@ -1282,7 +1313,7 @@
         if (pz.type === 'rhythm') {
           var rr = add(pz, self.artOr('obj_rhythm_drum_0', 'ui:drum48'), { kind: 'rhythm', pz: pz });
           var lab = self.stationLabelTexture(pz.label || '小咚鏘', 20);
-          rr.label = self.add.image(rr.img.x, rr.img.y - rr.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
+          rr.label = self.add.image(rr.img.x, Math.max(30, rr.img.y - rr.img.displayHeight - 2), lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
         }
       });
       // v0.7.14：label_ground＝名牌畫在地面上，站在旁邊的人蓋住牌子，不是牌子蓋住臉（ED1 踏板、ED2 光斑鏡）；沒寫的照舊在最上層
@@ -1522,9 +1553,10 @@
         this.p.tx, this.p.ty, (R - L) / k, (D - U) / k, PUSH_ZMIN, T);
       return plan && { plan: plan, dx: ((L + R) / 2 - cv.left) / k - W / 2, dy: ((U + D) / 2 - cv.top) / k - H / 2 };
     }
-    /** 播放示範 [a,b)：每步踏板亮＋音＋譜板亮出圖示＋字幕；間隔 700ms。回傳 Promise */
+    /** 播放示範 [a,b)：每步踏板亮＋音＋譜板亮出圖示＋字幕。回傳 Promise */
     rhythmDemo(pz, a, b) {
-      var self = this, g = G(), run = g.rhythmRun(pz), steps = J.Puzzle.rhythmSteps(this.map, pz), gap = 700;
+      var self = this, g = G(), run = g.rhythmRun(pz), steps = J.Puzzle.rhythmSteps(this.map, pz);
+      var gap = g.state.settings && g.state.settings.rhythmSpeed === 'slow' ? 1200 : 700;
       run.boardRange = [a, b]; run.board = a;
       this.rhythmRefresh(pz);
       // 示範時鏡頭移到地板中央（站在播放台旁時，手機直式看不到另一邊的踏板）；播完回到原本的跟隨位置
@@ -1600,7 +1632,8 @@
     // ---------------------------------------------------------------- 第 4 章水草配對（type:'plant'）、台車分數配對（type:'cart'）（地圖沒有就不跑）
     // 佔位圖：水草槽＝木槽＋水；水草架＝木架上放盆子；台車＝木台車＋箱數牌。正式美術到了再換。
     plantTex(look) {
-      var key = 'ui:plant_' + look;
+      var key = 'ui:plant_' + look, art = this.artOr('obj_yd1_weed_' + look + '_v0715', null);
+      if (art) return art;
       if (!this.textures.exists(key)) { var cv = document.createElement('canvas'); cv.width = 40; cv.height = 40; drawPlantPic(cv.getContext('2d'), look, 40, 40); this.textures.addCanvas(key, cv); }
       return key;
     }
@@ -1615,20 +1648,20 @@
       (this.map.puzzles || []).forEach(function (pz) {
         if (pz.type === 'plant') {
           (pz.slots || []).forEach(function (s) {
-            var r = add(s, 'ui:trough48', { kind: 'pzslot', pz: pz });
-            var lab = self.stationLabelTexture(s.label || ('水草槽 ' + s.n), 20);
+            var r = add(s, self.artOr('obj_yd1_trough_v0715', 'ui:trough48'), { kind: 'pzslot', pz: pz });
+            var lab = self.stationLabelTexture(s.tag || s.label || ('水草槽 ' + s.n), 20);
             r.label = self.add.image(r.img.x, r.img.y - r.img.displayHeight - 2, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
           });
-          (pz.sources || []).forEach(function (s) { if (s.id === 'shelf') add(s, 'ui:shelf48', { kind: 'pzsrc', pz: pz }).img.setDepth((s.y + 1) * T - 1); else add(s, 'ui:base48', { kind: 'pzsrc', pz: pz }).img.setAlpha(0.01); });
+          (pz.sources || []).forEach(function (s) { if (s.id === 'shelf') add(s, self.artOr('obj_yd1_weed_shelf_v0715', 'ui:shelf48'), { kind: 'pzsrc', pz: pz }).img.setDepth((s.y + 1) * T - 1); else add(s, 'ui:base48', { kind: 'pzsrc', pz: pz }).img.setAlpha(0.01); });
           (pz.pots || []).forEach(function (pot) {
             var img = self.add.image(0, 0, self.plantTex(pot.look)).setOrigin(0.5, 1);
             self.mechObjs.pots.push({ pz: pz, pot: pot, img: img });
           });
         }
         if (pz.type === 'cart') {
-          (pz.tracks || []).forEach(function (t) { add(t, 'ui:railstart48', { kind: 'pztrack', pz: pz }); });
+          (pz.tracks || []).forEach(function (t) { var r = add(t, 'ui:railstart48', { kind: 'pztrack', pz: pz }); if (self.hasArt('obj_yd2_track_start_v0715')) r.img.setAlpha(0.01); });   // 踏板的正式圖是 props
           (pz.carts || []).forEach(function (c) {
-            var img = self.add.image(0, 0, 'ui:cart48').setOrigin(0.5, 1);
+            var img = self.add.image(0, 0, c.art ? self.artOr(c.art, 'ui:cart48') : 'ui:cart48').setOrigin(0.5, 1);
             var lab = self.stationLabelTexture(c.id + ' ' + J.Puzzle.fracText(c.num, c.den) + ' ' + (pz.unit || '箱'), 20);   // 短牌：三條軌道只隔 3 格，長字會疊在一起
             var tag = self.add.image(0, 0, lab.key).setOrigin(0.5, 1).setScale(1 / lab.res).setDepth(LABEL_DEPTH);
             self.mechObjs.carts.push({ pz: pz, cart: c, img: img, tag: tag });
@@ -1641,28 +1674,29 @@
     mechRefresh() {
       var self = this, g = G(), st = g.state, P = J.Puzzle;
       if (!this.mechObjs) return;
-      var at = function (o, x, y) { o.img.setPosition(x, y).setDepth(y + T); };   // 畫在水草槽、水草架前面
+      var at = function (o, x, y, depth) { o.img.setPosition(x, y).setDepth(depth || y + T); };   // 畫在水草槽、水草架前面
       var slotCount = {};
       this.mechObjs.pots.forEach(function (o) {
         var pz = o.pz, done = P.solved(st, pz.id), run = g.plantRun(pz), loc = run.loc[o.pot.id];
         var slot = done ? (pz.slots || []).filter(function (s) { return s.look === o.pot.look; })[0] : (/^slot:/.test(loc) ? (pz.slots || []).filter(function (s) { return 'slot:' + s.n === loc; })[0] : null);
         o.img.setVisible(true).setScale(1);
-        if (slot) { at(o, slot.x * T + T / 2, slot.y * T + T * 0.62); return; }
+        if (slot) { at(o, slot.x * T + T / 2, slot.y * T + 26); return; }
         if (loc === 'hand') { o.img.setVisible(false); return; }
         var src = (pz.sources || []).filter(function (s) { return s.id === loc; })[0];
         if (!src) { o.img.setVisible(false); return; }
         var i = slotCount[src.id] = (slotCount[src.id] || 0) + 1;
-        o.img.setScale(0.7);   // 水草架兩層、每層兩盆（木板在格子上緣下 6px、34px）；舊工具間的盆放在地上
-        if (src.id === 'shelf') at(o, src.x * T + T / 2 + ((i - 1) % 2 - 0.5) * 22, src.y * T + (i <= 2 ? 6 : 34));
-        else at(o, src.x * T + T / 2, (src.y + 1) * T - 4);
+        // 水草架兩層、每層兩盆（木板在格子上緣下 3px、34px）；舊工具間的盆放在地上。主角站在這一格時，盆在主角後面
+        if (src.id === 'shelf') { o.img.setScale(0.62); at(o, src.x * T + T / 2 + ((i - 1) % 2 - 0.5) * 28, src.y * T + (i <= 2 ? 3 : 34), (src.y + 1) * T - 0.5); }
+        else at(o, src.x * T + T / 2, (src.y + 1) * T - 4, (src.y + 1) * T - 1);
       });
       this.mechObjs.carts.forEach(function (o) {
         if (o.moving) return;
-        var pz = o.pz, run = g.cartRun(pz), on = P.solved(st, pz.id) ? ((pz.tracks || []).filter(function (t) { return P.cartFits(o.cart, t); })[0] || {}).n : P.cartPlacedOn(run, o.cart.id);
+        var pz = o.pz, on = self.cartOn(pz, o.cart);
         var t = on ? P.cartTrack(pz, on) : P.cartTrack(pz, o.cart.home);
-        var p = on ? { x: (t.top.x + 1) * T, y: (t.top.y + 2) * T } : { x: t.x * T + T / 2, y: (t.y + 1) * T - 4 };   // 停在終點下一格：箱數牌不蓋住終點牌
+        var dx = t.rail_dx || 0, p = on ? { x: (t.top.x + 1) * T + dx, y: (t.top.y + 2) * T } : { x: (t.x + 1) * T + dx, y: (t.y + 1) * T - 4 };   // 停在終點下一格：箱數牌不蓋住終點牌
         self.cartPlace(o, p.x, p.y);
       });
+      this.cartBlocks();
     }
     cartPlace(o, x, y) {
       o.img.setPosition(x, y).setDepth(y + 1);
@@ -1675,7 +1709,7 @@
     cartFx(pz, cart, track, ok) {
       var self = this, o = this.mechObjs && this.mechObjs.carts.filter(function (c) { return c.cart.id === cart.id; })[0];
       if (!o) return Promise.resolve();
-      var home = { x: o.img.x, y: o.img.y }, start = { x: (track.x + 1) * T, y: (track.y + 1) * T - 4 }, top = { x: (track.top.x + 1) * T, y: (track.top.y + 2) * T + (ok ? 0 : T * 3) };
+      var home = { x: o.img.x, y: o.img.y }, dx = track.rail_dx || 0, start = { x: (track.x + 1) * T + dx, y: (track.y + 1) * T - 4 }, top = { x: (track.top.x + 1) * T + dx, y: (track.top.y + 2) * T + (ok ? 0 : T * 3) };
       var cam = this.cameras.main;
       o.moving = true;
       var alive = function () { return self.sys && self.sys.isActive() && o.img.active; };
@@ -1706,6 +1740,12 @@
         var pick = function (v) { done = true; handle.close(); resolve(v); };
         var pots = hand.map(function (p) {
           var cv = document.createElement('canvas'); cv.width = 96; cv.height = 96; drawPlantPic(cv.getContext('2d'), p.look, 96, 96);
+          var ak = 'ui_yd1_weed_' + p.look + '_v0715', url = J.Assets.has(ak) ? J.Assets.resolveUrl(J.Assets.info(ak).file) : null;   // v0.7.15：正式圖載到就蓋掉佔位圖（同 hangAsk）
+          if (url) {
+            var im = document.createElement('img');
+            im.onload = function () { var c2 = cv.getContext('2d'); c2.fillStyle = '#f3ead8'; c2.fillRect(0, 0, 96, 96); c2.drawImage(im, 0, 0, 96, 96); };
+            im.src = url;
+          }
           cv.setAttribute('aria-hidden', 'true');
           return h('button.plant-pot', { onclick: function () { pick(p.id); }, 'aria-label': p.label }, [cv, h('span', { text: p.label })]);
         });
@@ -1763,7 +1803,7 @@
 
     v06At(x, y) {
       var st = G().state;
-      var o = (this.v06Objs || []).filter(function (r) { return r.data.x === x && r.data.y === y; })[0];
+      var o = (this.v06Objs || []).filter(function (r) { return r.data.y === y && (r.data.x === x || (r.kind === 'pztrack' && r.data.x + 1 === x)); })[0];   // 台車軌道起點佔兩格
       if (!o) return null;
       if (o.kind === 'rest') return { kind: 'rest', rest: o.data };
       if (o.kind === 'lamp') return { kind: 'pzlamp', pz: o.pz, lamp: o.data };
@@ -1985,6 +2025,7 @@
      */
     shrineCamera() {
       var st = this.map.statue, cam = this.cameras.main;
+      if (!st && this.map.cam_up) this.liftCamera();
       if (!st || !this.player || !cam) return;
       var want = 0;
       if (this.p && this.p.ty <= st.y + 7) {
@@ -1998,6 +2039,35 @@
       else if (cur !== want) cam.setFollowOffset(0, want);
       this.shrineCamOffset = cam.followOffset.y;   // 測試用
     }
+
+    /**
+     * v0.7.15 手機橫放：狀態卡蓋住牆上的招牌、站名、展示櫃 → 主角站到附近時鏡頭往上移，讓它露在狀態卡下面。
+     * 地圖資料 cam_up：[{ area: [x, y, 寬, 高]（格）, top: 要露出來的東西上緣（格，可以有小數） }]；沒寫的地圖不受影響。
+     * 只在橫放、有搖桿、狀態卡疊在畫布上時才動（電腦與直放照舊）。主角的腳離畫面下緣至少 2 格，不會壓到提示按鈕；
+     * 站在搖桿或 A／B 鍵那一側時，留在按鍵上方。離開範圍慢慢回到原本的跟隨位置。
+     */
+    liftCamera() {
+      var cam = this.cameras.main, p = this.p, hud = this.hudPxV || 0, W = this.scale.width, H = this.scale.height;
+      if (!cam || !p || !this.player || this.pushCamOn) return;
+      var spot = hud > 0 && W > H ? this.map.cam_up.filter(function (o) {
+        return p.tx >= o.area[0] && p.ty >= o.area[1] && p.tx < o.area[0] + o.area[2] && p.ty < o.area[1] + o.area[3];
+      })[0] : null;
+      if (!spot && !this.liftCamOn) return;
+      if (spot && (cam.deadzone || !this.liftCamOn)) cam.setDeadzone();   // 大地圖的跟隨死區會讓鏡頭偏一格：先拿掉，回到原位再設回來（換地圖重建場景時死區會再出現，所以看死區本身，不只看旗標）
+      if (!this.liftCamOn) this.liftBody(true);
+      this.liftCamOn = true;
+      var base = this.viewMid || 0, want = base, cur = cam.followOffset.y;
+      if (spot) {
+        var sx = this.player.x - cam.worldView.x, side = this.padSides || [0, W];
+        var low = sx < side[0] + T / 2 || sx > side[1] - T / 2 ? H - (this.padPx || 0) - 4 : H - T * 2;   // 主角的腳最低可以到哪裡
+        want = Math.max(base, Math.min(this.player.y - (spot.top * T - hud - 6), low) - H / 2);
+      }
+      if (Math.abs(cur - want) > 0.5) { cam.setFollowOffset(0, cur + (want - cur) * 0.15); return; }
+      cam.setFollowOffset(0, want);
+      if (!spot) { this.liftCamOn = false; this.liftBody(false); if (this.bigMap) cam.setDeadzone(T * 2, T * 1.5); }
+    }
+    /** 鏡頭上移時主角在畫面下半：body 加 cam-up，提示訊息改放左上的狀態卡上面（style.css），不蓋住主角 */
+    liftBody(on) { var b = document.body; if (b) b.classList.toggle('cam-up', on); }
 
     /**
      * v0.7.0（手機實測 P3）直式畫面只有 10 格寬，推物房間看不到壓力板（迷宮沒有小地圖）：
@@ -3589,6 +3659,9 @@
       var el = document.getElementById('prompt');
       if (!el || el.hidden) return;
       var avoid = [], hit = J.BattleFlow.rectsOverlap, room = this.rhythmHere();
+      var W = window.innerWidth, H = window.innerHeight, pad = document.getElementById('pad');
+      var avoidHeroesAtStart = H > W && pad && !pad.hidden;
+      if (avoidHeroesAtStart) avoid = heroes.slice();
       if (room) room.pads.forEach(function (r) {
         avoid.push(box({ visible: true, x: r.pad.x * T, y: r.pad.y * T, originX: 0, originY: 0, displayWidth: 2 * T, displayHeight: 2 * T }));
       });
@@ -3597,13 +3670,14 @@
       });
       if (!avoid.length) { el.style.translate = ''; return; }
       // offsetTop 不含上次的位移，每次都從 CSS 原位試放，避免兩個位置來回跳。
-      var W = window.innerWidth, H = window.innerHeight, w = el.offsetWidth, h = el.offsetHeight, x = (W - w) / 2, y = el.offsetTop;
+      var w = el.offsetWidth, h = el.offsetHeight, x = (W - w) / 2, y = el.offsetTop;
       function fits(left, top) {
         var r = { left: left, top: top, right: left + w, bottom: top + h };
         return left >= 0 && top >= 0 && r.right <= W && r.bottom <= H && !avoid.some(function (b) { return hit(r, b); });
       }
       if (fits(x, y)) { el.style.translate = ''; return; }
-      avoid = avoid.concat(heroes, [panels.buttons, panels.minimap]);
+      if (!avoidHeroesAtStart) avoid = avoid.concat(heroes);
+      avoid.push(panels.buttons, panels.minimap);
       document.querySelectorAll('#rhythm-hud, #pad .joystick, #pad button').forEach(function (e) {
         if (e.offsetParent !== null) avoid.push(e.getBoundingClientRect());
       });
@@ -3618,13 +3692,13 @@
 
     /**
      * 5-3 D-06：主角（和緊跟的阿咕）在畫面上和 HUD 面板（狀態卡、上排按鈕、小地圖）重疊時，那個面板變半透明（CSS .hud-see），
-     * 離開就恢復。只改透明度：按鈕照樣可以點；淡入淡出 0.15 秒，「減少動態」時直接切換（style.css）。off＝全部恢復（戰鬥、換圖）
+     * 蓋住附近人物時也收起狀態卡中次要的欄位。離開就恢復；off＝全部恢復（戰鬥、換圖）。
      */
     hudSeeThrough(off) {
       var hud = typeof document !== 'undefined' && document.getElementById('hud');   // node 單元測試（沒有 DOM）直接跳過
-      if (!hud) return;
+      if (!hud) { this.fullHudCard = null; return; }
       var els = { card: hud.querySelector('.hud-card'), buttons: hud.querySelector('.hud-buttons'), minimap: hud.querySelector('.minimap') };
-      var on = [], npcOnly = false, seeObj = [];
+      var on = [], npcOver = false, npcOnly = false, seeObj = [], fullCard = null;
       if (!off && !hud.hidden && this.player && this.sys && this.sys.isActive()) {
         var cam = this.cameras.main, cv = this.game.canvas.getBoundingClientRect(), k = cv.width / (this.scale.width || 1), wv = cam.worldView, z = cam.zoom * k;
         var box = function (s) {
@@ -3645,12 +3719,19 @@
           this.placeMapLabels(box, panels.card, z);
           this.placePuzzlePrompt(box, panels, heroes);
         }
+        // 用縮小前的寬高判斷重疊，避免藏起欄位後就立刻展開。
+        var rect = panels.card;
+        if (rect) {
+          fullCard = this.fullHudCard || { width: rect.right - rect.left, height: rect.bottom - rect.top };
+          panels.card = { left: rect.left, top: rect.top, right: rect.left + fullCard.width, bottom: rect.top + fullCard.height };
+        }
         on = J.BattleFlow.panelsOverHero(heroes, panels);
         // v0.7.9：狀態卡蓋到主角旁邊（可以說話的距離）的人物也要看得到；只管狀態卡，距離和透明度在 config.js HUD_SEE_NPC
         var SN = J.CONFIG.HUD_SEE_NPC, me = this.player, far = (SN.RANGE + 0.5) * J.CONFIG.TILE;
         var who = (this.npcs || []).map(function (n) { return n.img; }).concat((this.monsters || []).filter(function (m) { return m.boss && m.active; }).map(function (m) { return m.sprite; }));   // 人物＋站定的頭目
         var near = who.filter(function (s) { return s && Math.abs(s.x - me.x) <= far && Math.abs(s.y - me.y) <= far; }).map(box).filter(Boolean);
-        npcOnly = on.indexOf('card') < 0 && J.BattleFlow.panelsOverHero(near, { card: panels.card }).length > 0;
+        npcOver = J.BattleFlow.panelsOverHero(near, { card: panels.card }).length > 0;
+        npcOnly = npcOver && on.indexOf('card') < 0;   // 縮小看 npcOver：主角呼吸時頭頂在卡片邊緣上下動，看 npcOnly 會一直縮小又放大
         // v0.7.11：手機上狀態卡、小地圖會蓋住遠一點的頭目、小亮點、水草槽、軌道 → OBJ_RANGE 格內被蓋到也變半透明
         var reach = (SN.OBJ_RANGE + 0.5) * J.CONFIG.TILE, hid = (SN.HIDDEN_RANGE + 0.5) * J.CONFIG.TILE;
         var things = who.slice((this.npcs || []).length)
@@ -3661,7 +3742,11 @@
           .filter(function (s) { return s && Math.abs(s.x - me.x) <= reach && Math.abs(s.y - me.y) <= reach; }).map(box).filter(Boolean);
         seeObj = J.BattleFlow.panelsOverHero(things, { card: panels.card, minimap: panels.minimap }).filter(function (n) { return on.indexOf(n) < 0; });
       }
-      if (els.card) els.card.style.opacity = npcOnly || seeObj.indexOf('card') >= 0 ? String(J.CONFIG.HUD_SEE_NPC.OPACITY) : '';
+      this.fullHudCard = npcOver ? fullCard : null;
+      if (els.card) {
+        els.card.classList.toggle('compact', npcOver);
+        els.card.style.opacity = npcOnly || seeObj.indexOf('card') >= 0 ? String(J.CONFIG.HUD_SEE_NPC.OPACITY) : '';
+      }
       if (els.minimap) els.minimap.style.opacity = seeObj.indexOf('minimap') >= 0 ? String(J.CONFIG.HUD_SEE_NPC.OPACITY) : '';
       this.seeNpc = npcOnly;   // 測試用
       var BF = J.BattleFlow, st = G().state;   // 遊戲裡的「減少動態」設定（和系統設定）→ 直接切換，不淡入淡出

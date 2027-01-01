@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 3 章內容草稿：劇本對話 168 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 3 章內容草稿：劇本對話 170 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 3 第二遍，讀 content/ch03/*.json；那些檔由 node tools/build_chapter_content.js --ch 3 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -2045,6 +2045,25 @@ window.DIALOGS_C03_CONTENT = {
    "text": "咕，這裡是裡面，附近找找看吧。"
   }
  ],
+ "D_C03_HINT_NEXT_YILAN_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，基隆的案子完成了，下一站是宜蘭。"
+  }
+ ],
+ "D_C03_HINT_NEXT_YILAN_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，去基隆港的車站，找站務員說話。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，選「宜蘭」，就能坐火車出發了。"
+  }
+ ],
  "D_C03_KD_DOOR_C_LOCKED": [
   {
    "who": "narrator",
@@ -2914,6 +2933,27 @@ window.SPEAKER_ART_C03_CONTENT = {
  "shanshan": "boss_b03_shanshan",
  "kaito": "npc_kaito"
 };
+window.NEXT_STEPS_C03_CONTENT = [
+ {
+  "id": "NEXT_YILAN",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M6"
+    },
+    {
+     "not": {
+      "flag": "_chIn4"
+     }
+    }
+   ]
+  },
+  "goal": "第 3 章完成了！到基隆港的車站找站務員，坐火車去宜蘭。",
+  "hint": "NEXT_YILAN",
+  "hint_prefix": "D_C03_HINT_",
+  "open_chapter": 4
+ }
+];
 window.ITEM_ON_GET_C03_CONTENT = {
  "c03_stop_key": {
   "var_count": "C03_STOP_KEY"

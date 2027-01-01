@@ -709,7 +709,7 @@ window.ITEMS_C09_DRAFT = {
   "def": 11,
   "mdef": 0,
   "mp": 0,
-  "desc": "水道鑄鐵鎧，物防 +11。"
+  "desc": "水道鑄鐵鎧，防禦 +11。"
  },
  "c09_light": {
   "name": "洋行亞麻背心",
@@ -731,7 +731,7 @@ window.ITEMS_C09_DRAFT = {
   "def": 11,
   "mdef": 0,
   "mp": 0,
-  "desc": "洋行亞麻背心，物防 +11。"
+  "desc": "洋行亞麻背心，防禦 +11。"
  },
  "c09_robe": {
   "name": "運河藍長袍",
@@ -748,7 +748,7 @@ window.ITEMS_C09_DRAFT = {
   "def": 9,
   "mdef": 9,
   "mp": 0,
-  "desc": "運河藍長袍，物防 +9、魔防 +9。"
+  "desc": "運河藍長袍，防禦 +9、魔防 +9。"
  },
  "c09_oar": {
   "name": "運河小船槳",
@@ -773,7 +773,7 @@ window.ITEMS_C09_DRAFT = {
   "def": 9,
   "mdef": 0,
   "mp": 0,
-  "desc": "府城小偵探帽，物防 +9。"
+  "desc": "府城小偵探帽，防禦 +9。"
  },
  "c09_fine_axe": {
   "name": "曬鹽大木耙・精良",
@@ -805,7 +805,7 @@ window.ITEMS_C09_DRAFT = {
   "def": 12,
   "mdef": 12,
   "mp": 0,
-  "desc": "胭脂紅長袍，物防 +12、魔防 +12。"
+  "desc": "胭脂紅長袍，防禦 +12、魔防 +12。"
  }
 };
 window.ITEM_ON_GET_C09_DRAFT = {};

@@ -25,11 +25,12 @@
     // bb_expo_lawn（花博草坪）v0.7.13 補上；bb_beitou、bb_thermal（GDD 6.3）美術還沒交，沒有圖時退回草地
     BATTLE_BG_BY_MAP: { T01: 'expo_lawn', T02: 'beitou', T03: 'thermal' },
     BATTLE_BG_ALIAS: {},
-    // 直放戰鬥背景的地面後緣 y（以圖高 540 計，未個別量測的新圖用 245）。舊圖沒有明確平地，不列入。
+    // 直放戰鬥背景的地面後緣 y（以圖高 540 計，未個別量測的新圖用 245）。缺少地面資料的背景照原倍率顯示。
     BATTLE_BG_GROUND_Y: {
       c01_museum: 265, c01_yuanshan: 254, c01_pier_night: 283, c01_shilin: 250, c01_wanhua: 250,
       c01_dadaocheng_day: 245, c01_tunnel: 245, c02_jiufen_dusk: 245, c03_harbor_day: 245,
       c06_beach_night: 245, c06_coast_day: 245, c06_ricefield: 245, c06_seacave: 245, c06_taitung: 245,
+      c04_coast: 165, c04_geothermal: 165, c04_logpond: 167, c04_plaza_night: 165, c04_river: 165, c04_tunnel: 165,
       expo_lawn: 245
     },
     MONSTER_RESPAWN_MS: 30000,

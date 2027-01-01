@@ -155,6 +155,11 @@
       body.appendChild(radioRow('技能特效（動態效果）', 'motion', [{ value: 'auto', label: '跟裝置設定' }, { value: 'off', label: '播放特效' }, { value: 'on', label: '減少動態（只顯示數字）' }],
         st.settings.reduceMotion || 'auto', function (v) { st.settings.reduceMotion = v; G.save(); }));
       body.appendChild(h('p.small', { text: '技能特效約 0.4～2 秒，點一下可以跳過；閃光每秒最多 3 次。對光線敏感的孩子請選「減少動態」。' }));
+      var rhythmSpeed = radioRow('節奏地板示範速度', 'rhythmSpeed', [{ value: 'normal', label: '一般' }, { value: 'slow', label: '慢一點' }],
+        st.settings.rhythmSpeed || 'normal', function (v) { st.settings.rhythmSpeed = v; G.save(); });
+      rhythmSpeed.className = 'rhythm-speed-setting';
+      rhythmSpeed.appendChild(h('p.small', { text: '慢一點：每一步多停一下，比較好記。' }));
+      body.appendChild(rhythmSpeed);
       // 語音（對話與題目朗讀）：家長可以整個關掉
       var apply = function () { G.save(); G.applySettings(); };
       body.appendChild(radioRow('語音（對話、題目朗讀）', 'tts', [{ value: true, label: '開' }, { value: false, label: '關' }], st.settings.tts, function (v) { st.settings.tts = v; apply(); }));
@@ -462,7 +467,7 @@
     // 改成蓋在最上層的遮罩視窗；家長調高上限後關掉，就回到原本的畫面繼續。
     var handle;
     var panel = h('div.win.panel.narrow', {}, [h('h2', { text: '🌙 今天冒險到這裡' }),
-      h('p', { text: '今天的冒險時間到囉！進度已經存好了。' }), h('p', { text: '阿咕說：「明天見！我們再一起去找印章。」' }),
+      h('p', { text: '今天的冒險時間到囉！進度已經存好了。' }), h('p', { text: '阿咕說：「明天見！我們再一起去找文物。」' }),
       h('p.small', { text: '（家長可以在設定裡調整每日上限；調高後關掉設定就能繼續。）' }),
       h('div.row.end', {}, [h('button', { onclick: function () { open(G); } }, ['家長設定'])])]);
     handle = J.UI.open(panel, { label: '今天冒險到這裡', escClose: false });

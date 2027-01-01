@@ -528,7 +528,7 @@ window.MONSTERS_C04_DRAFT = {
 window.ITEMS_C04_DRAFT = {
  "c04_potion": {
   "name": "回復藥",
-  "sprite": "item_herb",
+  "sprite": "item_c04_potion",
   "price": 22,
   "kind": "consumable",
   "effect": {
@@ -538,7 +538,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_guide_card": {
   "name": "解說卡",
-  "sprite": "item_card_guide",
+  "sprite": "item_c04_guide_card",
   "kind": "material",
   "price": 0,
   "quest": true,
@@ -546,7 +546,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_candy": {
   "name": "提神糖",
-  "sprite": "item_c01_candy",
+  "sprite": "item_c04_candy",
   "price": 22,
   "kind": "consumable",
   "effect": {
@@ -556,7 +556,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_meibu": {
   "name": "鴨賞",
-  "sprite": "item_c01_cake",
+  "sprite": "item_c04_meibu",
   "price": 55,
   "kind": "consumable",
   "effect": {
@@ -567,7 +567,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_halfpotion": {
   "name": "小瓶回復藥",
-  "sprite": "item_c01_detox",
+  "sprite": "item_c04_halfpotion",
   "price": 12,
   "kind": "consumable",
   "effect": {
@@ -577,7 +577,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_smoke": {
   "name": "煙霧彈",
-  "sprite": "item_c01_smoke",
+  "sprite": "item_c04_smoke",
   "price": 11,
   "kind": "consumable",
   "effect": {
@@ -588,7 +588,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_sword": {
   "name": "檜木劍",
-  "sprite": "item_steel_sword",
+  "sprite": "item_c04_sword",
   "fam": "sword",
   "jobs": [
    "swordsman"
@@ -602,7 +602,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_axe": {
   "name": "卸木平台鉤",
-  "sprite": "item_anchor_axe",
+  "sprite": "item_c04_axe",
   "fam": "axe",
   "jobs": [
    "swordsman",
@@ -617,7 +617,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_gloves": {
   "name": "竹編拳套",
-  "sprite": "item_gloves",
+  "sprite": "item_c04_gloves",
   "fam": "fist",
   "jobs": [
    "fighter"
@@ -631,7 +631,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_staff": {
   "name": "蘭陽木杖",
-  "sprite": "item_staff",
+  "sprite": "item_c04_staff",
   "fam": "staff",
   "jobs": [
    "mage",
@@ -646,7 +646,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_bow": {
   "name": "冬山河竹弓",
-  "sprite": "item_bow",
+  "sprite": "item_c04_bow",
   "fam": "dagger",
   "jobs": [
    "dancer",
@@ -662,7 +662,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_clapper": {
   "name": "竹節響板",
-  "sprite": "item_clapper",
+  "sprite": "item_c04_clapper",
   "fam": "perform",
   "jobs": [
    "dancer",
@@ -678,7 +678,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_strawwhip": {
   "name": "稻草繩鞭",
-  "sprite": "item_whip",
+  "sprite": "item_c04_strawwhip",
   "fam": "whip",
   "jobs": [
    "shepherd",
@@ -693,7 +693,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_dart": {
   "name": "節拍飛鏢",
-  "sprite": "item_c01_dart_rope",
+  "sprite": "item_c04_dart",
   "fam": "knife",
   "jobs": [
    "thief"
@@ -707,7 +707,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_heavy": {
   "name": "運材工作鎧",
-  "sprite": "item_heavy_armor",
+  "sprite": "item_c04_heavy",
   "fam": "heavy",
   "jobs": [
    "swordsman",
@@ -719,11 +719,11 @@ window.ITEMS_C04_DRAFT = {
   "def": 6,
   "mdef": 0,
   "mp": 0,
-  "desc": "運材工作鎧，物防 +6。"
+  "desc": "運材工作鎧，防禦 +6。"
  },
  "c04_light": {
   "name": "雨衣背心",
-  "sprite": "item_light_armor",
+  "sprite": "item_c04_light",
   "fam": "light",
   "jobs": [
    "fighter",
@@ -741,11 +741,11 @@ window.ITEMS_C04_DRAFT = {
   "def": 6,
   "mdef": 0,
   "mp": 0,
-  "desc": "雨衣背心，物防 +6。"
+  "desc": "雨衣背心，防禦 +6。"
  },
  "c04_robe": {
   "name": "雨霧長袍",
-  "sprite": "item_robe",
+  "sprite": "item_c04_robe",
   "fam": "robe",
   "jobs": [
    "mage",
@@ -758,11 +758,11 @@ window.ITEMS_C04_DRAFT = {
   "def": 5,
   "mdef": 5,
   "mp": 0,
-  "desc": "雨霧長袍，物防 +5、魔防 +5。"
+  "desc": "雨霧長袍，防禦 +5、魔防 +5。"
  },
  "c04_pump": {
   "name": "腳踏車打氣筒",
-  "sprite": "item_starter_stick",
+  "sprite": "item_c04_pump",
   "fam": "gen",
   "jobs": null,
   "price": 300,
@@ -774,7 +774,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_hat": {
   "name": "腳踏車鍊條護腕",
-  "sprite": "item_c01_vest",
+  "sprite": "item_c04_hat",
   "fam": "gen",
   "jobs": null,
   "price": 240,
@@ -783,11 +783,11 @@ window.ITEMS_C04_DRAFT = {
   "def": 5,
   "mdef": 0,
   "mp": 0,
-  "desc": "腳踏車鍊條護腕，物防 +5。"
+  "desc": "腳踏車鍊條護腕，防禦 +5。"
  },
  "c04_fine_staff": {
   "name": "太平山檜木杖（精良）",
-  "sprite": "item_staff",
+  "sprite": "item_c04_fine_staff",
   "fam": "staff",
   "jobs": [
    "mage",
@@ -802,7 +802,7 @@ window.ITEMS_C04_DRAFT = {
  },
  "c04_fine_heavy": {
   "name": "森林鐵道重鎧（精良）",
-  "sprite": "item_heavy_armor",
+  "sprite": "item_c04_fine_heavy",
   "fam": "heavy",
   "jobs": [
    "swordsman",
@@ -814,7 +814,7 @@ window.ITEMS_C04_DRAFT = {
   "def": 8,
   "mdef": 0,
   "mp": 0,
-  "desc": "森林鐵道重鎧（精良），物防 +8。"
+  "desc": "森林鐵道重鎧（精良），防禦 +8。"
  }
 };
 window.ITEM_ON_GET_C04_DRAFT = {};
@@ -1125,23 +1125,23 @@ window.MAP_PATCH_C04_DRAFT = {
  },
  "Y02": {
   "chapter": 4,
-  "battle_bg": "c06_coast_day"
+  "battle_bg": "c04_coast"
  },
  "Y03": {
   "chapter": 4,
-  "battle_bg": "forest"
+  "battle_bg": "c04_logpond"
  },
  "Y04": {
   "chapter": 4,
-  "battle_bg": "c01_yuanshan"
+  "battle_bg": "c04_river"
  },
  "Y05": {
   "chapter": 4,
-  "battle_bg": "c01_pier_night"
+  "battle_bg": "c04_plaza_night"
  },
  "Y06": {
   "chapter": 4,
-  "battle_bg": "volcano"
+  "battle_bg": "c04_geothermal"
  },
  "YI1": {
   "chapter": 4,
@@ -1179,11 +1179,11 @@ window.MAP_PATCH_C04_DRAFT = {
  },
  "YD1": {
   "chapter": 4,
-  "battle_bg": "c01_tunnel"
+  "battle_bg": "c04_tunnel"
  },
  "YD2": {
   "chapter": 4,
-  "battle_bg": "c01_tunnel"
+  "battle_bg": "c04_tunnel"
  }
 };
 window.SHOPS_C04_DRAFT = {
@@ -1320,7 +1320,8 @@ window.CURRICULUM_C04_DRAFT = {
   "YI2": "Y01",
   "YI3": "Y01",
   "YD1": "Y01",
-  "YD2": "Y01"
+  "YD2": "Y01",
+  "YK1": "Y01"
  }
 };
 window.TEACH_CARDS_C04_DRAFT = {

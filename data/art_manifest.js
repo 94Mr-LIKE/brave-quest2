@@ -282,27 +282,32 @@ window.ART = {
    "fg": "fg_Y06.webp"
   },
   "YD1": {
-   "bg": "bg_YD1.webp"
+   "bg": "bg_YD1.webp",
+   "fg": "fg_YD1.webp"
   },
   "YD2": {
-   "bg": "bg_YD2.webp"
+   "bg": "bg_YD2.webp",
+   "fg": "fg_YD2.webp"
   },
   "YI1": {
    "bg": "bg_YI1.webp",
    "fg": "fg_YI1.webp"
   },
   "YI2": {
-   "bg": "bg_YI2.webp"
+   "bg": "bg_YI2.webp",
+   "fg": "fg_YI2.webp"
   },
   "YI2_lit": {
-   "bg": "bg_YI2_lit.webp"
+   "bg": "bg_YI2_lit.webp",
+   "fg": "fg_YI2_lit.webp"
   },
   "YI3": {
    "bg": "bg_YI3.webp",
    "fg": "fg_YI3.webp"
   },
   "YK1": {
-   "bg": "bg_YK1.webp"
+   "bg": "bg_YK1.webp",
+   "fg": "fg_YK1.webp"
   }
  },
  "battle": {
@@ -316,6 +321,12 @@ window.ART = {
   "c01_yuanshan": "bb_c01_yuanshan.png",
   "c02_jiufen_dusk": "bb_c02_jiufen_dusk.png",
   "c03_harbor_day": "bb_c03_harbor_day.png",
+  "c04_coast": "bb_c04_coast.png",
+  "c04_geothermal": "bb_c04_geothermal.png",
+  "c04_logpond": "bb_c04_logpond.png",
+  "c04_plaza_night": "bb_c04_plaza_night.png",
+  "c04_river": "bb_c04_river.png",
+  "c04_tunnel": "bb_c04_tunnel.png",
   "c06_beach_night": "bb_c06_beach_night.png",
   "c06_coast_day": "bb_c06_coast_day.png",
   "c06_ricefield": "bb_c06_ricefield.png",
@@ -503,6 +514,42 @@ window.ART = {
   "gate_water_yd1_8_open": "assets/ui/gate_water_yd1_8_open.png",
   "gate_water_yd1_9_closed": "assets/ui/gate_water_yd1_9_closed.png",
   "gate_water_yd1_9_open": "assets/ui/gate_water_yd1_9_open.png",
+  "gate_water_yd1b_0_closed": "assets/ui/gate_water_yd1b_0_closed.png",
+  "gate_water_yd1b_0_open": "assets/ui/gate_water_yd1b_0_open.png",
+  "gate_water_yd1b_10_closed": "assets/ui/gate_water_yd1b_10_closed.png",
+  "gate_water_yd1b_10_open": "assets/ui/gate_water_yd1b_10_open.png",
+  "gate_water_yd1b_11_closed": "assets/ui/gate_water_yd1b_11_closed.png",
+  "gate_water_yd1b_11_open": "assets/ui/gate_water_yd1b_11_open.png",
+  "gate_water_yd1b_12_closed": "assets/ui/gate_water_yd1b_12_closed.png",
+  "gate_water_yd1b_12_open": "assets/ui/gate_water_yd1b_12_open.png",
+  "gate_water_yd1b_13_closed": "assets/ui/gate_water_yd1b_13_closed.png",
+  "gate_water_yd1b_13_open": "assets/ui/gate_water_yd1b_13_open.png",
+  "gate_water_yd1b_14_closed": "assets/ui/gate_water_yd1b_14_closed.png",
+  "gate_water_yd1b_14_open": "assets/ui/gate_water_yd1b_14_open.png",
+  "gate_water_yd1b_15_closed": "assets/ui/gate_water_yd1b_15_closed.png",
+  "gate_water_yd1b_15_open": "assets/ui/gate_water_yd1b_15_open.png",
+  "gate_water_yd1b_16_closed": "assets/ui/gate_water_yd1b_16_closed.png",
+  "gate_water_yd1b_16_open": "assets/ui/gate_water_yd1b_16_open.png",
+  "gate_water_yd1b_17_closed": "assets/ui/gate_water_yd1b_17_closed.png",
+  "gate_water_yd1b_17_open": "assets/ui/gate_water_yd1b_17_open.png",
+  "gate_water_yd1b_1_closed": "assets/ui/gate_water_yd1b_1_closed.png",
+  "gate_water_yd1b_1_open": "assets/ui/gate_water_yd1b_1_open.png",
+  "gate_water_yd1b_2_closed": "assets/ui/gate_water_yd1b_2_closed.png",
+  "gate_water_yd1b_2_open": "assets/ui/gate_water_yd1b_2_open.png",
+  "gate_water_yd1b_3_closed": "assets/ui/gate_water_yd1b_3_closed.png",
+  "gate_water_yd1b_3_open": "assets/ui/gate_water_yd1b_3_open.png",
+  "gate_water_yd1b_4_closed": "assets/ui/gate_water_yd1b_4_closed.png",
+  "gate_water_yd1b_4_open": "assets/ui/gate_water_yd1b_4_open.png",
+  "gate_water_yd1b_5_closed": "assets/ui/gate_water_yd1b_5_closed.png",
+  "gate_water_yd1b_5_open": "assets/ui/gate_water_yd1b_5_open.png",
+  "gate_water_yd1b_6_closed": "assets/ui/gate_water_yd1b_6_closed.png",
+  "gate_water_yd1b_6_open": "assets/ui/gate_water_yd1b_6_open.png",
+  "gate_water_yd1b_7_closed": "assets/ui/gate_water_yd1b_7_closed.png",
+  "gate_water_yd1b_7_open": "assets/ui/gate_water_yd1b_7_open.png",
+  "gate_water_yd1b_8_closed": "assets/ui/gate_water_yd1b_8_closed.png",
+  "gate_water_yd1b_8_open": "assets/ui/gate_water_yd1b_8_open.png",
+  "gate_water_yd1b_9_closed": "assets/ui/gate_water_yd1b_9_closed.png",
+  "gate_water_yd1b_9_open": "assets/ui/gate_water_yd1b_9_open.png",
   "gate_y02_arch_l_closed": "assets/ui/gate_y02_arch_l_closed.png",
   "gate_y02_arch_r_closed": "assets/ui/gate_y02_arch_r_closed.png",
   "gate_y02_service_l_closed": "assets/ui/gate_y02_service_l_closed.png",
@@ -537,6 +584,7 @@ window.ART = {
   "light_glow": "assets/ui/light_glow.png",
   "obj_c03_crab_machine_off": "assets/ui/obj_c03_crab_machine_off.png",
   "obj_c03_crab_machine_on": "assets/ui/obj_c03_crab_machine_on.png",
+  "obj_c04_robe": "assets/ui/obj_c04_robe.png",
   "obj_c05_basket": "assets/ui/obj_c05_basket.png",
   "obj_c05_clip": "assets/ui/obj_c05_clip.png",
   "obj_c05_hat": "assets/ui/obj_c05_hat.png",
@@ -659,6 +707,8 @@ window.ART = {
   "obj_hd_cover_ND2_lit_1": "assets/ui/obj_hd_cover_ND2_lit_1.png",
   "obj_hd_cover_ND2_lit_2": "assets/ui/obj_hd_cover_ND2_lit_2.png",
   "obj_hd_cover_ND2_lit_3": "assets/ui/obj_hd_cover_ND2_lit_3.png",
+  "obj_hd_cover_YD2_0": "assets/ui/obj_hd_cover_YD2_0.png",
+  "obj_hd_cover_YD2_1": "assets/ui/obj_hd_cover_YD2_1.png",
   "obj_hd_crates": "assets/ui/obj_hd_crates.png",
   "obj_hd_curtain": "assets/ui/obj_hd_curtain.png",
   "obj_hd_door_NI1": "assets/ui/obj_hd_door_NI1.png",
@@ -720,7 +770,27 @@ window.ART = {
   "obj_y03_photo_pond": "assets/ui/obj_y03_photo_pond.png",
   "obj_y03_photo_station": "assets/ui/obj_y03_photo_station.png",
   "obj_y03_photo_train": "assets/ui/obj_y03_photo_train.png",
+  "obj_y05_costume_box_v0715": "assets/ui/obj_y05_costume_box_v0715.png",
+  "obj_yd1_cover_0_v0715": "assets/ui/obj_yd1_cover_0_v0715.png",
+  "obj_yd1_cover_1_v0715": "assets/ui/obj_yd1_cover_1_v0715.png",
+  "obj_yd1_cover_2_v0715": "assets/ui/obj_yd1_cover_2_v0715.png",
+  "obj_yd1_cover_3_v0715": "assets/ui/obj_yd1_cover_3_v0715.png",
+  "obj_yd1_cover_4_v0715": "assets/ui/obj_yd1_cover_4_v0715.png",
+  "obj_yd1_cover_5_v0715": "assets/ui/obj_yd1_cover_5_v0715.png",
+  "obj_yd1_cover_6_v0715": "assets/ui/obj_yd1_cover_6_v0715.png",
+  "obj_yd1_trough_v0715": "assets/ui/obj_yd1_trough_v0715.png",
+  "obj_yd1_weed_emerge_v0715": "assets/ui/obj_yd1_weed_emerge_v0715.png",
+  "obj_yd1_weed_float_v0715": "assets/ui/obj_yd1_weed_float_v0715.png",
+  "obj_yd1_weed_leaf_v0715": "assets/ui/obj_yd1_weed_leaf_v0715.png",
+  "obj_yd1_weed_shelf_v0715": "assets/ui/obj_yd1_weed_shelf_v0715.png",
+  "obj_yd1_weed_sink_v0715": "assets/ui/obj_yd1_weed_sink_v0715.png",
   "obj_yd2_blueprint": "assets/ui/obj_yd2_blueprint.png",
+  "obj_yd2_cart_a_v0715": "assets/ui/obj_yd2_cart_a_v0715.png",
+  "obj_yd2_cart_b_v0715": "assets/ui/obj_yd2_cart_b_v0715.png",
+  "obj_yd2_cart_c_v0715": "assets/ui/obj_yd2_cart_c_v0715.png",
+  "obj_yd2_goal_sign_v0715": "assets/ui/obj_yd2_goal_sign_v0715.png",
+  "obj_yd2_track_end_v0715": "assets/ui/obj_yd2_track_end_v0715.png",
+  "obj_yd2_track_start_v0715": "assets/ui/obj_yd2_track_start_v0715.png",
   "obj_yk1_shard_1": "assets/ui/obj_yk1_shard_1.png",
   "obj_yk1_shard_2": "assets/ui/obj_yk1_shard_2.png",
   "obj_yk1_shard_3": "assets/ui/obj_yk1_shard_3.png",
@@ -787,6 +857,10 @@ window.ART = {
   "ui_moon_wall_960x540": "assets/ui/ui_moon_wall_960x540.webp",
   "ui_moon_window_on_320": "assets/ui/ui_moon_window_on_320.png",
   "ui_moon_window_on_424": "assets/ui/ui_moon_window_on_424.png",
+  "ui_yd1_weed_emerge_v0715": "assets/ui/ui_yd1_weed_emerge_v0715.png",
+  "ui_yd1_weed_float_v0715": "assets/ui/ui_yd1_weed_float_v0715.png",
+  "ui_yd1_weed_leaf_v0715": "assets/ui/ui_yd1_weed_leaf_v0715.png",
+  "ui_yd1_weed_sink_v0715": "assets/ui/ui_yd1_weed_sink_v0715.png",
   "world_taiwan": "assets/ui/world_taiwan.png"
  }
 };

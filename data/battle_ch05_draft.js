@@ -704,7 +704,7 @@ window.ITEMS_C05_DRAFT = {
   "def": 7,
   "mdef": 0,
   "mp": 0,
-  "desc": "糖廠鐵皮鎧，物防 +7。"
+  "desc": "糖廠鐵皮鎧，防禦 +7。"
  },
  "c05_light": {
   "name": "防風林背心",
@@ -726,7 +726,7 @@ window.ITEMS_C05_DRAFT = {
   "def": 7,
   "mdef": 0,
   "mp": 0,
-  "desc": "防風林背心，物防 +7。"
+  "desc": "防風林背心，防禦 +7。"
  },
  "c05_robe": {
   "name": "山嵐長袍",
@@ -743,7 +743,7 @@ window.ITEMS_C05_DRAFT = {
   "def": 6,
   "mdef": 6,
   "mp": 0,
-  "desc": "山嵐長袍，物防 +6、魔防 +6。"
+  "desc": "山嵐長袍，防禦 +6、魔防 +6。"
  },
  "c05_sickle": {
   "name": "農機扳手",
@@ -768,7 +768,7 @@ window.ITEMS_C05_DRAFT = {
   "def": 6,
   "mdef": 0,
   "mp": 0,
-  "desc": "斗笠，物防 +6。"
+  "desc": "斗笠，防禦 +6。"
  },
  "c05_fine_dart": {
   "name": "黑石飛鏢（精良）",
@@ -799,7 +799,7 @@ window.ITEMS_C05_DRAFT = {
   "def": 8,
   "mdef": 8,
   "mp": 0,
-  "desc": "霧紗長袍（精良），物防 +8、魔防 +8。"
+  "desc": "霧紗長袍（精良），防禦 +8、魔防 +8。"
  }
 };
 window.ITEM_ON_GET_C05_DRAFT = {};
