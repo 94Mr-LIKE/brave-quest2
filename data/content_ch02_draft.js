@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 299 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
+ * 勇者大冒險II — 第 2 章（新北市）內容草稿：劇本對話 351 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／告示／寶箱設定
  * 由工具產生（tools/build_ch02_draft.py，讀 content/ch02/*.json；那些檔由 node tools/build_content_import_ch02.js 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡；只有 JQ.Content 第 2 章草稿（?debug=1 的 JQ.Game.debug.loadCh02Draft()）會和白模地圖檔一起載入。
  */
@@ -459,7 +459,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_miner",
    "emotion": "平靜",
-   "text": "等你們把事情弄清楚，再來找我。"
+   "text": "先幫鶯歌的小陶，也把怪人的線索找齊，再來找我。"
   }
  ],
  "D_C02_M4A": [
@@ -730,14 +730,14 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_shl_guide",
    "emotion": "平靜",
-   "text": "我要用複製品排教具，幫我算一算好嗎？"
+   "text": "複製品排教具要算數，陪我練 3 題吧！"
   }
  ],
  "D_C02_S2B": [
   {
    "who": "c02_shl_guide",
    "emotion": "開心",
-   "text": "算對了！一串幾顆、幾串，乘起來就好。"
+   "text": "都答對了！這樣排教具就不會算錯囉。"
   }
  ],
  "D_C02_SHL_IDLE": [
@@ -770,7 +770,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_theater_aunt",
    "emotion": "開心",
-   "text": "原來看等高線就知道高低！謝謝你！"
+   "text": "原來看高低和平不平，就知道是什麼地形！謝謝你！"
   }
  ],
  "D_C02_S4A": [
@@ -843,12 +843,12 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_ts_tourist",
    "emotion": "擔心",
-   "text": "Hello! Can you help me?"
+   "text": "Hello! Can you talk with me?"
   },
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，他好像在找紅毛城。幫幫他吧！"
+   "text": "咕，他想找人說英文。陪他答 3 題吧！"
   }
  ],
  "D_C02_S6B": [
@@ -980,7 +980,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_bq_snack",
    "emotion": "開心",
-   "text": "新北的名產，吃了有精神喔！"
+   "text": "今天的名產賣光了，下次早點來喔！"
   }
  ],
  "D_C02_ATAYAL_IDLE": [
@@ -1303,7 +1303,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，哪一塊看板寫著「很高，坡很陡」？"
+   "text": "咕，平原、丘陵、山地，哪一種最高、最陡？"
   }
  ],
  "D_C02_HINT_M5_1": [
@@ -1807,7 +1807,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_guild",
    "emotion": "平靜",
-   "text": "能力會留下七成，不會全部歸零。"
+   "text": "能力會留下大部分：10 分留 7 分。"
   },
   {
    "who": "c02_guild",
@@ -2540,7 +2540,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "拿到「怪天燈」。偵探筆記多了一條。"
+   "text": "把「怪天燈」收好當證據。偵探筆記多了一條。"
   }
  ],
  "D_C02_WL_GATE_OPEN": [
@@ -2790,17 +2790,17 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "c02_jf_snack",
    "emotion": "開心",
-   "text": "來喔！爬完九份的樓梯，吃一點吧。"
+   "text": "爬九份的樓梯，很累吧？"
   },
   {
    "who": "c02_jf_snack",
    "emotion": "平靜",
-   "text": "和板橋的名產攤一樣，價錢也一樣喔。"
+   "text": "今天的點心都賣光了，不好意思喔。"
   },
   {
    "who": "c02_jf_snack",
    "emotion": "開心",
-   "text": "吃飽了，冒險才有力氣！"
+   "text": "在這裡看看海，休息一下再走吧！"
   }
  ],
  "D_BOSS_C02_BLOWER_A": [
@@ -3244,7 +3244,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "它高 588 公尺，是一座靠近海的火山。"
+   "text": "它高 588 公尺，是地底的岩漿冷掉後變成的山。"
   },
   {
    "who": "narrator",
@@ -3744,6 +3744,94 @@ window.DIALOGS_C02_CONTENT = {
    "text": "咕，三塊黃框鐵板都要壓住，柵門才會開。"
   }
  ],
+ "D_C02_M3A_READY": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "{name}，我們來當真正的偵探吧！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "阿伯說的紙、竹圈、墨汁，我記好了。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "淡水和九份的人，你也都問過了！"
+  },
+  {
+   "who": "agu",
+   "emotion": "開心",
+   "text": "咕！三條線索都齊了，馬上來推理！"
+  }
+ ],
+ "D_C02_M3A_LEFT3": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "{name}，我們來當真正的偵探吧！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "阿伯說的和淡水問到的，我記好了。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "還要再問一個人，在九份。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕！昇平戲院那邊，有人見過他。"
+  }
+ ],
+ "D_C02_M3A_LEFT2": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "{name}，我們來當真正的偵探吧！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "阿伯說的和九份問到的，我記好了。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "還要再問一個人，在淡水。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕！紅毛城那邊，有人見過他。"
+  }
+ ],
+ "D_C02_NOTE_N01_LOCO_BACK": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "【蒸汽機車展示館】火車頭回到玻璃屋裡了。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這是一座 D51 型蒸汽火車頭。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "國內的蒸汽火車頭裡，它第一個被列為古物。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "D51 型以前是運貨的大火車頭。"
+  }
+ ],
  "D_C02_CARD_HID_JINGTONG_NAME": [
   {
    "who": "agu",
@@ -3792,7 +3880,7 @@ window.DIALOGS_C02_CONTENT = {
   {
    "who": "agu",
    "emotion": "驚訝",
-   "text": "（知識卡）咕！舊海報後面藏著一張卡片！"
+   "text": "（知識卡）咕！道具櫃裡藏著一張卡片！"
   },
   {
    "who": "narrator",
@@ -3830,6 +3918,342 @@ window.DIALOGS_C02_CONTENT = {
    "who": "narrator",
    "emotion": "驚訝",
    "text": "原來十三行人不只會用鐵器，還會自己做鐵器！"
+  }
+ ],
+ "D_C02_HINT_NEXT_START_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先找車站的站務員阿伯問問看吧。"
+  }
+ ],
+ "D_C02_HINT_NEXT_START_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "阿伯就在菁桐車站，走到他旁邊說說話。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M23_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "鶯歌窯場的小陶，好像需要幫忙。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M23_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "也可以和跟在後面的阿哲說話，一起找線索。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "線索齊了！鶯歌窯場的小陶還在等人幫忙。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "從車站坐到鶯歌，走進窯場找小陶。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "小陶的事辦好了。阿哲想和你一起找線索。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "走到跟在後面的阿哲旁邊，和他說話。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M5_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "火車頭找到了！快回菁桐告訴站務員阿伯。"
+  }
+ ],
+ "D_C02_HINT_NEXT_M5_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "站務員阿伯在菁桐車站外面等你。"
+  }
+ ],
+ "D_C02_HINT_M2C_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，小陶要的 3 塊黏土，還沒收齊。"
+  }
+ ],
+ "D_C02_HINT_M2C_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "打敗陶土指北針會掉，牠在鶯歌和淡水。"
+  }
+ ],
+ "D_C02_HINT_M2G_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "黏土齊了！接下來要拿釉藥。"
+  }
+ ],
+ "D_C02_HINT_M2G_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "釉藥問鶯歌陶瓷店的老闆娘，她會幫忙。"
+  }
+ ],
+ "D_C02_HINT_M2B_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "三樣東西都找齊了！"
+  }
+ ],
+ "D_C02_HINT_M2B_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "拿去鶯歌窯場，交給小陶吧。"
+  }
+ ],
+ "D_C02_HINT_M5A_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "火車頭停在菁桐的鐵道盡頭。"
+  }
+ ],
+ "D_C02_HINT_M5A_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "天燈師傅也在那裡，先補滿體力再去！"
+  }
+ ],
+ "D_C02_HINT_M5B_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "火車頭要送回板橋的展示館。"
+  }
+ ],
+ "D_C02_HINT_M5B_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "列車長伯伯在展示館等著，快去告訴他。"
+  }
+ ],
+ "D_C02_HINT_S9U_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，雅婷姊姊的舅舅，在烏來的獵寮。"
+  }
+ ],
+ "D_C02_HINT_S9U_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "到板橋車站搭公車，就能去烏來喔。"
+  }
+ ],
+ "D_C02_HINT_S9B_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，天燈拿到了，快給舅舅看看。"
+  }
+ ],
+ "D_C02_HINT_S9B_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "舅舅在獵寮，就是剛到烏來的地方。"
+  }
+ ],
+ "D_C02_HINT_S1_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，王老師在板橋，她的布告欄要檢查。"
+  }
+ ],
+ "D_C02_HINT_S1_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "慢慢看題目，想想每個字的意思。"
+  }
+ ],
+ "D_C02_HINT_S2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，解說員姊姊在十三行博物館展廳。"
+  }
+ ],
+ "D_C02_HINT_S2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "數學題別急，先把數字寫下來再算。"
+  }
+ ],
+ "D_C02_HINT_S3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，九份昇平戲院前的阿姨在等你。"
+  }
+ ],
+ "D_C02_HINT_S3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "先看清楚題目問什麼，再選答案。"
+  }
+ ],
+ "D_C02_HINT_S4_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，小月在平溪，她想知道月亮的事。"
+  }
+ ],
+ "D_C02_HINT_S4_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "想想看，你看過的月亮是什麼形狀？"
+  }
+ ],
+ "D_C02_HINT_S5_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，小鐵的火車票被發條小天燈拿走了。"
+  }
+ ],
+ "D_C02_HINT_S5_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "發條小天燈常在平溪和九份飛。"
+  }
+ ],
+ "D_C02_HINT_S5R_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，3 張舊火車票都找齊了！"
+  }
+ ],
+ "D_C02_HINT_S5R_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "小鐵在菁桐等你，快拿去給他。"
+  }
+ ],
+ "D_C02_HINT_S6_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，淡水有一位外國旅客想找人說英文。"
+  }
+ ],
+ "D_C02_HINT_S6_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "看不懂的英文字，先找認識的字母。"
+  }
+ ],
+ "D_C02_HINT_S7_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，去看女王頭、仙女鞋、燭台石的說明牌。"
+  }
+ ],
+ "D_C02_HINT_S7_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "三塊都看完，就回去找解說員大哥。"
+  }
+ ],
+ "D_C02_HINT_S8_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，叔叔的東西被捲捲海風吹走了。"
+  }
+ ],
+ "D_C02_HINT_S8_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "捲捲海風常在野柳和淡水出現喔。"
+  }
+ ],
+ "D_C02_HINT_S8R_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，帽子、相機蓋、地圖都找齊了！"
+  }
+ ],
+ "D_C02_HINT_S8R_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "拍照叔叔在野柳等你，快拿去給他。"
+  }
+ ],
+ "D_C02_HINT_S10_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，找找山路上燒焦的紙和鐵絲。"
+  }
+ ],
+ "D_C02_HINT_S10_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "三個都撿到了，就拿回獵寮給舅舅。"
+  }
+ ],
+ "D_C02_HINT_M2K_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "還差一把修坯刀，被怪物撿走了。"
+  }
+ ],
+ "D_C02_ND2_CRACK_HINT": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，左邊的牆縫，過去調查看看？"
   }
  ]
 };
@@ -3962,6 +4386,14 @@ window.QUESTS_C02_CONTENT = {
    "npc": "c02_apprentice",
    "map": "NI2"
   },
+  "log_next_rules": [
+   {
+    "when": {
+     "quest": "Q4_C02_M3"
+    },
+    "text": "去菁桐的礦坑口附近，找老礦工阿公。"
+   }
+  ],
   "steps": [
    {
     "id": "CLAY",
@@ -3970,7 +4402,11 @@ window.QUESTS_C02_CONTENT = {
      "var": "C02_CLAY",
      "gte": 3
     },
-    "hint": "M2"
+    "hint": "M2C",
+    "have_of": {
+     "var": "C02_CLAY",
+     "n": 3
+    }
    },
    {
     "id": "GLAZE",
@@ -3978,7 +4414,7 @@ window.QUESTS_C02_CONTENT = {
     "done": {
      "flag": "_dlg:D_C02_GLAZE"
     },
-    "hint": "M2"
+    "hint": "M2G"
    },
    {
     "id": "KNIFE",
@@ -3986,13 +4422,13 @@ window.QUESTS_C02_CONTENT = {
     "done": {
      "flag": "IT_C02_TRIM_KNIFE"
     },
-    "hint": "M2"
+    "hint": "M2K"
    },
    {
     "id": "BACK",
-    "goal": "把東西交給小陶。",
+    "goal": "東西找齊了！回鶯歌窯場，交給小陶。",
     "talk": "c02_apprentice",
-    "hint": "M2"
+    "hint": "M2B"
    }
   ],
   "hint_prefix": "D_C02_HINT_",
@@ -4052,6 +4488,47 @@ window.QUESTS_C02_CONTENT = {
    "answer": "天燈師傅",
    "dialog_wrong": "D_C02_M3_WRONG"
   },
+  "log_next_rules": [
+   {
+    "when": {
+     "not": {
+      "quest": "Q4_C02_M2"
+     }
+    },
+    "text": "推理完成！先去鶯歌窯場，幫小陶的忙。"
+   }
+  ],
+  "dialog_start_rules": [
+   {
+    "when": {
+     "all": [
+      {
+       "flag": "clue_lantern_1"
+      },
+      {
+       "flag": "clue_lantern_2"
+      },
+      {
+       "flag": "clue_lantern_3"
+      }
+     ]
+    },
+    "dialog": "D_C02_M3A_READY",
+    "go": true
+   },
+   {
+    "when": {
+     "flag": "clue_lantern_2"
+    },
+    "dialog": "D_C02_M3A_LEFT3"
+   },
+   {
+    "when": {
+     "flag": "clue_lantern_3"
+    },
+    "dialog": "D_C02_M3A_LEFT2"
+   }
+  ],
   "steps": [
    {
     "id": "C1",
@@ -4149,7 +4626,7 @@ window.QUESTS_C02_CONTENT = {
    },
    {
     "id": "BOSS",
-    "goal": "在第 2 層停下呼呼號。",
+    "goal": "在第 2 層停下吹熄燈的機器。",
     "done": {
      "any": [
       {
@@ -4235,13 +4712,13 @@ window.QUESTS_C02_CONTENT = {
       }
      ]
     },
-    "hint": "M5"
+    "hint": "M5A"
    },
    {
     "id": "BACK",
     "goal": "到板橋的蒸汽機車展示館，找列車長伯伯。",
     "talk": "c02_loco_guide",
-    "hint": "M5"
+    "hint": "M5B"
    }
   ],
   "hint_prefix": "D_C02_HINT_",
@@ -4281,6 +4758,7 @@ window.QUESTS_C02_CONTENT = {
   "requires": [
    "Q4_C02_M1"
   ],
+  "hint": "S1",
   "hint_prefix": "D_C02_HINT_",
   "reward": {
    "exp": 6,
@@ -4298,7 +4776,7 @@ window.QUESTS_C02_CONTENT = {
   "map": "NI4",
   "kind": "help",
   "line": "side",
-  "goal": "幫十三行博物館的解說員姊姊算珠子，答對 3 題數學。",
+  "goal": "陪十三行的解說員姊姊答對 3 題數學。",
   "subject": "數學",
   "units": [],
   "count": 3,
@@ -4310,6 +4788,7 @@ window.QUESTS_C02_CONTENT = {
   "requires": [
    "Q4_C02_M1"
   ],
+  "hint": "S2",
   "hint_prefix": "D_C02_HINT_",
   "reward": {
    "exp": 6,
@@ -4340,6 +4819,7 @@ window.QUESTS_C02_CONTENT = {
   "requires_cond": {
    "flag": "clue_lantern_3"
   },
+  "hint": "S3",
   "hint_prefix": "D_C02_HINT_",
   "reward": {
    "exp": 6,
@@ -4369,6 +4849,7 @@ window.QUESTS_C02_CONTENT = {
   "requires": [
    "Q4_C02_M1"
   ],
+  "hint": "S4",
   "hint_prefix": "D_C02_HINT_",
   "reward": {
    "exp": 6,
@@ -4403,6 +4884,9 @@ window.QUESTS_C02_CONTENT = {
   "requires": [
    "Q4_C02_M1"
   ],
+  "hint": "S5",
+  "goal_ready": "3 張車票找齊了！回菁桐，交給小鐵。",
+  "hint_ready": "S5R",
   "hint_prefix": "D_C02_HINT_",
   "reward": {
    "exp": 2,
@@ -4420,7 +4904,7 @@ window.QUESTS_C02_CONTENT = {
   "map": "N02",
   "kind": "help",
   "line": "side",
-  "goal": "幫淡水的外國旅客，答對 3 題英語。",
+  "goal": "陪淡水的外國旅客說英文，答對 3 題。",
   "subject": "英語",
   "units": [],
   "count": 3,
@@ -4432,6 +4916,7 @@ window.QUESTS_C02_CONTENT = {
   "requires": [
    "Q4_C02_M1"
   ],
+  "hint": "S6",
   "hint_prefix": "D_C02_HINT_",
   "reward": {
    "exp": 6,
@@ -4461,6 +4946,7 @@ window.QUESTS_C02_CONTENT = {
   "requires": [
    "Q4_C02_M1"
   ],
+  "hint": "S7",
   "return_to": {
    "npc": "c02_yl_ranger",
    "map": "N06"
@@ -4522,9 +5008,19 @@ window.QUESTS_C02_CONTENT = {
   "requires": [
    "Q4_C02_M1"
   ],
+  "hint": "S8",
   "return_to": {
    "npc": "c02_yl_photo",
    "map": "N06"
+  },
+  "goal_ready": "東西都找齊了！回野柳，交給拍照叔叔。",
+  "hint_ready": "S8R",
+  "have_of": {
+   "flags": [
+    "IT_C02_HAT",
+    "IT_C02_LENS",
+    "IT_C02_MAP"
+   ]
   },
   "steps": [
    {
@@ -4631,7 +5127,7 @@ window.QUESTS_C02_CONTENT = {
     "done": {
      "flag": "_dlg:D_C02_WL_UNCLE_A"
     },
-    "hint": "WL_BIRD"
+    "hint": "S9U"
    },
    {
     "id": "BIRD",
@@ -4660,7 +5156,7 @@ window.QUESTS_C02_CONTENT = {
     "id": "BACK",
     "goal": "把天燈拿回獵寮給舅舅看。",
     "talk": "c02_wl_uncle",
-    "hint": "WL_LEVER"
+    "hint": "S9B"
    }
   ],
   "hint_prefix": "D_C02_HINT_",
@@ -4698,6 +5194,7 @@ window.QUESTS_C02_CONTENT = {
   "requires_cond": {
    "flag": "_dlg:D_C02_WL_UNCLE_A"
   },
+  "hint": "S10",
   "return_to": {
    "npc": "c02_wl_uncle",
    "map": "WL1"
@@ -4717,6 +5214,13 @@ window.QUESTS_C02_CONTENT = {
       {
        "flag": "IT_C02_SCRAP_3"
       }
+     ]
+    },
+    "have_of": {
+     "flags": [
+      "IT_C02_SCRAP_1",
+      "IT_C02_SCRAP_2",
+      "IT_C02_SCRAP_3"
      ]
     }
    },
@@ -4754,6 +5258,327 @@ window.SPEAKER_ART_C02_CONTENT = {
  "piaopiao": "boss_b02_piaopiao",
  "kaito": "npc_kaito"
 };
+window.NEXT_STEPS_C02_CONTENT = [
+ {
+  "id": "NEXT_START",
+  "when": {
+   "not": {
+    "quest": "Q4_C02_M1"
+   }
+  },
+  "goal": "去菁桐車站，找站務員阿伯說話。",
+  "hint": "NEXT_START",
+  "hint_prefix": "D_C02_HINT_"
+ },
+ {
+  "id": "NEXT_M23",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M1"
+    },
+    {
+     "not": {
+      "quest": "Q4_C02_M2"
+     }
+    },
+    {
+     "not": {
+      "quest": "Q4_C02_M3"
+     }
+    }
+   ]
+  },
+  "goal": "去鶯歌窯場找小陶，或和阿哲說話。",
+  "hint": "NEXT_M23",
+  "hint_prefix": "D_C02_HINT_"
+ },
+ {
+  "id": "NEXT_M2",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M3"
+    },
+    {
+     "not": {
+      "quest": "Q4_C02_M2"
+     }
+    }
+   ]
+  },
+  "goal": "去鶯歌窯場，找小陶說話。",
+  "hint": "NEXT_M2",
+  "hint_prefix": "D_C02_HINT_"
+ },
+ {
+  "id": "NEXT_M3",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M2"
+    },
+    {
+     "not": {
+      "quest": "Q4_C02_M3"
+     }
+    }
+   ]
+  },
+  "goal": "和跟在後面的阿哲說話，一起找線索。",
+  "hint": "NEXT_M3",
+  "hint_prefix": "D_C02_HINT_"
+ },
+ {
+  "id": "NEXT_M4",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M2"
+    },
+    {
+     "quest": "Q4_C02_M3"
+    },
+    {
+     "not": {
+      "quest": "Q4_C02_M4"
+     }
+    }
+   ]
+  },
+  "goal": "去菁桐的礦坑口附近，找老礦工阿公。",
+  "hint": "M4A",
+  "hint_prefix": "D_C02_HINT_"
+ },
+ {
+  "id": "NEXT_M5",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M4"
+    },
+    {
+     "not": {
+      "quest": "Q4_C02_M5"
+     }
+    }
+   ]
+  },
+  "goal": "去菁桐車站，找站務員阿伯。",
+  "hint": "NEXT_M5",
+  "hint_prefix": "D_C02_HINT_"
+ },
+ {
+  "id": "CARD_GO",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M5"
+    },
+    {
+     "not": {
+      "flag": "_chIn3"
+     }
+    }
+   ]
+  },
+  "goal": "第 2 章完成了！猜出預告卡的下一站，再到車站找站務員。",
+  "hint": "CARD",
+  "hint_prefix": "D_C02_HINT_",
+  "open_chapter": 3
+ },
+ {
+  "id": "CARD",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M5"
+    },
+    {
+     "not": {
+      "flag": "_chIn3"
+     }
+    }
+   ]
+  },
+  "goal": "第 2 章完成了！想想預告卡的謎題，猜猜下一站。",
+  "hint": "CARD",
+  "hint_prefix": "D_C02_HINT_"
+ }
+];
+window.NOTEBOOK_PAGES_C02_CONTENT = [
+ {
+  "id": "NB_C02_ARRIVE",
+  "title": "抵達",
+  "when": {
+   "any": [
+    {
+     "flag": "_dlg:D_C02_ARRIVE"
+    },
+    {
+     "active": "Q4_C02_M1"
+    },
+    {
+     "quest": "Q4_C02_M1"
+    }
+   ]
+  },
+  "text": "預告卡指向平溪線的終點站菁桐。"
+ },
+ {
+  "id": "NB_C02_CASE",
+  "title": "案件",
+  "when": {
+   "any": [
+    {
+     "active": "Q4_C02_M1"
+    },
+    {
+     "quest": "Q4_C02_M1"
+    }
+   ]
+  },
+  "text": "板橋的蒸汽火車頭不見了。昨晚一串發光的燈，吊著黑黑的大東西飛過鐵道。",
+  "who": "菁桐的站務員阿伯"
+ },
+ {
+  "id": "NB_C02_SCENE",
+  "title": "現場",
+  "when": {
+   "quest": "Q4_C02_M1"
+  },
+  "text": "板橋蒸汽機車展示館的玻璃屋空了。借條：火車頭借去看星星。"
+ },
+ {
+  "id": "NB_C02_REQUEST",
+  "title": "委託",
+  "when": {
+   "any": [
+    {
+     "active": "Q4_C02_M2"
+    },
+    {
+     "quest": "Q4_C02_M2"
+    }
+   ]
+  },
+  "text": "要找回黏土 3 塊、老闆娘的釉藥、修坯刀。",
+  "who": "鶯歌窯場的小陶"
+ },
+ {
+  "id": "NB_C02_PROOF",
+  "title": "物證",
+  "when": {
+   "quest": "Q4_C02_M2"
+  },
+  "text": "修坯刀的木柄上，刻著和借條一樣的海鷗。"
+ },
+ {
+  "id": "NB_C02_CLUE1",
+  "title": "線索 1",
+  "when": {
+   "flag": "clue_lantern_1"
+  },
+  "text": "怪人背著一大疊紙和細竹圈，手上沾著墨汁。",
+  "who": "菁桐的站務員阿伯"
+ },
+ {
+  "id": "NB_C02_CLUE2",
+  "title": "線索 2",
+  "when": {
+   "flag": "clue_lantern_2"
+  },
+  "text": "他問哪裡風最小，要讓東西飛上天。天燈靠熱空氣變輕才飛，他卻說是轉發條。",
+  "who": "紅毛城的導覽志工哥哥"
+ },
+ {
+  "id": "NB_C02_CLUE3",
+  "title": "線索 3",
+  "when": {
+   "flag": "clue_lantern_3"
+  },
+  "text": "他在紙上寫「願望」，袖子被煙燻黑。",
+  "who": "昇平戲院前的阿姨"
+ },
+ {
+  "id": "NB_C02_DEDUCE",
+  "title": "推理",
+  "when": {
+   "quest": "Q4_C02_M3"
+  },
+  "text": "紙＋竹圈＋墨汁寫願望＋飛上天 → 怪盜這次扮成「天燈師傅」。"
+ },
+ {
+  "id": "NB_C02_NEXT",
+  "title": "礦工阿公",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C02_M2"
+    },
+    {
+     "quest": "Q4_C02_M3"
+    }
+   ]
+  },
+  "text": "菁桐的老礦工阿公，看過燈籠抬著東西進礦坑。"
+ },
+ {
+  "id": "NB_C02_MINE",
+  "title": "礦坑",
+  "when": {
+   "any": [
+    {
+     "active": "Q4_C02_M4"
+    },
+    {
+     "quest": "Q4_C02_M4"
+    }
+   ]
+  },
+  "text": "坑道裡沒有小地圖。推錯了可以拉拉桿重來。最深處有 3 塊壓力板。"
+ },
+ {
+  "id": "NB_C02_LOCO",
+  "title": "火車頭",
+  "when": {
+   "flag": "_dlg:D_C02_ND2_LOCO"
+  },
+  "text": "火車頭被燈籠吊到菁桐的鐵道盡頭了。"
+ },
+ {
+  "id": "NB_C02_WL",
+  "title": "怪天燈",
+  "when": {
+   "any": [
+    {
+     "flag": "_dlg:D_C02_WL_LANTERN"
+    },
+    {
+     "quest": "Q4_C02_S9"
+    }
+   ]
+  },
+  "text": "烏來山上有一盞破掉的天燈，裡面全是小齒輪和發條。真正的天燈是靠熱空氣飛的。"
+ },
+ {
+  "id": "NB_C02_REVEAL",
+  "title": "識破",
+  "when": {
+   "boss": "b02_lanternmaster"
+  },
+  "text": "天燈裡沒有熱空氣，只有刻著海鷗的螺旋槳。天燈師傅就是怪盜夜光鷗。"
+ },
+ {
+  "id": "NB_C02_CARD",
+  "title": "預告卡",
+  "when": {
+   "quest": "Q4_C02_M5"
+  },
+  "text": "我在一座常常下雨的港口。\n大家叫它「雨＿」，答案是兩個字，\n第二個字就是「港」。\n去港口邊最亮的那個地方找我。\n附註：我真的是故意飛的。\n下一站：答案的地方。",
+  "kind": "card"
+ }
+];
 window.ITEM_ON_GET_C02_CONTENT = {
  "c02_uncle_hat": {
   "flag": "IT_C02_HAT"
@@ -4811,7 +5636,7 @@ window.CH02_CONTENT_OVERLAY = {
     "name": "列車長伯伯（展示館的導覽志工，虛構）",
     "dialog_done": {
      "quest": "Q4_C02_M5",
-     "dialog": "D_C02_LOCO_IDLE_END"
+     "dialog": "D_C02_LOCO_TOUR"
     }
    },
    "c02_atayal": {
@@ -5261,6 +6086,10 @@ window.CH02_CONTENT_OVERLAY = {
    "c02_wl_uncle": {
     "dialog": "D_C02_WL_UNCLE_IDLE",
     "name": "雅婷的舅舅",
+    "dialog_done": {
+     "quest": "Q4_C02_M5",
+     "dialog": "D_C02_WL_UNCLE_IDLE_END"
+    },
     "quest": "Q4_C02_S10",
     "quests": [
      "Q4_C02_S10"
@@ -5273,6 +6102,16 @@ window.CH02_CONTENT_OVERLAY = {
   }
  },
  "notes": {
+  "N01": {
+   "57,33": {
+    "dialog_after": {
+     "when": {
+      "quest": "Q4_C02_M5"
+     },
+     "dialog": "D_C02_NOTE_N01_LOCO_BACK"
+    }
+   }
+  },
   "N06": {
    "37,19": {
     "flag": "_note:N06:女王頭"

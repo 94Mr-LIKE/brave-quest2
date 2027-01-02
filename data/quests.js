@@ -1,7 +1,7 @@
 /*
  * 勇者大冒險II — 委託（台北章 v0.6：主線 6、支線 8）
  * 由工具產生（tools/build_content.js），請勿手動修改：請改 content/ch01/ 再重跑 node tools/build_content.js
- * 來源：content/ch01/quests.json、notebook.json、jokes.json；切片 Q4_TUT_*、Q4_T01_*、Q4_T02_*、Q4_T03_* 停用不輸出
+ * 來源：content/ch01/quests.json、notebook.json、jokes.json、next_steps.json；切片 Q4_TUT_*、Q4_T01_*、Q4_T02_*、Q4_T03_* 停用不輸出
  */
 window.QUESTS = {
  "Q4_C01_M1": {
@@ -55,6 +55,8 @@ window.QUESTS = {
   "line": "main",
   "goal": "在士林打倒晃晃吊環，帶 2 個『吊環的小發條』給故宮展場的陳館長。",
   "log_next": "天文館的解說員姊姊需要幫忙。也可以回博覽會會場找阿哲。",
+  "goal_ready": "小發條找齊了！回故宮展場，交給陳館長。",
+  "hint_ready": "M2_READY",
   "teaches": [
    "戰鬥"
   ],
@@ -92,6 +94,8 @@ window.QUESTS = {
   "line": "main",
   "goal": "在士林和萬華打倒發條小蟲，找回 4 個『星星齒輪』，交給天文館的解說員姊姊。",
   "log_next": "星空裡的藍字說：『白菜在圓山的地底下。』先和阿哲把線索整理好。",
+  "goal_ready": "星星齒輪找齊了！回天文館，交給解說員姊姊。",
+  "hint_ready": "M3_READY",
   "subject": "自然",
   "units": [],
   "count": null,
@@ -126,13 +130,21 @@ window.QUESTS = {
   }
  },
  "Q4_C01_M4": {
-  "title": "誰是古董鑑定師？",
+  "title": "放大鏡的主人是誰？",
   "giver": "classmate",
   "map": "T01",
   "kind": "deduce",
   "line": "main",
-  "goal": "問故宮的展場志工姊姊、剝皮寮的老碗阿伯、天文館的解說員姊姊，再回博覽會會場和阿哲一起推理。",
+  "goal": "問故宮的展場志工姊姊、天文館的解說員姊姊、剝皮寮的老碗阿伯，再回博覽會會場和阿哲一起推理。",
   "log_next": "推理完成！也幫天文館找回星星齒輪後，到劍潭山步道找巡守隊阿伯。",
+  "log_next_rules": [
+   {
+    "when": {
+     "quest": "Q4_C01_M3"
+    },
+    "text": "到劍潭山步道，找巡守隊阿伯。從會場的基隆河畔步道出口過去。"
+   }
+  ],
   "subject": "社會",
   "units": [],
   "count": null,
@@ -160,7 +172,8 @@ window.QUESTS = {
    ],
    "answer": "古董鑑定師",
    "dialog_wrong": "D_C01_M4_WRONG",
-   "dialog_need": "D_C01_M4_WAIT"
+   "dialog_need": "D_C01_M4_WAIT",
+   "dialog_think": "D_C01_M4_THINK"
   },
   "steps": [
    {
@@ -173,19 +186,19 @@ window.QUESTS = {
    },
    {
     "id": "C2",
-    "goal": "問剝皮寮的老碗阿伯。",
-    "done": {
-     "flag": "clue_appraiser_2"
-    },
-    "hint": "M4C2"
-   },
-   {
-    "id": "C3",
     "goal": "問天文館的解說員姊姊。",
     "done": {
      "flag": "clue_appraiser_3"
     },
     "hint": "M4C3"
+   },
+   {
+    "id": "C3",
+    "goal": "問剝皮寮的老碗阿伯。",
+    "done": {
+     "flag": "clue_appraiser_2"
+    },
+    "hint": "M4C2"
    },
    {
     "id": "T",
@@ -307,7 +320,7 @@ window.QUESTS = {
    },
    {
     "id": "B",
-    "goal": "到大稻埕碼頭和古董鑑定師對決。",
+    "goal": "到大稻埕碼頭的旗桿旁，和古董鑑定師對決。",
     "done": {
      "any": [
       {
@@ -393,7 +406,7 @@ window.QUESTS = {
   "map": "T04",
   "kind": "help",
   "line": "side",
-  "goal": "士林站的站務員請你幫外國旅客問路，答對 3 題英語。",
+  "goal": "幫士林站的外國旅客問路，陪他答對 3 題。",
   "subject": "英語",
   "units": [],
   "count": 3,
@@ -475,6 +488,9 @@ window.QUESTS = {
   "kind": "hunt",
   "line": "side",
   "goal": "在萬華打倒轉轉指北針，找回 3 片『香草葉』給青草巷的青草阿姨。",
+  "goal_ready": "香草葉找齊了！回青草巷，交給青草阿姨。",
+  "hint_ready": "S3_READY",
+  "drop_miss": "這次沒有掉香草葉，再找一隻試試。",
   "subject": "自然",
   "units": [],
   "count": null,
@@ -491,6 +507,7 @@ window.QUESTS = {
   "requires": [
    "Q4_C01_M2"
   ],
+  "hint": "S3",
   "reward": {
    "exp": 1,
    "gold": 6,
@@ -534,7 +551,7 @@ window.QUESTS = {
   "map": "T08",
   "kind": "help",
   "line": "side",
-  "goal": "幫碼頭的搬貨大哥數貨箱，答對 3 題數學。",
+  "goal": "陪碼頭的搬貨大哥練習算數，答對 3 題數學。",
   "subject": "數學",
   "units": [],
   "count": 3,
@@ -628,21 +645,21 @@ window.NOTEBOOK_PAGES = [
   }
  },
  {
-  "id": "NB_C01_CLUE2",
-  "title": "線索 2",
-  "who": "剝皮寮的老碗阿伯",
-  "text": "他用白手套摸老碗，說『這是真品』。",
-  "when": {
-   "flag": "clue_appraiser_2"
-  }
- },
- {
   "id": "NB_C01_CLUE3",
-  "title": "線索 3",
+  "title": "線索 2",
   "who": "天文館的解說員姊姊",
   "text": "他的筆記本寫滿年代、真假、價值，還想幫星星估價。",
   "when": {
    "flag": "clue_appraiser_3"
+  }
+ },
+ {
+  "id": "NB_C01_CLUE2",
+  "title": "線索 3",
+  "who": "剝皮寮的老碗阿伯",
+  "text": "他用白手套摸老碗，說『這是真品』。",
+  "when": {
+   "flag": "clue_appraiser_2"
   }
  },
  {
@@ -667,7 +684,15 @@ window.NOTEBOOK_PAGES = [
   "when": {
    "all": [
     "Q4_C01_M4",
-    "Q4_C01_M3"
+    "Q4_C01_M3",
+    {
+     "not": {
+      "active": "Q4_C01_M5"
+     }
+    },
+    {
+     "not": "Q4_C01_M5"
+    }
    ]
   }
  },
@@ -714,8 +739,8 @@ window.NOTEBOOK_PAGES = [
 ];
 window.JOKE_CARDS = {
  "JOKE_C01_1": {
-  "q": "翠玉白菜為什麼從來不會被罵「白目」？",
-  "a": "因為它一半是綠的呀！",
+  "q": "翠玉白菜為什麼不怕蟲？",
+  "a": "因為蟲蟲早就住在上面了！",
   "note": "我覺得很好笑，阿咕說不好笑。"
  },
  "JOKE_C01_2": {
@@ -729,3 +754,215 @@ window.JOKE_CARDS = {
   "note": "不准笑！好啦，可以笑一點點。"
  }
 };
+window.NEXT_STEPS_C01_CONTENT = [
+ {
+  "id": "NEXT_START",
+  "when": {
+   "not": {
+    "quest": "Q4_C01_M1"
+   }
+  },
+  "goal": "去故宮展場，找陳館長說話。",
+  "hint": "NEXT_START",
+  "hint_prefix": "D_C01_HINT_",
+  "here": [
+   {
+    "map": "TI1",
+    "when": {
+     "not": {
+      "flag": "_dlg:D_C01_THEFT"
+     }
+    },
+    "goal": "去展場中間，看看翠玉白菜的展櫃。",
+    "hint": "START_CASE"
+   },
+   {
+    "map": "TI1",
+    "goal": "走到陳館長旁邊，和他說話。",
+    "hint": "START_HERE"
+   }
+  ]
+ },
+ {
+  "id": "NEXT_M2",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C01_M1"
+    },
+    {
+     "not": {
+      "quest": "Q4_C01_M2"
+     }
+    }
+   ]
+  },
+  "goal": "再跟故宮展場的陳館長說說話。",
+  "hint": "NEXT_M2",
+  "hint_prefix": "D_C01_HINT_"
+ },
+ {
+  "id": "NEXT_M34",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C01_M1"
+    },
+    {
+     "quest": "Q4_C01_M2"
+    },
+    {
+     "not": {
+      "quest": "Q4_C01_M3"
+     }
+    },
+    {
+     "not": {
+      "quest": "Q4_C01_M4"
+     }
+    }
+   ]
+  },
+  "goal": "去天文館找解說員姊姊，或回博覽會會場找阿哲。",
+  "hint": "NEXT_M34",
+  "hint_prefix": "D_C01_HINT_"
+ },
+ {
+  "id": "NEXT_M3",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C01_M1"
+    },
+    {
+     "quest": "Q4_C01_M2"
+    },
+    {
+     "quest": "Q4_C01_M4"
+    },
+    {
+     "not": {
+      "quest": "Q4_C01_M3"
+     }
+    }
+   ]
+  },
+  "goal": "去士林的天文館，找解說員姊姊說話。",
+  "hint": "NEXT_M3",
+  "hint_prefix": "D_C01_HINT_"
+ },
+ {
+  "id": "NEXT_M4",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C01_M1"
+    },
+    {
+     "quest": "Q4_C01_M2"
+    },
+    {
+     "quest": "Q4_C01_M3"
+    },
+    {
+     "not": {
+      "quest": "Q4_C01_M4"
+     }
+    }
+   ]
+  },
+  "goal": "回博覽會會場，找阿哲說話。",
+  "hint": "NEXT_M4",
+  "hint_prefix": "D_C01_HINT_"
+ },
+ {
+  "id": "NEXT_M5",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C01_M1"
+    },
+    {
+     "quest": "Q4_C01_M2"
+    },
+    {
+     "quest": "Q4_C01_M3"
+    },
+    {
+     "quest": "Q4_C01_M4"
+    },
+    {
+     "not": {
+      "quest": "Q4_C01_M5"
+     }
+    }
+   ]
+  },
+  "goal": "去劍潭山步道，找巡守隊阿伯說話。",
+  "hint": "M5S",
+  "hint_prefix": "D_C01_HINT_"
+ },
+ {
+  "id": "NEXT_M6",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C01_M1"
+    },
+    {
+     "quest": "Q4_C01_M2"
+    },
+    {
+     "quest": "Q4_C01_M3"
+    },
+    {
+     "quest": "Q4_C01_M4"
+    },
+    {
+     "quest": "Q4_C01_M5"
+    },
+    {
+     "not": {
+      "quest": "Q4_C01_M6"
+     }
+    }
+   ]
+  },
+  "goal": "去大稻埕碼頭，找船伕阿伯說話。",
+  "hint": "NEXT_M6",
+  "hint_prefix": "D_C01_HINT_"
+ },
+ {
+  "id": "CARD",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C01_M1"
+    },
+    {
+     "quest": "Q4_C01_M2"
+    },
+    {
+     "quest": "Q4_C01_M3"
+    },
+    {
+     "quest": "Q4_C01_M4"
+    },
+    {
+     "quest": "Q4_C01_M5"
+    },
+    {
+     "quest": "Q4_C01_M6"
+    },
+    {
+     "not": {
+      "flag": "_chIn2"
+     }
+    }
+   ]
+  },
+  "goal": "第 1 章完成了！想想預告卡的謎題，猜猜下一站。",
+  "hint": "CARD",
+  "hint_prefix": "D_C01_HINT_"
+ }
+];

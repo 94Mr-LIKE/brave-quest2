@@ -58,6 +58,11 @@
       function (n) { return !n.disabled && n.offsetParent !== null; });
   }
 
+  /** 待辦 #56：「✕ 關閉」後面緊接著標題的面板（舊 Safari 不支援 :has，改掛 class） */
+  function hasCloseH2(node) {
+    return Array.prototype.some.call(node.children || [], function (c) { var n = c.nextElementSibling; return !!(c.classList && c.classList.contains('close') && n && n.tagName === 'H2'); });
+  }
+
   /**
    * 開一個視窗。opts: { modal(預設 true，有半透明遮罩), label, onClose, escClose(預設 true), focus(要先聚焦的元素) }
    * 回傳 { node, close() }
@@ -73,6 +78,7 @@
     var entry = { node: wrap, content: content, onClose: opts.onClose, prevFocus: document.activeElement, escClose: opts.escClose !== false, modal: modal, passMove: passMove };
     stack.push(entry);
     setTimeout(function () {
+      if (hasCloseH2(content)) content.classList.add('has-close-h2');
       var f = opts.focus || focusables(content)[0];
       if (f && document.body.contains(f)) f.focus();
     }, 30);

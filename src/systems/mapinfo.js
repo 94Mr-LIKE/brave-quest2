@@ -86,6 +86,48 @@
     }
     return null;
   }
+  // 是否乘筏只看腳下的字元。從陸地進圖時，四向找最近的水道，避開水流推回區。
+  function onRaft(map, x, y) {
+    return !!map.raft && map.raft.chars.indexOf((map.grid[y] || '')[x]) >= 0;
+  }
+  function raftSpot(map, x, y) {
+    return nearestStandable(function (a, b) {
+      return onRaft(map, a, b) && !(map.triggers || []).some(function (t) {
+        var r = t.area;
+        return t.sfx === 'raft_push' && a >= r[0] && a < r[0] + r[2] && b >= r[1] && b < r[1] + r[3];
+      });
+    }, map.grid[0].length, map.grid.length, x, y);
+  }
+  /** 站在竹筏上、下方那格不是水：主角、竿子和竹筏一起往上移 16px，筏身才不會壓在木板、蘆葦或石頭上（raftNudge 再補剩下的，合計和空筏停的高度一樣）。 */
+  function raftLift(map, x, y) {
+    return map.raft && onRaft(map, x, y) && !onRaft(map, x, y + 1) ? 16 : 0;
+  }
+  /**
+   * v0.7.16 竹筏圖比一格大：靠岸時要往水面挪多少像素，才不會壓在木板或蘆葦上。
+   * across＝筏身橫著擺（左右各多出 14px）；empty＝沒有人站在上面（可以整艘離開木板）。
+   * 木台的邊柱會畫進隔壁水格約 14px，所以旁邊是陸地時比旁邊是蘆葦多挪一些。
+   */
+  function raftNudge(map, x, y, across, empty) {
+    var row = map.grid[y] || '';
+    var push = function (c) {   // 這一側要讓開多少
+      if (c === '.') return across ? (empty ? 28 : 20) : (empty ? 14 : 8);
+      return across ? 14 : 0;
+    };
+    var l = onRaft(map, x - 1, y) ? 0 : push(row[x - 1]), r = onRaft(map, x + 1, y) ? 0 : push(row[x + 1]);
+    var dx = l - r;   // 兩邊都是岸（只有一格寬）就取中間
+    // 下方是木板：木板的畫比格線高 8px 左右，筏身再多退 10px；載人時主角已經連筏上移 16px（raftLift），空筏自己移
+    var low = onRaft(map, x, y + 1) ? 0 : (map.grid[y + 1] || '')[x] === '.' ? 26 : 16;
+    return { x: dx, y: -(empty || !low ? low : low - 16) || 0 };
+  }
+  /** v0.7.17 看條件出現的大擺設（props[].block）現在擋住的格子 {"x,y": true}；shown(pr)＝這個擺設現在在不在場 */
+  function propCells(map, shown) {
+    var out = {};
+    (map.props || []).forEach(function (pr) {
+      if (!pr.block || !shown(pr)) return;
+      pr.block.forEach(function (r) { for (var y = r[1]; y <= r[3]; y++) for (var x = r[0]; x <= r[2]; x++) out[x + ',' + y] = true; });
+    });
+    return out;
+  }
   /** 還沒打開的隱藏區封鎖格 {"x,y": true} */
   function closedCells(m, isOpen) {
     var closed = {};
@@ -138,7 +180,9 @@
 
   // ---------------------------------------------------------------- 招牌
   var SIGN_KIND = { general: 'general', item: 'item', weapon: 'weapon', armor: 'armor', inn: 'inn',
-    c04_item_yilan: 'item', c04_gear_yilan: 'weapon' };   // v0.7.15 第 4 章 YI3 兩家店（原本都退回「雜貨」）
+    c04_item_yilan: 'item', c04_gear_yilan: 'weapon',   // v0.7.15 第 4 章 YI3 兩家店（原本都退回「雜貨」）
+    c03_item_port: 'item', c03_gear_port: 'weapon',   // v0.7.16 第 3 章 KI3 兩家店（原本都退回「雜貨」）
+    c01_weapon_shilin: 'weapon', c01_item_ddc: 'item', c01_snack_wanhua: 'item' };   // v0.7.16 第 1 章三家店（T04-01、T05-11、TI4-02）；圓山紀念品店照舊是「雜貨」
   var SIGN_TEXT = { general: '雜貨', item: '道具', weapon: '武器', armor: '防具', inn: '旅店' };
 
   /**
@@ -635,7 +679,8 @@
     return { x: view.x + Math.min(view.w - 1, Math.floor(px / cssW * view.w)), y: view.y + Math.min(view.h - 1, Math.floor(py / cssH * view.h)) };
   }
 
-  var MapInfo = { noteSignHidden: noteSignHidden, sparkleCell: sparkleCell, sparkleSeen: sparkleSeen, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpot: innSpot, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostShow: ghostShow, GHOST_HEAD_PART: GHOST_HEAD_PART, GHOST_HEAD_COVER: GHOST_HEAD_COVER, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
+  var MapInfo = { propCells: propCells, noteSignHidden: noteSignHidden, sparkleCell: sparkleCell, sparkleSeen: sparkleSeen, STATUE_SPRITE: STATUE_SPRITE, STATUE_NAME: STATUE_NAME, shrineSpots: shrineSpots, shrineAt: shrineAt, plaqueSpots: plaqueSpots, landmarks: landmarks, landmarkAt: landmarkAt, placeLabels: placeLabels, tileFromMinimap: tileFromMinimap, ANIMAL_SAY: ANIMAL_SAY, animalSpecs: animalSpecs, animalTiles: animalTiles, awayTarget: awayTarget, REC_LEVEL: REC_LEVEL, recLevel: recLevel, levelText: levelText, nameWithLevel: nameWithLevel, innDialog: innDialog, innSpot: innSpot, innSpeaker: innSpeaker, innKeeperSprite: innKeeperSprite, innSpeakerSprite: innSpeakerSprite, innKeeperName: innKeeperName, SAFE_RADIUS: SAFE_RADIUS, safePoints: safePoints, inSafeZone: inSafeZone, upperCells: upperCells, rectHitsCells: rectHitsCells, FG_MASK_K: FG_MASK_K, GHOST_MIN_COVER: GHOST_MIN_COVER, fgCover: fgCover, ghostHit: ghostHit, ghostShow: ghostShow, GHOST_HEAD_PART: GHOST_HEAD_PART, GHOST_HEAD_COVER: GHOST_HEAD_COVER, ghostCellRects: ghostCellRects, inClosedHidden: inClosedHidden, nearestStandable: nearestStandable, relocateBlocked: relocateBlocked, signSpots: signSpots, SIGN_TEXT: SIGN_TEXT, litArt: litArt, mechCells: mechCells, bgmFor: bgmFor, battleBgm: battleBgm, MAP_BGM: MAP_BGM, BOSS_BGM: BOSS_BGM, INTERIOR_BGM: INTERIOR_BGM,
+    onRaft: onRaft, raftSpot: raftSpot, raftNudge: raftNudge, raftLift: raftLift,
     wanderTarget: wanderTarget, petSpot: petSpot, glowRgb: glowRgb, lightSpots: lightSpots, scaleMap: scaleMap, scalePoint: scalePoint, snapCell: snapCell,
     LEGACY_DIMS: LEGACY_DIMS, savedDims: savedDims, currentDims: currentDims, remapPoint: remapPoint, migrateCoords: migrateCoords };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.MapInfo = MapInfo; }

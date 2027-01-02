@@ -38,7 +38,7 @@ window.MAPS_CH03_DRAFT = {
    "TT========================================================TTTTTTTTTTTTTT",
    "TT========================================================T..KKKKKK..TTT",
    "TT========================================================T..KKKKKK..TTT",
-   "TT.....................RR.........................RR......T..KKKKKK..TTT",
+   "TT.....................RR.........................==......T..KKKKKK..TTT",
    "TTKKKKKK..KKKK...RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRR...T..KKKKKK..TTT",
    "TTKKKKKK..KKKK...RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRRRRRR...T...==.....TTT",
    "TT...............HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHHHHHH...T...==.....TTT",
@@ -49,8 +49,8 @@ window.MAPS_CH03_DRAFT = {
    "TT========================================================TTTT==TTTTTTTT",
    "================================================================TTTTTTTT",
    "================================================================TTTTTTTT",
-   "T==========KKKK=================================================TTTTTTTT",
-   "T==========KKKK===========RRKKKKK==RR====RRKKKKRR==RR===========TTTTTTTT",
+   "===========KKKK=================================================TTTTTTTT",
+   "T==========KKKK=============KKKKK==RR======KKKK=================TTTTTTTT",
    "TTTRRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRR..TTTT==TTTTTTTT",
    "TTTRRRRRRRRRRRRRRRRR..RRRRRRRRRRRRRRRR==RRRRRRRRRRRRRRRR..TTTT==.TTTTTTT",
    "TTTHHHHHHHHHHHHHHHHH..HHHHHHHHHHHHHHHH==HHHHHHHHHHHHHHHH..TTTT==.TTTTTTT",
@@ -60,7 +60,7 @@ window.MAPS_CH03_DRAFT = {
    "TTT=======================================================TTTTTUTTTTTTTT",
    "TTT=======================================================TTTTTUTTTTTTTT",
    "TTT=======================================================TTTTTUTTTTTTTT",
-   "TT=======RR==========RR=....====....RRRR..........RR......TTTTTUTTTTTTTT",
+   "TT======================....====....====..........==......TTTTTUTTTTTTTT",
    "TT..RRRRRRRRRRRRRRRRRRRRRRRR====RRRRRRRRRRRRRRRRRRRRRRRR..TTTTTUTTTTTTTT",
    "TT..RRRRRRRRRRRRRRRRRRRRRRRR====RRRRRRRRRRRRRRRRRRRRRRRR..TTTTTUTTTTTTTT",
    "TT..HHHHHHHHHHHHHHHHHHHHHHHH====HHHHHHHHHHHHHHHHHHHHHHHH..TTTTTUTTTTTTTT",
@@ -70,7 +70,7 @@ window.MAPS_CH03_DRAFT = {
    "==========================================================TTTTTTTTTTTTTT",
    "==========================================================TTTTTTTTTTTTTT",
    "T=========================================================TTTTTTTTTTTTTT",
-   "TT......KKKK....KK..........====........KKKK....KK........TTTTTTTTTTTTTT",
+   "TT......KKKK....KK.........K====K.......KKKK....KK........TTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT====TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -210,6 +210,7 @@ window.MAPS_CH03_DRAFT = {
      {
       "map": "K06",
       "name": "望海巷公車站",
+      "art": "obj_e01_shuttle_bus_on_96",
       "tx": 27,
       "ty": 4,
       "requires": {
@@ -453,9 +454,32 @@ window.MAPS_CH03_DRAFT = {
     ],
     "chests": [
      "C_K01_H"
+    ],
+    "covers": [
+     "obj_hd_bush_c03_k01_00",
+     "obj_hd_bush_c03_k01_01",
+     "obj_hd_bush_c03_k01_02",
+     "obj_hd_bush_c03_k01_03",
+     "obj_hd_bush_c03_k01_04",
+     "obj_hd_bush_c03_k01_05",
+     "obj_hd_bush_c03_k01_06",
+     "obj_hd_bush_c03_k01_07",
+     "obj_hd_bush_c03_k01_08",
+     "obj_hd_bush_c03_k01_09",
+     "obj_hd_bush_c03_k01_10"
     ]
    }
   ],
+  "sign_at": {
+   "c03_shop2": [
+    35.42,
+    16.9
+   ],
+   "c03_snack": [
+    27.6,
+    16.9
+   ]
+  },
   "exits": [
    {
     "x": 0,
@@ -578,6 +602,7 @@ window.MAPS_CH03_DRAFT = {
      {
       "map": "K06",
       "name": "望海巷公車站",
+      "art": "obj_e01_shuttle_bus_on_96",
       "tx": 27,
       "ty": 4,
       "requires": {
@@ -677,7 +702,7 @@ window.MAPS_CH03_DRAFT = {
    "TTTTTTTTTTTTTT==TT.............TT..............TTTTTTTTT",
    "TTTTTTTTTTTTTT====.............==..............TTTTTTTTT",
    "TTTTTTTTTTTTTT====....*.....*..==..............TTTTTTTTT",
-   "TTTTTTTTTTTTTT==TT....*.....*..TTTTTTTTTTTTTTTTTTTTTTTTT",
+   "TTTTTTTTTTTTTT==TT.............TTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTT==TT.............TTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTT==TT.............TTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTT==TT.............TTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -956,7 +981,26 @@ window.MAPS_CH03_DRAFT = {
     ],
     "chests": [
      "C_K02_H"
-    ]
+    ],
+    "covers": [
+     "obj_hd_bush_c03_k02_00",
+     "obj_hd_bush_c03_k02_01",
+     "obj_hd_bush_c03_k02_02",
+     "obj_hd_bush_c03_k02_03",
+     "obj_hd_bush_c03_k02_04",
+     "obj_hd_bush_c03_k02_05",
+     "obj_hd_bush_c03_k02_06",
+     "obj_hd_bush_c03_k02_07",
+     "obj_hd_bush_c03_k02_08",
+     "obj_hd_bush_c03_k02_09",
+     "obj_hd_bush_c03_k02_10",
+     "obj_hd_bush_c03_k02_11",
+     "obj_hd_bush_c03_k02_12",
+     "obj_hd_bush_c03_k02_13",
+     "obj_hd_bush_c03_k02_14",
+     "obj_hd_bush_c03_k02_15"
+    ],
+    "sparkle_when": true
    }
   ],
   "plaques": [
@@ -996,6 +1040,7 @@ window.MAPS_CH03_DRAFT = {
     "id": "EV_C03_PATROL_E",
     "npc": "c03_ranger",
     "menu_label": "搭巡邏車去燈塔",
+    "menu_icon": "🚗",
     "type": "talk",
     "to": "K04",
     "tx": 51,
@@ -1037,27 +1082,27 @@ window.MAPS_CH03_DRAFT = {
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~~~~~~~~~~~",
    "************************************************BB**************",
    "********************#################........#..BB..#...********",
-   "**####.......####...#################.........................**",
-   "**####..............#############...#................###......**",
-   "**..................#############...U..###....................**",
-   "**....###...........#################..###...............###..**",
-   "**....###......###..#################.........##.........###..**",
-   "**.............###..########DD#######.........##..............**",
+   "**####.......####..##################...................###...**",
+   "**####.............##############...#.........................**",
+   "**#.................#############...U..###....................**",
+   "**#...###..##........################..###...##....###...###..**",
+   "**#######......###...################........##..........###..**",
+   "**####.........###...#######DD#######........................#**",
    "================================================================",
    "================================================================",
    "T==============================================================T",
-   "TTT....R...........TTT==TTTTTTTTTTTTTT....R.............TTTTTTTT",
-   "TTT..#####..#####..TTT==TTTTTTTTTTTTTT..#####...#####...TTTTTTTT",
-   "TTT..#####.........TTT==TTTTTTTTTTTTTT..#####...#####...TTTTTTTT",
-   "TTT..#####.........TTT==TTTTTTTTTTTTTT..#####...........TTTTTTTT",
-   "TTT.............###TTT==TTTTTTTTTTTTTT..................TTTTTTTT",
-   "TTT.............###TTT==TTTTTTTTTTTTTT................##TTTTTTTT",
+   "TTT................TTT==TTTTTTTTTTTTTT.................TTTTTTTTT",
+   "TTT..#####..#####..TTT==TTTTTTTTTTTTTT..#####...#####..TTTTTTTTT",
+   "TTT..#####.........TTT==.TTTTTTTTTTTTT..#####...#####...TTTTTTTT",
+   "TTT..#####.........TTT==.TTTTTTTTTTTTT..#####...........TTTTTTTT",
+   "TTT.............###TTT==.TTTTTTTTTTTTT..................TTTTTTTT",
+   "TTT.............###TTT==.TTTTTTTTTTTTT................##TTTTTTTT",
    "TTT................TTT==TTTTTTTTTTTTTT........#####...##TTTTTTTT",
-   "TTT..#####.........TTT==TTTTTTTTTTTTTT........#####.....TTTTTTTT",
-   "TTT..#####.........TTT==TTTTTTTTTTTTTT..................TTTTTTTT",
-   "TTT..#####.........TTT==TTTTTTTTTTTTTT..................TTTTTTTT",
-   "TTT..............TTTTT==TTTTTTTTTTTTTT......#...........TTTTTTTT",
-   "TTT........#.....TTTTT==TTTTTTTTTTTTTTTT.........#..TT..TTTTTTTT",
+   "TTT..#####..##.....TT.==TTTTTTTTTTTTTT...###..#####.....TTTTTTTT",
+   "TTT..#####..##.....TT.=TTTTTTTTTTTTTTTT.................TTTTTTTT",
+   "TTT..#####.........TT.=TTTTTTTTTTTTTTT.................TTTTTTTTT",
+   "TTT..............TTTT.=TTTTTTTTTTTTTTT......#..........TTTTTTTTT",
+   "TTT........#.....TTTT.=TTTTTTTTTTTTTTTTT.........#..TT..TTTTTTTT",
    "TTTTT..............TTT==TTTTTTTTTTTTTTTT............TT..TTTTTTTT",
    "TTTTT........TT....T......TTTTTTTTTTTTTT............TT..TTTTTTTT",
    "TTTTT........TT....T......TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -1240,6 +1285,9 @@ window.MAPS_CH03_DRAFT = {
     ],
     "chests": [
      "C_K03_H"
+    ],
+    "covers": [
+     "obj_hd_bush_c03_k3"
     ]
    }
   ],
@@ -1306,14 +1354,14 @@ window.MAPS_CH03_DRAFT = {
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
    "~~~~~~~*************************************************",
-   "~~~~~~~TTFFFFFFFFFFFFFTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "~~~~~~~TTF#..KKK...##FTTTTT#...##......##..####T......TT",
-   "~~~~~~~TTF...KKK.....FTTTTT..................##T......TT",
+   "~~~~~~~TTFF..FFF..FFFFTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+   "~~~~~~~TTF#..KKK...##FTTTTT#...##......##..####TTT....TT",
+   "~~~~~~~TTF..TKKKT....FTTTTT..................##T......TT",
    "~~~~~~~TTF...KKK.....FTTTTT..KK..KK..KK..KK....T......TT",
-   "~~~~~~~TTF...........FTTTTT..KK..KK..KK..KK....T......TT",
-   "~~~~~~~TTF...........FTTTTT....................T......TT",
+   "~~~~~~~TTFT..........FTTTTT..KK..KK..KK..KK....T......TT",
+   "~~~~~~~TTFT..........FTTTTT....................TT...TTTT",
    "~~~~~~~TTF##.........FTTTTT....................TTT==TTTT",
-   "~~~~~~~TTF##.........FTTTTT##..............##..TTT==TTTT",
+   "~~~~~~~TTF##..T..TT..FTTTTT##..............##..TTT==TTTT",
    "~~~~~~~TTFFFFFF..FFFFFTTTTTTTTTTTTT==TTTTTTTTTTTTT==TTTT",
    "~~~~~~~TTTTTTTT==TTTTTTTTTTTTTTTTTT==TTTTTTTTTTTTT==TTTT",
    "~~~~~~~TT==============================================T",
@@ -1324,15 +1372,15 @@ window.MAPS_CH03_DRAFT = {
    "~~~~~~~TT..........##..TTTRR..##.....#####TTTTTTTTTTTTTT",
    "~~~~~~~TT..............TTTRR.........#####TTTTTTTTTTTTTT",
    "~~~~~~~TT####..........TTT###........#####TTTTTTTTTTTTTT",
-   "~~~~~~~TT####..........TTT###.............TTTTTTTTTTTTTT",
+   "~~~~~~~TT####..........TTT###..TT.........TTTTTTTTTTTTTT",
    "~~~~~~~TT####.....#####TTT###.............TTTTTTTTTTTTTT",
    "~~~~~~~TT####..........TTT................TTTTTTTTTTTTTT",
    "~~~~~~~TT..............TTT..............TTTTTTTTTTTTTTTT",
-   "~~~~~~~TT..............TTT.........#....TTTTTTT.....TTTT",
-   "~~~~~~~TT..............TTT...#......##..TTTTTTT.....TTTT",
+   "~~~~~~~TT..........TT..TTT.........#....TTTTTTT...TTTTTT",
+   "~~~~~~~TT...TT.........TTT...#......##..TTTTTTT.....TTTT",
    "~~~~~~~TTTT...........#TTTTT................UUU.....TTTT",
    "~~~~~~~TTTT....TT......TTTTT...TT...........TTT.....TTTT",
-   "~~~~~~~TTTT....TT......TTTTT...TT.........TTTTT.....TTTT",
+   "~~~~~~~TTTT....TT......TTTTT...TT.....TT..TTTTTT....TTTT",
    "~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "~~~~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -1479,6 +1527,11 @@ window.MAPS_CH03_DRAFT = {
     ],
     "chests": [
      "C_K04_H"
+    ],
+    "covers": [
+     "obj_k04_tuft_a",
+     "obj_k04_tuft_b",
+     "obj_k04_tuft_c"
     ]
    }
   ],
@@ -1505,6 +1558,7 @@ window.MAPS_CH03_DRAFT = {
     "id": "EV_C03_PATROL_W",
     "npc": "c03_light_vol",
     "menu_label": "搭巡邏車回二沙灣砲台",
+    "menu_icon": "🚗",
     "type": "talk",
     "to": "K02",
     "tx": 50,
@@ -1548,21 +1602,21 @@ window.MAPS_CH03_DRAFT = {
    "TTT.####...........###..TTT==TTTTTTTTT..............TTTT",
    "TTT.####...........###..TTT==TTTTTTTTT..........##..TTTT",
    "TTT.......................T==TTTTTTTTT............TTTTTT",
-   "TTT....................##.T==TTTTTTTTTTTT.#.......TTTTTT",
+   "TTT....................##.T==TTTTTTTTTTTTT#.......TTTTTT",
    "TTT.......................T==TTTTTTTTTTTT.....TT.#..TTTT",
    "TTTTT.................##..T==TTTTTTTTTTTT.....TT....TTTT",
    "TTTTT...#....##....#......T==TTTTTTTTTTTTTTTTTTT....TTTT",
    "TTTTT......TTT........TTTTT==TTTTTTTTTTTTTTTTTTT....TTTT",
    "TTTTT......TTT.#......TTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTT......TTT........TTTTT==TTTTTTTTTTTTTTTTTTTTTTTTTTT",
-   "TTTTTTUTTTTTTTTTTT.....................TTTTTTTTTTTTTTTTT",
+   "TTTTTTUTTTTTTTTTTT..................T..TTTTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTTTT....%%%%.............TTTTTTTTTTTTTTTTT",
+   "TTTTTTUTTTTTTTTTTTTT...................TTTTTTTTTTTTTTTTT",
+   "TTTTTTUTTTTTTTTTTT...............TT.....TTTTTTTTTTTTTTTT",
+   "TTTTTTUTTTTTTTTTTT...............TT.....TTTTTTTTTTTTTTTT",
+   "TTTTTTUTTTTTTTTTTT...TT................TTTTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTTTT.....................TTTTTTTTTTTTTTTTT",
-   "TTTTTTUTTTTTTTTTTT......................TTTTTTTTTTTTTTTT",
-   "TTTTTTUTTTTTTTTTTT......................TTTTTTTTTTTTTTTT",
-   "TTTTTTUTTTTTTTTTTT.....................TTTTTTTTTTTTTTTTT",
-   "TTTTTTUTTTTTTTTTTT.....................TTTTTTTTTTTTTTTTT",
-   "TTTTTTUTTTTTTTTTTT.....................TTTTTTTTTTTTTTTTT",
+   "TTTTTTUTTTTTTTTTTTTT..............TT...TTTTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTT###########==############TTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTT#########################TTTTTTTTTTTTTTT",
    "TTTTTTUTTTTTTTTT#########################TTTTTTTTTTTTTTT",
@@ -1820,6 +1874,19 @@ window.MAPS_CH03_DRAFT = {
     ],
     "chests": [
      "C_K05_H"
+    ],
+    "covers": [
+     "obj_k05_tuft_a",
+     "obj_k05_tuft_b",
+     "obj_k05_tuft_c",
+     "obj_k05_tuft_b",
+     "obj_k05_tuft_a",
+     "obj_k05_tuft_c",
+     "obj_k05_tuft_a",
+     "obj_k05_tuft_b",
+     "obj_k05_tuft_c",
+     "obj_k05_tuft_a",
+     "obj_k05_tuft_b"
     ]
    }
   ],
@@ -2155,7 +2222,58 @@ window.MAPS_CH03_DRAFT = {
     ],
     "chests": [
      "C_K06_H"
+    ],
+    "covers": [
+     "obj_hd_bush_c03_dusk_a",
+     "obj_hd_bush_c03_dusk_e",
+     "obj_hd_bush_c03_dusk_f"
     ]
+   }
+  ],
+  "props": [
+   {
+    "x": 33,
+    "y": 32,
+    "art": "obj_c03_water_lantern_a",
+    "when": {
+     "quest": "Q4_C03_M2"
+    }
+   },
+   {
+    "x": 37,
+    "y": 31,
+    "art": "obj_c03_water_lantern_b",
+    "off": [
+     10,
+     6
+    ],
+    "when": {
+     "quest": "Q4_C03_M2"
+    }
+   },
+   {
+    "x": 40,
+    "y": 32,
+    "art": "obj_c03_water_lantern_c",
+    "off": [
+     6,
+     -10
+    ],
+    "when": {
+     "quest": "Q4_C03_M2"
+    }
+   },
+   {
+    "x": 36,
+    "y": 33,
+    "art": "obj_c03_water_lantern_d",
+    "off": [
+     6,
+     8
+    ],
+    "when": {
+     "quest": "Q4_C03_M2"
+    }
    }
   ],
   "exits": [
@@ -2173,6 +2291,7 @@ window.MAPS_CH03_DRAFT = {
      {
       "map": "K01",
       "name": "基隆港公車站",
+      "art": "obj_e01_shuttle_bus_on_96",
       "tx": 45,
       "ty": 12
      }
@@ -2209,10 +2328,10 @@ window.MAPS_CH03_DRAFT = {
    "#cccccKKKKKKKKccccc#",
    "#Kccccccccccccccccc#",
    "#Kccccccccccccccccc#",
-   "#KcccKKKKccKKKcc####",
+   "#KcccKKKKccKKKccc###",
    "#KcccKKKKccccccc####",
    "#ccccKKKKcccKKcc####",
-   "#ccccccccccccccc####",
+   "#ccccccccccccccc##c#",
    "#KKccccccccccccKKKc#",
    "#ccccccc====ccccccc#",
    "#########==#########",
@@ -2307,6 +2426,12 @@ window.MAPS_CH03_DRAFT = {
     "obstacle": "obj_hd_cloth"
    }
   ],
+  "sign_at": {
+   "c03_inn": [
+    9.44,
+    1.4
+   ]
+  },
   "exits": [
    {
     "x": 9,
@@ -2348,7 +2473,7 @@ window.MAPS_CH03_DRAFT = {
    "########################",
    "########################",
    "########################",
-   "#KKKKKKKcccccccccKKKKKK#",
+   "#KKKKKKccccccccccKKKKKK#",
    "#cccccccccccccccccccccc#",
    "#ccccccccKKKKKKcccccccc#",
    "#KKKKKcccKKKKKKcccKKKKK#",
@@ -2498,10 +2623,10 @@ window.MAPS_CH03_DRAFT = {
    "#cccKKKKKKKKKKKKKKKKKKKKccc#",
    "#cccccccccccccccccccccccccc#",
    "#cccccccccccccccccccccccccc#",
-   "#cccKKKcKKcccccccKKKcKKKcKK#",
-   "#cccKKKcKKcccccccccccKKKcKK#",
-   "#KKccccccccKKKKKKKccccccccc#",
-   "#KKccccccccKKKKKKKcccccc####",
+   "#cccKKKcKKcccccccKKKcKKKccK#",
+   "#cccKKKcKKcccccccccccKKKccK#",
+   "#KKcccccccKKKKKKKcccccccccc#",
+   "#KKccccccccKKKKKKccccccc####",
    "#KKcccccccccccccccccccccUcc#",
    "#cccccccKKKccccccKKKcccc#cc#",
    "#cccccccKKKccccccKKKcccc####",
@@ -2616,6 +2741,16 @@ window.MAPS_CH03_DRAFT = {
     "obstacle": "obj_hd_crates"
    }
   ],
+  "sign_at": {
+   "c03_shop": [
+    9.3,
+    1.25
+   ],
+   "c03_smith": [
+    17.83,
+    1.25
+   ]
+  },
   "exits": [
    {
     "x": 13,
@@ -2657,40 +2792,40 @@ window.MAPS_CH03_DRAFT = {
    "########################################################",
    "########################################################",
    "##################KK....KKKKKK.........#....KKKKKK....##",
-   "##...KKK...KKK####........KSSK.........#....KKKK......##",
-   "##...........K####.....................#..............##",
+   "##...KKK...KKK####......KKKSSK.........#....KKKK......##",
+   "##...........K####....K................#..............##",
    "##............####K...K..........K....K#..............##",
-   "##............####K...................K#..KK......K...##",
-   "##.....KK.....####KK.................KK#..............##",
+   "##............####K...................K#..K.......K...##",
+   "##.....KKK....####KK.................KK#..............##",
    "##............#############..###########..............##",
    "##............#############..###########KKKK........KK##",
    "##K..........K#############..###########KKKK........KK##",
    "##KK........KK#############..#################..########",
    "######..###################..#################..########",
    "######..###################..#################..########",
-   "######..############.............KKKK#########..########",
+   "######..############...K.........KKKK#########..########",
    "######..############...K.........K...#########..########",
    "######...........................................#######",
    "######.............................K.............#######",
-   "##.............#####................K###....K.........##",
+   "##.............#####...K.........K..K###....K.........##",
    "##.............#####KKKK.........K..K###..............##",
    "##..............KKK######......#########.............K##",
-   "##...K.....K......K######K.....#########.............K##",
+   "##...K.....K......K######K.....#########..K..........K##",
    "##K................######......#########K.K.......K...##",
    "##K................######......#########K.........K...##",
    "##............KKKK.######......#########.............K##",
-   "##.................######......#########.............K##",
+   "##.................######......#########..K..........K##",
    "##...K.....K.......######......#########..K.......K...##",
-   "##.................######K....K#########........KK....##",
+   "##.................######K....K#########.......KK.....##",
    "##...........KKK...######.....K#########K.............##",
    "##K...............K######......#########KK...........K##",
    "##KK....K........KK######......#########KK..K........K##",
    "###########################..#################UU########",
    "###########################..##################U########",
    "###########################..##################U########",
-   "#####################KK..........KK###########.....KK###",
-   "#####################..............###########.......###",
-   "#####################...K.....K....###########.......###",
+   "#####################KK..........KK##########......KK###",
+   "#####################..............##########........###",
+   "#####################...K.....K....##########........###",
    "#####################..............###########.......###",
    "#####################..............###########KK.....###",
    "#####################............KK#####################",
@@ -2729,8 +2864,7 @@ window.MAPS_CH03_DRAFT = {
     "y": 14,
     "kind": "clue",
     "label": "密碼門 A 的說明板",
-    "dialog": "D_C03_DRAFT_NOTE_KD1_30_14",
-    "sign": false
+    "dialog": "D_C03_DRAFT_NOTE_KD1_30_14"
    },
    {
     "x": 48,
@@ -2900,6 +3034,8 @@ window.MAPS_CH03_DRAFT = {
     "dialog_locked": "D_C03_KD_PUMP",
     "dialog_intro": "D_C03_KD_PUMP_DOWN",
     "dialog_reset": "D_C03_KD_DRAIN_NG",
+    "dialog_one": "D_C03_KD_DRAIN_ONE",
+    "toast_already": "這道閘門已經開著了。",
     "dialog_done": "D_C03_KD_DRAIN_OK",
     "prompt": "轉動{label}",
     "lamp_art": "obj_valve",
@@ -2907,10 +3043,6 @@ window.MAPS_CH03_DRAFT = {
      {
       "x": 53,
       "y": 28,
-      "art_off": [
-       -45,
-       -20
-      ],
       "dir": "甲",
       "label": "低處的出口閘門",
       "order": 1
@@ -3074,6 +3206,25 @@ window.MAPS_CH03_DRAFT = {
     }
    }
   ],
+  "cam_up": [
+   {
+    "area": [
+     39,
+     18,
+     5,
+     4
+    ],
+    "top": 17.8
+   }
+  ],
+  "cam_side": [
+   [
+    39,
+    18,
+    5,
+    4
+   ]
+  ],
   "exits": [
    {
     "x": 27,
@@ -3155,20 +3306,20 @@ window.MAPS_CH03_DRAFT = {
    "######KK................................KKK#####",
    "######.....K.........................K.....#####",
    "######.....................................#####",
-   "######.......................KKK...........#####",
+   "######...KK...K.....K......KKKKK..K........#####",
    "######...KKK..K.KKK.K......K..KK..K........#####",
    "######.....................................#####",
-   "######............K..........K........K#UU######",
+   "######............K.........KK.......KK#UU######",
    "######KKKK.......KKK........KK......KKK#U#######",
    "#######################..###############U#######",
    "#######################..###############U#######",
    "#######################..###############U#######",
    "#######################..###############U#######",
-   "##################KKKK....K..KK#######......KK##",
+   "##################KKKK....K..KK#######...KKKKK##",
    "##################KKKK....K..KK#######........##",
    "##################K............#######........##",
    "##################K............#######K.......##",
-   "##################K...........K#######KK......##",
+   "##################K...........K#######KKKK....##",
    "##################KK..KSSK...KK#################",
    "################################################",
    "################################################"
@@ -3181,28 +3332,32 @@ window.MAPS_CH03_DRAFT = {
     "y": 12,
     "kind": "clue",
     "label": "水槽 1 的號碼牌與說明",
-    "dialog": "D_C03_DRAFT_NOTE_KD2_10_12"
+    "dialog": "D_C03_DRAFT_NOTE_KD2_10_12",
+    "sign": false
    },
    {
     "x": 18,
     "y": 12,
     "kind": "clue",
     "label": "水槽 2 的號碼牌與說明",
-    "dialog": "D_C03_DRAFT_NOTE_KD2_18_12"
+    "dialog": "D_C03_DRAFT_NOTE_KD2_18_12",
+    "sign": false
    },
    {
     "x": 30,
     "y": 12,
     "kind": "clue",
     "label": "水槽 3 的號碼牌與說明",
-    "dialog": "D_C03_DRAFT_NOTE_KD2_30_12"
+    "dialog": "D_C03_DRAFT_NOTE_KD2_30_12",
+    "sign": false
    },
    {
     "x": 38,
     "y": 12,
     "kind": "clue",
     "label": "水槽 4 的號碼牌與說明",
-    "dialog": "D_C03_DRAFT_NOTE_KD2_38_12"
+    "dialog": "D_C03_DRAFT_NOTE_KD2_38_12",
+    "sign": false
    },
    {
     "x": 22,
@@ -3483,6 +3638,14 @@ window.MAPS_CH03_DRAFT = {
      "py": 1056
     }
    }
+  ],
+  "cam_side": [
+   [
+    12,
+    2,
+    5,
+    4
+   ]
   ],
   "exits": [
    {
@@ -3948,12 +4111,20 @@ window.DIALOGS_CH03_DRAFT = {
   {
    "who": "narrator",
    "text": "2010 年改名叫「劉銘傳隧道」。"
+  },
+  {
+   "who": "narrator",
+   "text": "沿著鐵軌往下走，就是隧道口。"
   }
  ],
  "D_C03_DRAFT_NOTE_K05_25_27": [
   {
    "who": "narrator",
    "text": "隧道南口的上方，有劉銘傳題的「曠宇天開」四個字。"
+  },
+  {
+   "who": "narrator",
+   "text": "石牌要從右邊往左邊讀，這是以前的寫法。"
   },
   {
    "who": "narrator",
@@ -4229,7 +4400,7 @@ window.DIALOGS_CH03_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "水源閘門在左邊，比較高。"
+   "text": "水源閘門在左邊高處，擋著上面的積水。"
   },
   {
    "who": "narrator",
@@ -4311,7 +4482,7 @@ window.DIALOGS_CH03_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "照水流的順序，按下水槽的號碼。"
+   "text": "照水流的順序，轉出水槽的號碼。"
   }
  ],
  "D_C03_DRAFT_NOTE_KD2_14_2": [
@@ -4329,7 +4500,7 @@ window.DIALOGS_CH03_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "照雨水流的順序轉，依序按下每次轉了幾度。"
+   "text": "照雨水流的順序轉，門上依序填每次轉了幾度。"
   },
   {
    "who": "narrator",

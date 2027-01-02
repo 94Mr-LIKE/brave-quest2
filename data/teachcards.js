@@ -29,7 +29,7 @@ window.TEACH_CARDS = {
   TC_CH_1011: { node: "國語-1011", title: "第 1 課〈美麗島〉", example: "「島」的下面有「山」，因為島是海裡的陸地；「小鳥」的「鳥」，下面是四點。", point: "遇到長得很像的字，先找出不一樣的地方，再想想字的意思。", status: "draft" },
   TC_CH_1012: { node: "國語-1012", title: "第 2 課〈請到我的家鄉來〉", example: "青草巷的「青」，加三點水是「清水」，加「日」是「晴天」，加「目」是「眼睛」。", point: "部首常常告訴我們字的意思，另一邊常常告訴我們怎麼念。", status: "draft" },
   TC_CH_1013: { node: "國語-1013", title: "第 3 課〈鏡頭下的家鄉〉", example: "在碼頭「打電話」，是用電話說話；「打鼓」，是用力敲鼓。", point: "同一個字，在不同的詞裡，意思可能不一樣。把前後的字一起讀，就知道了。", status: "draft" },
-  TC_EN_1010: { node: "英語-1010", title: "Unit 1 How's the Weather?", example: "劍潭山上出太陽，阿咕問：How's the weather? 你說：It's sunny.", point: "說天氣用 It's…。介紹男生用 He's…，介紹女生用 She's…。", status: "draft" }
+  TC_EN_1010: { node: "英語-1010", title: "Unit 1 How's the Weather?", example: "劍潭山上出太陽，阿咕問：How's the weather? 你說：It's sunny.", point: "說天氣用 It's…。", status: "draft" }
 };
 
 window.SAGE_LESSONS = {

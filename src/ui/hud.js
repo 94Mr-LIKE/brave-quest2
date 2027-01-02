@@ -128,11 +128,18 @@
     setTouchMode('auto');
   }
 
+  /** 待辦 #56：搖桿顯示時 body 掛 pad-on，樣式不用 :has(#pad…)（舊 Safari 不支援） */
+  function syncPadClass() {
+    var cl = document.body && document.body.classList;
+    if (cl) cl[padEl.hidden ? 'remove' : 'add']('pad-on');
+  }
+
   /** 'auto'（觸控裝置自動顯示）／'on'／'off' */
   function setTouchMode(mode) {
     var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     padEl.dataset.touch = (mode === 'on' || (mode !== 'off' && coarse)) ? '1' : '';
     if (!hudEl.hidden) padEl.hidden = !padEl.dataset.touch;
+    syncPadClass();
   }
 
   /** 現在有沒有顯示觸控搖桿與 A／B 鍵（沿用 setTouchMode 的判斷：設定「自動」＝觸控裝置） */
@@ -149,6 +156,7 @@
   function show(on) {
     hudEl.hidden = !on;
     padEl.hidden = !(on && padEl.dataset.touch);
+    syncPadClass();
     if (!on) promptEl.hidden = true;
   }
 

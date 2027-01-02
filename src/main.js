@@ -96,10 +96,27 @@
     window.addEventListener('resize', update);
     timer = window.setInterval(tick, TICK);
   }
+  /** 待辦 #37：同一台裝置開了兩個分頁，兩邊會互相蓋掉存檔 → 別的分頁存檔時在這一頁提醒（只提醒，不重新載入、不改存檔；一分鐘最多一次）。這一頁在背景時，等玩家切回來再說 */
+  function initOtherTabHint() {
+    var pending = false, last = 0;
+    function tell() {
+      if (!pending || document.hidden) return;
+      pending = false;
+      if (last && Date.now() - last < 60000) return;
+      last = Date.now();
+      window.JQ.UI.toast('這個遊戲在別的分頁也開著，請只留一個。', 6000);
+    }
+    window.addEventListener('storage', function (e) {
+      if (e.key !== window.JQ.Save.SAVE_KEY || !e.newValue || !window.JQ.Game.state) return;
+      pending = true;
+      tell();
+    });
+    window.addEventListener('visibilitychange', tell);
+  }
   function start() {
     initRotateHint();
     window.JQ.Assets.preparePack().then(function () {
-      try { window.JQ.Game.boot(); if (window.JQ.TestMode) window.JQ.TestMode.badge(document); }
+      try { window.JQ.Game.boot(); if (window.JQ.TestMode) window.JQ.TestMode.badge(document); initOtherTabHint(); }
       catch (e) {
         console.error(e);
         var p = document.createElement('p');

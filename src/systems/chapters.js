@@ -307,16 +307,30 @@
     J.UI.toast('第 ' + n + ' 章' + message + '，先回台北。', 5000);
   }
 
+  /**
+   * v0.7.17：這份存檔玩過、但資料還沒載入的其他章（第 2 章起，由小到大）。玩過＝進過那一章，或有那一章的委託紀錄。
+   * 只載入人在的那一章的話，重新整理後前面章節的筆記、手帳和沒做完的支線會不見。
+   */
+  function playedBefore(G, n) {
+    var st = G.state, flags = st.flags || {}, ids = Object.keys(st.quests || {});
+    return Object.keys(CH).map(Number).filter(function (k) {
+      if (!(k >= 2) || k === n || !isOpen(k) || J.Content.isLoaded(k)) return false;
+      var head = 'Q4_C' + ('0' + k).slice(-2) + '_';
+      return !!flags['_chIn' + k] || ids.some(function (id) { return id.indexOf(head) === 0; });
+    }).sort(function (a, b) { return a - b; });
+  }
   function prepareWorld(G, isNew) {
     var st = G.state, resume = st.chapter >= 2 ? null : resumePlace(st);
     var n = resume ? resume.chapter : st.chapter;
-    if (!(n >= 2)) return;
-    if (!isOpen(n)) {
+    if (n >= 2 && !isOpen(n)) {
       if (!resume) park(G, n, '還在準備中');
-      return;
+      n = 0;
     }
-    if (J.Content.isLoaded(n)) {
-      if (resume) {
+    if (!(n >= 2)) n = 0;
+    if (G._chPreload && G._chPreload.state === st && G._chPreload.n === n) return G._chPreload.promise;
+    var old = G._chOldTried === st ? [] : playedBefore(G, n);   // 同一份存檔只試一次，載不到也照樣進遊戲
+    if (!old.length && (!n || J.Content.isLoaded(n))) {
+      if (n && resume) {
         st.chapter = n;
         st.location = resume.location;
         st.lastInn = resume.lastInn;
@@ -324,13 +338,23 @@
       }
       return;
     }
-    if (G._chPreload && G._chPreload.state === st) return G._chPreload.promise;
-    var pending = { state: st };
+    var pending = { state: st, n: n };
     G._chPreload = pending;
-    pending.promise = load(G, n).then(function (r) {
-      if (G._chPreload === pending) G._chPreload = null;
+    G._chOldTried = st;
+    // 由小到大一章一章載（課程表是一章疊一章）；只有人在的那一章載不到才要先回台北
+    var todo = old.concat(n && !J.Content.isLoaded(n) ? [n] : []).sort(function (a, b) { return a - b; });
+    pending.promise = todo.reduce(function (p, k) {
+      return p.then(function (ok) {
+        return load(G, k).then(function (r) {
+          if (!r.ok && k !== n) console.warn('[章節] 第 ' + k + ' 章的資料載入失敗，這一次看不到那一章的筆記和委託：', r);
+          return ok && (r.ok || k !== n);
+        });
+      });
+    }, Promise.resolve(true)).then(function (ok) {
+      if (G._chPreload !== pending) return;   // 中途換了存檔、或章節開關變了：由後面那一次負責
+      G._chPreload = null;
       if (G.state !== st) return;
-      if (!r.ok) {
+      if (!ok) {
         park(G, n, '資料還沒準備好');
         return G.startWorld(isNew, st);   // 這一次進安全點，下次讀檔再試。
       }

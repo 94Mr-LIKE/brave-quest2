@@ -30,7 +30,7 @@
       c01_museum: 265, c01_yuanshan: 254, c01_pier_night: 283, c01_shilin: 250, c01_wanhua: 250,
       c01_dadaocheng_day: 245, c01_tunnel: 245, c02_jiufen_dusk: 245, c03_harbor_day: 245,
       c06_beach_night: 245, c06_coast_day: 245, c06_ricefield: 245, c06_seacave: 245, c06_taitung: 245,
-      c04_coast: 165, c04_geothermal: 165, c04_logpond: 167, c04_plaza_night: 165, c04_river: 165, c04_tunnel: 165,
+      c04_coast: 165, c04_geothermal: 165, c04_logpond: 167, c04_plaza_night: 165, c04_reed_night: 165, c04_river: 165, c04_tunnel: 165,
       expo_lawn: 245
     },
     MONSTER_RESPAWN_MS: 30000,

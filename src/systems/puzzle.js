@@ -444,6 +444,15 @@
     if (c.boss && bossQ && bossQ[c.boss] && bossQ[c.boss].length && bossQ[c.boss].every(function (bq) { return bq && needsQuest(bq, q, quests, seen, bossQ); })) return true;
     return false;
   }
+  /** 條件 c 成立時「一定已經完成」的委託（不確定的不列，才不會幫存檔多記完成）：字串＝那個委託；all／陣列＝全部合起來；any＝每一種走法都要的才算；{quest} 算；{active}（只是進行中）、{flag}、{boss}、{not} 不算 */
+  function doneQuests(c) {
+    if (!c) return [];
+    if (typeof c === 'string') return [c];
+    var list = Array.isArray(c) ? c : c.all;
+    if (Array.isArray(list)) return list.reduce(function (o, x) { return o.concat(doneQuests(x).filter(function (q) { return o.indexOf(q) < 0; })); }, []);
+    if (Array.isArray(c.any)) return c.any.length ? c.any.map(doneQuests).reduce(function (a, b) { return a.filter(function (q) { return b.indexOf(q) >= 0; }); }) : [];
+    return typeof c.quest === 'string' && (c.status || 'done') === 'done' ? [c.quest] : [];
+  }
   /**
    * 封閉區域：靠傳送事件（requires＝委託）才進得去、而且「確實沒有任何回程」的地圖群。
    * 整合6（審查第 2 輪）：回程不只看出口，事件（warp、NPC 選單 talk）與觸發區（triggers 有 to）的傳送也算；
@@ -456,7 +465,7 @@
     Object.keys(maps || {}).forEach(function (mid) {
       ((maps[mid].events) || []).forEach(function (e) {
         if ((e.type || 'warp') !== 'warp' || !e.to || !maps[e.to]) return;
-        var r = e.requires, qs = typeof r === 'string' ? [r] : (r && Array.isArray(r.all) ? r.all.filter(function (x) { return typeof x === 'string'; }) : []);
+        var qs = doneQuests(e.requires);   // v0.7.17：物件寫法（{quest}、{any}、巢狀 {all}）也認得
         if (!qs.length) return;
         qs.forEach(function (q) {
           var usable = function (c) { return c === undefined || c === null || (quests ? !needsQuest(c, q, quests, null, bossQ) : false); };
@@ -553,6 +562,13 @@
     for (var i = 0; i < st.length; i++) if (!stepDone(state, quests, qid, st[i])) return Object.assign({ index: i }, st[i]);
     return null;
   }
+  /** v0.7.17「找幾個東西」的數量：have_of＝{ var, n } 或 { flags: [...] }（寫在步驟或委託上）→ '（現在有 1／3）'；沒寫回 '' */
+  function haveText(state, h) {
+    if (!h) return '';
+    var n = h.flags ? h.flags.length : h.n, F = flags(state);
+    var have = h.flags ? h.flags.filter(function (f) { return F[f]; }).length : Number((state.vars || {})[h.var]) || 0;
+    return '（現在有 ' + Math.min(n, have) + '／' + n + '）';
+  }
   function stepsDone(state, quests, qid) { var q = quests[qid]; return !(q && q.steps && q.steps.length) || !currentStep(state, quests, qid); }
   /** 和 NPC 說話：完成「找某人說話」的步驟。回傳完成的步驟 id 陣列 */
   function talkStep(state, quests, npcId) {
@@ -591,7 +607,7 @@
     }
     if (q.steps && q.steps.length) {
       var cur = currentStep(state, quests, qid);
-      if (cur) return { have: 0, need: 1, text: '目前：' + (cur.goal || cur.id) + '（' + (cur.index + 1) + '/' + q.steps.length + '）', step: cur };
+      if (cur) return { have: 0, need: 1, text: '目前：' + (cur.goal || cur.id) + (haveText(state, cur.have_of || q.have_of) || '（' + (cur.index + 1) + '/' + q.steps.length + '）'), step: cur };
       if (!base) return null;   // 步驟都完成：照原本種類（boss、help…）判斷
     }
     return base;
@@ -629,32 +645,55 @@
     if (Object.keys(quests || {}).some(function (id) { return !side(id) && qstatus(state, quests, id) === 'active'; })) return null;
     return steps.filter(function (s) { return cond(state, quests, s.when); })[0] || null;
   }
-  /** 提示組：未解機關（目前地圖）→ 進行中委託的步驟 → 委託 → 支線 SIDE → 這一章的下一步（next，可不給）。回傳 { group, prefix, quest } 或 null */
-  function hintGroup(state, quests, map, next) {
+  /** 提示組（ready(id)＝這個委託找齊了，有寫 hint_ready 就改用那一組）：未解機關（目前地圖）→ 進行中委託的步驟 → 委託 → 支線 SIDE → 這一章的下一步（next，可不給）。回傳 { group, prefix, quest } 或 null */
+  function hintGroup(state, quests, map, next, ready) { return hintList(state, quests, map, next, ready)[0] || null; }
+  function questChapter(id) { var m = /^Q4_C0?(\d+)_/.exec(id); return m ? Number(m[1]) : 1; }
+  /**
+   * v0.7.17 問阿咕可以講的事，依序列出（hintNext 輪流講）。chapter＝人在哪一章；沒給就照舊只列第一件。
+   * 機關還沒解 → 只講機關。其他：這一章的主線 → 別章的主線 → 這一章的支線 → 這一章的下一步 → 別章的支線；
+   * 主線做完的步驟不會再列（看 currentStep）。這一章有支線在做時，下一步由 askAgu 接在支線提示後面講，不另外列。
+   */
+  function hintList(state, quests, map, next, ready, chapter) {
     var pz = ((map && map.puzzles) || []).filter(function (p) { return p.hint && !solved(state, p.id) && cond(state, quests, p.requires); })[0];
-    if (pz) return { group: pz.hint, prefix: pz.hint_prefix || 'D_C01_HINT_', quest: null };
+    if (pz) return [{ group: pz.hint, prefix: pz.hint_prefix || 'D_C01_HINT_', quest: null }];
     var act = Object.keys(quests || {}).filter(function (id) { return qstatus(state, quests, id) === 'active'; });
-    // 主線優先（id 沒有 SIDE／_S 的），再依資料順序
-    act.sort(function (a, b) { return side(a) - side(b); });
+    // 主線優先（id 沒有 SIDE／_S 的），同類先講這一章的，再依資料順序
+    var away = function (id) { return chapter && questChapter(id) !== chapter ? 1 : 0; };
+    act.sort(function (a, b) { return side(a) - side(b) || away(a) - away(b); });
+    var out = [], nextHint = next && next.hint ? { group: next.hint, prefix: next.hint_prefix, quest: null } : null;
     for (var i = 0; i < act.length; i++) {
       var q = quests[act[i]], cur = currentStep(state, quests, act[i]);
-      var g = (cur && cur.hint) || q.hint;
-      if (g) return { group: g, prefix: q.hint_prefix || 'D_C01_HINT_', quest: act[i] };
-      if (side(act[i])) return { group: 'SIDE', prefix: q.hint_prefix || 'D_C01_HINT_', quest: act[i] };
+      var g = (cur && cur.hint) || (q.hint_ready && ready && ready(act[i]) ? q.hint_ready : q.hint);
+      if (!g && side(act[i])) g = 'SIDE';
+      if (!g) continue;
+      if (nextHint && side(act[i]) && away(act[i])) { if (!out.length) out.push(nextHint); nextHint = null; }
+      out.push({ group: g, prefix: q.hint_prefix || 'D_C01_HINT_', quest: act[i] });
     }
-    return next && next.hint ? { group: next.hint, prefix: next.hint_prefix, quest: null } : null;
+    if (nextHint && !out.length) out.push(nextHint);
+    return out;
   }
   function side(id) { return /SIDE|_S\d/.test(id) ? 1 : 0; }
-  /** 按一次「問阿咕」：回傳 { level: 1|2, ids: [對話id], group } 或 { level: 0 }（沒有提示組） */
-  function hintNext(state, quests, map, next) {
-    var g = hintGroup(state, quests, map, next);
+  var hintTurns = typeof WeakMap === 'function' ? new WeakMap() : null;   // 輪到第幾次，只記在這次開遊戲，不寫進存檔
+  /**
+   * 按一次「問阿咕」：回傳 { level: 1|2, ids: [對話id], group } 或 { level: 0 }（沒有提示組）。
+   * v0.7.17：給了 chapter、又有兩件以上可以講 → 第 1、3、5… 次講第一件（主線），第 2、4… 次輪流講其他件；
+   * 可以講的事變了（步驟往前、接了新委託）就從第一件重新開始。
+   */
+  function hintNext(state, quests, map, next, ready, chapter) {
+    var list = hintList(state, quests, map, next, ready, chapter), g = list[0];
     if (!g) return { level: 0, ids: [], group: null };
+    if (chapter && hintTurns) {
+      var sign = list.map(function (x) { return x.prefix + x.group; }).join('|'), turn = hintTurns.get(state);
+      if (!turn || turn.sign !== sign) hintTurns.set(state, turn = { sign: sign, n: 0 });
+      if (list.length > 1 && turn.n % 2) g = list[1 + ((turn.n - 1) / 2) % (list.length - 1)];
+      turn.n++;
+    }
     // v0.7.11：層數分章記（鍵帶 prefix）——以前只用組名，第 1 章 M1 按過兩次，第 6 章 M1 第一次按就跳第 2 層。
     // 舊存檔的層數（'_hint:'＋組名）是第 1～5 章留下的：第 1～5 章照舊讀得到，第 6 章起不吃舊鍵
     var F = flags(state), key = '_hint:' + g.prefix + g.group, old = /^D_C0[1-5]_/.test(g.prefix) ? F['_hint:' + g.group] : 0;
     var lv = Math.min(2, (Number(F[key]) || Number(old) || 0) + 1);
     F[key] = lv;
-    return { level: lv, ids: [g.prefix + g.group + '_' + lv], group: g.group, quest: g.quest };
+    return { level: lv, ids: [g.prefix + g.group + '_' + lv], group: g.group, quest: g.quest, nextListed: !!next && list.some(function (x) { return !x.quest && x.group === next.hint; }) };
   }
 
   // ---------------------------------------------------------------- 偵探筆記
@@ -662,13 +701,22 @@
   function notebookPages(state, quests, pages) {
     return (pages || []).filter(function (p) { return cond(state, quests, p.when); });
   }
+  /** 筆記畫面的順序：新的在上面；連在一起的「線索 1、2、3」照號碼從小排到大 */
+  function notebookOrder(pages) {
+    var out = [], run = [];
+    (pages || []).slice().reverse().forEach(function (p) {
+      if (/^線索 ?\d/.test(p.title || '')) { run.unshift(p); return; }
+      out = out.concat(run, [p]); run = [];
+    });
+    return out.concat(run);
+  }
   /** 進行中委託的目前目標（雙保險） */
   function activeGoals(state, quests) {
     var out = [];
     Object.keys(quests || {}).forEach(function (id) {
       if (qstatus(state, quests, id) !== 'active') return;
       var q = quests[id], cur = currentStep(state, quests, id);
-      out.push({ id: id, title: q.title || id, goal: (cur && cur.goal) || q.goal || '', side: !!side(id) });
+      out.push({ id: id, title: q.title || id, goal: ((cur && cur.goal) || q.goal || '') + haveText(state, cur ? cur.have_of || q.have_of : null), side: !!side(id) });
     });
     return out.sort(function (a, b) { return (a.side ? 1 : 0) - (b.side ? 1 : 0); });
   }
@@ -773,7 +821,7 @@
     respawnMode: respawnMode, spawnAlive: spawnAlive, spawnSpot: spawnSpot, isFixed: isFixed,
     stepDone: stepDone, currentStep: currentStep, stepsDone: stepsDone, talkStep: talkStep, cluesHave: cluesHave, deduceReady: deduceReady, deducePick: deducePick,
     mazeDone: mazeDone, questProgress: questProgress, allowAuto: allowAuto, followers: followers, onDialog: onDialog,
-    HINT_FALLBACK: HINT_FALLBACK, nextStep: nextStep, hintGroup: hintGroup, hintNext: hintNext, notebookPages: notebookPages, activeGoals: activeGoals,
+    HINT_FALLBACK: HINT_FALLBACK, nextStep: nextStep, hintGroup: hintGroup, hintList: hintList, hintNext: hintNext, notebookPages: notebookPages, notebookOrder: notebookOrder, activeGoals: activeGoals,
     warpTarget: warpTarget, collectDialogFlags: collectDialogFlags, PROGRAM_DIALOG_FLAGS: PROGRAM_DIALOG_FLAGS, dialogFlagsFrom: dialogFlagsFrom, dialogFlagList: dialogFlagList, pruneDialogFlags: pruneDialogFlags, notebookText: notebookText, solvedDialog: solvedDialog
   };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.Puzzle = Puzzle; }

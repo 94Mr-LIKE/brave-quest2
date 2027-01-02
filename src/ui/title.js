@@ -139,7 +139,7 @@
         });
       }
       renderCards();
-      var form = h('form.win.panel.narrow', { onsubmit: function (e) {
+      var form = h('form.win.panel.narrow.newgame', { onsubmit: function (e) {
         e.preventDefault();
         var raw = nameInput.value;
         var clean = J.State.cleanName(raw);
@@ -155,8 +155,8 @@
           h('p.small', { id: 'name-note', text: '不用填真名喔！取一個冒險者名字就好（1–8 個字，不能有空白或符號 < >）。' })]),
         h('h3', { text: '選擇主角' }), cards,
         h('p.small', { text: '只會改變主角的樣子，故事和能力都一樣。' }),
-        err,
-        h('div.row.end', {}, [h('button', { type: 'button', onclick: function () { menu(); } }, ['返回']), h('button.primary', { type: 'submit' }, ['出發！'])])
+        h('div.newgame-foot', {}, [err,   // 固定在視窗下緣，矮螢幕不用往下捲就看得到「出發！」
+          h('div.row.end', {}, [h('button', { type: 'button', onclick: function () { menu(); } }, ['返回']), h('button.primary', { type: 'submit' }, ['出發！'])])])
       ]);
       clearScreen();
       screen.appendChild(form);

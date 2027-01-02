@@ -23,6 +23,8 @@
   var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   var ROWS8 = J.DirRows.ROWS8;   // 走路動畫：8 個方向都建（缺列的走路圖由 DirRows.rowFor 退到最接近的方向）
   var STEP_MS = C.STEP_MS;
+  /** 主角站在這一格時腳底的 y（竹筏地圖靠木板的水格會往上移一點，見 MapInfo.raftLift） */
+  function footY(map, x, y) { return (y + 1) * T - (map.raft ? J.MapInfo.raftLift(map, x, y) : 0); }
   var PUSH_ZMIN = 0.5;   // v0.8 直式推物謎題拉遠的下限（老闆 2026-12-15：三塊壓力板要完整入鏡；ND2 17 格寬要 0.526，一格約 20 CSS px、主角約 20×27）
   var CHAR_SHADOW_ALPHA = 0.4;   // v0.6.7 腳下影子透明度（主角、NPC、夥伴、阿咕、怪物）：照一代 v4.2.2 SHADOW_ALPHA（一代實測 0.25～0.3 在石板、草地上看不出來）
   var RESPAWN_MS = C.MONSTER_RESPAWN_MS;
@@ -111,12 +113,14 @@
     T01: { '63,20': [0, -18] },   // v0.7.9 往圓山的路：下面那圈往上避開路緣石；光圈高 30px，18px 剛好和上面 (63,19) 那圈相接不重疊
     T04: { '57,38': [2, 58], '58,38': [2, 58], '18,8': [-3, 48], '19,8': [-3, 48], '20,8': [-3, 48], '7,42': [16, 0] },   // v0.7.9 (7,42) 士林站：對準電扶梯中心。士林補景 v4：天文館整棟右移 30px（門洞 x2739–2831）；故宮門洞暗部 x866–998
     T05: { '12,31': [-12, 52], '13,31': [-12, 52], '35,36': [-32, 0] },   // v0.7.9 (35,36) 龍山寺站：電扶梯在出口格左邊約 0.7 格
+    T06: { '48,6': [0, 48], '49,6': [0, 48], '50,6': [0, 48], '51,6': [0, 48] },   // v0.7.16 圓山舊隧道與鐵門：出口格在門洞裡，光圈移到門前的地面
     T07: { '54,15': [12, 24], '55,15': [12, 24] },   // v0.7.9 永樂市場出口格往左搬一格到門洞下方，光圈位置和原本相同
     T08: { '55,18': [0, -6], '55,19': [0, -12], '55,20': [0, -18], '55,21': [0, -24] },   // v0.7.9 東出口四圈等距（42px），最下面一圈避開紅磚路緣
     N02: { '47,41': [0, 48], '48,41': [0, 48] },
     N03: { '14,27': [0, 48], '15,27': [0, 48] },   // v0.7.9 窯場：光圈原本在門洞裡
     N04: { '55,19': [0, 48], '56,19': [0, 48], '9,9': [0, 72], '10,9': [0, 72] },   // v0.7.9 菁桐站房門、礦坑口：移到門前／洞口前亮的地面
     N05: { '22,20': [0, 40], '23,20': [0, 40] },
+    ND1: { '48,2': [0, 48], '49,2': [0, 48] },   // v0.7.17 礦坑第 1 層新圖：往第 2 層的樓梯，光圈移到樓梯下方的地面
     K04: { '55,18': [0, 10] },   // v0.7.9 避開上面的路緣
     K06: { '29,4': [0, -24] },   // v0.7.9 公車站：候車亭正前方，光圈往上避開路緣石
     K05: { '27,28': [0, -14], '28,28': [0, -14], '39,23': [12, 48], '39,24': [12, 0] },   // v0.7.7 捷徑①側洞：(39,23) 是黑洞本身，光圈移到洞口下方地面 (39,24)，和那格的光圈疊在一起；v0.7.9 再往右 12px 對準洞口中心
@@ -127,6 +131,8 @@
     H05: { '7,8': [0, 48], '8,8': [0, 48] }   // v0.7.10 掃叭隧道南口：光圈原本浮在黑洞中間，移到門檻下的石板地
   };
   function exitRingOff(mapId, e) { return e.ring_off || (EXIT_RING_OFF[mapId] || {})[e.x + ',' + e.y] || [0, 0]; }
+  // v0.7.16：頭上的驚嘆號、動物叫聲、閃光、煙火。以前是 9000，站在樹冠、屋簷（45000 以上）下面就看不到；放在剪影之上、夜色（65000）之下。
+  var BUBBLE_DEPTH = 61000;
   var GLOW_DEPTH = 1;       // 燈光光暈：背景（0）與傳送光圈（0.5）之上、所有角色（深度＝腳底 y ≥ 32）之下
   var GHOST_DEPTH = 60000, GHOST_ALPHA = 0.35, GHOST_SLOTS = 6;   // 剪影：所有前景之上；主角以外最多同時 6 個（顧手機效能）
   var BUCKET = 8;          // 大地圖備援圖塊的分區大小（格）：鏡頭外的分區隱藏
@@ -152,7 +158,7 @@
       // 場景重新開始時物件會留著上一張地圖的值：車站要先清掉（不然沒有車站的地圖會顯示上一張的「在○○站搭車」）
       this.station = null; this.stationSign = null; this.stationLabel = null; this.stationLabelInfo = null; this.stationShelter = null;
       // 上一張地圖的 hasBg、主角狀態也不要留著（create 之前讀到舊值會誤判「新地圖已經好了」）
-      this.hasBg = false; this.p = null;
+      this.hasBg = false; this.p = null; this.raft = null;
       this.safePts = null;   // 同樣的原因：下車點安全範圍是每張地圖各自算的
       this.animals = [];
     }
@@ -203,6 +209,7 @@
         var more = map.obj_art === 'mine' ? MINE_ART.slice() : map.obj_art === 'wl2' ? WL2_ART.slice() : [];
         (map.hidden || []).forEach(function (hd) { more = more.concat(hd.covers || [], hd.covers_lit || [], hd.obstacle ? [hd.obstacle] : [], hd.open_art ? [hd.open_art.sprite] : []); });   // 資料指定、不在 OBJ_ART 的障礙圖（NI1 關著的木門）也要載；v0.7.4 第 4 批：暗門打開後的補片
         (map.exits || []).forEach(function (ex) { if (ex.locked_art) more.push(ex.locked_art.sprite); if (ex.open_art) more.push(ex.open_art.sprite); });
+        (map.events || []).forEach(function (ev) { if (ev.locked_art) more.push(ev.locked_art.sprite); });   // v0.7.16：還沒啟動的時光門（TD2）
         // v0.7.4 第 3、4 章物件：小咚鏘播放台 4 格、燈座換圖（puzzles[].lamp_art，例 KD1 閘門轉盤）、每格指定圖的門（gates[].art，例 YD1 滲水池）
         (map.puzzles || []).forEach(function (pz) {
           if (pz.type === 'rhythm') more = more.concat(DRUM_ART);
@@ -222,6 +229,7 @@
       this.heroKey = A.heroKey(g.state.player.gender, g.state.player.job);
       A.queue(this, this.heroKey, g.state.player.name);
       A.queue(this, 'pet_agu', '阿咕');
+      if (map.raft) { A.queue(this, map.raft.art); A.queue(this, map.raft.pole); }
       if (J.Puzzle) J.Puzzle.followers(g.state, g.data.quests).forEach(function (fid) { var ni = g.npcIndex[fid]; if (ni) A.queue(self, ni.npc.sprite || 'npc_unknown', g.speaker(fid).name); });   // v0.6 跟隨夥伴（阿哲）   // 勇者大冒險II：跟著主角的是博覽會吉祥物阿咕（GDD 2.2；美術還沒交時用暫代圖）
       this.npcList().forEach(function (n) { A.queue(self, n.sprite || 'npc_unknown', g.speaker(n.id).name); });
       if (J.Cond) J.Cond.npcsMaybeOn(g.data.maps, this.mapId).forEach(function (n) { A.queue(self, n.sprite || 'npc_unknown', g.speaker(n.id).name); });   // 第 2 章地基：之後可能換站位到這張的 NPC 也先載圖
@@ -292,6 +300,7 @@
       this.blocked = J.World.blockers(Object.assign({}, map, { npcs: (map.npcs || []).filter(function (n) { return !n.placements; }) }));   // 有 placements 的 NPC 只擋現在站的那格（下一行）
       this.npcList().forEach(function (n) { self.blocked[n.x + ',' + n.y] = true; });
       (map.lamps || []).forEach(function (l) { self.blocked[l.x + ',' + l.y] = true; });
+      this.propBlocked = {}; this.syncPropBlocks();   // v0.7.17：看條件出現的大擺設（菁桐的火車頭）在場時擋路；要在放怪物之前
       if (J.Puzzle) this.v06Blockers();   // BQ2 v0.6 前端B：休息點、機關物件、隱藏區（沒打開前擋路）、不擋路的地板字
       // 第 4 章節奏地板：換圖／讀檔都從「還沒開始」重來（進度不存檔）；沒有 rhythm 機關的地圖＝null，下面節奏地板接線都不跑
       this.rhythmPzs = (map.puzzles || []).filter(function (p) { return p.type === 'rhythm'; });
@@ -350,6 +359,7 @@
       // B4 整合2：隱藏區障礙落在前景格（例：T04 (63,4) 樹冠）時畫在前景大圖之上、剪影之下，不然障礙被樹冠蓋住看不見
       var fgS = this.fgSet || {};
       (this.v06Objs || []).forEach(function (o) { if (o.kind === 'hidden' && fgS[o.data.x + ',' + o.data.y]) o.img.setDepth(50001 + o.data.y); });
+      this.refreshHiddenSparks();   // v0.7.17：蓋板的深度剛改過，亮點跟著排
       this.applyMapLight();   // 整合4 D-11：依 maps.js light 套全圖色調
       this.litPrepare();      // v0.7 ND2 燈暗→燈亮：亮版還沒用到時先在背景下載
       if (g.DEBUG && !this.blockoutGfx) this.buildDebugOverlay();   // 白模地圖本身就是碰撞色塊，不再疊一層
@@ -357,7 +367,7 @@
       var cam = this.cameras.main;
       // 鏡頭：限制在地圖範圍內（地圖至少和畫面一樣大，邊界不會露出黑邊）；大地圖跟得柔和一點，主角在中間一小塊範圍內走動時鏡頭不動
       cam.setBounds(0, 0, this.size.w * T, this.size.h * T);
-      cam.setZoom(1); this.pushCamOn = false; this.liftCamOn = false; this.liftBody(false);   // v0.7.0 推物謎題拉遠（pushCamera）換地圖時回到 1 倍
+      cam.setZoom(1); this.pushCamOn = false; this.liftCamOn = false; this.liftBody(false); this.sideCamOn = false;   // v0.7.0 推物謎題拉遠（pushCamera）換地圖時回到 1 倍
       var lerp = this.bigMap ? 0.12 : 0.2;
       cam.startFollow(this.player, true, lerp, lerp);
       if (this.bigMap) cam.setDeadzone(T * 2, T * 1.5);
@@ -820,6 +830,40 @@
       if (!this.map.statue) cam.setFollowOffset(rcam ? rcam.dx : 0, mid - H / 2 + (rcam ? rcam.dy : 0));
     }
 
+    /** v0.7.17：狀態卡在左、小地圖在右時（電腦、橫放），中間露出來的地方離畫面正中央幾個畫布像素；直放時狀態卡是一整條、旁邊沒有地方可讓＝0（迷宮沒有小地圖也一樣） */
+    openShiftX() {
+      var cv = this.game && this.game.canvas ? this.game.canvas.getBoundingClientRect() : null, cam = this.cameras.main, W = cam.width;
+      if (W < cam.height) return 0;
+      var rect = function (sel) { var e = document.querySelector('#hud:not([hidden]) ' + sel), r = e ? e.getBoundingClientRect() : null; return r && r.width > 0 ? r : null; };
+      var card = rect('.hud-card'), mini = rect('.minimap');
+      if (!cv || !(cv.width > 0) || !card) return 0;
+      var k = cv.width / W, left = (card.right - cv.left) / k, right = mini ? (mini.left - cv.left) / k : W;
+      return left < right ? Math.max(0, (left + Math.min(W, right)) / 2 - W / 2) : 0;
+    }
+
+    /** v0.7.17：鏡頭慢慢移到遠處的景物（notes[].look＝[x, y] 格），放在狀態卡與小地圖中間露出來的地方。回傳「移回主角」的函式；中途換了地圖就不動鏡頭 */
+    lookAt(spot) {
+      var self = this, cam = this.cameras.main, mapId = this.mapId;
+      var move = function (aim, done) {
+        var from = { x: cam.scrollX, y: cam.scrollY }, p = { t: 0 };
+        if (self.lookTween) self.lookTween.stop();
+        self.lookTween = self.tweens.add({ targets: p, t: 1, duration: 600, ease: 'Sine.inOut', onUpdate: function () {
+          var a = aim(), y = a.y - (self.viewMid || 0);   // viewMid：手機畫面中間要避開 HUD、搖桿（fitCamera）
+          cam.setScroll(from.x + (cam.clampX(a.x - cam.width / 2) - from.x) * p.t, from.y + (cam.clampY(y - cam.height / 2) - from.y) * p.t);
+        }, onComplete: function () { self.lookTween = null; if (done) done(); } });
+      };
+      cam.stopFollow();
+      var dx = this.openShiftX();
+      move(function () { return { x: spot[0] * T + T / 2 - dx, y: spot[1] * T + T / 2 }; });
+      return function () {
+        if (self.mapId !== mapId || !self.sys || !self.sys.isActive() || !self.player || !self.player.active) return;
+        move(function () { return self.player; }, function () {
+          var lerp = self.bigMap ? 0.12 : 0.2;
+          cam.startFollow(self.player, true, lerp, lerp); cam.setFollowOffset(0, self.viewMid || 0);
+        });
+      };
+    }
+
     /** v0.9.3 背景圖讀不到（重試後）：不畫備援方塊，鏡頭前蓋一層深色畫面＋文字，等玩家按「重新整理」 */
     buildMissingCover() {
       var W = C.VIEW_W, H = C.VIEW_H;
@@ -958,12 +1002,21 @@
         var img = self.add.image(la.px, la.py, J.Assets.texKey(la.sprite)).setOrigin(0, 0).setDepth(la.py);
         self.lockArts.push({ hidden: hd, img: img, whenOpen: true });
       });
+      // v0.7.16：事件光圈的 locked_art（TD2 時光門：背景畫的是亮著的門，六盞燈沒全亮時疊上關著的門）；和光圈同一個條件 passageOpen
+      if (this.hasBg && this.map.kind) (this.map.events || []).forEach(function (ev) {
+        var la = ev.locked_art;
+        if (!la || !self.hasArt(la.sprite)) return;
+        var img = self.add.image(la.px, la.py, J.Assets.texKey(la.sprite)).setOrigin(0, 0);
+        img.setDepth(la.py + img.height);
+        self.lockArts.push({ event: ev, img: img, whenOpen: false });
+      });
     }
 
     /**
      * v0.7.13 看條件顯示的擺設 map.props[]：{x, y, art, when, off:[dx,dy], ms, add, dz}
      * art＝圖鍵，寫成陣列就每 ms 毫秒輪播；底邊中央對齊格子底邊中央再加 off；when＝Cond 條件，沒寫＝一直在；
-     * see＝狀態卡、小地圖蓋到它時變半透明（hudSeeThrough，接駁車）；add＝疊亮（光束）；dz＝深度微調（預設 -2：同一格的人和物件都畫在它前面）。只是圖，不擋路（要擋路就改地形格）
+     * see＝狀態卡、小地圖蓋到它時變半透明（hudSeeThrough，接駁車）；add＝疊亮（光束）；dz＝深度微調（預設 -2：同一格的人和物件都畫在它前面）；
+     * block＝[[x0,y0,x1,y1],…] 顯示時才擋路的格子（syncPropBlocks；讀檔站在上面由 MapInfo.propCells＋relocateBlocked 移開）。沒寫 block 就只是圖，不擋路
      */
     buildProps() {
       var self = this;
@@ -980,6 +1033,21 @@
         }
         self.props.push({ data: pr, img: img });
       });
+    }
+
+    /**
+     * v0.7.17 擺設的擋路格 props[].block：看得到才擋，收掉就放開。只動自己加的格子，NPC、告示、寶箱本來就擋的不碰；
+     * 圖沒載到＝畫面上沒有東西，也不擋（免得變成隱形牆）。
+     */
+    syncPropBlocks() {
+      if (!J.MapInfo || !(this.map.props || []).some(function (p) { return p.block; })) return;
+      var g = G(), self = this, mine = this.propBlocked || {}, want = {};
+      if (this.map.kind) want = J.MapInfo.propCells(this.map, function (pr) {
+        return [].concat(pr.art).every(function (k) { return self.hasArt(k); }) && (!pr.when || !!(J.Puzzle && J.Puzzle.cond(g.state, g.data.quests, pr.when)));
+      });
+      Object.keys(mine).forEach(function (k) { if (!want[k]) { delete self.blocked[k]; delete mine[k]; } });
+      Object.keys(want).forEach(function (k) { if (!self.blocked[k]) { self.blocked[k] = true; mine[k] = true; } });
+      this.propBlocked = mine;
     }
 
     /** v0.7.13 機關自己的地圖圖 puzzles[].map_art[]：{art, x, y, off, dz, lamp}；擺法和 props 一樣；有 lamp＝那盞燈亮了、整個機關還沒解開才顯示（解開後換成開門的圖） */
@@ -1001,10 +1069,11 @@
     refreshLockArts() {
       var g = G(), st = g.state;
       (this.lockArts || []).forEach(function (o) {
-        var open = o.hidden ? !!J.Puzzle.hiddenOpen(st, o.hidden) : !!g.exitOpen(o.exit);
+        var open = o.hidden ? !!J.Puzzle.hiddenOpen(st, o.hidden) : o.event ? !!(J.Puzzle && J.Puzzle.passageOpen(st, g.data.quests, o.event)) : !!g.exitOpen(o.exit);
         o.img.setVisible(o.whenOpen ? open : !open);
       });
       (this.props || []).forEach(function (o) { o.img.setVisible(!o.data.when || !!(J.Puzzle && J.Puzzle.cond(st, g.data.quests, o.data.when))); });
+      if (this.map) this.syncPropBlocks();
       (this.puzzleArts || []).forEach(function (o) {
         var l = (o.pz.lamps || []).filter(function (x) { return x.order === o.data.lamp; })[0];
         o.img.setVisible(!o.data.lamp || !!(l && !J.Puzzle.solved(st, o.pz.id) && J.Puzzle.lampOn(st, o.pz, l)));
@@ -1242,6 +1311,7 @@
       this.hiddenCells = J.Puzzle.hiddenBlocked(map, st);
       Object.keys(this.hiddenCells).forEach(function (k) { b[k] = true; });
       self.v06Objs = [];
+      self.hiddenSparks = [];
     }
 
     /** v0.7.15：台車停到終點後，車底下那兩格擋路（解開後讀檔也一樣） */
@@ -1338,16 +1408,36 @@
         });
       });
       var ringArt = this.hasArt('fx_warp_ring_0') && this.map.kind;
+      var ringLoop = ringArt && [1, 2, 3].every(function (i) { return self.hasArt('fx_warp_ring_' + i); });   // v0.7.16 四格都在才播，缺格就停在第一格
       (map.events || []).forEach(function (ev) {
         if ((ev.type || 'warp') !== 'warp') return;
         var r = add(ev, ringArt ? J.Assets.texKey('fx_warp_ring_0') : 'ui:warp48', { kind: 'warp' });
         r.img.setDepth(GLOW_DEPTH + 0.5);
-        if (ringArt) {   // 光圈 4 格循環、8fps（美術說明）；沒有正式圖照舊閃爍
+        if (ringLoop) {   // 光圈 4 格循環、8fps（美術說明）；沒有正式圖照舊閃爍
           var fi = 0;
-          self.time.addEvent({ delay: 125, loop: true, callback: function () { fi = (fi + 1) % 4; if (r.img.active) r.img.setTexture(J.Assets.texKey('fx_warp_ring_' + fi)); } });
-        } else self.tweens.add({ targets: r.img, alpha: { from: 1, to: 0.45 }, duration: 800, yoyo: true, repeat: -1 });
+          self.time.addEvent({ delay: 125, loop: true, callback: function () {
+            if (!r.img.active) return;
+            var next = self.reduceMotion() ? 0 : (fi + 1) % 4;   // 每次都看設定：玩到一半開「減少動態」也會馬上停
+            if (next !== fi) { fi = next; r.img.setTexture(J.Assets.texKey('fx_warp_ring_' + fi)); }
+          } });
+        } else if (!ringArt && !self.reduceMotion()) self.tweens.add({ targets: r.img, alpha: { from: 1, to: 0.45 }, duration: 800, yoyo: true, repeat: -1 });
       });
       this.refreshV06();
+    }
+
+    /** v0.7.17 隱藏區調查格的小亮點（hidden[].sparkle_when，例：看過旁邊的線索）：條件成立、還沒打開才亮。讀完告示、打開隱藏區、進圖時都會叫。
+     *  深度＝同一格蓋板的深度再多 0.05：蓋板和人物一樣用腳底排前後，所以亮點在蓋板上面、走到前面（下面那一列）的主角和阿咕照樣蓋過亮點 */
+    refreshHiddenSparks() {
+      var self = this, st = G().state, Q = G().data.quests, all = this.hiddenSparks = this.hiddenSparks || [];
+      (this.map.hidden || []).forEach(function (hd) {
+        if (!hd.sparkle_when || !hd.at) return;
+        var on = !J.Puzzle.hiddenOpen(st, hd) && J.Puzzle.cond(st, Q, hd.sparkle_when), o = all.filter(function (x) { return x.hidden === hd; })[0];
+        if (on && !o) all.push(o = { hidden: hd, img: self.addSparkle({ x: hd.at.x, y: hd.at.y, sparkle: true }) });
+        if (!o) return;
+        var cv = (self.v06Objs || []).filter(function (r) { return r.kind === 'hidden' && r.hidden === hd && r.data.x === hd.at.x && r.data.y === hd.at.y; })[0];
+        o.img.setDepth((cv ? cv.img.depth : (hd.at.y + 1) * T) + 0.05);
+        o.img.setVisible(on);
+      });
     }
 
     /** 依存檔重畫：燈座亮暗、拉桿、隱藏區打開、隱藏／機關寶箱出現、光圈出現 */
@@ -1369,6 +1459,7 @@
         if (o.kind === 'hidden' && o.coverIdx !== undefined) self.refreshCover(o);
         if (o.kind === 'warp') o.img.setVisible(J.Puzzle.passageOpen(st, g.data.quests, o.data));
       });
+      this.refreshHiddenSparks();
       if (this.mechObjs) this.mechRefresh();
       this.refreshLockArts();   // v0.7.4 第 4 批：隱藏區打開後的補片
       // 隱藏區打開後 U 格可以走
@@ -1836,6 +1927,7 @@
       (this.followers || []).forEach(function (f) { if (f.img) f.img.destroy(); if (f.shadow) f.shadow.destroy(); });
       this.followers = [];
       this.trail = [];
+      if (this.raft && J.MapInfo.onRaft(this.map, this.p.tx, this.p.ty)) return;
       J.Puzzle.followers(g.state, g.data.quests).slice(0, 2).forEach(function (fid, i) {
         var ni = g.npcIndex[fid];
         if (!ni) return;
@@ -1844,6 +1936,14 @@
         // v0.6.7（老闆 2026-12-12「NPC 要有走路的動作」）：以前是單張 image 滑過去；改成 sprite，移動時播走路圖、停下來站姿＋呼吸（updateMotionFx）
         self.ensureWalkAnims(tk, key);
         var img = self.add.sprite(self.pet.x, self.pet.y, tk, self.npcIdleFrame(key, 'down')).setOrigin(0.5, 1);
+        // 上岸重新排隊，從主角身旁出現，不沿著水上的舊路追過來。
+        if (self.raft) {
+          var x = self.p.tx, y = self.p.ty;
+          var d = [DIRS.left, DIRS.right, DIRS.down, DIRS.up].filter(function (v) {
+            return self.walkable(x + v[0], y + v[1]) && !J.MapInfo.onRaft(self.map, x + v[0], y + v[1]);
+          })[i] || [0, 0];
+          img.setPosition((x + d[0] + 0.5) * T, (y + d[1] + 1) * T).setDepth((y + d[1] + 1) * T - 0.2);
+        }
         self.followers.push({ id: fid, img: img, key: key, lag: 14 * (i + 1), facing: 'down', still: 0, sy0: img.scaleY || 1, bp: 2600, bph: 700 * i });
       });
     }
@@ -1857,6 +1957,8 @@
     }
     updateFollowers() {
       var pet = this.pet, tr = this.trail;
+      // 竹筏地圖：阿咕整隻走上岸之後才開始記路線，不然夥伴會停在木板邊緣、看起來踩在空竹筏上
+      if (this.raft) for (var c = 0; c < 4; c++) if (J.MapInfo.onRaft(this.map, Math.floor((pet.x + (c & 1 ? 20 : -20)) / T), Math.floor((pet.y - (c & 2 ? T - 4 : 1)) / T))) return;
       var last = tr[tr.length - 1];
       if (!last || Math.abs(last.x - pet.x) + Math.abs(last.y - pet.y) > 2) { tr.push({ x: pet.x, y: pet.y }); if (tr.length > 60) tr.shift(); }
       this.followers.forEach(function (f) {
@@ -2062,9 +2164,26 @@
         var low = sx < side[0] + T / 2 || sx > side[1] - T / 2 ? H - (this.padPx || 0) - 4 : H - T * 2;   // 主角的腳最低可以到哪裡
         want = Math.max(base, Math.min(this.player.y - (spot.top * T - hud - 6), low) - H / 2);
       }
-      if (Math.abs(cur - want) > 0.5) { cam.setFollowOffset(0, cur + (want - cur) * 0.15); return; }
-      cam.setFollowOffset(0, want);
+      var ox = this.map.cam_side ? cam.followOffset.x : 0;   // 同一張圖也寫了 cam_side：左右由 sideCamera 管，這裡不動
+      if (Math.abs(cur - want) > 0.5) { cam.setFollowOffset(ox, cur + (want - cur) * 0.15); return; }
+      cam.setFollowOffset(ox, want);
       if (!spot) { this.liftCamOn = false; this.liftBody(false); if (this.bigMap) cam.setDeadzone(T * 2, T * 1.5); }
+    }
+    /**
+     * v0.7.17（第 3 章連走第 4、12 條）：站在這幾格時鏡頭往左讓，主角和旁邊的門、閘門名字放在狀態卡與小地圖中間露出來的地方，不被狀態卡蓋住。
+     * 地圖資料 cam_side：[[x, y, 寬, 高]]（格）；沒寫的地圖不受影響。直放時狀態卡不擋（openShiftX＝0），不會動。離開範圍慢慢回到原本的跟隨位置。
+     */
+    sideCamera() {
+      var cam = this.cameras.main, p = this.p;
+      if (!cam || !p || !this.player || this.pushCamOn || this.lookTween) return;
+      var spot = this.map.cam_side.some(function (a) { return p.tx >= a[0] && p.ty >= a[1] && p.tx < a[0] + a[2] && p.ty < a[1] + a[3]; });
+      if (!spot && !this.sideCamOn) return;
+      if (spot && cam.deadzone) cam.setDeadzone();   // 大地圖的跟隨死區會讓鏡頭偏兩格：先拿掉，回到原位再設回來（同 liftCamera）
+      this.sideCamOn = true;
+      var want = spot ? this.openShiftX() : 0, cur = cam.followOffset.x;
+      if (Math.abs(cur - want) > 0.5) { cam.setFollowOffset(cur + (want - cur) * 0.15, cam.followOffset.y); return; }
+      cam.setFollowOffset(want, cam.followOffset.y);
+      if (!spot) { this.sideCamOn = false; if (this.bigMap) cam.setDeadzone(T * 2, T * 1.5); }
     }
     /** 鏡頭上移時主角在畫面下半：body 加 cam-up，提示訊息改放左上的狀態卡上面（style.css），不蓋住主角 */
     liftBody(on) { var b = document.body; if (b) b.classList.toggle('cam-up', on); }
@@ -2474,9 +2593,15 @@
       } catch (e) { return false; }
     }
 
+    /** 設定開了「減少動態」，或裝置要求減少動態 */
+    reduceMotion() {
+      var BF = J.BattleFlow, st = G().state;
+      return BF.reduceMotion(st && st.settings, BF.systemReducedMotion());
+    }
+
     sparkle(x, y, tint) {
       var em = this.add.particles(x, y, 'ui:spark', { speed: { min: 40, max: 140 }, lifespan: 700, scale: { start: 2.4, end: 0 }, tint: tint || 0xffffff, emitting: false });
-      em.setDepth(9000);
+      em.setDepth(BUBBLE_DEPTH);
       em.explode(18, x, y);
       this.time.delayedCall(1200, function () { em.destroy(); });
     }
@@ -2485,7 +2610,7 @@
       var self = this, cam = this.cameras.main;
       var colors = [0xff8a6a, 0xffd34d, 0x7be08a, 0x6ab8ff, 0xc89aff, 0xffffff];
       var em = this.add.particles(0, 0, 'ui:spark', { speed: { min: 80, max: 240 }, lifespan: 1300, gravityY: 80, scale: { start: 2.8, end: 0 }, tint: colors, emitting: false, blendMode: 'ADD' });
-      em.setDepth(9500);
+      em.setDepth(BUBBLE_DEPTH);
       var n = 0;
       this.time.addEvent({ delay: 450, repeat: 16, callback: function () {
         var x = cam.worldView.x + 40 + Math.random() * (cam.worldView.width - 80);
@@ -2577,7 +2702,7 @@
       this.ensureWalkAnims(hk, this.heroKey);
       // GDD 7.4 D1：主角走路圖 8 個方向都有 → 朝向直接用 8 方向；只有四方向（沿用三年級的圖）→ 照 Move8.facingFor
       this.hero8 = J.DirRows.has8(J.Assets.rowOrder(this.heroKey));
-      this.player = this.add.sprite(sx * T + T / 2, sy * T + T, hk, this.idleFrame(this.heroKey, this.startFacing)).setOrigin(0.5, 1);
+      this.player = this.add.sprite(sx * T + T / 2, footY(this.map, sx, sy), hk, this.idleFrame(this.heroKey, this.startFacing)).setOrigin(0.5, 1);
       this.p = { tx: sx, ty: sy, facing: this.startFacing, moving: false, from: null, to: null, t: 0, path: [], pending: null, prev: { x: sx, y: sy } };
       var pk = J.Assets.texKey('pet_agu');
       this.ensureWalkAnims(pk, 'pet_agu');
@@ -2588,7 +2713,8 @@
       this.pet = this.add.sprite(bx * T + T / 2, by * T + T, pk, 1).setOrigin(0.5, 1);
       this.petTarget = { x: this.pet.x, y: this.pet.y };
       // 第三批：阿咕有委託（可接、進行中、可以回報）時頭上冒「！」，面對阿咕按 A 或點阿咕就能說話
-      this.petMark = this.add.image(this.pet.x + T * 0.45, this.pet.y - this.pet.displayHeight + 6, 'ui:bang').setOrigin(0.5, 1).setScale(2).setDepth(9000).setVisible(false);
+      this.petMark = this.add.image(this.pet.x + T * 0.45, this.pet.y - this.pet.displayHeight + 6, 'ui:bang').setOrigin(0.5, 1).setScale(2).setDepth(BUBBLE_DEPTH).setVisible(false);
+      if (this.map.raft) this.buildRaft();
       if (J.Puzzle) this.buildFollowers();
       this.petState = null;   // 換地圖時重設跟隨狀態（場景物件會沿用），從朝下站姿重新開始
       this.petDist = 0;
@@ -2608,7 +2734,7 @@
       var tk = J.Assets.texKey(n.sprite || 'npc_unknown');
       var f0 = self.npcIdleFrame(n.sprite || 'npc_unknown', n.facing || 'down');   // 8 方向圖：預設朝下站姿（NPC 圖每列第 0 格）
       var img = self.add.image(n.x * T + T / 2, n.y * T + T, tk, self.textures.get(tk).has(f0) ? f0 : (self.textures.get(tk).has(0) ? 0 : undefined)).setOrigin(0.5, 1).setDepth((n.y + 1) * T);
-      var mark = self.add.image(img.x, img.y - img.displayHeight - 4, 'ui:bang').setOrigin(0.5, 1).setScale(2).setDepth(9000).setVisible(false);
+      var mark = self.add.image(img.x, img.y - img.displayHeight - 4, 'ui:bang').setOrigin(0.5, 1).setScale(2).setDepth(BUBBLE_DEPTH).setVisible(false);
       var t2 = self.tweens.add({ targets: mark, y: mark.y - 4, duration: 500, yoyo: true, repeat: -1 });
       var MS = J.MapSheet, bp = MS && MS.npcPeriod ? MS.npcPeriod(n.x, n.y) : 0;
       self.npcs.push({ data: n, img: img, mark: mark, tw: [t2], sy0: img.scaleY || 1, bp: bp, bph: bp ? MS.npcPhase(n.x, n.y, bp) : 0 });
@@ -2685,6 +2811,7 @@
       this.petMarkOn = !!am;
       if (this.petMark) { this.petMark.setVisible(!!am); if (am) this.petMark.setTexture(am === 'ready' ? 'ui:ready' : 'ui:bang'); }
       if (this.gates && this.gates.length) this.refreshGates();
+      else if (this.props && this.props.length) this.refreshLockArts();   // v0.7.16：沒有柵門的地圖（TI1 展櫃）也要更新看條件顯示的擺設
       // 調查點的圖和亮點共用出現條件。撿走才停用調查，沒有正式圖時保留原本的木牌規則。
       var self = this;
       (this.notes || []).forEach(function (o) {
@@ -2936,7 +3063,7 @@
       if (!a.lastBump || now - a.lastBump > 1200) {
         a.lastBump = now;
         var t = this.add.text(a.sprite.x, a.sprite.y - a.sprite.displayHeight - 4, a.spec.say, { fontFamily: 'sans-serif', fontSize: '16px', color: '#2a1e22', backgroundColor: '#fffbe8', padding: { x: 6, y: 2 } })
-          .setOrigin(0.5, 1).setDepth(9000);
+          .setOrigin(0.5, 1).setDepth(BUBBLE_DEPTH);
         this.tweens.add({ targets: t, y: t.y - 14, alpha: 0, delay: 700, duration: 600, onComplete: function () { t.destroy(); } });
         J.Audio.play('select');
         G().animalBumps = (G().animalBumps || 0) + 1;   // 測試用
@@ -3137,25 +3264,81 @@
       return null;
     }
 
+    buildRaft() {
+      var self = this, m = this.map, p = this.p;
+      var at = J.MapInfo.onRaft(m, p.tx, p.ty) ? { x: p.tx, y: p.ty } : J.MapInfo.raftSpot(m, p.tx, p.ty);
+      this.raft = {
+        body: this.add.image(0, 0, J.Assets.texKey(m.raft.art), 0).setOrigin(0.5, 0.75),
+        pole: this.add.image(0, 0, J.Assets.texKey(m.raft.pole), 0).setOrigin(0.5, 0.8125),
+        dock: at, row: 0,
+        posts: (m.notes || []).filter(function (n) { return n.kind === 'landmark' && /木樁/.test(n.label); }).map(function (n) {
+          var glow = self.add.image((n.x + 0.5) * T, n.y * T + 5, self.glowTexture('#ffe08a'))
+            .setBlendMode(Phaser.BlendModes.ADD).setDepth(GLOW_DEPTH).setScale(1.5).setAlpha(0.45);
+          return { x: n.x, y: n.y, glow: glow };
+        })
+      };
+    }
+
+    syncRaft() {
+      var r = this.raft, p = this.p, pl = this.player, on = J.MapInfo.onRaft(this.map, p.tx, p.ty);
+      var x = pl.x, y = pl.y, alpha = 1, col = 0, map = this.map, step = p.moving ? Math.min(1, p.t / p.stepMs) : 1;
+      var nudge = function (c, empty) { return J.MapInfo.raftNudge(map, c.x, c.y, r.row === 0, empty); }, n0, n1;
+      if (on) {
+        var dir = J.Assets.dirRow(this.map.raft.pole, p.facing);
+        r.row = dir === 1 || dir === 2 ? 0 : 1;
+        if (p.moving) {
+          var k = Math.min(1, p.t / p.stepMs);
+          col = Math.min(2, Math.floor(k * 3));
+          // 從岸上跨上筏：和主角共用這一步的進度，不用等補間動畫。
+          if (!J.MapInfo.onRaft(this.map, p.prev.x, p.prev.y)) {
+            var dx = r.dock.x - p.tx, dy = r.dock.y - p.ty, slide = dx * dx + dy * dy <= 9;
+            var left = slide ? 1 - k : k < 0.5 ? 1 : 0;
+            x = p.to.x + dx * T * left; y = (p.ty + 1 + dy * left) * T - J.MapInfo.raftLift(map, p.tx, p.ty) * k;
+            if (!slide) alpha = Math.abs(2 * k - 1);
+          }
+        }
+        r.pole.setFrame(dir * 3 + col).setPosition(pl.x, pl.y);
+        n1 = nudge({ x: p.tx, y: p.ty }, false);
+        n0 = !p.moving ? n1 : J.MapInfo.onRaft(map, p.prev.x, p.prev.y) ? nudge(p.prev, false) : nudge(r.dock, true);
+        if (r.pole.depth !== pl.depth + 0.1) r.pole.setDepth(pl.depth + 0.1);
+      } else {
+        x = (r.dock.x + 0.5) * T; y = (r.dock.y + 1) * T;
+        n1 = nudge(r.dock, true);
+        n0 = p.moving && p.prev === r.dock ? { x: nudge(r.dock, false).x, y: n1.y } : n1;   // 剛跨上岸：筏身慢慢退離木板
+      }
+      r.pole.setVisible(on);
+      r.body.setFrame(r.row * 3 + col).setPosition(x + n0.x + (n1.x - n0.x) * step, y + n0.y + (n1.y - n0.y) * step).setAlpha(alpha);
+      var depth = (on ? pl.depth : y) - 0.6;   // 比主角腳下的影子（−0.5）低一層，影子才會落在筏面上
+      if (r.body.depth !== depth) r.body.setDepth(depth);
+      r.posts.forEach(function (post) {
+        post.glow.setVisible(Math.max(Math.abs(p.tx - post.x), Math.abs(p.ty - post.y)) <= 2);
+      });
+    }
+
     beginStep(nx, ny) {
-      var p = this.p;
+      var p = this.p, on = this.raft && J.MapInfo.onRaft(this.map, nx, ny);
       // 腳步聲：依腳下圖塊分草地／石板／木棧道／泥地（每兩步一聲，避免太吵）
       this.stepCount = (this.stepCount || 0) + 1;
-      if (this.stepCount % 2 === 0) J.Audio.play('footstep', J.Sfx ? J.Sfx.terrainOf(this.defAt(nx, ny).tile) : 'grass');
+      if (this.stepCount % 2 === 0) J.Audio.play('footstep', on ? 'water' : J.Sfx ? J.Sfx.terrainOf(this.defAt(nx, ny).tile) : 'grass');
       var dx = nx - p.tx, dy = ny - p.ty;
       var dir = J.Move8.dirOf(dx, dy);
       // v1.0.6 走路圖只有四方向：斜走面向橫向，原本就面向其中一個分量方向時不轉（不閃爍）
       p.facing = J.Move8.faceFor(dir, p.facing, this.hero8);   // GDD 7.4 D1：有 8 方向圖就直接面向斜向
       p.moving = true; p.t = 0;
-      p.from = { x: p.tx * T + T / 2, y: p.ty * T + T };
-      p.to = { x: nx * T + T / 2, y: ny * T + T };
+      p.from = { x: p.tx * T + T / 2, y: footY(this.map, p.tx, p.ty) };
+      p.to = { x: nx * T + T / 2, y: footY(this.map, nx, ny) };
       // v1.0.6 斜走一步的時間是直走的 √2 倍（速度看起來一致）
       p.stepMs = J.Move8.stepMs(STEP_MS, dir) / G().moveSpeed();
       p.stepDir = dir;
       p.prev = { x: p.tx, y: p.ty };
       p.tx = nx; p.ty = ny;
       var key = this.player.texture.key + '-' + p.facing;
-      if (!this.player.anims.isPlaying || this.player.anims.currentAnim.key !== key) this.player.anims.play(key);
+      if (this.raft && on !== J.MapInfo.onRaft(this.map, p.prev.x, p.prev.y)) {
+        if (!on) this.raft.dock = p.prev;
+        if (J.Puzzle) this.buildFollowers();
+      }
+      if (on) { this.player.anims.stop(); this.player.setFrame(this.idleFrame(this.heroKey, p.facing)); }
+      else if (!this.player.anims.isPlaying || this.player.anims.currentAnim.key !== key) this.player.anims.play(key);
       var self = this;
       var spot = J.MapInfo.petSpot(function (x, y) { return self.walkable(x, y); }, this.size.w, this.size.h, { x: p.prev.x, y: p.prev.y }, { x: p.tx, y: p.ty }) || p.prev;
       this.petTarget = { x: spot.x * T + T / 2, y: spot.y * T + T };
@@ -3202,17 +3385,17 @@
       var p = this.p, b = p.prev && this.walkable(p.prev.x, p.prev.y) && !J.World.exitAt(this.map, p.prev.x, p.prev.y) ? p.prev : null;
       if (!b) return false;
       p.tx = b.x; p.ty = b.y; p.path = []; p.pending = null; p.moving = false;
-      this.player.setPosition(b.x * T + T / 2, b.y * T + T);
+      this.player.setPosition(b.x * T + T / 2, footY(this.map, b.x, b.y));
       G().state.location = { map: this.mapId, x: b.x, y: b.y };
       return true;
     }
 
     /** 真的離開：淡出、換地圖 */
-    leaveBy(ex) {
+    leaveBy(ex, sfx) {
       var self = this;
       if (this.transitioning) return;
       this.transitioning = true;
-      J.Audio.play('warp');
+      J.Audio.play(sfx || 'warp');
       J.HUD.prompt(null);
       this.cameras.main.fadeOut(250, 0, 0, 0);
       this.cameras.main.once('camerafadeoutcomplete', function () { G().changeMap(ex.to, ex.tx, ex.ty, self.p.facing); });
@@ -3390,6 +3573,7 @@
 
       this.shrineCamera();
       this.pushCamera();
+      if (this.map && this.map.cam_side) this.sideCamera();
       if (time >= this.cullAt) { this.cullAt = time + 150; this.cull(); }
       this.wanderMonsters(time);
       if (!g.busy) this.wanderAnimals(time);
@@ -3435,6 +3619,7 @@
       for (i = 0; i < (this.followers || []).length; i++) this.followerFx(this.followers[i], now, rm);
       var glint = rm ? 0.9 : 0.8 + 0.2 * Math.sin(now / 480);   // v0.7.10 小亮點：約 3 秒一明一暗
       (this.notes || []).forEach(function (o) { if (o.spark && o.spark.visible) o.spark.setAlpha(glint); });
+      (this.hiddenSparks || []).forEach(function (o) { if (o.img.visible) o.img.setAlpha(glint); });
       var pl = this.player, p = this.p;
       if (pl && pl.scene && p) {
         if (!this.heroFx) this.heroFx = { sy0: pl.scaleY || 1 };
@@ -3533,6 +3718,7 @@
       // Phaser 每次 setDepth 都會讓整個畫面重新排序，所以只有深度真的改變、而且在鏡頭附近的才設定
       function setD(o, d) { if (o.depth !== d) o.setDepth(d); }
       setD(this.player, this.player.y);
+      if (this.raft) this.syncRaft();
       setD(this.pet, this.pet.y - 0.1);
       this.monsters.forEach(function (m) { if (m.sprite && m.inView !== false) setD(m.sprite, m.sprite.y); });
       (this.animals || []).forEach(function (a) { if (a.inView !== false) setD(a.sprite, a.sprite.y); });
@@ -3783,7 +3969,7 @@
       var self = this, g = G();
       this.p.path = []; this.p.pending = null;
       this.p.moving = false;
-      this.player.setPosition(this.p.tx * T + T / 2, this.p.ty * T + T);
+      this.player.setPosition(this.p.tx * T + T / 2, this.p.ty * T + T - (this.map.raft ? J.MapInfo.raftLift(this.map, this.p.tx, this.p.ty) : 0));
       // v0.7 smoke_c02：走到一半開戰時主角直接放到下一格、沒經過 arrive() → 存檔位置要跟著改（出口格不寫，讀檔不站在出口上）
       if (!J.World.exitAt(this.map, this.p.tx, this.p.ty)) g.state.location = { map: this.mapId, x: this.p.tx, y: this.p.ty };
       this.player.anims.stop();

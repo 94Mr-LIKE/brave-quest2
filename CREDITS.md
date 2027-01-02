@@ -41,6 +41,7 @@
     - `assets/battle/bb_c04_logpond.png`：羅東林場貯木池
     - `assets/battle/bb_c04_river.png`：冬山河
     - `assets/battle/bb_c04_geothermal.png`：清水地熱
+  - 第 4 章蘆葦水道 v0.7.16（GPT 繪製＋美術同仁後製）：`assets/battle/bb_c04_reed_night.png`（夜晚的蘆葦水道，960×540）、`assets/ui/obj_yk1_raft.png`（竹筏）、`obj_yk1_raft_pole.png`（撐竿）
   - 第 6 章小圖 v0.7.13（GPT 繪製＋美術同仁後製）：`assets/ui/obj_c06_seedjar_v0713.png`（稻種罐）、`obj_lamp_base_b_on.png`、`obj_lamp_base_w_on.png`（藍燈、白燈亮起）、`ui_moon_wall_960x540.webp`（月相轉盤的石牆背景）
 - **BQ2 v0.6 台北章第 2 批（整合9 接進遊戲）**：同樣是 GPT 繪製＋美術同仁程式後製，`tools/c01_art_import.py` 匯入。
   - 道具圖示 23 張：`assets/items/item_c01_*.png`、`item_starter_stick.png`、`item_cloth.png`、`item_star_gear.png`、`item_herb_leaf.png`（高 32px；`item_c01_bamboo_alt` 是美術備用版，沒有放進遊戲）。

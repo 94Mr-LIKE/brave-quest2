@@ -311,7 +311,7 @@
           if (CHS) {
             if (CHS.TRIAL_START && CHS.TRIAL_START[3]) body.appendChild(h('div.row', {}, [h('button.testmode-ch3-start', { style: { fontSize: '20px', minHeight: '44px', maxWidth: '100%' }, onclick: function () {
               if (G.testModeRestoring || G.inTrial || G.warping || G.busy || document.querySelector('.quiz, .dialog, .opening')) { J.UI.toast('現在不能換（戰鬥、對話、過場或答題中）。'); return; }
-              return J.UI.choose('會蓋掉這台裝置目前的冒險紀錄，確定嗎？' + (hasBackup ? '（開啟測試模式前的存檔有備份，試完按「關掉，回到開啟前的存檔」就能回去。）' : ''),
+              return J.UI.choose('會蓋掉這台裝置目前的冒險紀錄，確定嗎？' + (hasBackup ? '（開啟測試模式前的存檔' + J.TestMode.backupLabel() + '有備份，試完按「關掉，回到開啟前的存檔」就能回去。）' : ''),
                 [{ value: 'no', text: '先不要', primary: true }, { value: 'yes', text: '確定，蓋掉' }], { cancel: false }).then(function (v) {
                 if (v !== 'yes') return;
                 handle.close();
@@ -320,7 +320,7 @@
             } }, ['🚉 從第 3 章開頭開始試玩'])]));
           }
           if (hasBackup) body.appendChild(h('button.primary.testmode-restore', { onclick: function () {
-            return J.UI.confirm('會回到開啟測試模式那時候的存檔，測試期間的位置與進度不保留。', '確定還原', '取消').then(function (yes) {
+            return J.UI.confirm('會回到開啟測試模式那時候的存檔' + J.TestMode.backupLabel() + '，測試期間的位置與進度不保留。', '確定還原', '取消').then(function (yes) {
               if (!yes || !J.TestMode.on() || G.testModeRestoring) return;
               var raw = J.TestMode.backupRaw();
               if (!raw || J.Save.checkRaw(raw)) { J.UI.toast('備份讀不出來，沒有還原'); return; }

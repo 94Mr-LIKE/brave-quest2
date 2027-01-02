@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 4 章內容草稿：劇本對話 240 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 4 章內容草稿：劇本對話 241 段、說話者、委託 15 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 4 第二遍，讀 content/ch04/*.json；那些檔由 node tools/build_chapter_content.js --ch 4 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -2468,12 +2468,17 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "c04_kavalan_elder_d",
    "emotion": "平靜",
-   "text": "再找刻著一樣形狀的木樁，走進去。"
+   "text": "再找刻著一樣形狀的木樁，划進去。"
   },
   {
    "who": "c04_kavalan_elder_d",
    "emotion": "平靜",
-   "text": "想回來，就往碼頭這盞燈走。"
+   "text": "划錯也不怕，水流會把你推回來。"
+  },
+  {
+   "who": "c04_kavalan_elder_d",
+   "emotion": "平靜",
+   "text": "想回來，就往碼頭這盞燈划。"
   },
   {
    "who": "narrator",
@@ -2815,6 +2820,13 @@ window.DIALOGS_C04_CONTENT = {
    "text": "木板上有一塊陶片！撿起來。"
   }
  ],
+ "D_C04_YK_SHARD_GRASS": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "草叢旁有一塊陶片！撿起來。"
+  }
+ ],
  "D_C04_YK_ISLAND": [
   {
    "who": "narrator",
@@ -3035,7 +3047,7 @@ window.DIALOGS_C04_CONTENT = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "再走一段，就快到老社的小島了。"
+   "text": "再划一段，就快到老社的小島了。"
   }
  ],
  "D_C04_YK_DOCK_AGAIN": [
@@ -5132,7 +5144,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 27,
-    "ty": 27
+    "ty": 27,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_BACK_J1E",
@@ -5148,7 +5161,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 27,
-    "ty": 27
+    "ty": 27,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_WRONG_J2N",
@@ -5166,7 +5180,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 29,
-    "ty": 13
+    "ty": 13,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_BACK_J2N",
@@ -5182,7 +5197,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 29,
-    "ty": 13
+    "ty": 13,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_WRONG_J2E",
@@ -5200,7 +5216,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 32,
-    "ty": 14
+    "ty": 14,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_BACK_J2E",
@@ -5216,7 +5233,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 32,
-    "ty": 14
+    "ty": 14,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_WRONG_J3S",
@@ -5234,7 +5252,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 8,
-    "ty": 17
+    "ty": 17,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_BACK_J3S",
@@ -5250,7 +5269,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 8,
-    "ty": 17
+    "ty": 17,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_WRONG_J4W",
@@ -5268,7 +5288,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 15,
-    "ty": 7
+    "ty": 7,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_BACK_J4W",
@@ -5284,7 +5305,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 15,
-    "ty": 7
+    "ty": 7,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_WRONG_J4E",
@@ -5302,7 +5324,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 23,
-    "ty": 5
+    "ty": 5,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_BACK_J4E",
@@ -5318,7 +5341,8 @@ window.CH04_CONTENT_OVERLAY = {
     },
     "to": "YK1",
     "tx": 23,
-    "ty": 5
+    "ty": 5,
+    "sfx": "raft_push"
    },
    {
     "id": "TR_C04_YK_ISLAND",

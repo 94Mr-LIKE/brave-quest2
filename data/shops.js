@@ -161,25 +161,25 @@ window.SHOP_PRICES_C01 = {
  "c01_vest": {
   "name": "導覽員背心",
   "price": 110,
-  "effect": "物防 +2；通用",
+  "effect": "防禦 +2；通用",
   "formula": "第 1 章限定款強度"
  },
  "c01_raincape": {
   "name": "雨衣斗篷",
   "price": 240,
-  "effect": "物防 +3；通用（精良）",
+  "effect": "防禦 +3；通用（精良）",
   "formula": "×1.3、價格 ×2.2"
  },
  "c01_cap": {
   "name": "帆布帽",
   "price": 110,
-  "effect": "物防 +2；輕甲類",
+  "effect": "防禦 +2；輕甲類",
   "formula": "限定防具"
  },
  "c01_shoes": {
   "name": "夜行輕便鞋",
   "price": 240,
-  "effect": "物防 +3；輕甲類（盜賊等，精良）",
+  "effect": "防禦 +3；輕甲類（盜賊等，精良）",
   "formula": "精良款"
  }
 };

@@ -33,6 +33,9 @@
     return (Array.isArray(jobs) ? jobs : [jobs]).map(function (j) { return (G.data.jobs[j] || {}).name || j; }).join('、');
   }
 
+  /** 標題後面的地名：地名自己有括號（萬華（龍山寺・剝皮寮））就不再包一層 */
+  function placeNote(name) { return !name ? '' : name.indexOf('（') >= 0 ? '　' + name : '（' + name + '）'; }
+
   // ---------------------------------------------------------------- 背包與裝備
   function bag(G) {
     var st = G.state, D = G.data;
@@ -41,11 +44,11 @@
     var handle = J.UI.open(panel, { label: '背包與裝備', onClose: function () { G.refreshHud(); } });
     function closeBtnLater() { return h('button.close.ghost', { onclick: function () { handle.close(); }, 'aria-label': '關閉' }, ['✕ 關閉']); }
     function render() {
-      var s = G.stats();
+      var s = J.Character.shown(st, D), guard = J.SpecialItems ? J.SpecialItems.guardMult(st) : 1;   // v0.7.17：吃了加防禦的食物，和戰鬥畫面一樣顯示加成後的數字和「↑」
       body.innerHTML = '';
       body.appendChild(h('p', { text: '等級 ' + st.player.level + '　職業：' + s.jobName + (s.favored ? '（拿手科目：' + s.favored + '，傷害 ×' + s.favoredMult + '）' : '') }));
-      // v1.0（48 號 2.1、B7）：力量＝能力的攻擊（不含武器）、物攻＝力量＋武器攻擊，兩個都顯示
-      body.appendChild(h('p.status-line', { text: '體力 ' + st.player.hp + '/' + s.maxHp + '　魔力 ' + st.player.mp + '/' + s.maxMp + '　力量 ' + s.power + '　物攻 ' + s.atk + '　防禦力 ' + s.def +
+      // v1.0（48 號 2.1、B7）：力量＝能力的攻擊（不含武器）、攻擊力＝力量＋武器攻擊，兩個都顯示
+      body.appendChild(h('p.status-line', { text: '體力 ' + st.player.hp + '/' + s.maxHp + '　魔力 ' + st.player.mp + '/' + s.maxMp + '　力量 ' + s.power + '　攻擊力 ' + s.atk + '　防禦力 ' + (guard > 1 ? Math.round(s.def * guard) + '↑' : Math.round(s.def)) +
         (s.dmgMult > 1 ? '　（武器特效：攻擊傷害 +' + Math.round((s.dmgMult - 1) * 100) + '%）' : '') }));
       var w = st.equipment.weapon && D.items[st.equipment.weapon], a = st.equipment.armor && D.items[st.equipment.armor];
       body.appendChild(h('p', { text: '武器：' + (w ? w.name : '（沒有）') + '　防具：' + (a ? a.name : '（沒有）') }));
@@ -64,7 +67,7 @@
           else btns.push(h('button', { onclick: function () { equip(id); } }, ['裝備']));
         }
         var extra = [];
-        if (it.atk) extra.push('攻擊 +' + it.atk);
+        if (it.atk) extra.push('攻擊力 +' + it.atk);
         if (it.def) extra.push('防禦力 +' + it.def);
         if (it.mpBonus) extra.push('魔力 +' + it.mpBonus);
         if ((it.type === 'weapon' || it.type === 'armor') && whoCanText(G, it)) extra.push(whoCanText(G, it));
@@ -151,11 +154,11 @@
           if (show === 'mine') cat = mine;
         }
         // v0.9.4（40 號）：有買不起的東西時，在清單上方提醒怎麼存錢
-        if (cat.some(function (it) { return J.Shop.shortfall(st, it.price) > 0; })) body.appendChild(h('p.small.shop-broke', { text: '錢不夠喔！去打幾隻怪物、完成委託，就能存到錢。' }));
+        if (cat.length && cat.every(function (it) { return J.Shop.shortfall(st, it.price) > 0; })) body.appendChild(h('p.small.shop-broke', { text: '錢不夠喔！去打幾隻怪物、完成委託，就能存到錢。' }));
         cat.forEach(function (it) {
           var have = J.SpecialItems && J.SpecialItems.haveCount ? J.SpecialItems.haveCount(st, D.items, window.ITEMS || {}, it.id) : (st.inventory[it.id] || 0);   // v0.7.11：別章買的同名同效果道具一起算，和背包合成一列的數字一樣
           var info = [];
-          if (it.atk) info.push('攻擊 +' + it.atk);
+          if (it.atk) info.push('攻擊力 +' + it.atk);
           if (it.def) info.push('防禦力 +' + it.def);
           if (it.mpBonus) info.push('魔力 +' + it.mpBonus);
           var gearItem = it.type === 'weapon' || it.type === 'armor';
@@ -197,9 +200,9 @@
       var cmp = J.Character.compareEquip(st, id, D);
       var change = function (c) {
         var parts = [];
-        if (c.before.atk !== c.after.atk) parts.push('物攻 ' + c.before.atk + '→' + c.after.atk);
+        if (c.before.atk !== c.after.atk) parts.push('攻擊力 ' + c.before.atk + '→' + c.after.atk);
         if (c.before.dmgMult !== c.after.dmgMult) parts.push('攻擊傷害 ' + (c.after.dmgMult > c.before.dmgMult ? '+' : '') + Math.round((c.after.dmgMult - c.before.dmgMult) * 100) + '%');
-        if (c.before.def !== c.after.def) parts.push('防禦力 ' + c.before.def + '→' + c.after.def);
+        if (c.before.def !== c.after.def) parts.push('防禦力 ' + Math.round(c.before.def) + '→' + Math.round(c.after.def));
         if (c.before.maxMp !== c.after.maxMp) parts.push('魔力上限 ' + c.before.maxMp + '→' + c.after.maxMp);
         return parts.join('、');
       };
@@ -388,7 +391,7 @@
         else if (!j.active.length) a.appendChild(h('li', { text: '目前沒有進行中的委託。找頭上有「！」的人說話吧！' }));
         j.active.forEach(function (q) {
           var mapName = D.maps[q.map] ? D.maps[q.map].name : '';
-          a.appendChild(h('li', {}, [h('div.what', {}, [h('b', { text: (q.side ? '【支線】' : '【主線】') + q.title + (mapName ? '（' + mapName + '）' : '') }),
+          a.appendChild(h('li', {}, [h('div.what', {}, [h('b', { text: (q.side ? '【支線】' : '【主線】') + q.title + placeNote(mapName) }),
             h('div', { text: '目標：' + (q.goal || '') }), h('div.small', { text: '進度：' + q.objective + (q.ready ? '　✅ 可以回報了！' : '') })])]));
         });
         body.appendChild(a);
@@ -400,8 +403,8 @@
         if (!j.done.length) d.appendChild(h('li', { text: '還沒有完成的委託。' }));
         body.appendChild(d);
       } else if (tab === 'lights') {
-        // 勇者大冒險II：三年級版的「五道光、知識燈」拿掉；集章冊（印章、各單元的學習格）是 GDD 7.3 C9，下一批做
-        body.appendChild(h('p', { text: '打倒怪盜的機關，把家鄉印章一顆顆拿回來，蓋在集章冊上（集章冊的完整畫面下一批做）。' }));
+        // 勇者大冒險II：集章冊（GDD 7.3 C9）。v0.7.16 印章顯示文物的中文名字、介紹和館方卡片
+        body.appendChild(h('p', { text: '打倒怪盜的機關，把家鄉的文物一件件拿回來，蓋在集章冊上。' }));
         // 第三批：第一次打開集章冊時阿咕說明（劇本 D_STAMPBOOK_HINT；每份存檔一次）
         var F = st.flags || (st.flags = {});
         var hint = (D.dialogs || {}).D_STAMPBOOK_HINT;
@@ -412,7 +415,12 @@
         }
         var stamps = Object.keys(st.stamps || {});
         body.appendChild(h('h3', { text: '家鄉印章' }));
-        body.appendChild(h('p', { text: stamps.length ? stamps.map(function (k) { return ({ beitou: '北投' })[k] || k; }).map(function (n) { return '🔴 ' + n + ' ✔'; }).join('　') : '還沒有蓋到印章。' }));
+        if (!stamps.length) body.appendChild(h('p', { text: '還沒有蓋到印章。' }));
+        stamps.forEach(function (k) {
+          var a = (window.ARTIFACTS || {})[k] || {}, name = a.name || { beitou: '北投' }[k] || '文物守護章';   // 查不到名字也不能把英文代號給孩子看
+          body.appendChild(h('div.stamp-card', {}, [h('p.stamp-name', { text: '🔴 ' + name + ' ✔' })]
+            .concat(a.text ? [h('p', { text: a.text })] : [], (a.plaque || []).map(function (l) { return h('p.stamp-line', { text: l }); }))));
+        });
         var bosses = Object.keys(st.bosses).filter(function (k) { return st.bosses[k]; });
         var bk = (st.stickers || []).filter(function (x) { return J.Bestiary.STICKER_NAME[x]; });
         if (bk.length) { body.appendChild(h('h3', { text: '貼紙' })); body.appendChild(h('div.lights', {}, bk.map(function (x) { return h('span.on', { text: '⭐ ' + J.Bestiary.STICKER_NAME[x] }); }))); }
@@ -519,7 +527,7 @@
     function render() {
       body.innerHTML = '';
       var need = (D.jobRules && D.jobRules.master_level && D.jobRules.master_level.novice) || 10;
-      body.appendChild(h('p', { text: opts.free ? '選一個初級職業，按「轉職」。不用錢。轉職後等級從 1 開始，能力會留下七成。' :
+      body.appendChild(h('p', { text: opts.free ? '選一個初級職業，按「轉職」。不用錢。轉職後等級從 1 開始，能力會留下大部分：10 分留 7 分。' :
         '見習冒險者 ' + need + ' 級以後，通過「立志小考」就能轉職；以前當過的職業可以免費換回去。轉職後等級從 1 開始，能力有保底，不用擔心。' }));
       body.appendChild(h('p.small', { text: '職業只改變戰鬥方式和外觀，所有委託一樣要五科都學喔！' }));
       var list = h('ul.list.job-list');
@@ -558,7 +566,7 @@
   /** v0.7.14：沒有進行中的主線時，這一章的「下一步」（和偵探筆記同一句）；沒有就回 null，畫面照舊 */
   function nextItem(G) {
     var n = G.nextStep ? G.nextStep() : null;
-    return n && h('li', {}, [h('div.what', {}, [h('b', { text: '【主線】' }), h('div', { text: '🎯 ' + n.goal })])]);
+    return n && h('li', {}, [h('div.what', {}, [h('b', { text: '【主線】下一步' }), h('div', { text: '🎯 ' + n.goal })])]);
   }
   function questList(G) {
     var st = G.state, D = G.data, handle;
@@ -578,7 +586,7 @@
       ])]));
     });
     var doneList = h('ul.list', { 'aria-label': '已完成的委託' });
-    j.done.slice().reverse().forEach(function (q) { doneList.appendChild(h('li', {}, [h('div.what', {}, [h('b', { text: '✔ ' + q.title }), h('span.small', { text: mapName(q.map) ? '（' + mapName(q.map) + '）' : '' })])])); });
+    j.done.slice().reverse().forEach(function (q) { doneList.appendChild(h('li', {}, [h('div.what', {}, [h('b', { text: '✔ ' + q.title }), h('span.small', { text: placeNote(mapName(q.map)) })])])); });
     if (!j.done.length) doneList.appendChild(h('li', { text: '還沒有完成的委託。' }));
     var details = h('details.done-quests', {}, [h('summary', { text: '已完成（' + j.done.length + '）— 點一下展開' }), doneList]);
     var panel = h('div.win.panel', {}, [h('button.close.ghost', { onclick: function () { handle.close(); }, 'aria-label': '關閉' }, ['✕ 關閉']),

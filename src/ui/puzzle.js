@@ -69,12 +69,12 @@
     });
   }
 
-  /** 筆記的目標文字：委託有寫 goal_ready 的，後面加現在幾個，找齊後換成 goal_ready */
+  /** 筆記的目標文字：委託有寫 goal_ready 的，後面加現在幾個（有 have_of 的 activeGoals 已經加好），找齊後換成 goal_ready */
   function goalText(G, g) {
     var q = G.data.quests[g.id];
     if (!q || !q.goal_ready) return g.goal;
     var p = J.QuestLog.progress(G.state, G.data.quests, g.id, G.data);
-    return p.have >= p.need ? q.goal_ready : g.goal + '（現在有 ' + p.have + '／' + p.need + '）';
+    return p.have >= p.need ? q.goal_ready : q.have_of ? g.goal : g.goal + '（現在有 ' + p.have + '／' + p.need + '）';
   }
 
   /** 偵探筆記 */
@@ -83,13 +83,13 @@
     var pages = J.Puzzle.notebookPages(st, D.quests, window.NOTEBOOK_PAGES || []);
     var goals = J.Puzzle.activeGoals(st, D.quests);
     var next = G.nextStep ? G.nextStep() : null;   // v0.7.14：沒有進行中的主線時，這一章的下一步排在支線上面
-    if (next) goals.unshift({ id: next.id, title: '', goal: next.goal, side: false });
+    if (next) goals.unshift({ id: next.id, title: '下一步', goal: next.goal, side: false });
     var gl = h('ul.list.nb-goals', { 'aria-label': '現在要做的事' });
     if (!goals.length) gl.appendChild(h('li', { text: '現在沒有進行中的委託。到處找人說說話吧！' }));
     goals.forEach(function (g) { gl.appendChild(h('li', {}, [h('b', { text: (g.side ? '【支線】' : '【主線】') + g.title }), h('div', { text: '🎯 ' + goalText(G, g) })])); });
     var pl = h('ul.list.nb-pages', { 'aria-label': '筆記內容' });
     if (!pages.length) pl.appendChild(h('li', { text: '筆記還是空的。聽到線索，阿哲會幫忙記下來。' }));
-    pages.slice().reverse().forEach(function (p) {
+    J.Puzzle.notebookOrder(pages).forEach(function (p) {
       var nt = J.Puzzle.notebookText(p);   // 整合4 D-10：沒有 who 就不顯示「說的人：」，內文只一份
       pl.appendChild(h('li' + (p.kind === 'card' ? '.nb-card' : ''), {}, [h('b', { text: nt.title }),
         nt.speaker ? h('div.small', { text: nt.speaker }) : null, h('div', { text: nt.text })]));

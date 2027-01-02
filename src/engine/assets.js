@@ -246,16 +246,17 @@
   function finalize(scene) {
     Object.keys(requested).forEach(function (key) {
       var r = requested[key], tk = texKey(key);
+      var sheet = r.kind === 'walk' || r.kind === 'sheet';   // 物件動畫也要切格，列數可和角色方向不同
       var tex;
       if (!scene.textures.exists(tk)) {
-        var ph = placeholderCanvas(key, r.kind, r.label);
+        var ph = placeholderCanvas(key, sheet ? 'walk' : r.kind, r.label);
         tex = scene.textures.addCanvas(tk, ph.canvas);
-        if (r.kind === 'walk') addWalkFrames(tex, ph.fw, ph.fh, 3, ph.rows || 8);
+        if (sheet) addWalkFrames(tex, ph.fw, ph.fh, 3, ph.rows || 8);
         tex.__placeholder = true;
         return;
       }
       tex = scene.textures.get(tk);
-      if (r.kind === 'walk' && !tex.__framed) {
+      if (sheet && !tex.__framed) {
         var src = tex.getSourceImage();
         var inf = info(key) || {};
         var cols = inf.cols || 3, rows = inf.rows || 8;

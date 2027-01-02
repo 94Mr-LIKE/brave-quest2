@@ -68,12 +68,12 @@
     var row = rows({ inventory: inv }, items, rawItems, ids).filter(function (r) { return r.ids.indexOf(id) >= 0; })[0];
     return row.count;
   }
-  /** 效果摘要：回復 39／魔力 +13／防禦 +20% */
+  /** 效果摘要：回復 39／魔力 +13／防禦力 +20% */
   function brief(it, eff) {
     var t = [];
     if (it.heal > 0) t.push('回復 ' + it.heal);
     if (it.mp > 0) t.push('魔力 +' + it.mp);
-    if (kindOf(eff) === 'guard') t.push('防禦 +' + Math.round(eff.guard * 100) + '%');
+    if (kindOf(eff) === 'guard') t.push('防禦力 +' + Math.round(eff.guard * 100) + '%');
     return t.join('、');
   }
 

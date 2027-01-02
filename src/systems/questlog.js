@@ -153,6 +153,19 @@
    * 完成委託並發獎勵。回傳 {ok, reward:{exp,gold,item,light}, levels}
    * hunt 會交出收集品；light 會點亮對應的燈（五道光）
    */
+  /** v0.7.17 交還東西的委託：完成時從背包整份拿掉（打怪可能多撿，不只扣 hunt.n 個）。第 1～3 章；別章的資料不一定載入，所以寫在這裡 */
+  var HAND_IN = {
+    Q4_C01_M2: ['strap_spring'], Q4_C01_M3: ['star_gear'], Q4_C01_S3: ['herb_leaf'],
+    Q4_C02_M2: ['c02_clay', 'c02_trim_knife'], Q4_C02_S5: ['c02_old_ticket'], Q4_C02_S8: ['c02_uncle_hat', 'c02_lens_cap', 'c02_trip_map'],
+    Q4_C03_M2: ['c03_stop_key'], Q4_C03_S7: ['c03_uncle_hat']
+  };
+  function handIn(state, id) {
+    return (HAND_IN[id] || []).filter(function (it) { var had = Character.count(state, it) > 0; if (had) delete state.inventory[it]; return had; });
+  }
+  /** 讀檔時：已經完成的委託，舊存檔還留在背包裡的東西也清掉；還沒完成的不動。回傳清掉的道具 */
+  function cleanHandedIn(state) {
+    return Object.keys(HAND_IN).reduce(function (out, id) { return (rec(state, id) || {}).status === 'done' ? out.concat(handIn(state, id)) : out; }, []);
+  }
   function complete(state, quests, id, data) {
     if (!canComplete(state, quests, id, data)) return { ok: false };
     var q = quests[id];
@@ -160,6 +173,7 @@
       var h = huntInfo(q);
       Character.removeItem(state, String(h.item).replace(/^item_/, ''), h.n);
     }
+    handIn(state, id);
     var rw = q.reward || {};
     var levels = 0;
     // BQ2 v0.6 整合：委託經驗也照 BQ2 經驗表（和戰鬥結算一致）
@@ -221,7 +235,40 @@
    * （strap_spring 只在 Q4_TUT_2、clue_piece 只在 Q4_T02_3）。回傳掉落表過濾過的怪物複本（不改原資料）
    */
   function questDrops(state, quests, mon, ctx) {
-    var drops = ((mon && mon.drops) || []).filter(function (d) {
+    var drops = openDrops(state, quests, mon, ctx).map(function (d) { return isLuck(d) && missCount(state, d) >= DROP_PITY ? Object.assign({}, d, { rate: 1 }) : d; });
+    return Object.assign({}, mon, { drops: drops });
+  }
+  /**
+   * v0.7.17 委託道具保底：同一樣東西連續 DROP_PITY 場打贏都沒掉，下一場一定掉。
+   * 場數記在那個委託的紀錄 state.quests[id].miss＝{ 道具: 連續幾場沒掉 }，掉了就清掉；沒有這一欄（舊存檔）＝0 場。
+   */
+  var DROP_PITY = 2;
+  function dropItem(d) { return String(d.item).replace(/^item_/, ''); }
+  function isLuck(d) { return !!d.quest && d.rate !== undefined && Number(d.rate) < 1; }
+  function missCount(state, d) { var m = (rec(state, d.quest) || {}).miss; return (m && Number(m[dropItem(d)])) || 0; }
+  /** 打贏一場、把道具放進背包「之前」叫一次：更新連續沒掉的場數，回傳勝利畫面要補的說明（沒掉的才有；quests[].drop_miss 有寫就用它） */
+  function noteDrops(state, quests, mons, got, ctx, items) {
+    var seen = {}, lines = [];
+    (mons || []).forEach(function (mon) {
+      openDrops(state, quests, mon, ctx).filter(isLuck).forEach(function (d) {
+        var item = dropItem(d), r = rec(state, d.quest), key = d.quest + '|' + item;
+        if (seen[key]) return;
+        seen[key] = true;
+        var n = missCount(state, d) + 1, miss = Object.assign({}, r.miss);
+        delete miss[item];
+        if ((got || []).indexOf(item) < 0) {
+          miss[item] = n;
+          var name = ((items || {})[item] || {}).name, text = (quests[d.quest] || {}).drop_miss || (name ? '這次沒有掉' + name + '，再找一隻試試。' : '');
+          if (text && lines.indexOf(text) < 0) lines.push(text);
+        }
+        if (Object.keys(miss).length) r.miss = miss; else delete r.miss;
+      });
+    });
+    return lines;
+  }
+  /** 這隻怪物現在會掉的東西（委託道具照進行中、地圖、條件、還缺不缺過濾） */
+  function openDrops(state, quests, mon, ctx) {
+    return ((mon && mon.drops) || []).filter(function (d) {
       // 整合2 通用寫法（第 7 章圖畫卡等）：drops[].maps＝只在這些地圖掉（不知道在哪張圖時不掉）；drops[].cond＝Puzzle 條件成立才掉
       if (Array.isArray(d.maps) && d.maps.length && !(ctx && ctx.map && d.maps.indexOf(ctx.map) >= 0)) return false;
       if (d.cond && !(Puzzle && Puzzle.cond(state, quests, d.cond))) return false;
@@ -232,7 +279,19 @@
       var h = (quests[d.quest] || {}).hunt;
       return !(h && String(h.item).replace(/^item_/, '') === d.item && Character.count(state, d.item) >= h.n);
     });
-    return Object.assign({}, mon, { drops: drops });
+  }
+
+  /** 完成後的「下一步」：log_next_rules＝[{ when, text }] 第一個成立的，沒有就用 log_next */
+  function logNext(state, quests, id) {
+    var q = quests[id] || {};
+    var hit = (q.log_next_rules || []).filter(function (r) { return Puzzle && Puzzle.cond(state, quests, r.when); })[0];
+    return (hit && hit.text) || q.log_next || '';
+  }
+
+  /** v0.7.17 接委託的開場白：dialog_start_rules＝[{ when, dialog, go }] 第一個成立的（go＝接下後直接往下做），沒有就用 dialog_start */
+  function startRule(state, quests, id) {
+    var q = quests[id] || {};
+    return (q.dialog_start_rules || []).filter(function (r) { return Puzzle && Puzzle.cond(state, quests, r.when); })[0] || { dialog: q.dialog_start };
   }
 
   /** 手帳用：進行中與已完成 */
@@ -241,8 +300,9 @@
     Object.keys(quests).forEach(function (id) {
       var s = status(state, quests, id);
       var q = quests[id];
-      if (s === 'active') active.push({ id: id, title: q.title || id, map: q.map, kind: q.kind || 'help', goal: q.goal || '', next: q.log_next || '', objective: progress(state, quests, id, data).text, ready: canComplete(state, quests, id, data), side: q.line ? q.line === 'side' : /SIDE|_S\d/.test(id) });
-      else if (s === 'done') done.push({ id: id, title: q.title || id, map: q.map, next: q.log_next || '' });
+      var ready = s === 'active' && canComplete(state, quests, id, data);   // v0.7.17：可以回報了，目標就換成「回去交給誰」（goal_ready，和偵探筆記一樣）
+      if (s === 'active') active.push({ id: id, title: q.title || id, map: q.map, kind: q.kind || 'help', goal: (ready && q.goal_ready) || q.goal || '', next: logNext(state, quests, id), objective: progress(state, quests, id, data).text, ready: ready, side: q.line ? q.line === 'side' : /SIDE|_S\d/.test(id) });
+      else if (s === 'done') done.push({ id: id, title: q.title || id, map: q.map, next: logNext(state, quests, id) });
     });
     return { active: active, done: done };
   }
@@ -274,7 +334,7 @@
     return r;
   }
 
-  var QuestLog = { helpReady: helpReady, onMonsterDefeated: onMonsterDefeated, huntKill: huntKill, itemGot: itemGot, questDrops: questDrops, autoNext: autoNext, serviceChoice: serviceChoice, status: status, forNpc: forNpc, accept: accept, recordHelp: recordHelp, progress: progress, canComplete: canComplete, complete: complete, onBossDefeated: onBossDefeated, onChestOpened: onChestOpened, journal: journal, bossTarget: bossTarget, chestTarget: chestTarget, helpCount: helpCount, helpSubject: helpSubject, firstLocked: firstLocked };
+  var QuestLog = { HAND_IN: HAND_IN, cleanHandedIn: cleanHandedIn, startRule: startRule, helpReady: helpReady, onMonsterDefeated: onMonsterDefeated, huntKill: huntKill, itemGot: itemGot, questDrops: questDrops, noteDrops: noteDrops, autoNext: autoNext, serviceChoice: serviceChoice, status: status, forNpc: forNpc, accept: accept, recordHelp: recordHelp, progress: progress, canComplete: canComplete, complete: complete, onBossDefeated: onBossDefeated, onChestOpened: onChestOpened, journal: journal, logNext: logNext, bossTarget: bossTarget, chestTarget: chestTarget, helpCount: helpCount, helpSubject: helpSubject, firstLocked: firstLocked };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.QuestLog = QuestLog; }
   if (typeof module !== 'undefined') module.exports = QuestLog;
 })();

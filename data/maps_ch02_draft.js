@@ -56,8 +56,8 @@ window.MAPS_CH02_DRAFT = {
    "TTHHHDHHHHHDHHH.HHHDHHHHHDHHH.==..HHHHHHHcDHHHHHHH..HHHHDHHHH..T",
    "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,.==.,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
    "TT,,T,,,,T,,,,T,,,,T,,,,T,,,,.==.,,,,,,,,,,,,,,,,,,,,,,,,,T,,.TT",
-   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,.==.,,,T,,,,,,,T,,,,,,,,,,,,,,,,.TT",
-   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,.==.,,,,,,,,,,,,,,,,,,,,,,,,,,,,.TT",
+   "TT,,,,,,,,,,,,,,,,,,,,,,,,,,,.==.,,,T,,KK,,,T,,,,,,,,,,,,,,,,.TT",
+   "TT,,,,KKK,,,KK,,KK,,KKKK,,,,,KKKK,,,,,KKKK,,KKKKKK,,,KKK,,,,,.TT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -464,6 +464,20 @@ window.MAPS_CH02_DRAFT = {
     "dialog": "D_C02_DRAFT_NOTE_N01_15_33"
    }
   ],
+  "props": [
+   {
+    "x": 56,
+    "y": 33,
+    "off": [
+     6,
+     -16
+    ],
+    "art": "obj_n01_loco_hall",
+    "when": {
+     "quest": "Q4_C02_M5"
+    }
+   }
+  ],
   "hidden": [
    {
     "id": "HD_C02_N01_1",
@@ -520,12 +534,12 @@ window.MAPS_CH02_DRAFT = {
    "TTTF...RRRRRRRR...F.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRHHHHHHHHHHHHHHHTTTT",
    "TTTF...RRRRRRRR...F.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRHHHHHHHHHHHHHHHTTTT",
    "TTTFTTTHHHHHHHH...======RRRRRRRRRRRRRRRRRRRRRRRRRRRRRHHHHHHHHHHHHHHHTTTT",
-   "TTTFTTTHHHHHHHH.TT======RRRRRRRRRRRRRRRRRRRRRRRRRRRTTTHHHHHHDHHHHHHHTTTT",
-   "TTTFTTTHHHDDHHH.TTF..==.RRRRRRRRRRRRRRRRRRRRRRRRRRRTTT================TT",
-   "TTTF............T.FTT==.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTT========KKKK====TT",
-   "TT.F..............FTT==.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTT========KKKK====TT",
-   "TT.UFFFFFFFFFFFFFFF..==.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTT================TT",
-   "TTT....TTTTTTTT......==.HHHHHHHHHHHHHHHHHHHHHHHHHHH...KKKK===TTT==TT==TT",
+   "TTTFTTTHHHHHHHH...======RRRRRRRRRRRRRRRRRRRRRRRRRRRTTTHHHHHHDHHHHHHHTTTT",
+   "TTTFTTTHHHDDHHH...F..==.RRRRRRRRRRRRRRRRRRRRRRRRRRRTTT================TT",
+   "TTTF.............TFTT==.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTT========KKKK====TT",
+   "TT.F.............TFTT==.HHHHHHHHHHHHHHHHHHHHHHHHHHHTT.========KKKK====TT",
+   "TT.UFFFFFFFFFFFFFFF..==.HHHHHHHHHHHHHHHHHHHHHHHHHHHTT.================TT",
+   "TTT....TTTTTTTT......==.HHHHHHHHHHHHHHHHHHHHHHHHHHH...KKKK===TT===TT==TT",
    "TTT.....T.....T......==.HHHDHHHHHDHHHHHHcHHHHHHDHHH...KKKKK===T====T==TT",
    "TT====================================================================TT",
    "TT====================================================================TT",
@@ -536,8 +550,8 @@ window.MAPS_CH02_DRAFT = {
    "TTHHHDHHHH==HHHDHHH====HHHDHHHH==HHHDHHH..HHHDHHHH==HHHDHHH..HHHHDHHHHTT",
    "TT====================================================================TT",
    "TT====================================================================TT",
-   "TT,,,,,,,,,,,,,,,,BBBB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
-   "TT,,,,,,,,,,,,,,,,BBBB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,BBBB,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,K,,,,,TT",
+   "TT,,,,,,,,,,,,,,,,BBBB,,,,,,,,,,,,,,,,,,,,,,,,KK,,KKK,,,,,KK,,KKK,,,,,TT",
    "TT~~~~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
    "TT~~~~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
    "TT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
@@ -548,16 +562,16 @@ window.MAPS_CH02_DRAFT = {
    "TT~~~~~~~~~~~~~~~~BBBB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TT",
    "TT====================================================================TT",
    "TT====================================================================TT",
-   "TTTTTTTTTT=KKKKKKK===KKK...KKKK...TTT.==RRRRRRRRRRRRRRRR.TTT.=========TT",
-   "TTT========KKKKKKK==KKKK..KKKKK...TTT.==RRRRRRRRRRRRRRRR.TTT.=K=K=K=K=TT",
-   "TTT=K=K=K=KKKKKKKK==KKKK...KKKK....T..==RRRRRRRRRRRRRRRRKKT..=K=K=K=K=TT",
+   "TTTTTTTT===KKKKKKK===KKK...KKKK...TTT.==RRRRRRRRRRRRRRRR..TT.=========TT",
+   "TTT========KKKKKKK==KKKK..KKKKK...TTT.==RRRRRRRRRRRRRRRR...T.=K=K=K=K=TT",
+   "TTT=K=K=K=KKKKKKKK==KKKK...KKKK....T..==RRRRRRRRRRRRRRRRK....=K=K=K=K=TT",
    "TTT=K=K=K===============..............==HHHHHHHHHHHHHHHH.....=========TT",
    "TTT========KK==KK=======TTT...........==HHHHHHHHHHHHHHHH..KK.=========TT",
    "TTT=======..............TTT...KK.KKKKK==HHHHHHH==HHHHHHH.....=K=K=K===TT",
    "TTT=K=K=K=.......TTT.....T..TTT..KKKKK==================...TTTK=K=K===TT",
    "TTT=K=K=K=.TTT....TKK.......TTT....TTT==================...TTTTTTTT...TT",
    "TTT=======.TTTKKK....TTTKKK..T......T......................TT..........T",
-   "TTT=======............TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.T",
+   "TTT=======............TTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.T",
    "TT.......................................TTTTTTTTTTTTTTTTTTTTTTTTTTT*TTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -797,7 +811,12 @@ window.MAPS_CH02_DRAFT = {
       }
      ]
     },
-    "locked_dialog": "D_C02_LOCK_N02_716"
+    "locked_dialog": "D_C02_LOCK_N02_716",
+    "locked_art": {
+     "sprite": "obj_stop_barrier_n02",
+     "px": 3264,
+     "py": 504
+    }
    }
   ],
   "npcs": [
@@ -1128,9 +1147,9 @@ window.MAPS_CH02_DRAFT = {
    "T..HHHHHHHHHHHH..=======================######################TT",
    "T..HHHHHHHHHHHH..=======================RRRRRRRRRRRRRRRRRRRRRRTT",
    "T..HHHHHDHHHHHH...RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
-   "TT.==============.RRRRRRRR....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
-   "TT.==============.RRRRRRRR....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
-   "TT.==============.RRRRRRRR....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.==============.RRRRRRRRK.KKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.==============.RRRRRRRRK..KRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
+   "TT.==============.RRRRRRRRK..KRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
    "TT===============.RRRRRRRRRRURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
    "TTKKKK=======TT==.RRRRRRRRRRURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
    "TT===========TT==.RRRRRRRRRRURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT",
@@ -1151,13 +1170,13 @@ window.MAPS_CH02_DRAFT = {
    "TT============================================================TT",
    "TT============================================================TT",
    "TT======================K===..RRRRRRRRRRRRRRRRRRRR.=KKKKKKKKKKTT",
-   "TT,,,,,===,,,,,,KKK===KKKK,,..RRRRRRRRRRRRRRRRRRRR.=KKKKKKKKKKTT",
+   "TT,,,,,===,,,,,,KKK===KKKKTT..RRRRRRRRRRRRRRRRRRRR.=KKKKKKKKKKTT",
    "TT,,,KK==KKKKK,,KKK===KKKKTT..HHHHHHHHHHHHHHHHHHHH.==========KTT",
    "TT,,,KK==KKKKK,,KKK===KKKKTT..HHHHHHHHHHHHHHHHHHHH.==========KTT",
    "TT==========================..HHHHHHHHHHHHHHHHHHHH.=====KKKKKKTT",
    "TT==========================..HHHHHHHHHDDHHHHHHHHH.=KKKKKKKKKKTT",
-   "TT,,,,,===TT,,T,,,,===KKKKK,..====================.=KKKKKKKKKKTT",
-   "TT,,,,,===TT,,TTKKK===KKKKK,..====================.=KKKKKKKKKKTT",
+   "TT,,,KK===TT,,TKKKK===KKKKK,..====================.=KKKKKKKKKKTT",
+   "TT,,,KK===TT,,TTKKKKKKKKKKK,K.====================KKKKKKKKKKKKTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -1575,6 +1594,10 @@ window.MAPS_CH02_DRAFT = {
     "label": "鶯歌石",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_N03_61_20",
+    "look": [
+     53,
+     3
+    ],
     "draft_label": "鶯歌石（遠景：從老街東端往北看）"
    },
    {
@@ -1640,6 +1663,17 @@ window.MAPS_CH02_DRAFT = {
     "trigger": "調查北排兩間店之間的窄縫 (28,19)（從老街 (28,20) 往北；U 格 x28, y11–19）",
     "chests": [
      "C_N03_H"
+    ],
+    "covers": [
+     "obj_hd_cover_N03_0",
+     "obj_hd_cover_N03_1",
+     "obj_hd_cover_N03_2",
+     "obj_hd_cover_N03_3",
+     "obj_hd_cover_N03_4",
+     "obj_hd_cover_N03_5",
+     "obj_hd_cover_N03_6",
+     "obj_hd_cover_N03_7",
+     "obj_hd_cover_N03_8"
     ]
    }
   ],
@@ -1674,9 +1708,9 @@ window.MAPS_CH02_DRAFT = {
    "TT##################RRRRRRRRRRRRRRUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
    "TT##################HHHHHHHHHHHHHHUHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT",
    "TT##################HHHHHHDHHHHHHHUHHHHHHHHDHHHHHHDHHHHHHHDHHHHHHHDHHHTT",
-   "TT#######==########...............====================================TT",
-   "TT#######==########...............====================================TT",
-   "TT#####.====....==#..........###....==..RRRRRRRR..............=RRRRRRRTT",
+   "TT#######==#########..............====================================TT",
+   "TT#######==#########..............====================================TT",
+   "TT#####.====....==##.........###....==..RRRRRRRR..............=RRRRRRRTT",
    "TT#####.====....==...........###....==..RRRRRRRR==............=RRRRRRRTT",
    "TT#####.====....==...........###....==..HHHHHHHH==KKKKKKKKKKK.=HHHHHHHTT",
    "TT#####.====....==..####.....###....==..HHHHHHHH==KKKKKKKKKKK.=HHHHHHHTT",
@@ -1697,12 +1731,12 @@ window.MAPS_CH02_DRAFT = {
    "TT.........#..==............#...........==........#...................TT",
    "TT====================================================================TT",
    "TT====================================================================TT",
-   "TT.......TT...T.............T.....T......T..............T.T........T...T",
-   "TT..........T.T..T....TT..T....TT.............T.........T...........T..T",
+   "TT.......T..................T.....T......T..............T.T........T...T",
+   "TT..........T.T..T....TT..T....TTT............T.........T...........T..T",
    "TT....T.........T......*T........T...................T.....T.T......T..T",
    "TT....T...........T....T.......T...........T...TT..T....T.TT.......T*TTT",
    "TT.T...........T..................T......T........T*T................*TT",
-   "TT..........T...........TT.......T..T.......T...............TTT*T....TTT",
+   "TT.....TT...T....T......TT.......T..T.......T...............TTT*T....TTT",
    "TT.....TT........T.................T.............T...T....T....TT..T.*TT",
    "TTT....................T.................T......TT..........T...*T...TTT",
    "TT.........TTT......T...T......T......T.........T...............T*...*TT",
@@ -2180,6 +2214,70 @@ window.MAPS_CH02_DRAFT = {
     "dialog": "D_C02_DRAFT_NOTE_N04_66_24"
    }
   ],
+  "props": [
+   {
+    "x": 51,
+    "y": 26,
+    "off": [
+     0,
+     12
+    ],
+    "art": [
+     "obj_n04_loco_lift_a",
+     "obj_n04_loco_lift_b"
+    ],
+    "ms": 700,
+    "when": {
+     "all": [
+      {
+       "flag": "_dlg:D_C02_ND2_LOCO"
+      },
+      {
+       "not": {
+        "boss": "b02_piaopiao"
+       }
+      }
+     ]
+    },
+    "block": [
+     [
+      46,
+      23,
+      56,
+      25
+     ]
+    ]
+   },
+   {
+    "x": 51,
+    "y": 26,
+    "off": [
+     0,
+     12
+    ],
+    "art": "obj_n04_loco_rail",
+    "when": {
+     "all": [
+      {
+       "boss": "b02_piaopiao"
+      },
+      {
+       "not": {
+        "quest": "Q4_C02_M5"
+       }
+      }
+     ]
+    },
+    "block": [
+     [
+      46,
+      24,
+      56,
+      25
+     ]
+    ]
+   }
+  ],
   "hidden": [
    {
     "id": "HD_C02_N04_1",
@@ -2248,10 +2346,10 @@ window.MAPS_CH02_DRAFT = {
    "TTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..#############TT",
    "TTRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR..#############TT",
    "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..#############TT",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...KKKKKKKKKKKKTT",
+   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........KKK....TT",
    "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............TT",
-   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............TT",
-   "TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............TT",
-   "TTHHHDHHHHHHDHHHHHHDHHHHHHHDHHHHHHDHHHHHHHDHHHH...............TT",
+   "TTHHHDHHHHHHDHHHHHHDHHHHHHHDHHHHHHDHHHHHHHDHHHH...KKK.....KKKKTT",
    "TT============================================================TT",
    "TT============================================================TT",
    "TT............................................................TT",
@@ -2263,21 +2361,21 @@ window.MAPS_CH02_DRAFT = {
    "TTHHDHHHHHHDHHUUHHHHHH==HHHHHH==HHHDHHHH==HHHDHHHH..HHHHDHHHHHTT",
    "TT============================================================.T",
    "TT============================================================.T",
-   "TT.............................................................T",
-   "TTTHHHHH..HHHHHH..HHHHHHHH..HHHHHT,,,,,,,,..FFFFFFFFFFFFFFFFFFTT",
+   "TT............................................................KT",
+   "TTTHHHHH..HHHHHH...HHHHHHH..HHHHHT,,,,,,,,..FFFFFFFFFFFFFFFFFFTT",
+   "TTTHHHHH..HHHHHH..HHHHHHHH..HHHHHTHHHHHHH,..FKK,,,,,,,,,,,,KKFTT",
    "TTTHHHHH..HHHHHH..HHHHHHHH..HHHHHTHHHHHHH,..F,,,,,,,,,,,,,,,,FTT",
-   "TTTHHHHH..HHHHHH..HHHHHHHH..HHHHHTHHHHHHH,..F,,,,,,,,,,,,,,,,FTT",
-   "TTTHHHHH..HHHHHH..HHHHHHHH..HHHHHTHHHHHHH,..=,,,,,,,,,,,,,,,,FTT",
-   "TTTHHHHH..HHHHHH..HHHHHHHH..,,,,,,,,T,,,,,..=,,,,,,,,,,,,,,,,FTT",
-   "TT..........................................F,,,,,,,,,,,,,,,,FTT",
-   "TT..........................................F,,,,,,,,,,,,,,,,FTT",
+   "TTTHHHHH..HHHHHH..HHHHHHHH..HHHHHTHHHHHHH,..=,,,,,KK,,,,K,,,,FTT",
+   "TTTHHHHH..HHHHHH..HHHHHHHH..,,,,,,,,T,,,,,..=,,,,,KKK,,KKK,,,FTT",
+   "TT..........................................F,,,,,,,,,,,,,,,KFTT",
+   "TT..........................................FKKKK,,,,,,,,,KKKFTT",
    "TT######..################..#############,..FFFFFFFFFFFFFFFFFFTT",
    "TTTHHHHH..,HHHHHHHHHHHHHH,..,,TFFHHH,,FFF,..TTTTTTTTTTTTTTTTTTTT",
    "TTTHHHHH..,HHHHHHHHHHHHHH,..,,TFFHHH,,FFF,..TTTTTTTTTTTTTTTTTTTT",
    "TTTHHHHH..,HHHHHHHHHHHHHH,..,,#FFHHH,,FFF,..TTTTTTTTTTTTTTTTTTTT",
    "TTTHHHHH..,T,,HH,,,,HHHHH,..,FFFF,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
-   "TT........,,,,,,,,,,,,,,,,..,FFFF,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
-   "TT........,,,,,,,,,,,,,,,,..,FFFF,,,,,,,,,..TTTTTTTTTTTTTTTTTTTT",
+   "TT........,,,,,,,,,,,,,,,,..,FFFF,,,,,,,,,..,,,,TTTTTTTTTTTTTTTT",
+   "TT........,,,,,,,,,,,,,,,,..,,,,,,,,,,,,,,..,,,,TTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
@@ -2765,7 +2863,22 @@ window.MAPS_CH02_DRAFT = {
      1
     ],
     "trigger": "調查戲院西牆的舊海報 (15,21)；U 格 x15, y16–19、(14,20)",
-    "chests": []
+    "chests": [
+     "C_N05_H"
+    ],
+    "covers": [
+     "obj_n05_cover_00",
+     "obj_n05_cover_01",
+     "obj_n05_cover_02",
+     "obj_n05_cover_03",
+     "obj_n05_cover_04",
+     "obj_n05_cover_05",
+     "obj_n05_cover_06",
+     "obj_n05_cover_07",
+     "obj_n05_cover_08",
+     "obj_n05_cover_09",
+     "obj_n05_cover_10"
+    ]
    }
   ],
   "safe": [
@@ -2800,7 +2913,7 @@ window.MAPS_CH02_DRAFT = {
    "~~~~~~~~~~~~~~..############################BB##%%%%%%~~",
    "~~~~~~~~~~~~~~%%%%%***%%%%%**%%%%%%%%%***%%%BB%%%%%%%%~~",
    "~~~~~~~~~~~~~~%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%BB%%%%**%%~~",
-   "~~~~~~~~~~~~~~~%%%%%%%~~~~%%%%%%%%%%%%%%%%%%BB%%%%%%~~~~",
+   "~~~~~~~~~~~~~~~%%**%%%~~~~%%%%%%%%%%**%%%~~%BB%%%%%%~~~~",
    "~~~~~~~~~~~~~~~%%%%%%%%%%%%%%%%%%%%%%%%%%%%%BB%%%%%%~~~~",
    "~~~~~~~~~~~~~~~%BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB%%%%~~~~~~",
    "~~~~~~~~~~~~~~~%BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB%%~~~~~~~~",
@@ -2809,20 +2922,20 @@ window.MAPS_CH02_DRAFT = {
    "~~~~~~~~~~%%%#%%%**%%%%%%%BB%%%%~~%%F****F%%%~~~~~~~~~~~",
    "~~~~~~~~~~%%%#%%%%%%%**%%%BB%%%*%%%%F****F%%%~~~~~~~~~~~",
    "~~~~~~~~~~##U%%%%%%%%**%%%BB%%**%%%%FFFFFF%%%**~~~~~~~~~",
-   "~~~~~~~~~~~~%%%~~~~%%%%%%%BB%%**%%%%%%%%%%%%%%~~~~~~~~~~",
+   "~~~~~~~~~~~~%%~~~~~%%%%%%%BB%%**%%%%%%%%%%%%%%~~~~~~~~~~",
    "~~~~~~~~~~~%%%~~~~~%%%%%%%BB%%%%%%%%%%%%%%%%%%~~~~~~~~~~",
    "~~~~~~~~~~~%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%***%%~~~~~~~~~~",
    "~~~~~~~~~~%%%%%%%%%%%%%%%%BB%%%%%%%%%%%%%***%%~~~~~~~~~~",
    "~~~~~~~~~%%%%%%%******%%%%BB%%**%%****%%%%*%%%%~~~~~~~~~",
    "~~~~~~~~~%%%**%%******%%%%BB%%*********%%%%%%%%~~~~~~~~~",
    "~~~~~~~~~%%%**%%*****%%%%%BB%%%%%%%%%%%%%%%%~~~~~~~~~~~~",
-   "~~~~~~~~~%%%%%%%%%%%%%%%%%BB%%%%%%%%%%%***%%~~~~~~~~~~~~",
+   "~~~~~~~~~%%%%%%%%%%%%%%%%%BB%%%%%%%%%%%**%%%~~~~~~~~~~~~",
    "~~~~~~~~~~%%%%%%%%%%%%**%%BB~~~%%%**%%%***%%%%%~~~~~~~~~",
    "#TTTTTTTTT%%%%%%%**%%%**%%BB~~~~%%**%%%%%%%%%%%~~~~~~~~~",
    "#TTTTTTTTT%%%%%%%**%%%%%%%BB%~~~%%%%%%%%%%***%%~~~~~~~~~",
    "#TTTTTTTTT%%**%%%%~~~~%%%%BB%%%%%%%%%%%%%%***%%~~~~~~~~~",
    "#TRRRRRRRR%%%%%%%%%~~~%%%%BB%%%%%%%~~%%%%%%%%~~~~~~~~~~~",
-   "#TRRRRRRRRH%%%%%%%%%%%%%%%BB%%%%%%~~~%%%%%%%%~~~~~~~~~~~",
+   "#TRRRRRRRRH%%%%***%%%%%%%%BB%%%%%%~~~%%%%%%%%~~~~~~~~~~~",
    "#TRRRRRRRRHHHH============BB%%%%%~~~~%%%%%%~~~~~~~~~~~~~",
    "#THHHHHDHHHHHH============BB%%%%%~~~~~~~~~~~~~~~~~~~~~~~",
    "#T............==============%%~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -3012,7 +3125,8 @@ window.MAPS_CH02_DRAFT = {
     "trigger": "調查平台西緣的岩縫 (12,20)；U 格 (12,18)",
     "chests": [
      "C_N06_H"
-    ]
+    ],
+    "obstacle": "obj_hd_honeycomb"
    }
   ],
   "safe": [
@@ -3187,7 +3301,8 @@ window.MAPS_CH02_DRAFT = {
     "label": "老時刻表",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI1_17_4",
-    "sign": false
+    "sign": false,
+    "block": false
    },
    {
     "x": 8,
@@ -3245,11 +3360,11 @@ window.MAPS_CH02_DRAFT = {
   "draft": true,
   "grid": [
    "########################",
-   "################.......#",
-   "##############**.......#",
-   "#*######ccccccKccKccKcc#",
-   "#*##K..#ccccccKccKccKcc#",
-   "#cccccccccccccKccKccKcc#",
+   "########################",
+   "##############**########",
+   "#*#######cccccKccKccKKK#",
+   "#*##K..#ccccccKccKccKKK#",
+   "#cccccccccccccKccKccKKK#",
    "#cccKKcccccccccccccKKKK#",
    "#cccKKcccccccccccccKKKK#",
    "#cccccccKKKKKKKKccccccc#",
@@ -3258,7 +3373,7 @@ window.MAPS_CH02_DRAFT = {
    "#ccKKKKccccccccKKKccUcc#",
    "#cccccccccccccccccc#####",
    "#cccccccccccccccccccccc#",
-   "#ccccccccc====KKKKKcccc#",
+   "#cccKKKKKc====KKKKKcccc#",
    "##########====##########",
    "##########====##########"
   ],
@@ -3350,7 +3465,8 @@ window.MAPS_CH02_DRAFT = {
     "label": "拉坯機",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI2_6_6",
-    "sign": false
+    "sign": false,
+    "block": false
    },
    {
     "x": 13,
@@ -3358,7 +3474,8 @@ window.MAPS_CH02_DRAFT = {
     "label": "晾坯架",
     "kind": "landmark",
     "dialog": "D_C02_DRAFT_NOTE_NI2_13_4",
-    "sign": false
+    "sign": false,
+    "block": false
    },
    {
     "x": 8,
@@ -3539,9 +3656,9 @@ window.MAPS_CH02_DRAFT = {
      2,
      1
     ],
-    "trigger": "調查 (4,3) 旁的舊海報隔牆",
+    "trigger": "調查 (4,3) 旁、海報板後面的舊櫃子",
     "chests": [],
-    "obstacle": "obj_hd_panel",
+    "obstacle": "obj_hd_ni3_cupboard",
     "content": "隱藏知識卡：戲院的老放映機",
     "dialog": "D_C02_CARD_HID_PROJECTOR",
     "card": "D_C02_CARD_HID_PROJECTOR",
@@ -3568,22 +3685,22 @@ window.MAPS_CH02_DRAFT = {
    "################################",
    "################################",
    "################################",
-   "#ccKKcccKKcccccccccccccKKcccKK*#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#cccccccccccccKKKKccccccccccccc#",
-   "#cccccccccccccKKKKccccccccccccc#",
-   "#cccccccccccccccccccccccccccccc#",
-   "#ccFFFFFFcccccccccccccccccccccc#",
-   "#ccF,,,,FcccccccccccccccKKKcccc#",
-   "#ccF,,,,FcccccccccccccccKKKcccc#",
-   "#ccF,,,,Fcccccccccccccccccccccc#",
-   "#ccFFccFFccccccccccccccccccc####",
+   "#KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK#",
+   "#KccccccccccccccccccccccccccccK#",
+   "#KccccccccccccccccccccccccccccK#",
+   "#KccccccccccccKKKKccccKKKcccccK#",
+   "#KcccKKKccccccKKKKccccKKKcccccK#",
+   "#KKKKKKKKcccccKKKKccccccccccccK#",
+   "#KKKKKKKKKKcccccccccccccccccccK#",
+   "#KKF,,,,FKKcccccccccccccKKKcccK#",
+   "#KKF,,,,FKKccccccccKKKccKKKcccK#",
+   "#KKF,,,,FccKKccccccKKKccccccccK#",
+   "#KKFFFccFccKKccccccccccccccc####",
    "#cccccccccccccccccccccccccccUcc#",
-   "#ccccccccccccccccccccccccccc####",
-   "#cccccccccccccccccccccccccccccc#",
-   "#ccccccccccccc====ccccccccccccc#",
-   "##############====##############",
+   "#cccccccccccccccccccKKKKcccc####",
+   "#KKKcccKKKccccccccccKKKKccccKKK#",
+   "#KKKKKKKKKcccK====KKKKKKKKccKKK#",
+   "###############==###############",
    "###############==###############"
   ],
   "start": {
@@ -3691,7 +3808,7 @@ window.MAPS_CH02_DRAFT = {
     ],
     "trigger": "調查 (27,14) 展板邊緣",
     "chests": [],
-    "obstacle": "obj_hd_panel",
+    "obstacle": "obj_hd_panel_ni4",
     "content": "隱藏知識卡：十三行人會煉鐵",
     "dialog": "D_C02_CARD_HID_IRON",
     "card": "D_C02_CARD_HID_IRON",
@@ -3718,43 +3835,43 @@ window.MAPS_CH02_DRAFT = {
    "########################################################",
    "########################################################",
    "##........#####........#########################SS######",
-   "##........#####........#########################..######",
+   "##........#####.......##########################..######",
    "##........########..############################..######",
    "##........########..############################..######",
+   "##........########..##########################.......###",
+   "##........########..##########################........##",
    "##........########..########################..........##",
-   "##........########..########################..........##",
-   "##K.......########..########################..........##",
-   "##........####..K.....K........K.....K..####..........##",
-   "##........####..........................####..........##",
-   "##........####..........................####.........K##",
-   "##....................................................##",
+   "##........######......####....####..########..........##",
+   "##........####........##........##..########..........##",
+   "##........####..........................####.........###",
+   "##...................................................###",
    "##....................................................##",
    "##........####..........................####..........##",
-   "##K.......####...........................###..........##",
-   "##........####.......K...........K.......###..........##",
-   "##........#################..#########*#####..........##",
-   "##........#################..###############..........##",
-   "##........#################..###############....KK....##",
-   "##........#################..###########################",
-   "#.......############............K...####################",
-   "#.......############................####################",
+   "##........####........###.......###......###..........##",
+   "##........####......#####.......###......###..........##",
+   "####......#################..#########*#######........##",
+   "####...####################..#################......####",
+   "##.....####################..#####################..####",
+   "##.....####################..###########################",
+   "#......###############..........########################",
+   "#......#############................####################",
    "###*################................####################",
    "####################................####################",
    "####################................####################",
-   "####################................####################",
-   "####################................####################",
+   "######################............######################",
+   "########################..........######################",
    "###########################..###########################",
    "###########################..###########################",
    "###########################..###########################",
-   "###########################..###########...K....########",
+   "###########################..###########..##....########",
    "###########################..###########........########",
    "###########################..###########........########",
-   "######################..........KK######........########",
-   "##############..K..###............######........########",
+   "########################......##########........########",
+   "##############.#######............######........########",
    "##############.....###..........................########",
    "##############.....UUU..........................########",
-   "##############....####............######...K....########",
-   "######################............######################",
+   "##############....#######.........######...##...########",
+   "#########################.......########################",
    "###########################..###########################",
    "###########################..###########################"
   ],
@@ -4084,6 +4201,18 @@ window.MAPS_CH02_DRAFT = {
    }
   ],
   "safe": [],
+  "rests": [
+   {
+    "x": 32,
+    "y": 36,
+    "label": "入口休息點"
+   },
+   {
+    "x": 38,
+    "y": 15,
+    "label": "轉轍大廳休息點"
+   }
+  ],
   "spawns": [],
   "pushPuzzles": [
    {
@@ -4674,6 +4803,9 @@ window.MAPS_CH02_DRAFT = {
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND2_22_25",
     "sign": false,
+    "cards": [
+     "D_C02_ND2_CRACK_HINT"
+    ],
     "draft_label": "有煤灰手印的淺色牆（暗門）"
    },
    {
@@ -4682,6 +4814,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "地上有黃色軌道的坑道",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND2_38_8",
+    "sign": false,
     "draft_label": "環境記號：往南坑道地上是黃色礦車軌、牆上刻三道刻痕（主線，往大廳）"
    },
    {
@@ -4690,6 +4823,7 @@ window.MAPS_CH02_DRAFT = {
     "label": "地上有藍色軌道的坑道",
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND2_33_3",
+    "sign": false,
     "draft_label": "環境記號：往西坑道地上是藍色礦車軌、牆上刻一個圓圈（工具間）"
    },
    {
@@ -4699,6 +4833,36 @@ window.MAPS_CH02_DRAFT = {
     "kind": "investigate",
     "dialog": "D_C02_DRAFT_NOTE_ND2_39_28",
     "draft_label": "環境記號：往南小坑道口滴水、掛藍色礦燈（積水坑，死路）"
+   }
+  ],
+  "props": [
+   {
+    "x": 4,
+    "y": 17,
+    "off": [
+     -15,
+     3
+    ],
+    "art": "obj_nd2_loco_cloth",
+    "when": {
+     "not": {
+      "flag": "_dlg:D_C02_ND2_LOCO"
+     }
+    },
+    "see": true
+   },
+   {
+    "x": 4,
+    "y": 17,
+    "off": [
+     -15,
+     3
+    ],
+    "art": "obj_nd2_clothpile",
+    "when": {
+     "flag": "_dlg:D_C02_ND2_LOCO"
+    },
+    "see": true
    }
   ],
   "hidden": [
@@ -4748,7 +4912,10 @@ window.MAPS_CH02_DRAFT = {
      "obj_hd_cover_ND2_lit_1",
      "obj_hd_cover_ND2_lit_2",
      "obj_hd_cover_ND2_lit_3"
-    ]
+    ],
+    "sparkle_when": {
+     "flag": "_dlg:D_C02_DRAFT_NOTE_ND2_22_25"
+    }
    }
   ],
   "puzzles": [
@@ -4762,6 +4929,13 @@ window.MAPS_CH02_DRAFT = {
    }
   ],
   "safe": [],
+  "rests": [
+   {
+    "x": 44,
+    "y": 6,
+    "label": "休息點"
+   }
+  ],
   "spawns": [],
   "pushPuzzles": [
    {
@@ -5550,6 +5724,13 @@ window.MAPS_CH02_DRAFT = {
    }
   ],
   "safe": [],
+  "rests": [
+   {
+    "x": 26,
+    "y": 31,
+    "label": "獵寮的長椅"
+   }
+  ],
   "spawns": []
  },
  "WL2": {
@@ -5586,7 +5767,7 @@ window.MAPS_CH02_DRAFT = {
    "T..............===...............TTTTTTTTTTTTTTT",
    "T..............===...............TTTTTTTTTTTTTTT",
    "T..............TTTTTTTTTTT====TTTTTTTTTTTTTTTTTT",
-   "T..............TTTTTTTTTTT====TTTTTTTTTTTTTTTTTT",
+   "T.............TTTTTTTTTTTT====TTTTTTTTTTTTTTTTTT",
    "T=====TTTTTTTTTTTTTTTTTTTT.....................T",
    "T=====TTTTTTTTTTTTTTTTTTTT.....................T",
    "T=====TTTTTTTTTTTTTTTTTTTT.....................T",
@@ -5812,6 +5993,13 @@ window.MAPS_CH02_DRAFT = {
    }
   ],
   "safe": [],
+  "rests": [
+   {
+    "x": 14,
+    "y": 19,
+    "label": "山路旁的長椅"
+   }
+  ],
   "spawns": [],
   "pushPuzzles": [
    {

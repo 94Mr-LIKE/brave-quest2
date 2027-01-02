@@ -162,7 +162,7 @@ window.DIALOGS = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "看看正確答案和理由，下次就會了。"
+   "text": "下次先按「需要幫忙」，看看提示再想想。"
   }
  ],
  "D_AGU_TIP_MATH": [
@@ -383,7 +383,7 @@ window.DIALOGS = {
   {
    "who": "sage",
    "emotion": "平靜",
-   "text": "第二是方位，告訴你哪一邊是北。"
+   "text": "第二是方向標，告訴你哪一邊是北。"
   },
   {
    "who": "sage",
@@ -514,12 +514,12 @@ window.DIALOGS = {
   {
    "who": "hero",
    "emotion": "平靜",
-   "text": "我試試看！用學過的英文幫忙。"
+   "text": "博物館嗎？我知道怎麼走！"
   },
   {
    "who": "mrt_staff",
    "emotion": "平靜",
-   "text": "他說的話，我整理成三題。加油！"
+   "text": "他也想試試台灣小學的題目。陪他答對 3 題吧！"
   }
  ],
  "D_Q4_SIDE_2B": [
@@ -1027,12 +1027,12 @@ window.DIALOGS = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "看過鑑定師的人，至少有 3 位。"
+   "text": "見過那位怪客人的，至少有 3 位。"
   },
   {
    "who": "classmate",
    "emotion": "平靜",
-   "text": "故宮的志工、剝皮寮的阿伯、天文館的姊姊。"
+   "text": "故宮的志工、天文館的姊姊、剝皮寮的阿伯。"
   },
   {
    "who": "classmate",
@@ -1056,12 +1056,12 @@ window.DIALOGS = {
   {
    "who": "classmate",
    "emotion": "平靜",
-   "text": "二、他戴白手套，說老碗是真品。"
+   "text": "二、他在想年代、真假、價值。"
   },
   {
    "who": "classmate",
    "emotion": "平靜",
-   "text": "三、他在想年代、真假、價值。"
+   "text": "三、他戴白手套，說老碗是真品。"
   },
   {
    "who": "agu",
@@ -1113,6 +1113,13 @@ window.DIALOGS = {
    "who": "classmate",
    "emotion": "平靜",
    "text": "鑑定師在哪裡呢？天文館的事還沒解決耶。"
+  }
+ ],
+ "D_C01_VOL_BEFORE": [
+  {
+   "who": "c01_npm_volunteer",
+   "emotion": "開心",
+   "text": "歡迎來故宮！中間的展櫃是今天的主角喔。"
   }
  ],
  "D_C01_WIT1": [
@@ -1216,6 +1223,11 @@ window.DIALOGS = {
    "who": "c01_patrol",
    "emotion": "平靜",
    "text": "坑道的鐵柵不能隨便開，有什麼事嗎？"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，手上的線索還不夠，先去問問別人吧。"
   }
  ],
  "D_C01_M5A": [
@@ -1448,12 +1460,12 @@ window.DIALOGS = {
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "一陣藍光，大家回到了圓山。"
+   "text": "一陣藍光，大家回到了故宮。"
   },
   {
    "who": "agu",
    "emotion": "開心",
-   "text": "回來了！快把白菜送回故宮！"
+   "text": "回來了！快把白菜交給陳館長！"
   }
  ],
  "D_C01_M6B": [
@@ -1490,7 +1502,7 @@ window.DIALOGS = {
   {
    "who": "narrator",
    "emotion": "開心",
-   "text": "（集章冊：台北 ✔　文物圖鑑：翠玉白菜）"
+   "text": "（集章冊多了一枚：翠玉白菜！）"
   },
   {
    "who": "director",
@@ -1613,7 +1625,7 @@ window.DIALOGS = {
   {
    "who": "agu",
    "emotion": "開心",
-   "text": "每學會一個新單元，下面就亮一格！"
+   "text": "拿回文物，就會多一枚守護章！"
   }
  ],
  "D_C01_NODE_OPEN": [
@@ -1912,6 +1924,11 @@ window.DIALOGS = {
    "who": "c01_patrol",
    "emotion": "開心",
    "text": "坑道安靜了。我每天還是會來巡一巡。"
+  },
+  {
+   "who": "c01_patrol",
+   "emotion": "平靜",
+   "text": "六座燈都亮了以後，好像有寶箱出現呢。"
   }
  ],
  "D_C01_RUNNER_IDLE": [
@@ -2161,7 +2178,7 @@ window.DIALOGS = {
   {
    "who": "c01_porter",
    "emotion": "平靜",
-   "text": "小朋友，你會算數嗎？幫幫我！"
+   "text": "先陪我練 3 題數學，好嗎？練熟就不會數錯了！"
   }
  ],
  "D_C01_S4B": [
@@ -2414,12 +2431,12 @@ window.DIALOGS = {
   {
    "who": "c01_guild",
    "emotion": "平靜",
-   "text": "等級夠了，就可以在這裡選一個職業。"
+   "text": "練到 10 級，再到板橋的公會選職業。"
   },
   {
    "who": "c01_guild",
    "emotion": "平靜",
-   "text": "台北這裡，只能先選初級職業喔。"
+   "text": "第一次選，都是從初級職業開始喔。"
   },
   {
    "who": "c01_guild",
@@ -2449,6 +2466,13 @@ window.DIALOGS = {
    "who": "c01_guild",
    "emotion": "平靜",
    "text": "選好以後，要換職業也可以再來找我。"
+  }
+ ],
+ "D_C01_GUILD_END": [
+  {
+   "who": "c01_guild",
+   "emotion": "開心",
+   "text": "你幫故宮找回白菜，真厲害！冒險加油！"
   }
  ],
  "D_C01_GUILD_DONE": [
@@ -2513,12 +2537,136 @@ window.DIALOGS = {
   {
    "who": "director",
    "emotion": "平靜",
-   "text": "想回大稻埕看看？時光機關還能用一次。"
+   "text": "想回大稻埕看看？時光機關還能用喔。"
   },
   {
    "who": "director",
    "emotion": "平靜",
    "text": "辦完事，從碼頭的圓盤就能回來喔。"
+  }
+ ],
+ "D_C01_TD2_GATE_OFF": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "圓圓的門黑黑的，還走不過去。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，附近是不是有燈還沒亮？"
+  }
+ ],
+ "D_C01_HINT_START_CASE_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，館長請我們先去看展櫃。"
+  }
+ ],
+ "D_C01_HINT_START_CASE_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "展櫃在展場中間，走過去看看吧。"
+  }
+ ],
+ "D_C01_HINT_START_HERE_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，館長就在這個展場裡。"
+  }
+ ],
+ "D_C01_HINT_START_HERE_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "往展場中間走，找頭上有「！」的陳館長。"
+  }
+ ],
+ "D_C01_HINT_NEXT_START_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，故宮展場好像很熱鬧。"
+  }
+ ],
+ "D_C01_HINT_NEXT_START_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "到士林走上大階梯，進故宮正館找陳館長。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，陳館長好像還有話要說。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "回故宮正館，再跟陳館長說一次話。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M34_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，天文館和博覽會會場都有人要幫忙。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M34_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "天文館在士林的東南邊。阿哲在圓山的會場。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，看星星的地方好像出了事。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "搭捷運到士林，天文館在東南邊。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M4_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，阿哲好像發現了什麼。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M4_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "搭捷運到圓山，阿哲就在博覽會會場。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M6_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，坑道最裡面的時光門通到碼頭。"
+  }
+ ],
+ "D_C01_HINT_NEXT_M6_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "從圓山坑道第 2 層的圓門走過去，找船伕阿伯。"
   }
  ],
  "D_C01_HINT_M1_1": [
@@ -2549,6 +2697,20 @@ window.DIALOGS = {
    "text": "晃晃吊環常在捷運站和故宮附近晃。"
   }
  ],
+ "D_C01_HINT_M2_READY_1": [
+  {
+   "who": "agu",
+   "emotion": "開心",
+   "text": "咕，小發條找齊了！"
+  }
+ ],
+ "D_C01_HINT_M2_READY_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "回故宮正館，把小發條交給陳館長。"
+  }
+ ],
  "D_C01_HINT_M3_1": [
   {
    "who": "agu",
@@ -2561,6 +2723,48 @@ window.DIALOGS = {
    "who": "agu",
    "emotion": "平靜",
    "text": "兩個地方都要去，搭捷運就到得了。"
+  }
+ ],
+ "D_C01_HINT_M3_READY_1": [
+  {
+   "who": "agu",
+   "emotion": "開心",
+   "text": "咕，星星齒輪找齊了！"
+  }
+ ],
+ "D_C01_HINT_M3_READY_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "回天文館，把齒輪交給解說員姊姊。"
+  }
+ ],
+ "D_C01_HINT_S3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，轉轉指北針都在萬華打轉。"
+  }
+ ],
+ "D_C01_HINT_S3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "去萬華找它，香草葉就在它身上。"
+  }
+ ],
+ "D_C01_HINT_S3_READY_1": [
+  {
+   "who": "agu",
+   "emotion": "開心",
+   "text": "咕，香草葉找齊了！"
+  }
+ ],
+ "D_C01_HINT_S3_READY_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "回萬華的青草巷，交給青草阿姨。"
   }
  ],
  "D_C01_HINT_M4C1_1": [
@@ -2630,7 +2834,7 @@ window.DIALOGS = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "圓山有步道，巡守隊的人最熟。"
+   "text": "從會場往東走，上步道找巡守隊阿伯。"
   }
  ],
  "D_C01_HINT_M5D_1": [
@@ -2651,12 +2855,12 @@ window.DIALOGS = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "壁畫說：太陽出來的地方先點。"
+   "text": "大廳入口的牆上，有一幅壁畫。"
   },
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "太陽從哪一邊出來呢？"
+   "text": "上面寫了先點哪裡，去看一看。"
   }
  ],
  "D_C01_HINT_M5L_2": [
@@ -2727,11 +2931,18 @@ window.DIALOGS = {
    "text": "元宵節很多燈飛上天的地方，在台北旁邊。"
   }
  ],
+ "D_C01_HINT_SIDE_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先看看偵探筆記，這件事要做什麼？"
+  }
+ ],
  "D_C01_HINT_SIDE_2": [
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "再去問問委託人，他說過要找什麼。"
+   "text": "再去找委託人說話，他會告訴你怎麼做。"
   }
  ],
  "D_BOSS_C01_APPRAISER_A": [
@@ -3014,6 +3225,13 @@ window.DIALOGS = {
    "who": "agu",
    "emotion": "擔心",
    "text": "溪邊的石頭很滑，不要下水玩喔。"
+  }
+ ],
+ "D_C01_AUTO_NOTE_T04_61_27": [
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "這棟大樓今天沒有開放。"
   }
  ],
  "D_C01_AUTO_NOTE_T05_5_33": [

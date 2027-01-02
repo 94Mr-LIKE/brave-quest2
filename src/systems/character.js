@@ -102,7 +102,7 @@
     function eq(field) { return (w ? w[field] || 0 : 0) + (a ? a[field] || 0 : 0); }
     var dmgMult = (1 + ((w && w.fx && w.fx.dmg) || 0)) * (1 + ((a && a.fx && a.fx.dmg) || 0));
     var learned = learnedSkills(state, data), slots = slotSkills(state, data, learned);
-    // 已轉職角色（含轉回見習）在背包顯示戰鬥的力量、物攻與物防；第一章初始見習保留原顯示。
+    // 已轉職角色（含轉回見習）用戰鬥的力量、物攻與物防；第一章初始見習保留原算法（畫面上的數字改用 shown()）。
     var combat = job.mods6 && (p.job !== 'novice' || Object.keys(p.floor6 || {}).length) ? stats6(state, data) : null;
     return {
       maxHp: bs.hp, maxMp: bs.mp + eq('mpBonus'), power: combat ? combat.six.STR : bs.atk,
@@ -112,6 +112,18 @@
       trait: job.trait || {}, timeMult: (job.trait && job.trait.time) || 1,
       learned: learned, skills: slots, skill: slots[0] || null
     };
+  }
+
+  /**
+   * 背包、商店畫面上的能力：力量、攻擊力、防禦力一律用戰鬥在用的算法（stats6），和戰鬥畫面同一個數字；其他和 stats() 一樣。
+   * v0.7.17（四年級連走第 8 條）：以前還沒轉職的見習，背包寫防禦力 6、戰鬥寫 11。
+   */
+  function shown(state, data) {
+    var s = stats(state, data);
+    if (!jobOf(data, state.player.job).mods6) return s;
+    var c = stats6(state, data);
+    s.power = c.six.STR; s.atk = c.ATK; s.def = c.PDEF;
+    return s;
   }
 
   /** 學會的技能：當過的每個職業，等級到了就學會（26 號 5.1 第 6 點：轉職後可以帶以前學會的技能）。見習的排前面，再依職業、等級 */
@@ -358,10 +370,10 @@
     var slot = it && (it.type === 'weapon' ? 'weapon' : (it.type === 'armor' ? 'armor' : null));
     if (!slot) return { slot: null, canEquip: false, reason: 'not-equipment' };
     if (!usable(it, state.player.job, data)) return { slot: slot, canEquip: false, reason: 'job', jobs: usableJobs(it, data) || [] };
-    var b = stats(state, data);
+    var b = shown(state, data);
     var trial = { player: state.player, equipment: Object.assign({}, state.equipment) };
     trial.equipment[slot] = id;
-    var a = stats(trial, data);
+    var a = shown(trial, data);
     var cur = state.equipment[slot] || null;
     var before = { atk: b.atk, def: b.def, maxMp: b.maxMp, dmgMult: b.dmgMult }, after = { atk: a.atk, def: a.def, maxMp: a.maxMp, dmgMult: a.dmgMult };
     return { slot: slot, canEquip: true, current: cur, before: before, after: after,
@@ -388,7 +400,7 @@
     return d;
   }
 
-  var Character = { stats6: stats6, FAM_NAME: FAM_NAME, famNames: famNames, equipFams: equipFams, GROWTH: GROWTH, baseStats: baseStats, ensureJobs: ensureJobs, jobLevel: jobLevel, mastered: mastered, usable: usable, usableJobs: usableJobs, isOpen: isOpen, gearValue: gearValue, autoEquip: autoEquip, learnedSkills: learnedSkills, slotSkills: slotSkills, setSkillSlots: setSkillSlots, compareEquip: compareEquip, BASE: BASE, PER_LEVEL: PER_LEVEL, JOB_LEVEL: JOB_LEVEL, stats: stats, clampVitals: clampVitals, restoreFull: restoreFull, count: count, addItem: addItem, removeItem: removeItem, useItem: useItem, equip: equip, giveStarterGear: giveStarterGear, STARTER_GEAR: STARTER_GEAR, unequip: unequip, canChangeJob: canChangeJob, changeJob: changeJob, setInn: setInn, rest: rest, knockout: knockout, onLevelUp: onLevelUp, validPlace: validPlace, fixPlaces: fixPlaces, reviveIfDown: reviveIfDown };
+  var Character = { stats6: stats6, FAM_NAME: FAM_NAME, famNames: famNames, equipFams: equipFams, GROWTH: GROWTH, baseStats: baseStats, ensureJobs: ensureJobs, jobLevel: jobLevel, mastered: mastered, usable: usable, usableJobs: usableJobs, isOpen: isOpen, gearValue: gearValue, autoEquip: autoEquip, learnedSkills: learnedSkills, slotSkills: slotSkills, setSkillSlots: setSkillSlots, compareEquip: compareEquip, BASE: BASE, PER_LEVEL: PER_LEVEL, JOB_LEVEL: JOB_LEVEL, stats: stats, shown: shown, clampVitals: clampVitals, restoreFull: restoreFull, count: count, addItem: addItem, removeItem: removeItem, useItem: useItem, equip: equip, giveStarterGear: giveStarterGear, STARTER_GEAR: STARTER_GEAR, unequip: unequip, canChangeJob: canChangeJob, changeJob: changeJob, setInn: setInn, rest: rest, knockout: knockout, onLevelUp: onLevelUp, validPlace: validPlace, fixPlaces: fixPlaces, reviveIfDown: reviveIfDown };
   if (typeof window !== 'undefined') { window.JQ = window.JQ || {}; window.JQ.Character = Character; }
   if (typeof module !== 'undefined') module.exports = Character;
 })();

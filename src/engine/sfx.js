@@ -374,6 +374,10 @@
     lamp: function (c, o, t) {   // 點燈：溫暖的鐘聲＋上揚泛音
       tone(c, o, 523, t, 0.9, 'sine', 0.12); tone(c, o, 1046, t + 0.02, 0.7, 'sine', 0.05); tone(c, o, 1568, t + 0.15, 0.6, 'triangle', 0.05, 2093);
     },
+    raft_push: function (c, o, t) {   // 水流推回：先拍水，再拖出一段水聲
+      burst(c, o, t, 0.42, 'lowpass', 1250, 0.8, 0.2);
+      burst(c, o, t + 0.07, 0.55, 'bandpass', 2300, 0.65, 0.12);
+    },
     warp: function (c, o, t) { tone(c, o, 392, t, 0.3, 'sine', 0.1, 784); tone(c, o, 523, t + 0.05, 0.3, 'triangle', 0.06, 1046); },
     win: function (c, o, t) { chord(c, o, t, [659, 784, 880, 1047, 1319], 0.09, 0.2, 'triangle', 0.12); },
     encounter: function (c, o, t) { chord(c, o, t, [880, 660, 880, 660], 0.06, 0.06, 'square', 0.06); },
@@ -389,6 +393,10 @@
     taigi: function (c, o, t) { chord(c, o, t, [587, 784], 0.08, 0.14, 'sine', 0.07); },   // 台語句提示音（沒有台語音檔時）
     footstep: function (c, o, t, terrain) {
       if (terrain === 'stone') { burst(c, o, t, 0.035, 'bandpass', 2600, 2.5, 0.07); tone(c, o, 900, t, 0.03, 'sine', 0.02); }
+      else if (terrain === 'water') {
+        burst(c, o, t, 0.18, 'bandpass', 950, 0.8, 0.065);
+        burst(c, o, t + 0.04, 0.14, 'bandpass', 1900, 1, 0.035);
+      }
       else if (terrain === 'wood') { tone(c, o, 190, t, 0.07, 'sine', 0.07, 150); burst(c, o, t, 0.05, 'bandpass', 650, 3, 0.05); }
       else if (terrain === 'mud') { var nz = noise(c), f = filt(c, 'lowpass', 500, 4), g = gain(c, 0); f.frequency.setValueAtTime(300, t); f.frequency.linearRampToValueAtTime(700, t + 0.1); env(g, t, 0.03, 0.06, t + 0.12); nz.connect(f); f.connect(g); g.connect(o); play(nz, t, t + 0.12); }
       else burst(c, o, t, 0.06, 'lowpass', 900, 0.7, 0.045);   // 草地：柔軟

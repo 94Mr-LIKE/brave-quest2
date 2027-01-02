@@ -3824,6 +3824,12 @@ if (typeof window.SPRITES === "undefined") window.SPRITES = {
   "frameW": 35,
   "frameH": 32
  },
+ "item_riceball": {
+  "file": "assets/items/item_riceball.png",
+  "type": "icon",
+  "frameW": 37,
+  "frameH": 32
+ },
  "item_robe": {
   "file": "assets/items/item_robe.png",
   "type": "icon",

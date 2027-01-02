@@ -248,6 +248,12 @@ window.SPRITES = {
   "frameW": 29,
   "frameH": 32
  },
+ "item_riceball": {
+  "file": "assets/items/item_riceball.png",
+  "type": "icon",
+  "frameW": 37,
+  "frameH": 32
+ },
  "item_card_remove": {
   "file": "assets/items/item_card_remove.png",
   "type": "icon",
@@ -1698,6 +1704,85 @@ window.SPRITES = {
   "frameW": 48,
   "frameH": 72
  },
+ "obj_hd_bush_v0716b": { "file": "assets/ui/obj_hd_bush_v0716b.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_ti1_cabbage": { "file": "assets/ui/obj_ti1_cabbage.png", "type": "single", "frameW": 188, "frameH": 89 },
+ "obj_ti1_cabbage_note": { "file": "assets/ui/obj_ti1_cabbage_note.png", "type": "single", "frameW": 188, "frameH": 89 },
+ "obj_hd_panel_ti1": { "file": "assets/ui/obj_hd_panel_ti1.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_hd_honeycomb": { "file": "assets/ui/obj_hd_honeycomb.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_k05_tuft_a": { "file": "assets/ui/obj_k05_tuft_a.png", "type": "single", "frameW": 66, "frameH": 41 },
+ "obj_k05_tuft_b": { "file": "assets/ui/obj_k05_tuft_b.png", "type": "single", "frameW": 64, "frameH": 58 },
+ "obj_k05_tuft_c": { "file": "assets/ui/obj_k05_tuft_c.png", "type": "single", "frameW": 54, "frameH": 65 },
+ "obj_n05_cover_00": { "file": "assets/ui/obj_n05_cover_00.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_01": { "file": "assets/ui/obj_n05_cover_01.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_02": { "file": "assets/ui/obj_n05_cover_02.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_03": { "file": "assets/ui/obj_n05_cover_03.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_04": { "file": "assets/ui/obj_n05_cover_04.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_05": { "file": "assets/ui/obj_n05_cover_05.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_06": { "file": "assets/ui/obj_n05_cover_06.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_07": { "file": "assets/ui/obj_n05_cover_07.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_08": { "file": "assets/ui/obj_n05_cover_08.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_09": { "file": "assets/ui/obj_n05_cover_09.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_n05_cover_10": { "file": "assets/ui/obj_n05_cover_10.png", "type": "single", "frameW": 96, "frameH": 72 },
+ "obj_stop_barrier_n02": { "file": "assets/ui/obj_stop_barrier_n02.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_hd_cover_N03_0": { "file": "assets/ui/obj_hd_cover_N03_0.png", "type": "single", "frameW": 48, "frameH": 56 },
+ "obj_hd_cover_N03_1": { "file": "assets/ui/obj_hd_cover_N03_1.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_cover_N03_2": { "file": "assets/ui/obj_hd_cover_N03_2.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_cover_N03_3": { "file": "assets/ui/obj_hd_cover_N03_3.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_cover_N03_4": { "file": "assets/ui/obj_hd_cover_N03_4.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_cover_N03_5": { "file": "assets/ui/obj_hd_cover_N03_5.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_cover_N03_6": { "file": "assets/ui/obj_hd_cover_N03_6.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_cover_N03_7": { "file": "assets/ui/obj_hd_cover_N03_7.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_cover_N03_8": { "file": "assets/ui/obj_hd_cover_N03_8.png", "type": "single", "frameW": 48, "frameH": 48 },
+ "obj_hd_bush_c03_k02_00": { "file": "assets/ui/obj_hd_bush_c03_k02_00.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_01": { "file": "assets/ui/obj_hd_bush_c03_k02_01.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_02": { "file": "assets/ui/obj_hd_bush_c03_k02_02.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_03": { "file": "assets/ui/obj_hd_bush_c03_k02_03.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_04": { "file": "assets/ui/obj_hd_bush_c03_k02_04.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_05": { "file": "assets/ui/obj_hd_bush_c03_k02_05.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_06": { "file": "assets/ui/obj_hd_bush_c03_k02_06.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_07": { "file": "assets/ui/obj_hd_bush_c03_k02_07.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_08": { "file": "assets/ui/obj_hd_bush_c03_k02_08.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_09": { "file": "assets/ui/obj_hd_bush_c03_k02_09.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_10": { "file": "assets/ui/obj_hd_bush_c03_k02_10.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_11": { "file": "assets/ui/obj_hd_bush_c03_k02_11.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_12": { "file": "assets/ui/obj_hd_bush_c03_k02_12.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_13": { "file": "assets/ui/obj_hd_bush_c03_k02_13.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_14": { "file": "assets/ui/obj_hd_bush_c03_k02_14.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k02_15": { "file": "assets/ui/obj_hd_bush_c03_k02_15.png", "type": "single", "frameW": 144, "frameH": 82 },
+ "obj_hd_bush_c03_k01_00": { "file": "assets/ui/obj_hd_bush_c03_k01_00.png", "type": "single", "frameW": 144, "frameH": 62 },
+ "obj_hd_bush_c03_k01_01": { "file": "assets/ui/obj_hd_bush_c03_k01_01.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_02": { "file": "assets/ui/obj_hd_bush_c03_k01_02.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_03": { "file": "assets/ui/obj_hd_bush_c03_k01_03.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_04": { "file": "assets/ui/obj_hd_bush_c03_k01_04.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_05": { "file": "assets/ui/obj_hd_bush_c03_k01_05.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_06": { "file": "assets/ui/obj_hd_bush_c03_k01_06.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_07": { "file": "assets/ui/obj_hd_bush_c03_k01_07.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_08": { "file": "assets/ui/obj_hd_bush_c03_k01_08.png", "type": "single", "frameW": 144, "frameH": 48 },
+ "obj_hd_bush_c03_k01_09": { "file": "assets/ui/obj_hd_bush_c03_k01_09.png", "type": "single", "frameW": 144, "frameH": 78 },
+ "obj_hd_bush_c03_k01_10": { "file": "assets/ui/obj_hd_bush_c03_k01_10.png", "type": "single", "frameW": 144, "frameH": 78 },
+ "obj_k04_tuft_a": { "file": "assets/ui/obj_k04_tuft_a.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_k04_tuft_b": { "file": "assets/ui/obj_k04_tuft_b.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_k04_tuft_c": { "file": "assets/ui/obj_k04_tuft_c.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "obj_hd_bush_c03_dusk_a": { "file": "assets/ui/obj_hd_bush_c03_dusk_a.png", "type": "single", "frameW": 88, "frameH": 70 },
+ "obj_hd_bush_c03_dusk_e": { "file": "assets/ui/obj_hd_bush_c03_dusk_e.png", "type": "single", "frameW": 96, "frameH": 62 },
+ "obj_hd_bush_c03_dusk_f": { "file": "assets/ui/obj_hd_bush_c03_dusk_f.png", "type": "single", "frameW": 88, "frameH": 70 },
+ "obj_hd_bush_c03_k3": { "file": "assets/ui/obj_hd_bush_c03_k3.png", "type": "single", "frameW": 136, "frameH": 70 },
+ "obj_c03_water_lantern_a": { "file": "assets/ui/obj_c03_water_lantern_a.png", "type": "single", "frameW": 92, "frameH": 76 },
+ "obj_c03_water_lantern_b": { "file": "assets/ui/obj_c03_water_lantern_b.png", "type": "single", "frameW": 92, "frameH": 89 },
+ "obj_c03_water_lantern_c": { "file": "assets/ui/obj_c03_water_lantern_c.png", "type": "single", "frameW": 92, "frameH": 91 },
+ "obj_c03_water_lantern_d": { "file": "assets/ui/obj_c03_water_lantern_d.png", "type": "single", "frameW": 92, "frameH": 74 },
+ "obj_nd2_loco_cloth": { "file": "assets/ui/obj_nd2_loco_cloth.png", "type": "single", "frameW": 288, "frameH": 132 },
+ "obj_nd2_clothpile": { "file": "assets/ui/obj_nd2_clothpile.png", "type": "single", "frameW": 288, "frameH": 132 },
+ "obj_n01_loco_hall": { "file": "assets/ui/obj_n01_loco_hall.png", "type": "single", "frameW": 320, "frameH": 116 },
+ "obj_hd_ni3_cupboard": { "file": "assets/ui/obj_hd_ni3_cupboard.png", "type": "single", "frameW": 76, "frameH": 67 },
+ "obj_hd_panel_ni4": { "file": "assets/ui/obj_hd_panel_ni4.png", "type": "single", "frameW": 48, "frameH": 72 },
+ "bgpatch_TD2_timegate_off": {
+  "file": "assets/ui/bgpatch_TD2_timegate_off.png",
+  "type": "single",
+  "frameW": 113,
+  "frameH": 116
+ },
+ "obj_hd_curtain_ti2": { "file": "assets/ui/obj_hd_curtain_ti2.png", "type": "single", "frameW": 48, "frameH": 72 },
  "obj_hd_door_NI1": {
   "file": "assets/ui/obj_hd_door_NI1.png",
   "type": "single",
@@ -1872,6 +1957,24 @@ window.SPRITES = {
   "type": "single",
   "frameW": 48,
   "frameH": 48
+ },
+ "obj_n04_loco_lift_a": {
+  "file": "assets/ui/obj_n04_loco_lift_a.png",
+  "type": "single",
+  "frameW": 528,
+  "frameH": 288
+ },
+ "obj_n04_loco_lift_b": {
+  "file": "assets/ui/obj_n04_loco_lift_b.png",
+  "type": "single",
+  "frameW": 528,
+  "frameH": 288
+ },
+ "obj_n04_loco_rail": {
+  "file": "assets/ui/obj_n04_loco_rail.png",
+  "type": "single",
+  "frameW": 528,
+  "frameH": 288
  },
  "obj_n04_mine_gate_locked": {
   "file": "assets/ui/obj_n04_mine_gate_locked.png",
@@ -2708,22 +2811,22 @@ window.SPRITES = {
   "frameH": 48
  },
  "obj_hd_cover_ND1_0": {
-  "file": "assets/ui/obj_hd_cover_ND1_0.png",
+  "file": "assets/ui/obj_hd_cover_ND1_0_v0717_r2.png",
   "type": "single",
-  "frameW": 48,
-  "frameH": 48
+  "frameW": 144,
+  "frameH": 144
  },
  "obj_hd_cover_ND1_1": {
-  "file": "assets/ui/obj_hd_cover_ND1_1.png",
+  "file": "assets/ui/obj_hd_cover_ND1_1_v0717_r2.png",
   "type": "single",
-  "frameW": 48,
-  "frameH": 48
+  "frameW": 144,
+  "frameH": 144
  },
  "obj_hd_cover_ND1_2": {
-  "file": "assets/ui/obj_hd_cover_ND1_2.png",
+  "file": "assets/ui/obj_hd_cover_ND1_2_v0717_r2.png",
   "type": "single",
-  "frameW": 48,
-  "frameH": 48
+  "frameW": 144,
+  "frameH": 144
  },
  "obj_hd_cover_ND2_0": {
   "file": "assets/ui/obj_hd_cover_ND2_0.png",
@@ -3506,6 +3609,22 @@ window.SPRITES = {
   "type": "single",
   "frameW": 60,
   "frameH": 45
+ },
+ "obj_yk1_raft": {
+  "file": "assets/ui/obj_yk1_raft.png",
+  "type": "sheet",
+  "cols": 3,
+  "frameW": 96,
+  "frameH": 96,
+  "rows": ["horizontal", "vertical"]
+ },
+ "obj_yk1_raft_pole": {
+  "file": "assets/ui/obj_yk1_raft_pole.png",
+  "type": "sheet",
+  "cols": 3,
+  "frameW": 96,
+  "frameH": 128,
+  "rows": ["down", "left", "right", "up"]
  },
  "obj_yk1_shard_1": {
   "file": "assets/ui/obj_yk1_shard_1.png",

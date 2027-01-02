@@ -82,8 +82,14 @@ button[aria-pressed="true"], button.selected { background: #f2c14e; color: #2a1e
    陰影把上緣和左右的留白也補滿，字不會從旁邊露出來；用鍵盤移到上面的按鈕時，停在這一列下面。密碼門（.pz-panel）有自己的排法，不動 */
 .panel:not(.pz-panel) > .close + h2 { position: sticky; top: 0; z-index: 2; min-height: 52px; margin-bottom: 2px; padding-top: 6px; background: var(--win-bg2);
   box-shadow: -10px 0 0 var(--win-bg2), 10px 0 0 var(--win-bg2), -10px -14px 0 var(--win-bg2), 10px -14px 0 var(--win-bg2); }
+.panel.has-close-h2:not(.pz-panel) { scroll-padding-top: 58px; }   /* v0.7.17 待辦 #56：舊 Safari 看不懂下一行的 :has（dom.js 掛 class） */
 .panel:not(.pz-panel):has(> .close + h2) { scroll-padding-top: 58px; }
 @media (orientation: portrait) and (max-width: 700px) { .minimap-panel > .close + h2 { position: static !important; box-shadow: none !important; } .minimap-panel { scroll-padding-top: 0 !important; } }   /* 直放手機的放大地圖：框矮、地名長達三行，標題固定會把地圖擠掉 → 這一個照舊 */
+
+/* v0.7.16 新的冒險：「返回／出發！」固定在框的下緣，矮螢幕（電腦 960×540、手機橫放）不用往下捲也看得到；內容從這一列下面捲過去 */
+.win.panel.newgame { padding-bottom: 0; scroll-padding-bottom: 84px; }
+.newgame-foot { position: sticky; bottom: 0; z-index: 2; margin: 6px -6px 0; padding: 8px 6px 14px; background: var(--win-bg2); }
+@media (max-height: 460px) { .newgame h2 { display: none; } .newgame-foot { margin-top: 0; padding: 4px 6px 8px; } }   /* 手機橫放：讓出高度，「選擇主角」不用捲就看得到 */
 
 /* ---------- 標題畫面 ---------- */
 .title-screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -214,6 +220,7 @@ textarea { font-size: 20px; min-height: 120px; }
 /* v0.7.0 手機直式＋有觸控搖桿：提示原本貼畫面底、寬度只有半個畫面（長提示擠成 4～5 行）而且被搖桿與 B 鍵蓋住
    → 放到搖桿（底 18＋高 150）與 A 鍵上方、寬度可以用到整個畫面寬。橫式、桌機（沒有搖桿）不變 */
 @media (orientation: portrait) and (max-width: 700px) {
+  body.pad-on:not(#_) #prompt { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 160px); width: max-content; max-width: calc(100vw - 24px); }   /* 舊 Safari 看不懂下一行的 :has，用這一行 */
   body:has(#pad:not([hidden])) #prompt { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 160px); width: max-content; max-width: calc(100vw - 24px); }
 }
 
@@ -314,6 +321,11 @@ body.modal-open #pad .bbtn { position: fixed; top: max(8px, env(safe-area-inset-
 .lights { display: flex; gap: 10px; flex-wrap: wrap; }
 .lights span { padding: 6px 12px; border-radius: 999px; border: 2px solid #fff; }
 .lights span.on { background: #ffd34d; color: #2a1e22; }
+/* 集章冊：每枚文物守護章一張卡（v0.7.16；字級至少 20px，手機也不縮） */
+.panel .stamp-card { border: 2px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: rgba(255, 255, 255, .08); }
+.panel .stamp-card p { font-size: 20px; line-height: 1.5; margin: 4px 0; }
+.panel .stamp-card .stamp-name { font-size: 22px; font-weight: bold; color: var(--accent); }
+.panel .stamp-card .stamp-line { padding-left: 12px; border-left: 4px solid var(--accent); }
 table.report { border-collapse: collapse; width: 100%; font-size: 20px; }
 table.report th, table.report td { border-bottom: 1px solid rgba(255, 255, 255, .3); padding: 6px; text-align: left; }
 
@@ -324,10 +336,11 @@ body.panel-open #toasts { top: auto; right: auto; left: 50%; bottom: max(14px, e
 /* 第 4 章節奏地板：譜板（顏色＋形狀＋字）、進度燈、字幕；不擋點擊。桌機放右下角（上方是狀態欄和按鈕，地板在畫面中央），
    手機直式放在上方按鈕列下面、靠左（右邊留給「迷宮裡看不到地圖」小字；下方是搖桿和 A／B）；MapScene.fitView 把它算進上方 HUD 高度，地圖往下讓 */
 .rhythm-hud { position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; font-size: 20px; text-align: center; pointer-events: none; max-width: calc(100% - 16px); box-sizing: border-box; }
-body:has(#pad:not([hidden])) .rhythm-hud { top: 152px; bottom: auto; left: 6px; right: auto; max-width: 268px; padding: 4px 6px; }
-body:has(#pad:not([hidden])) .rhythm-hud .rh-slot { min-width: 30px; padding: 0; }
-body:has(#pad:not([hidden])) .rhythm-hud .rh-row { gap: 2px; }
-body:has(#pad:not([hidden])) .rhythm-hud .rh-snd { display: none; }   /* 手機：譜板格只放形狀（聲音字在下面的字幕） */
+/* v0.7.17 待辦 #56：body.pad-on＝搖桿顯示中（hud.js 掛上）；:not(#_) 只是讓優先順序和以前的 :has(#pad…) 一樣 */
+body.pad-on:not(#_) .rhythm-hud { top: 152px; bottom: auto; left: 6px; right: auto; max-width: 268px; padding: 4px 6px; }
+body.pad-on:not(#_) .rhythm-hud .rh-slot { min-width: 30px; padding: 0; }
+body.pad-on:not(#_) .rhythm-hud .rh-row { gap: 2px; }
+body.pad-on:not(#_) .rhythm-hud .rh-snd { display: none; }   /* 手機：譜板格只放形狀（聲音字在下面的字幕） */
 .rhythm-hud .rh-row { display: flex; gap: 3px; justify-content: center; align-items: center; flex-wrap: nowrap; margin: 3px 0; }
 .rhythm-hud .rh-title { font-weight: bold; margin-right: 6px; white-space: nowrap; }
 .rhythm-hud .rh-slot { min-width: 34px; height: 34px; padding: 0 2px; border-radius: 7px; border: 2px dashed #8a8a9a; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #ccc; box-sizing: border-box; white-space: nowrap; }
@@ -376,7 +389,7 @@ body:has(#pad:not([hidden])) .rhythm-hud .rh-snd { display: none; }   /* 手機�
 }
 
 /* ---------- v0.4：任務按鈕數字、小地圖、名冊、旅店休息 ---------- */
-.badge { display: inline-block; min-width: 24px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #e0603a; color: #fff; font-size: 18px; line-height: 24px; text-align: center; }
+.badge { display: inline-block; min-width: 24px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #e0603a; color: #fff; font-size: 20px; line-height: 26px; text-align: center; }
 .minimap { position: absolute; right: max(8px, env(safe-area-inset-right)); top: 60px; padding: 3px; min-width: 0; min-height: 0; border-radius: 8px; background: rgba(11, 18, 54, .75); line-height: 0; pointer-events: auto; }
 .minimap canvas { display: block; border-radius: 4px; image-rendering: auto; }
 .minimap-panel { width: auto; max-width: min(1000px, 97vw); }
@@ -582,6 +595,7 @@ li.cant-use { opacity: .6; }
 .nb-panel, .joke-panel { max-width: min(640px, 94vw); }
 .nb-pages li, .nb-goals li, .joke-list li { text-align: left; line-height: 1.5; }
 .nb-card { background: rgba(255, 211, 77, 0.15); }
+.nb-card > div { white-space: pre-line; }   /* v0.7.17：預告卡、怪人情報照資料裡的換行分行 */
 .joke-card.new { outline: 3px solid #ffd34d; }
 .nb-actions { margin-top: 10px; text-align: center; }
 .nb-actions button { min-height: 56px; }
@@ -601,7 +615,7 @@ body.portrait:has(#hud[hidden]) #game { padding-top: 0; }
   .hud-card .bar { width: 64px; height: 12px; }
   .hud-buttons { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 4px; }
   .hud-buttons button { min-width: 44px; min-height: 44px; padding: 2px 2px; font-size: 14px; line-height: 1.15; white-space: normal; position: relative; }
-  .hud-buttons .badge { position: absolute; top: -6px; right: -4px; font-size: 13px; line-height: 18px; min-width: 18px; padding: 0 4px; }
+  .hud-buttons .badge { position: absolute; top: 2px; right: 2px; margin: 0; font-size: 20px; line-height: 22px; min-width: 22px; padding: 0 3px; }   /* v0.7.17：字 20px；按鈕會切掉超出去的部分，所以放在按鈕裡面 */
   /* 小地圖放在 HUD 下方右上角、小一點，不擋主角（主角在畫面中間偏上） */
   #hud .minimap { top: 100%; margin-top: 4px; right: max(6px, env(safe-area-inset-right)); }
   #hud .minimap canvas { max-height: 84px; width: auto; }
@@ -651,13 +665,15 @@ body.portrait:has(#hud[hidden]) #game { padding-top: 0; }
   .hud-buttons button { white-space: nowrap; padding: 2px 1px; font-size: 14px; letter-spacing: -0.04em; overflow: hidden; }
 }
 /* D-23：密碼門數字盤百、十、個永遠一排（窄螢幕縮小間距與數字框；＋／－ 仍 ≥44px） */
-.pz-dials { flex-wrap: nowrap; }
+.pz-dials { flex-wrap: nowrap; clear: both; }   /* v0.7.17：排到右上角「關閉」的下面，數字盤才會在正中間 */
+.pz-panel > h2 { padding-left: 106px; }   /* v0.7.17：右上角「關閉」占 106px，左邊留一樣寬，標題才會在正中間 */
 @media (max-width: 520px) {
+  .pz-panel > h2 { clear: both; padding-left: 0; }   /* 窄螢幕左右都留會擠成兩行 → 標題排到「關閉」下面一行 */
   .pz-dials { gap: 6px; }
   .pz-dial { padding: 4px 2px; flex: 0 1 auto; min-width: 0; }
   .pz-btn { min-width: 56px; min-height: 52px; font-size: 26px; padding: 0; }
   .pz-num { width: 60px; height: 68px; line-height: 68px; font-size: 40px; }
-  .pz-label { font-size: 18px; }
+  .pz-label { font-size: 20px; }
 }
 /* 第 3 章主門 C：分段密碼（segments:[3,3,2]）——每段一個色塊框；8 位數放得下 960×540 一排、直式手機兩排（＋／－ 仍 ≥44px） */
 .pz-panel:has(.pz-segs) { max-width: min(760px, 96vw); }
@@ -894,6 +910,8 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
 /* 地名字幕：有觸控搖桿時蓋在狀態列（名字、體力那一框）上面 2.6 秒，不蓋地圖、主角、小地圖（hud.js 照狀態列的位置擺） */
 .map-banner.on-card { transform: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center;
   font-size: 20px; line-height: 1.25; padding: 2px 10px; margin: 0; }
+/* v0.7.17（四年級連走第 15 條）：地名蓋在狀態列上的這段時間，狀態列的字先收起來（名牌半透明，字會疊在一起看不清楚）；地名拿掉就回來 */
+body:has(.map-banner.on-card) #hud .hud-card > * { opacity: 0; }
 /* 轉職清單「▶ 說明卡」：字 20px、點的範圍 44px 高 */
 .job-card summary { font-size: 20px; min-height: 44px; display: flex; align-items: center; }
 /* 戰鬥倒數秒數 */
@@ -1003,8 +1021,11 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
   .hud-buttons button { position: relative; }
   .hud-buttons .badge { position: absolute; top: -6px; right: -4px; margin: 0; }
   .pz-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t c" "d a" "m a"; column-gap: 12px; align-items: center; padding-top: 8px; padding-bottom: 10px; }
+  /* v0.7.17：左邊留一欄和右邊按鈕一樣寬的空位，數字盤、標題、說明才會在正中間（8 位數那種太寬，照舊兩欄） */
+  .pz-panel:not(:has(.pz-segs)) { max-width: min(700px, 94vw); grid-template-columns: 1fr auto 1fr; grid-template-areas: ". t c" ". d a" "m m m"; }
+  .pz-panel:not(:has(.pz-segs)) > .pz-actions { justify-self: end; }
   .pz-panel > .close { grid-area: c; float: none; justify-self: end; align-self: start; }
-  .pz-panel > h2 { grid-area: t; margin: 0; font-size: 24px; }
+  .pz-panel > h2 { grid-area: t; margin: 0; padding: 0; font-size: 24px; }
   .pz-panel > .pz-dials { grid-area: d; margin: 4px 0; }
   .pz-panel > .pz-msg { grid-area: m; margin: 0; }
   .pz-panel > .pz-actions { grid-area: a; flex-direction: column; align-self: end; gap: 10px; }
@@ -1134,7 +1155,7 @@ body:has(#layer .panel > .close) #pad:not([hidden]) ~ #layer .panel { padding-bo
 /* 縮短踏板旁的提示，直放時也能靠右排在搖桿上方。 */
 body:has(#pad:not([hidden])):has(#rhythm-hud) #prompt button { padding: 5px 3px; font-size: 20px; }
 @media (orientation: portrait) and (max-width: 700px) {
-  body:has(#pad:not([hidden])) .rhythm-hud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; max-width: calc(100vw - 12px); }
+  body.pad-on:not(#_) .rhythm-hud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; max-width: calc(100vw - 12px); }
   .rhythm-hud .rh-cap { flex: 1 1 100%; }
 }
 /* v0.7.11 有搖桿時，大字幕（委託完成……）放在畫面最上面：暫時蓋住狀態列 2 秒多，不蓋住主角（主角站在最上面時由 MapScene.hudSeeThrough 改放到主角腳下） */
@@ -1160,6 +1181,7 @@ body:has(#pad:not([hidden])) .big-banner { top: max(8px, env(safe-area-inset-top
 .bq2-battle:has(> .cmds > .item-back) > .msg { min-width: 200px; }
 .bq2-battle > .cmds:has(> .item-back) > button { margin-bottom: 8px; padding-left: 8px; padding-right: 8px; touch-action: pan-y; }
 .bq2-battle > .cmds > .item-back { grid-column: -2 / -1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 0; white-space: nowrap; }
+.bq2-battle > .cmds .item-ic img { margin-left: 4px; vertical-align: middle; }   /* v0.7.17 道具小圖接在數量後面：不另外佔一行 */
 .bq2-battle > .cmds .item-fx { display: block; line-height: 1.2; color: var(--accent); }
 @media (orientation: portrait) and (max-width: 700px) {
   .bq2-battle > .cmds:has(> .item-back) { --row: 46px; flex-basis: 100%; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) 64px; gap: 0 6px; padding-bottom: 0; max-height: calc(var(--row) * 2.5 + 22px); }
@@ -1194,7 +1216,7 @@ body:has(#pad:not([hidden])) .big-banner { top: max(8px, env(safe-area-inset-top
 .choose-box > .row.many > button { min-width: 0; min-height: 44px; }
 /* v0.7.12 選卡片：圖在左、字在右（第 5 章動物卡） */
 .choose-box button.with-pic { display: flex; align-items: center; gap: 10px; text-align: left; }
-.choose-box .choose-pic { flex: none; width: 72px; height: 72px; border-radius: 6px; }
+.choose-box .choose-pic { flex: none; width: 72px; height: 72px; object-fit: contain; border-radius: 6px; }
 @media (max-height: 620px), (orientation: portrait) and (max-width: 420px) { .choose-box .choose-pic { width: 52px; height: 52px; } }
 @media (max-height: 620px), (orientation: portrait) and (max-width: 420px) {
   .choose-box:has(> .row.many) { padding-top: 8px; padding-bottom: 8px; }

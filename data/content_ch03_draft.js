@@ -1,5 +1,5 @@
 /*
- * 勇者大冒險II — 第 3 章內容草稿：劇本對話 170 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
+ * 勇者大冒險II — 第 3 章內容草稿：劇本對話 213 段、說話者、委託 14 個、對話旗標，以及疊在白模地圖上的 NPC／寶箱設定與觸發區
  * 由工具產生（python tools/build_chapter_maps.py --ch 3 第二遍，讀 content/ch03/*.json；那些檔由 node tools/build_chapter_content.js --ch 3 從細規格匯入），請勿手動修改
  * 除錯專用：不在 index.html 裡。
  */
@@ -95,19 +95,19 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_ranger",
    "emotion": "平靜",
-   "text": "先幫我看砲台的位置圖，好嗎？"
+   "text": "查案子，要懂天氣、地形和地圖。"
   },
   {
    "who": "c03_ranger",
    "emotion": "平靜",
-   "text": "我要知道，他是從哪個入口進來的。"
+   "text": "先答 2 題社會，讓我看看你們的本事！"
   }
  ],
  "D_C03_M1B": [
   {
    "who": "c03_ranger",
    "emotion": "開心",
-   "text": "看懂了！他是從步道那邊進來的。"
+   "text": "答得好！我也查到，他是從步道進來的。"
   },
   {
    "who": "c03_ranger",
@@ -383,7 +383,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_guild",
    "emotion": "平靜",
-   "text": "不過能力至少留下七成，不會變很弱。"
+   "text": "能力會留下大部分：10 分留 7 分。"
   },
   {
    "who": "c03_guild",
@@ -544,14 +544,14 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_ranger",
    "emotion": "開心",
-   "text": "來，考考你們 3 題！"
+   "text": "出海還要懂天氣和水。來，考你們 3 題！"
   }
  ],
  "D_C03_M3B": [
   {
    "who": "c03_ranger",
    "emotion": "開心",
-   "text": "全對！你們比船長還懂燈塔。"
+   "text": "全對！你們可以當小船長了。"
   },
   {
    "who": "hero",
@@ -620,12 +620,12 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "classmate",
    "emotion": "平靜",
-   "text": "要問三個人：林大哥、阿福伯，"
+   "text": "林大哥、阿福伯說的，我都記好了。"
   },
   {
    "who": "classmate",
    "emotion": "平靜",
-   "text": "還有仙洞巖那邊釣魚的阿伯。"
+   "text": "還要再問一個人，在仙洞巖釣魚。"
   },
   {
    "who": "agu",
@@ -686,7 +686,12 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "classmate",
    "emotion": "平靜",
-   "text": "阿福伯說，獅球嶺有巡守隊阿伯。"
+   "text": "獅球嶺有巡守隊，去問問阿伯吧！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "從基隆港往下走，南邊就是獅球嶺。"
   }
  ],
  "D_C03_M5L": [
@@ -826,12 +831,12 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "narrator",
    "emotion": "神祕",
-   "text": "門上有四個按鈕，旁邊有說明板。"
+   "text": "門上有四個轉盤，旁邊有說明板。"
   },
   {
    "who": "narrator",
    "emotion": "神祕",
-   "text": "「照雨水流的順序，按水槽號碼。」"
+   "text": "「照雨水流的順序，轉出水槽的號碼。」"
   },
   {
    "who": "classmate",
@@ -905,7 +910,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "narrator",
    "emotion": "開心",
-   "text": "嘩啦啦……積水退掉了，路通了！"
+   "text": "嘩啦啦……上面的積水也流走，路通了！"
   }
  ],
  "D_C03_KD_DRAIN_NG": [
@@ -916,6 +921,11 @@ window.DIALOGS_C03_CONTENT = {
   }
  ],
  "D_C03_TUNNEL_END": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "嘎——北邊的鐵柵打開了，外面有光。"
+  },
   {
    "who": "narrator",
    "emotion": "平靜",
@@ -935,16 +945,6 @@ window.DIALOGS_C03_CONTENT = {
    "who": "narrator",
    "emotion": "神祕",
    "text": "「附註：門額太重，我先放燈塔那邊。」"
-  },
-  {
-   "who": "agu",
-   "emotion": "平靜",
-   "text": "咕，那邊有拉桿，拉下去看看。"
-  },
-  {
-   "who": "narrator",
-   "emotion": "開心",
-   "text": "嘎——北邊的鐵柵打開了，外面有光。"
   },
   {
    "who": "classmate",
@@ -1386,14 +1386,14 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_umbrella_grandma",
    "emotion": "平靜",
-   "text": "你知道為什麼這裡常下雨嗎？"
+   "text": "阿嬤考你天氣和家鄉的事，答 3 題吧！"
   }
  ],
  "D_C03_S1B": [
   {
    "who": "c03_umbrella_grandma",
    "emotion": "開心",
-   "text": "答得好！送你一把小雨傘。"
+   "text": "答得好！下雨天也歡迎來找阿嬤喔。"
   }
  ],
  "D_C03_S2A": [
@@ -1424,7 +1424,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_clan_aunt",
    "emotion": "擔心",
-   "text": "一排幾盞，我算得頭好暈。"
+   "text": "要算數，又要看角度，我頭好暈。"
   }
  ],
  "D_C03_S3B": [
@@ -1443,14 +1443,14 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_hiker",
    "emotion": "平靜",
-   "text": "你會看量角器嗎？幫幫我。"
+   "text": "角度和計算都要會，陪我練 3 題吧！"
   }
  ],
  "D_C03_S4B": [
   {
    "who": "c03_hiker",
    "emotion": "開心",
-   "text": "量得真準！角度你很懂喔。"
+   "text": "都答對了！這樣量砲座就不怕算錯。"
   }
  ],
  "D_C03_S5A": [
@@ -1462,14 +1462,14 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_angler",
    "emotion": "平靜",
-   "text": "考你看看，答對有獎。"
+   "text": "釣魚要看水、看天空。考你 3 題自然！"
   }
  ],
  "D_C03_S5B": [
   {
    "who": "c03_angler",
    "emotion": "開心",
-   "text": "不錯喔！你很懂水的事。"
+   "text": "不錯喔！水和天空，你都看得懂。"
   }
  ],
  "D_C03_S6A": [
@@ -1519,7 +1519,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "c03_old_teacher",
    "emotion": "平靜",
-   "text": "我出幾題，看你聽懂了沒。"
+   "text": "天氣、地形和地圖，我都要考考你們！"
   }
  ],
  "D_C03_S8B": [
@@ -1592,14 +1592,14 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，林大哥想知道入口在哪裡。"
+   "text": "咕，林大哥要考小偵探 2 題社會。"
   }
  ],
  "D_C03_HINT_M1_2": [
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，先看圖例，再找步道和城門。"
+   "text": "咕，看清楚題目問什麼，再慢慢選。"
   }
  ],
  "D_C03_HINT_M2_1": [
@@ -1634,7 +1634,7 @@ window.DIALOGS_C03_CONTENT = {
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，想想船怎麼認出是哪座燈塔。"
+   "text": "咕，把題目念一次，再慢慢選答案。"
   }
  ],
  "D_C03_HINT_M4C3_1": [
@@ -1976,7 +1976,23 @@ window.DIALOGS_C03_CONTENT = {
  "D_C03_K06_CRAB_GATE": [
   {
    "who": "narrator",
+   "emotion": "平靜",
    "text": "大螃蟹機關擋在路中間，喀啦喀啦響。"
+  },
+  {
+   "who": "narrator",
+   "emotion": "平靜",
+   "text": "機關身上有 4 個鑰匙孔。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，鑰匙在發條浮標身上。"
+  },
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，仙洞巖和燈塔那邊有發條浮標。"
   }
  ],
  "D_C03_K05_SIDEHOLE_LOCKED": [
@@ -2064,16 +2080,337 @@ window.DIALOGS_C03_CONTENT = {
    "text": "咕，選「宜蘭」，就能坐火車出發了。"
   }
  ],
+ "D_C03_HINT_M2M_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，4 把鑰匙都找到了！"
+  }
+ ],
+ "D_C03_HINT_M2M_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，港邊有公車到放水燈的海邊。"
+  }
+ ],
+ "D_C03_HINT_M2S_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，大螃蟹停下來了，路通了。"
+  }
+ ],
+ "D_C03_HINT_M2S_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，去放水燈的海邊，找觀看區的阿福伯。"
+  }
+ ],
+ "D_C03_HINT_PUMP_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，有一個機關一直把水吸過來。"
+  }
+ ],
+ "D_C03_HINT_PUMP_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先打倒閘門旁邊的咕嚕號。"
+  }
+ ],
+ "D_C03_HINT_KALA_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，喀啦號擋在門前，要先打倒它。"
+  }
+ ],
+ "D_C03_HINT_KALA_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先到休息點休息，再去找喀啦號。"
+  }
+ ],
+ "D_C03_HINT_LEVER_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，主門 C 打開了，進去看看吧。"
+  }
+ ],
+ "D_C03_HINT_LEVER_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，找找北口的拉桿，拉下去鐵柵就開了。"
+  }
+ ],
+ "D_C03_HINT_M6F_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，門額包在藍色的布裡。"
+  }
+ ],
+ "D_C03_HINT_M6F_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，就在燈塔旁邊，走過去找找看。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M1_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，二沙灣砲台早上出事了。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M1_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，林大哥在二沙灣砲台，去找他說話。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M23_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，港邊的阿福伯遇到怪機關了。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M23_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，林大哥也在等我們，要教燈塔的事。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，港邊的阿福伯遇到怪機關了。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，阿福伯在港邊做水燈頭，去找他。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，林大哥說要教我們燈塔的事。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，林大哥在二沙灣砲台等我們。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M4_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，線索越來越多了，該整理一下。"
+  }
+ ],
+ "D_C03_HINT_NEXT_M4_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，和跟在後面的阿哲說話。"
+  }
+ ],
+ "D_C03_HINT_S1_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，雨傘阿嬤在港邊，想聊天氣。"
+  }
+ ],
+ "D_C03_HINT_S1_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先看題目在問天氣，還是問地圖。"
+  }
+ ],
+ "D_C03_HINT_S2_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，小海在港邊，想練習英文。"
+  }
+ ],
+ "D_C03_HINT_S2_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，先把英文念出來，再選答案。"
+  }
+ ],
+ "D_C03_HINT_S3_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，志工阿姨在中正公園排燈串。"
+  }
+ ],
+ "D_C03_HINT_S3_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，慢慢算，可以拿紙筆寫下來。"
+  }
+ ],
+ "D_C03_HINT_S4_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，健行大哥在二沙灣砲台。"
+  }
+ ],
+ "D_C03_HINT_S4_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，看角度就對準 0，算數就寫下來。"
+  }
+ ],
+ "D_C03_HINT_S5_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，釣魚阿伯在仙洞巖，要考你自然。"
+  }
+ ],
+ "D_C03_HINT_S5_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，想想你在水邊、在天空看過什麼。"
+  }
+ ],
+ "D_C03_HINT_S6_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，小玲在水燈頭工作坊裡。"
+  }
+ ],
+ "D_C03_HINT_S6_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，把字放回句子裡，再念一次看看。"
+  }
+ ],
+ "D_C03_HINT_S7_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，帽子在晃晃繫船繩身上。"
+  }
+ ],
+ "D_C03_HINT_S7_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，港邊和砲台那邊都有晃晃繫船繩。"
+  }
+ ],
+ "D_C03_HINT_S7R_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，帽子找到了！"
+  }
+ ],
+ "D_C03_HINT_S7R_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，晨運阿伯在基隆港等我們，拿去給他。"
+  }
+ ],
+ "D_C03_HINT_S8_1": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，陳老師在獅球嶺，要考我們幾題。"
+  }
+ ],
+ "D_C03_HINT_S8_2": [
+  {
+   "who": "agu",
+   "emotion": "平靜",
+   "text": "咕，看不懂題目，就再慢慢讀一次。"
+  }
+ ],
+ "D_C03_KD_DRAIN_ONE": [
+  {
+   "who": "narrator",
+   "emotion": "開心",
+   "text": "出口閘門轉開了。"
+  }
+ ],
+ "D_C03_LANTERN_KEYS4": [
+  {
+   "who": "c03_lantern_uncle",
+   "emotion": "開心",
+   "text": "4 把鑰匙都找到了！太好了！"
+  },
+  {
+   "who": "c03_lantern_uncle",
+   "emotion": "開心",
+   "text": "快坐公車去望海巷，讓大螃蟹停下來。"
+  }
+ ],
+ "D_C03_M4A_READY": [
+  {
+   "who": "classmate",
+   "emotion": "開心",
+   "text": "{name}，我們來整理偵探筆記！"
+  },
+  {
+   "who": "classmate",
+   "emotion": "平靜",
+   "text": "林大哥、阿福伯說的，我都記好了。"
+  },
+  {
+   "who": "classmate",
+   "emotion": "驚訝",
+   "text": "仙洞巖的釣魚阿伯，你也問過了！"
+  },
+  {
+   "who": "agu",
+   "emotion": "開心",
+   "text": "咕！三條線索都齊了，馬上來推理！"
+  }
+ ],
  "D_C03_KD_DOOR_C_LOCKED": [
   {
    "who": "narrator",
    "emotion": "平靜",
-   "text": "主門 C 的轉盤，被一塊鐵板蓋住了。"
+   "text": "門旁的大圓盤鎖住了，指針轉不動。"
   },
   {
    "who": "agu",
    "emotion": "平靜",
-   "text": "咕，鐵板上有發條鎖頭的齒輪印，先去找那個機關怪！"
+   "text": "咕，是發條鎖頭鎖住的，先去找那個機關怪！"
   }
  ],
  "D_C03_KD_DOOR_C_NG": [
@@ -2146,7 +2483,7 @@ window.QUESTS_C03_CONTENT = {
   "map": "K02",
   "kind": "help",
   "line": "main",
-  "goal": "幫二沙灣砲台的林大哥看砲台位置圖，答對 2 題社會。",
+  "goal": "答對二沙灣砲台林大哥的 2 題社會。",
   "log_next": "港邊做水燈頭的阿福伯好像遇到怪機關。林大哥說，還有燈塔的事要教你。",
   "subject": "社會",
   "units": [],
@@ -2203,7 +2540,7 @@ window.QUESTS_C03_CONTENT = {
   "steps": [
    {
     "id": "KEYS",
-    "goal": "打倒發條浮標，收集 4 把螃蟹鑰匙。",
+    "goal": "打倒海邊和燈塔一帶的發條浮標，收集 4 把螃蟹鑰匙。",
     "done": {
      "any": [
       {
@@ -2215,7 +2552,11 @@ window.QUESTS_C03_CONTENT = {
       }
      ]
     },
-    "hint": "M2"
+    "hint": "M2",
+    "have_of": {
+     "var": "C03_STOP_KEY",
+     "n": 4
+    }
    },
    {
     "id": "MACHINE",
@@ -2223,13 +2564,13 @@ window.QUESTS_C03_CONTENT = {
     "done": {
      "flag": "_dlg:D_C03_M2_MACHINE"
     },
-    "hint": "M2"
+    "hint": "M2M"
    },
    {
     "id": "SHOW",
     "goal": "在觀看區和阿福伯一起看水燈頭。",
     "talk": "c03_lantern_uncle",
-    "hint": "M2"
+    "hint": "M2S"
    }
   ],
   "hint_prefix": "D_C03_HINT_",
@@ -2299,7 +2640,7 @@ window.QUESTS_C03_CONTENT = {
   "kind": "deduce",
   "line": "main",
   "goal": "問二沙灣砲台的林大哥、港邊的阿福伯、仙洞巖的釣魚阿伯，再和阿哲一起推理。",
-  "log_next": "推理完成！獅球嶺的巡守隊阿伯說，隧道裡有奇怪的聲音。",
+  "log_next": "推理完成！從基隆港往南走到獅球嶺，問問巡守隊阿伯。",
   "subject": "混合",
   "units": [],
   "count": null,
@@ -2328,8 +2669,27 @@ window.QUESTS_C03_CONTENT = {
    ],
    "answer": "燈塔看守人",
    "dialog_wrong": "D_C03_M4_WRONG",
-   "draft_dialog_ask": "D_C03_M4_ASK"
+   "dialog_think": "D_C03_M4_ASK"
   },
+  "dialog_start_rules": [
+   {
+    "when": {
+     "all": [
+      {
+       "flag": "clue_keeper_1"
+      },
+      {
+       "flag": "clue_keeper_2"
+      },
+      {
+       "flag": "clue_keeper_3"
+      }
+     ]
+    },
+    "dialog": "D_C03_M4A_READY",
+    "go": true
+   }
+  ],
   "steps": [
    {
     "id": "C1",
@@ -2438,7 +2798,7 @@ window.QUESTS_C03_CONTENT = {
       }
      ]
     },
-    "hint": "DRAIN"
+    "hint": "PUMP"
    },
    {
     "id": "DRAIN",
@@ -2510,7 +2870,7 @@ window.QUESTS_C03_CONTENT = {
       }
      ]
     },
-    "hint": "KDB"
+    "hint": "KALA"
    },
    {
     "id": "DOOR_B",
@@ -2551,7 +2911,7 @@ window.QUESTS_C03_CONTENT = {
     "done": {
      "flag": "PZ_C03_NORTH_LEVER"
     },
-    "hint": "KDC"
+    "hint": "LEVER"
    }
   ],
   "hint_prefix": "D_C03_HINT_",
@@ -2623,7 +2983,7 @@ window.QUESTS_C03_CONTENT = {
     "done": {
      "flag": "_dlg:D_C03_BOSS_ESCAPE"
     },
-    "hint": "M6"
+    "hint": "M6F"
    },
    {
     "id": "BACK",
@@ -2670,6 +3030,7 @@ window.QUESTS_C03_CONTENT = {
   "requires": [
    "Q4_C03_M1"
   ],
+  "hint": "S1",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 6,
@@ -2703,6 +3064,7 @@ window.QUESTS_C03_CONTENT = {
   "requires": [
    "Q4_C03_M1"
   ],
+  "hint": "S2",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 6,
@@ -2724,7 +3086,7 @@ window.QUESTS_C03_CONTENT = {
   "map": "K01",
   "kind": "help",
   "line": "side",
-  "goal": "幫中正公園的志工阿姨數燈串，答對 3 題數學。",
+  "goal": "幫中正公園的志工阿姨算燈串，答對 3 題數學。",
   "subject": "數學",
   "units": [],
   "count": 3,
@@ -2736,6 +3098,7 @@ window.QUESTS_C03_CONTENT = {
   "requires": [
    "Q4_C03_M2"
   ],
+  "hint": "S3",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 6,
@@ -2757,7 +3120,7 @@ window.QUESTS_C03_CONTENT = {
   "map": "K02",
   "kind": "help",
   "line": "side",
-  "goal": "幫二沙灣砲台的健行大哥量角度，答對 3 題數學。",
+  "goal": "陪砲台的健行大哥練數學，答對 3 題。",
   "subject": "數學",
   "units": [],
   "count": 3,
@@ -2769,6 +3132,7 @@ window.QUESTS_C03_CONTENT = {
   "requires": [
    "Q4_C03_M1"
   ],
+  "hint": "S4",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 6,
@@ -2790,7 +3154,7 @@ window.QUESTS_C03_CONTENT = {
   "map": "K03",
   "kind": "help",
   "line": "side",
-  "goal": "幫仙洞巖的釣魚阿伯回答海的問題，答對 3 題自然。",
+  "goal": "答對仙洞巖釣魚阿伯的 3 題自然。",
   "subject": "自然",
   "units": [],
   "count": 3,
@@ -2803,6 +3167,7 @@ window.QUESTS_C03_CONTENT = {
   "requires_cond": {
    "flag": "clue_keeper_3"
   },
+  "hint": "S5",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 6,
@@ -2836,6 +3201,7 @@ window.QUESTS_C03_CONTENT = {
   "requires": [
    "Q4_C03_M2"
   ],
+  "hint": "S6",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 6,
@@ -2874,6 +3240,9 @@ window.QUESTS_C03_CONTENT = {
   "requires": [
    "Q4_C03_M1"
   ],
+  "hint": "S7",
+  "goal_ready": "帽子找到了！回基隆港，拿給晨運阿伯。",
+  "hint_ready": "S7R",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 7,
@@ -2907,6 +3276,7 @@ window.QUESTS_C03_CONTENT = {
   "requires": [
    "Q4_C03_M5"
   ],
+  "hint": "S8",
   "hint_prefix": "D_C03_HINT_",
   "reward": {
    "exp": 6,
@@ -2935,6 +3305,133 @@ window.SPEAKER_ART_C03_CONTENT = {
 };
 window.NEXT_STEPS_C03_CONTENT = [
  {
+  "id": "NEXT_M1",
+  "when": {
+   "not": {
+    "quest": "Q4_C03_M1"
+   }
+  },
+  "goal": "去二沙灣砲台，找林大哥說話。",
+  "hint": "NEXT_M1",
+  "hint_prefix": "D_C03_HINT_"
+ },
+ {
+  "id": "NEXT_M23",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M1"
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M2"
+     }
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M3"
+     }
+    }
+   ]
+  },
+  "goal": "去港邊找阿福伯，或去二沙灣砲台找林大哥。",
+  "hint": "NEXT_M23",
+  "hint_prefix": "D_C03_HINT_"
+ },
+ {
+  "id": "NEXT_M2",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M3"
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M2"
+     }
+    }
+   ]
+  },
+  "goal": "去港邊，找做水燈頭的阿福伯。",
+  "hint": "NEXT_M2",
+  "hint_prefix": "D_C03_HINT_"
+ },
+ {
+  "id": "NEXT_M3",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M2"
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M3"
+     }
+    }
+   ]
+  },
+  "goal": "去二沙灣砲台，再找林大哥說話。",
+  "hint": "NEXT_M3",
+  "hint_prefix": "D_C03_HINT_"
+ },
+ {
+  "id": "NEXT_M4",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M2"
+    },
+    {
+     "quest": "Q4_C03_M3"
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M4"
+     }
+    }
+   ]
+  },
+  "goal": "和跟在後面的阿哲說話，一起整理線索。",
+  "hint": "NEXT_M4",
+  "hint_prefix": "D_C03_HINT_"
+ },
+ {
+  "id": "NEXT_M5",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M4"
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M5"
+     }
+    }
+   ]
+  },
+  "goal": "從基隆港往南走到獅球嶺，找巡守隊阿伯。",
+  "hint": "M5",
+  "hint_prefix": "D_C03_HINT_"
+ },
+ {
+  "id": "NEXT_M6",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M5"
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M6"
+     }
+    }
+   ]
+  },
+  "goal": "去基隆燈塔，找解說志工。",
+  "hint": "M6",
+  "hint_prefix": "D_C03_HINT_"
+ },
+ {
   "id": "NEXT_YILAN",
   "when": {
    "all": [
@@ -2948,10 +3445,190 @@ window.NEXT_STEPS_C03_CONTENT = [
     }
    ]
   },
-  "goal": "第 3 章完成了！到基隆港的車站找站務員，坐火車去宜蘭。",
-  "hint": "NEXT_YILAN",
+  "goal": "第 3 章完成了！猜出預告卡的下一站，再到基隆港的車站找站務員。",
+  "hint": "CARD",
   "hint_prefix": "D_C03_HINT_",
   "open_chapter": 4
+ },
+ {
+  "id": "CARD",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M6"
+    },
+    {
+     "not": {
+      "flag": "_chIn4"
+     }
+    }
+   ]
+  },
+  "goal": "第 3 章完成了！想想預告卡的謎題，猜猜下一站。",
+  "hint": "CARD",
+  "hint_prefix": "D_C03_HINT_"
+ }
+];
+window.NOTEBOOK_PAGES_C03_CONTENT = [
+ {
+  "id": "NB_C03_ARRIVE",
+  "title": "抵達",
+  "when": {
+   "flag": "_dlg:D_C03_ARRIVE"
+  },
+  "text": "預告卡：雨港，港口邊最亮的地方。導覽姊姊說：主普壇開燈時最亮，晚上是燈塔。"
+ },
+ {
+  "id": "NB_C03_CASE",
+  "title": "案件",
+  "when": {
+   "any": [
+    {
+     "active": "Q4_C03_M1"
+    },
+    {
+     "quest": "Q4_C03_M1"
+    }
+   ]
+  },
+  "text": "二沙灣砲台城門上的「海門天險」門額被借走了。借條署名：怪盜夜光鷗。"
+ },
+ {
+  "id": "NB_C03_REQUEST",
+  "title": "委託",
+  "when": {
+   "any": [
+    {
+     "active": "Q4_C03_M2"
+    },
+    {
+     "quest": "Q4_C03_M2"
+    }
+   ]
+  },
+  "who": "港邊的阿福伯",
+  "text": "大螃蟹機關擋住水燈頭的車，4 把螃蟹鑰匙被發條浮標頂走了。發條浮標在海邊和燈塔一帶。"
+ },
+ {
+  "id": "NB_C03_CLUE2",
+  "title": "線索 2",
+  "when": {
+   "flag": "clue_keeper_2"
+  },
+  "who": "港邊的阿福伯",
+  "text": "他拿望遠鏡看海很久，說在數有幾艘船回來。"
+ },
+ {
+  "id": "NB_C03_EVIDENCE",
+  "title": "物證",
+  "when": {
+   "flag": "_dlg:D_C03_M2_MACHINE"
+  },
+  "text": "大螃蟹機關的齒輪，刻著和借條一樣的海鷗。"
+ },
+ {
+  "id": "NB_C03_CLUE1",
+  "title": "線索 1",
+  "when": {
+   "flag": "clue_keeper_1"
+  },
+  "who": "二沙灣砲台的林大哥",
+  "text": "他穿深藍色制服，拿好大的手電筒，一直問幾點天黑。"
+ },
+ {
+  "id": "NB_C03_LIGHT",
+  "title": "燈塔小知識",
+  "when": {
+   "quest": "Q4_C03_M3"
+  },
+  "text": "每座燈塔閃法不同，船看閃法就知道是哪一座、知道自己在哪裡。基隆燈塔是一短、一長。"
+ },
+ {
+  "id": "NB_C03_CLUE3",
+  "title": "線索 3",
+  "when": {
+   "flag": "clue_keeper_3"
+  },
+  "who": "仙洞巖的釣魚阿伯",
+  "text": "他的燈一閃一閃，好像跟船打招呼，可是閃得亂七八糟。"
+ },
+ {
+  "id": "NB_C03_DEDUCE",
+  "title": "推理",
+  "when": {
+   "quest": "Q4_C03_M4"
+  },
+  "text": "制服＋大燈＋看海看船＋天黑上班 → 怪盜這次扮成「燈塔看守人」。"
+ },
+ {
+  "id": "NB_C03_NEXT",
+  "title": "下一步",
+  "when": {
+   "all": [
+    {
+     "quest": "Q4_C03_M4"
+    },
+    {
+     "not": {
+      "active": "Q4_C03_M5"
+     }
+    },
+    {
+     "not": {
+      "quest": "Q4_C03_M5"
+     }
+    }
+   ]
+  },
+  "text": "獅球嶺有巡守隊阿伯，去問問他最近有沒有怪事。從基隆港往南走就到。"
+ },
+ {
+  "id": "NB_C03_TUNNEL",
+  "title": "隧道",
+  "when": {
+   "any": [
+    {
+     "active": "Q4_C03_M5"
+    },
+    {
+     "quest": "Q4_C03_M5"
+    }
+   ]
+  },
+  "text": "隧道裡沒有小地圖。有角度的門、有水槽的門，最後一道門兩種都要用。"
+ },
+ {
+  "id": "NB_C03_DOOR_C",
+  "title": "主門 C 的說明板",
+  "when": {
+   "flag": "_dlg:D_C03_DRAFT_NOTE_KD2_14_2"
+  },
+  "text": "12 點是急流，3 點是螃蟹泥灘，6 點是海浪，9 點是寬河。指針從 12 點出發，照時鐘的方向轉；照雨水流的順序，記下每次轉了幾度。"
+ },
+ {
+  "id": "NB_C03_NOTE",
+  "title": "紙條",
+  "when": {
+   "quest": "Q4_C03_M5"
+  },
+  "text": "工作檯的紙條：今晚，燈塔下見。附註：門額太重，我先放燈塔那邊。"
+ },
+ {
+  "id": "NB_C03_REVEAL",
+  "title": "識破",
+  "when": {
+   "boss": "b03_shanshan"
+  },
+  "text": "看守人說燈塔閃法是「因為比較好看」——真正的看守人不會這樣說。他就是怪盜夜光鷗。"
+ },
+ {
+  "id": "NB_C03_CARD",
+  "title": "預告卡",
+  "kind": "card",
+  "when": {
+   "quest": "Q4_C03_M6"
+  },
+  "text": "穿過一條很長很長的山洞，\n就看得到海上有一座像烏龜的島。\n我在島對面的那片平原等你。\n附註：撞到欄杆的地方，一點都不痛。\n下一站：答案的地方。"
  }
 ];
 window.ITEM_ON_GET_C03_CONTENT = {
@@ -3021,6 +3698,22 @@ window.CH03_CONTENT_OVERLAY = {
      "quest": "Q4_C03_M6",
      "dialog": "D_C03_LANTERN_IDLE_END"
     },
+    "dialog_rules": [
+     {
+      "when": {
+       "all": [
+        {
+         "active": "Q4_C03_M2"
+        },
+        {
+         "var": "C03_STOP_KEY",
+         "gte": 4
+        }
+       ]
+      },
+      "dialog": "D_C03_LANTERN_KEYS4"
+     }
+    ],
     "quest": "Q4_C03_M2",
     "quests": [
      "Q4_C03_M2"

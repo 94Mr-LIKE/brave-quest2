@@ -4883,7 +4883,7 @@ window.MAPS_CH04_DRAFT = {
      "active": "Q4_C04_S9"
     },
     "pick": {
-     "dialog": "D_C04_YK_SHARD"
+     "dialog": "D_C04_YK_SHARD_GRASS"
     },
     "block": false,
     "sign": false
@@ -5019,6 +5019,11 @@ window.MAPS_CH04_DRAFT = {
    }
   ],
   "light_baked": true,
+  "raft": {
+   "chars": "=",
+   "art": "obj_yk1_raft",
+   "pole": "obj_yk1_raft_pole"
+  },
   "no_minimap": true,
   "places": [
    {
@@ -6028,11 +6033,11 @@ window.DIALOGS_CH04_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "再找刻著一樣形狀的木樁，從那裡進去。"
+   "text": "再找刻著一樣形狀的木樁，從那裡划進去。"
   },
   {
    "who": "narrator",
-   "text": "走錯了就往回走；想回碼頭，就朝黃燈走。"
+   "text": "划錯了會被水流推回來；想回碼頭，就朝黃燈划。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_29_31": [
@@ -6042,7 +6047,7 @@ window.DIALOGS_CH04_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "迷路的時候，朝著這盞燈走，就能回到碼頭。"
+   "text": "迷路的時候，朝著這盞燈划，就能回到碼頭。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_20_29": [
@@ -6082,7 +6087,7 @@ window.DIALOGS_CH04_DRAFT = {
   },
   {
    "who": "narrator",
-   "text": "再走一段，就快到老社的小島了。"
+   "text": "再划一段，就快到老社的小島了。"
   }
  ],
  "D_C04_DRAFT_NOTE_YK1_31_16": [
